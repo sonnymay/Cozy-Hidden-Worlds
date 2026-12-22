@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#43291b">
+<title>Cozy Hidden Worlds · Scene 1 · Breadbox Hotel</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="mat"></div>
+<main id="frame" aria-label="Cozy Hidden Worlds · Scene 1 · Breadbox Hotel">
+ <canvas id="game" tabindex="0" role="application" aria-label="Find Pip in the Breadbox Hotel. Drag to explore, pinch or scroll to zoom. H gives a hint. Tab through guests and press Enter to interact."></canvas>
+ <button id="tag" title="Find Pip. Tap for a hint." aria-label="Find Pip. Tap for a hint."><canvas id="tagcanvas" width="636" height="308"></canvas></button>
+ <nav id="tools" aria-label="Scene controls">
+  <button id="hint" class="tool" title="Hint (H)" aria-label="Hint"></button>
+  <button id="zoom" class="tool" title="Zoom (Z)" aria-label="Zoom in"></button>
+  <button id="motion" class="tool" title="Pause motion" aria-label="Pause motion"></button>
+  <button id="sound" class="tool" title="Play music and sound" aria-label="Play music and sound" aria-pressed="false"></button>
+ </nav>
+ <div id="status" role="status" aria-live="polite"></div>
+ <div id="keeper" role="dialog" aria-modal="true" aria-labelledby="headline">
+  <article id="letter">
+   <img id="photo" width="1170" height="780" alt="Pip and Fox sharing a jam-filled croissant in bed">
+   <button id="save" class="tool" title="Save the postcard" aria-label="Save the postcard"></button>
+   <div>
+    <div class="eyebrow">Scene 1 · Breadbox Hotel</div>
+    <h1 id="headline">Breakfast for two</h1>
+    <p>Fox saved the other half for Pip.</p>
+    <div id="actions"><button id="again">Play again</button><button id="explore">Keep exploring</button></div>
+   </div>
+  </article>
+ </div>
+ <div id="loading"><p>Cozy Hidden Worlds</p><div class="scene-name">Scene 1 · Breadbox Hotel</div><small>Warming the oven…</small></div>
+</main>
+<script src="src/icons.js"></script>
+<script src="scenes/breadbox-hotel/story.js"></script>
+<script src="scenes/breadbox-hotel/world.js"></script>
+<script src="scenes/breadbox-hotel/label.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

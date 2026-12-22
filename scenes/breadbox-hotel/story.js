@@ -1,0 +1,87 @@
+// Scene 1. All coordinates use the original 1536 x 1024 illustration.
+const breadboxStory = (() => {
+  const files = {
+    source: 'scenes/breadbox-hotel/source.webp',
+    clean: 'scenes/breadbox-hotel/clean.webp',
+    pip: 'scenes/breadbox-hotel/pip.webp',
+    postcard: 'scenes/breadbox-hotel/postcard.webp',
+    melody: 'scenes/breadbox-hotel/melody.mp3'
+  };
+  const tasks = [
+  {label:'Find Pip',pic:'pip',x:1311,y:461,r:78,clue:'Look for a reader in a strawberry hood.',tip:'Pip is reading on the middle floor.'},
+  {label:'Strawberry jam',pic:'jam',x:772,y:897,r:70,clue:'Pip needs jam for a breakfast surprise.',tip:'Try the jars by the bowl of berries.'},
+  {label:'Find the baker',pic:'chef',x:438,y:743,r:89,clue:'Who can bake a warm croissant?',tip:'Look for the bear at the brick oven.'},
+  {label:'Ring the bell',pic:'bell',x:681,y:486,r:44,clue:'Call Pip to deliver breakfast.',tip:'Ring the gold bell at the front desk.'}
+ ];
+
+  // [id, center X, center Y, radius, focus label, guest reply]
+  const guests = [
+ ['pilot',284,201,99,'The pilot','Air mail!'],
+ ['bird',54,282,52,'Bluebird','One more crumb?'],
+ ['wash',629,213,173,'Laundry','Fresh sheets for every room.'],
+ ['kittens',1011,185,116,'Jumping kittens','Five more jumps until nap time!'],
+ ['garden',1350,228,130,'Garden','The first strawberries are ripe!'],
+ ['fox',154,463,91,'Sleeping fox','Fox is dreaming of breakfast.'],
+ ['bath',389,462,85,'Bubble bath','More bubbles!'],
+ ['duck',441,469,24,'Rubber duck','Squeak!'],
+ ['cathead',589,455,76,'Hotel cat','Welcome to the Breadbox Hotel!'],
+ ['bell',683,486,35,'Front desk bell','Ding!'],
+ ['junior',733,525,58,'Teddy bear','My bear needs his own pillow.'],
+ ['camera',891,503,78,'Travel camera','Say croissant!'],
+ ['porter',1103,504,80,'Luggage cart','Just one more bag.'],
+ ['pip',1312,465,84,'Pip','Just one more page…'],
+ ['owl',1415,499,60,'Owl','I’m reading with my eyes closed.'],
+ ['delivery',256,857,94,'Raccoon','Fresh bread for the village!'],
+ ['chef',425,750,95,'Baker','Straight from the oven.'],
+ ['bunnies',617,824,105,'Bunnies','A little flour goes a long way.'],
+ ['jam',767,897,80,'Jam','Made with berries from the roof.'],
+ ['lift',790,730,66,'Bread lift','Going up!'],
+ ['panda',1054,717,80,'Cake chef','Strawberries on top, of course.'],
+ ['chick',1417,725,46,'Chick','Peep!'],
+ ['mouse',1160,818,73,'Tea guests','Tea for two.'],
+ ['penguin',1422,802,68,'Penguin','The last page is the best part.'],
+ ['clock',837,387,44,'Clock','There is always time for tea.']
+];
+const after = {
+ pip:'Pip left a bookmark in the chair.',
+ pilot:'A thank-you note from Fox! Special delivery.',
+ wash:'How did jam get on a pillowcase?',
+ kittens:'We saw Pip hop all the way across the hall!',
+ garden:'I picked those berries at sunrise.',
+ duck:'Squeak, squeak!',bath:'Is there a breakfast tray for the tub?',
+ cathead:'Fox wants a table for two tomorrow.',
+ chef:'That last croissant was just for Fox.',
+ bell:'Table for two tomorrow. Booked!',
+ junior:'Pip let me lick the spoon!',
+ camera:'I took their breakfast photo!',
+ porter:'That bunny is faster than my trolley.',
+ owl:'I saved Pip’s page.',
+ jam:'Half a jar left. Just enough for tomorrow.',
+ lift:'Next stop, two cups of tea!',
+ bunnies:'We’re making a second batch.',
+ chick:'Another crumb for me!',
+ panda:'A strawberry cake for the night shift.',
+ mouse:'I’ll bring the tea up myself.',
+ penguin:'My favorite ending is the one where they share.'
+};
+
+  // Accept the whole character and alternate jam jars, even on a small screen.
+  function matches(stage, x, y, scale) {
+    const target = tasks[stage];
+    if (!target) return false;
+    if (Math.hypot(x-target.x, y-target.y) <= Math.max(target.r, 19/scale)) return true;
+    const inside = (left,top,right,bottom) => x>left && x<right && y>top && y<bottom;
+    switch (target.pic) {
+      case 'pip': return inside(1266,401,1364,562);
+      case 'jam': return inside(679,814,852,942) || inside(655,690,730,730) || inside(946,605,1020,644);
+      case 'chef': return inside(375,662,490,884) || inside(265,693,394,780);
+      default: return false;
+    }
+  }
+
+  return {
+    id: 'breadbox-hotel',
+    title: 'Breadbox Hotel',
+    files, tasks, guests, after, matches
+  };
+})();

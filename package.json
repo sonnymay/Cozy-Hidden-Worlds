@@ -1,0 +1,12 @@
+{
+  "name": "cozy-hidden-worlds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An illustrated hidden-object game. Scene 1 takes place at Breadbox Hotel.",
+  "scripts": {
+    "dev": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

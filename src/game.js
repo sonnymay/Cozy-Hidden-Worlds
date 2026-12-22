@@ -1,0 +1,207 @@
+// Cozy Hidden Worlds. Shared input, audio, camera and play loop.
+const story = breadboxStory;
+const {files, guests:stars, after} = story;
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false}),tag=$('tagcanvas').getContext('2d'),statusNode=$('status');
+const createCanvas=(w,h)=>{let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv};
+const audioTrack=new Audio();audioTrack.loop=true;audioTrack.volume=.42;audioTrack.preload='none';
+let ac,enabled=false;
+function note(pitch=72,len=.45,level=.085,delay=0){
+ if(!ac||!enabled)return;
+ let at=ac.currentTime+delay;
+ for(let [multiple,amount]of [[1,1],[2.002,.18],[3.009,.085]]){
+  const osc=ac.createOscillator(),vol=ac.createGain();osc.frequency.value=440*2**((pitch-69)/12)*multiple;
+  vol.gain.setValueAtTime(.00001,at);vol.gain.exponentialRampToValueAtTime(level*amount,at+.009);
+  vol.gain.exponentialRampToValueAtTime(.00001,at+len/Math.sqrt(multiple));osc.connect(vol).connect(ac.destination);osc.start(at);osc.stop(at+len+.02)
+ }
+}
+function chord(ns){ns.forEach((n,i)=>note(n,1.05,.067,i*.088))}
+function tool(el,name,title){$(el).innerHTML=icons[name];$(el).title=title;$(el).setAttribute('aria-label',title)}
+function music(){
+ enabled=!enabled;
+ if(enabled){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ if(!audioTrack.src)audioTrack.src=files.melody;
+ audioTrack.play().catch(()=>{enabled=false;updateSound()});chord([65,69,72])
+ }else{audioTrack.pause()}
+ updateSound()
+}
+function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
+const state={stage:0,delivery:-1,hint:0,hintLevel:0};
+let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
+let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,lastFrame=0,lastUI=null;
+const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
+function message(txt,span=2.7,top=false){
+ statusNode.textContent=txt;statusNode.classList.add('on');statusNode.classList.toggle('top',top);toastUntil=performance.now()/1000+span;
+}
+function constrain(v){
+ v.s=limit(v.s,fit,Math.max(fit*2.6,full*1.92));
+ const dx=Math.min(768,W/2/v.s),dy=Math.min(512,H/2/v.s);
+ v.x=limit(v.x,dx,1536-dx);v.y=limit(v.y,dy,1024-dy)
+}
+function resize(){
+ const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
+ dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ fit=Math.min(W/1536,H/1024);full=Math.max(W/1536,H/1024);
+ goal={x:768,y:512,s:full};cam={...goal};syncZoom()
+}
+function syncZoom(){
+ const mode=goal.s>=full*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
+ if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?'See the whole hotel':'Zoom in');lastUI=mode}
+}
+function zoomAt(f,x=W/2,y=H/2,immediate=false){
+ let point=toWorld(x,y),s=limit(f,fit,Math.max(fit*2.6,full*1.92));
+ goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
+ if(immediate)cam={...goal};syncZoom()
+}
+function zoom(){if(state.stage===4&&!delivered)return;
+ let s=goal.s>=full*1.16?fit:(goal.s<=fit*1.05&&crop()?full:full*1.7);zoomAt(s);if(s>fit*1.12)message('Drag to explore',1.45)}
+function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
+function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
+function label(){
+ let i=delivered?5:state.stage;tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);drawTag(tag,world,i);
+ const text=delivered?'View postcard':(state.stage===4?'Breakfast delivery':world.task[i].label+'. Tap for a hint.');
+ $('tag').title=text;$('tag').setAttribute('aria-label',text);
+ $('tag').classList.remove('flash');void $('tag').offsetWidth;$('tag').classList.add('flash');
+ if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
+}
+function hint(){
+ if(delivered){postcard();return}
+ if(state.stage>=4)return;
+ let target=world.task[state.stage];state.hintLevel++;
+ if(state.hintLevel===1){message(target.tip,3.6,stageBottom());note(72);return}
+ goal={s:Math.max(full,cam.s*.75),x:target.x,y:target.y};constrain(goal);syncZoom();state.hint=Math.max(now,.0001);
+ message('Follow the glow.',2.3,stageBottom());chord([69,72])
+}
+function stageBottom(){return state.stage===1||state.stage===2}
+function nearest(x,y){
+ let score=Infinity,best=null;
+ for(const item of stars){const [gx,gy]=world.center(item);let d=Math.hypot(x-gx,y-gy);if(d<item[3]+8&&d<score){score=d;best=item}}
+ return best
+}
+function activate(x,y){
+ if(inCard||!world)return;
+ if(state.stage===4&&!delivered)return;
+ if(delivered&&x>60&&x<302&&y>404&&y<578){postcard();return}
+ const target=story.matches(state.stage,x,y,cam.s);
+ let item=nearest(x,y);
+ if(target){
+  let id=state.stage,k=world.task[id].pic;
+  world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
+  state.hint=0;state.hintLevel=0;focus=-1;
+  if(state.stage===4){
+   state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
+   if(paused)state.delivery=now-4.38;
+  }else{
+   message(world.task[state.stage].clue,2.9,stageBottom());
+   if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
+  }
+  label();return
+ }
+ if(item){
+  const [k,cx,cy,r,name,txt]=item;world.fire(k,x,y,now,false);
+  if(k==='bell')chord([79,84]);else if(k==='kittens')chord([76,72,69]);else if(k==='duck'||k==='bath'){note(74,.17,.044);note(81,.16,.041,.085)}
+  else note([60,62,64,65,67,69,72,74,76,77][stars.indexOf(item)%10],.65,.065);
+  message(delivered?(after[k]||txt):txt,2.32,screen(x,y).y>H*.7)
+ }else{world.fire('',x,y,now,false);note(65,.41,.028)}
+}
+function finish(){
+ delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
+}
+function postcard(){
+ $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
+}
+function back(){
+ $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;goal={x:768,y:512,s:full};syncZoom();focus=-1;
+}
+function reset(){
+ back();delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
+}
+function toggleMotion(){
+ world.quiet(paused);tool('motion',paused?'Play':'Pause',paused?'Resume motion':'Pause motion');
+ if(paused&&state.stage===4&&!delivered)state.delivery=now-4.38
+}
+function draw(ms){
+ requestAnimationFrame(draw);
+ if(ms-lastFrame<1000/50)return;
+ lastFrame=ms;const dt=prev?limit((ms-prev)/1000,0,.1):0;prev=ms;
+ if(inCard)return;now+=dt;
+ if(ms*.001>=toastUntil)statusNode.classList.remove('on');
+ if(state.stage===4&&!delivered){
+  const d=now-state.delivery,g=world.hopState(d);
+  if(!paused&&d<4.33){goal.s=full;goal.x=g.x;goal.y=512;constrain(goal);
+   let n=Math.floor((d-.28)/.45);
+   if(n>=0&&n!==lastHop){lastHop=n;note(48+7*(n%2),.19,.043)}}
+  if(d>=4.33&&lastHop!==20){chord([69,72,77,81]);lastHop=20}
+  if(d>=5.57){finish();return}
+ }
+ const k=1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(goal[p]-cam[p])*k;constrain(cam);
+ ctx.setTransform(1,0,0,1,0,0);
+ ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
+ world.draw(ctx,now,state);
+ if(focus!==-1){
+  const obj=stars[focus], [gx,gy]=world.center(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
+ }
+}
+const points=new Map();let drag,pinch;
+function local(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function two(){let [a,b]=points.values();return {d:Math.hypot(b.x-a.x,b.y-a.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function listen(){
+ $('motion').onclick=()=>{paused=!paused;toggleMotion()};$('sound').onclick=music;
+ $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();$('explore').onclick=()=>{back();message('Tap any guest. The tag opens your photo.',3.2)};
+ $('again').onclick=reset;$('keeper').onclick=e=>{if(e.target===$('keeper'))back()};
+ $('save').onclick=()=>{const a=document.createElement('a');a.href=files.postcard;a.download='Pip-and-Fox.webp';a.click()};
+ canvas.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;
+  focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
+  if(points.size===1){drag={...p,cx:cam.x,cy:cam.y,moved:false};goal={...cam}}
+  if(points.size===2){pinch=two();drag.moved=true}
+ });
+ canvas.addEventListener('pointermove',e=>{
+  const p=local(e);
+  if(!points.has(e.pointerId))return;
+  points.set(e.pointerId,p);
+  if(points.size===2&&pinch){let v=two();zoomAt(cam.s*v.d/Math.max(.1,pinch.d),v.x,v.y,true);pinch=v;drag.moved=true;return}
+  if(points.size!==1||!drag)return;
+  let dx=p.x-drag.x,dy=p.y-drag.y;
+  if(Math.hypot(dx,dy)>6)drag.moved=true;
+  if(!drag.moved)return;canvas.classList.add('panning');goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;constrain(goal);cam={...goal}
+ });
+ function up(e){
+  if(!points.has(e.pointerId))return;
+  let p=local(e),q=toWorld(p.x,p.y);points.delete(e.pointerId);
+  if(points.size===0){
+   if(e.type==='pointerup'&&drag&&!drag.moved&&Math.hypot(p.x-drag.x,p.y-drag.y)<7)activate(q.x,q.y);
+   drag=null;pinch=null;canvas.classList.remove('panning')
+  }else if(points.size===1){let a=points.values().next().value;drag={...a,moved:true,cx:cam.x,cy:cam.y}}
+ }
+ canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();let p=local(e);zoomAt(cam.s*Math.exp(-.0018*e.deltaY),p.x,p.y,true)},{passive:false});
+ window.addEventListener('keydown',e=>{
+  if(inCard){if(e.key==='Escape')back();return}
+  if(e.ctrlKey || e.metaKey || e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();
+  if(document.activeElement!==canvas)return;
+  if(key==='tab'&&!(focus===stars.length-1&&!e.shiftKey)&&!(focus<1&&e.shiftKey)){
+   e.preventDefault();focus=(focus+(e.shiftKey?-1:1)+stars.length)%stars.length;
+   const [x,y]=world.center(stars[focus]), name=stars[focus][4];goal.x=x;goal.y=y;constrain(goal);message(name,1.7);
+  }else if(key==='tab')focus=-1;
+  if((key==='enter'||key===' ')&&focus!==-1){e.preventDefault();activate(...world.center(stars[focus]))}
+  if(key.startsWith('arrow')){goal.x+=({arrowleft:-130,arrowright:130}[key]||0)/cam.s;goal.y+=({arrowup:-130,arrowdown:130}[key]||0)/cam.s;constrain(goal)}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled)audioTrack.play().catch(()=>{})});
+ window.addEventListener('resize',resize)
+}
+async function init(){
+ tool('save','Download','Save the postcard');
+ updateSound();
+ await Promise.all(['source','clean','postcard','pip'].map(async k=>{let img=new Image();img.src=files[k];await img.decode();art[k]=img}));
+ // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
+ await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
+ world=Breadbox(art,createCanvas,Path2D,story.tasks);resize();toggleMotion();label();listen();
+ $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=files.postcard;
+ $('loading').hidden=true;requestAnimationFrame(draw);
+ if(crop())message('Drag to explore. Tap Pip to begin.',4.5)
+}
+init().catch(e=>{console.error(e);$('loading').querySelector('small').textContent='Open in a browser to play.'});
