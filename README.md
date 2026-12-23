@@ -13,17 +13,21 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tapping other guests may reveal a joke or a reaction.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
+**Little finds** is an optional hunt. Spot a blue sock, a travel camera and a teddy bear in any order. Tap the objects in the hotel to check them off. Each counts once. You can skip the hunt or finish it after breakfast with **Keep exploring**. **Play again** resets both the hunt and the breakfast story.
+
 Sound starts off. Progress lasts until the page is closed or reloaded. The postcard download is a separate WebP image.
 
 | What you want to do | Controls |
 | --- | --- |
 | Find an object or talk to a guest | Tap or click |
-| Get a hint | Tap the tag or bulb, or press **H**. Ask again to highlight the target. |
+| Get a breakfast hint | Tap the tag or bulb, or press **H**. Ask again to highlight the target. |
+| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Finding the item returns you to your previous view unless you moved it yourself. |
+| Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
 | Move around | Drag the picture. On phones, landscape shows more rooms. |
 | Zoom | Pinch, scroll or use the zoom button or **Z** |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn music and effects on or off | Speaker button or **M** |
-| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and **Enter** or **Space** to select. Arrow keys pan. **Esc** closes the postcard. |
+| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Arrow keys pan. **Esc** closes the postcard. |
 
 <details>
 <summary>Show the breakfast solution</summary>
@@ -39,7 +43,7 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for the quest, controls, motion, hints, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, Little finds, controls, motion, hints, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.

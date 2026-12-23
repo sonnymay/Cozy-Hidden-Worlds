@@ -14,6 +14,44 @@ const breadboxStory = (() => {
   {label:'Ring the bell',pic:'bell',x:681,y:486,r:44,clue:'Call Pip to deliver breakfast.',tip:'Ring the gold bell at the front desk.'}
  ];
 
+  // These finds are independent of the breakfast sequence. Each entry owns
+  // one slot in the checklist, even when more than one painted sock matches.
+  const finds = [
+    {
+      id: 'sock', name: 'Blue sock', sprite: 'findSock', reaction: 'wash', addStop: true,
+      x: 714, y: 166, r: 27, also: [[524, 157], [598, 159]],
+      hint: 'Check the clothesline in the attic.'
+    },
+    {
+      id: 'camera', name: 'Travel camera', sprite: 'findCamera', reaction: 'camera',
+      x: 885, y: 514, r: 26,
+      hint: 'Check the strap around a guest’s neck.'
+    },
+    {
+      id: 'teddy', name: 'Teddy bear', sprite: 'findTeddy', reaction: 'junior',
+      x: 700, y: 529, r: 34,
+      hint: 'Who’s hugging a bear at the front desk?'
+    }
+  ];
+
+  function findAt(x, y, scale, center) {
+    for (const item of finds) {
+      const [cx, cy] = center(item);
+      const distance = Math.hypot(x-cx, y-cy);
+      const radius = Math.max(item.r, Math.min(42, 19/scale));
+      if (distance <= radius) {
+        // The teddy and desk bell share some tap padding. Respect the closer
+        // object even when the player rings the bell early or repeats a find.
+        if (tasks.some(t => Math.hypot(x-t.x, y-t.y) <= distance)) continue;
+        return item;
+      }
+      if (item.also?.some(([ax, ay]) => Math.hypot(x-ax, y-ay) <= radius)) {
+        return item;
+      }
+    }
+    return null;
+  }
+
   // [id, center X, center Y, radius, focus label, guest reply]
   const guests = [
  ['pilot',284,201,99,'The pilot','Air mail!'],
@@ -26,8 +64,8 @@ const breadboxStory = (() => {
  ['duck',441,469,24,'Rubber duck','Squeak!'],
  ['cathead',589,455,76,'Hotel cat','Welcome to the Breadbox Hotel!'],
  ['bell',683,486,35,'Front desk bell','Ding!'],
- ['junior',733,525,58,'Teddy bear','My bear needs his own pillow.'],
- ['camera',891,503,78,'Travel camera','Say croissant!'],
+ ['junior',700,529,51,'Teddy bear','My bear needs his own pillow.'],
+ ['camera',885,514,78,'Travel camera','Say croissant!'],
  ['porter',1103,504,80,'Luggage cart','Just one more bag.'],
  ['pip',1312,465,84,'Pip','Just one more page…'],
  ['owl',1415,499,60,'Owl','I’m reading with my eyes closed.'],
@@ -82,6 +120,6 @@ const after = {
   return {
     id: 'breadbox-hotel',
     title: 'Breadbox Hotel',
-    files, tasks, guests, after, matches
+    files, tasks, guests, after, matches, finds, findAt
   };
 })();

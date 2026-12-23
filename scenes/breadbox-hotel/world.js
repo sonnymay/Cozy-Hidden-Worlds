@@ -59,6 +59,10 @@ function Breadbox(art,newCanvas,Path2D,task){
  cut('mouse',[1085,756,101,77],'M1092 792 Q1092 768 1114 772 L1135 765 Q1149 750 1166 771 Q1176 776 1167 787 Q1190 808 1164 825 L1121 830 L1114 823 Q1096 825 1098 807Z');
  cut('penguin',[1386,737,92,79],'M1394 778 Q1402 764 1417 761 Q1416 735 1447 748 L1453 747 Q1474 756 1467 777 L1462 790 L1450 803 L1417 806 L1394 799Z');
  cut('camera',[867,490,37,37],'M870 502 L874 499 L883 497 L899 501 L899 523 L870 524Z',false);
+ // The checklist uses the objects from the scene, without their surroundings.
+ cut('findSock',[700,145,29,44],'M705 149 L723 148 L724 165 Q733 178 716 187 L702 180 Q709 170 705 149Z',false);
+ cut('findCamera',[870,501,30,24],'M872 508 L875 504 L880 504 Q885 498 892 504 L898 505 L899 522 L896 524 L872 522Z',false);
+ cut('findTeddy',[687,511,26,37],'M691 520 Q685 510 696 513 L699 515 Q711 511 708 521 L706 526 L712 525 L708 532 L712 534 L708 540 L707 546 L701 546 L699 543 L695 547 Q690 548 693 539 Q684 539 691 528 L695 527Z',false);
  cut('bunny',[519,726,70,81],'M521 783 C515 742 562 747 539 777 L553 779 C563 754 603 766 565 789 L555 781 L538 778Z');
  cut('jam',[748,865,51,66],'M748 882 Q748 868 771 869 Q800 867 793 887 L795 916 Q793 931 775 929 L754 928 Q747 923 750 887Z',false);
  cut('tag',[0,0,318,154],'M0 34 L18 42 L43 13 Q52 4 76 6 L285 2 Q313 1 313 32 L315 116 Q315 143 292 144 L72 151 Q55 151 42 136 L15 98 Q3 84 16 65 L0 50Z',false);
@@ -129,6 +133,21 @@ function Breadbox(art,newCanvas,Path2D,task){
    const swing = sin(t*1.28);
    return 26*swing + 12*max(0,swing) + 12*pulse('lift',1.3);
  }
+ const sockAngle = () => .125*sin(2.12*t)+.4*jiggle('wash');
+ const cameraAngle = () => .04*sin(t*2);
+ const juniorAngle = () => .03*sin(2.3*t);
+ const juniorHop = () => -12*pulse('junior',.6);
+
+ function findCenter({id,x,y}){
+   function rotate(px,py,angle,dy=0){
+     const dx = x-px, ry = y-py;
+     return [px + dx*cos(angle) - ry*sin(angle), py + dy + dx*sin(angle) + ry*cos(angle)];
+   }
+   if(id==='sock') return rotate(714,144,sockAngle());
+   if(id==='camera') return rotate(884,502,cameraAngle());
+   if(id==='teddy') return rotate(725,570,juniorAngle(),juniorHop());
+   return [x,y];
+ }
  function center(guest){
    const [key,x,y] = guest;
    if (key === 'pilot') {
@@ -142,7 +161,7 @@ function Breadbox(art,newCanvas,Path2D,task){
   const [dx,dy] = pilotOffset();
   sprite('pilot',282,201,.09*sin(2.23*t-.5)-.06*cos(t*1.54)+.22*jiggle('pilot'),dx,dy);
   for(let j=0;j<3;j++){let v=frac(t*.94+j/3);twinkle(244+dx-v*40,203+dy+7*sin(v*5+j),sin(v*PI)*4.7,t+j)}
-  sprite('cloth',490,138,.054*sin(2*t)+.18*jiggle('wash'));sprite('sock',714,144,.125*sin(2.12*t)+.4*jiggle('wash'));
+  sprite('cloth',490,138,.054*sin(2*t)+.18*jiggle('wash'));sprite('sock',714,144,sockAngle());
   const h=frac(.34*t),hop=h<.22?4*h/.22*(1-h/.22):0;
   sprite('bird',52,298,.08*sin(t*4),11*hop,-10*hop-36*pulse('bird',1.2));
   // Pendular weight shifts on landing. The cats rebound at different phases.
@@ -219,9 +238,9 @@ function Breadbox(art,newCanvas,Path2D,task){
   if(aa<1.3)for(let i=0;i<3;i++){
    const v=clamp((aa-.13*i)/.72);c.save();c.lineWidth=2.2;c.strokeStyle='rgba(255,237,108,'+(1-v)+')';c.beginPath();c.arc(682,488,15+28*v,PI+.12,TAU-.12);c.stroke();c.restore()
   }
-  sprite('junior',725,570,.03*sin(2.3*t),0,-12*pulse('junior',.6));
+  sprite('junior',725,570,juniorAngle(),0,juniorHop());
   sprite('porter',1110,560,.012*sin(t*2.3),7*sin(t*1.38)-12*pulse('porter',1.5),0);
-  sprite('camera',884,502,.04*sin(t*2));
+  sprite('camera',884,502,cameraAngle());
   shine(886,513,90,pulse('camera',.38),'255,255,242');
   if(dd>=.06){
    let {x,y,p,scale}=hopState(dd);
@@ -273,7 +292,16 @@ function Breadbox(art,newCanvas,Path2D,task){
    else if(a.k==='love')heart(a.x+u*a.dx+sin(7*u)*3,a.y+u*a.dy,s*a.r,a.dx*.01);
    else if(a.k==='ring'){c.save();c.globalAlpha=(1-u)*.95;c.beginPath();c.lineWidth=3.2;c.strokeStyle='#fff3bd';c.arc(a.x,a.y,9+32*ease(u),0,TAU);c.stroke();c.restore()}
   }
-  if(state.hint&&stage<4){
+  if(state.findHint && time-state.findHint.start < 4.6){
+   const {item,start} = state.findHint;
+   const [x,y] = findCenter(item);
+   const radius = item.r+7+(soft?0:4*sin((time-start)*4));
+   c.save();
+   c.beginPath();c.arc(x,y,radius,0,TAU);
+   c.lineWidth=8;c.strokeStyle='#86441f';c.stroke();
+   c.lineWidth=5;c.strokeStyle='#fff3a0';c.stroke();
+   c.restore();
+  }else if(state.hint&&stage<4){
    const goal=task[stage],age=time-state.hint,level=state.hintLevel||1;
    const rr=(level===1?130:53)+sin(age*3.5)*6;
    c.save();c.globalAlpha=clamp(age*4)*clamp((4.6-age)*2);c.strokeStyle='#ffe67e';c.shadowColor='#754219';c.shadowBlur=3;c.setLineDash([9,7]);c.lineDashOffset=-age*19;c.lineWidth=4.5;c.beginPath();c.arc(goal.x,goal.y,rr,0,TAU);c.stroke();c.restore()
@@ -294,6 +322,6 @@ function Breadbox(art,newCanvas,Path2D,task){
   if(!obj)return;
   let r=size/max(obj.w,obj.h);ctx.drawImage(obj.img,x-r*obj.w/2,y-r*obj.h/2,r*obj.w,r*obj.h)
  }
- return {draw,task,center,fire,sprites,icon,hopState,quiet:q=>{if(q&&!soft)pauseAt=now;else if(!q&&soft)offset+=now-pauseAt;soft=q},reset:()=>{for(let k in fires)delete fires[k];pops.length=0}};
+ return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet:q=>{if(q&&!soft)pauseAt=now;else if(!q&&soft)offset+=now-pauseAt;soft=q},reset:()=>{for(let k in fires)delete fires[k];pops.length=0}};
 }
 if(typeof module!=='undefined') module.exports=Breadbox;

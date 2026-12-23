@@ -18,6 +18,14 @@
   <button id="motion" class="tool" title="Pause motion" aria-label="Pause motion"></button>
   <button id="sound" class="tool" title="Play music and sound" aria-label="Play music and sound" aria-pressed="false"></button>
  </nav>
+ <section id="finds" aria-label="Optional hidden objects">
+  <button id="findToggle" aria-controls="findItems" aria-expanded="true">
+   <span id="findTitle">Little finds</span>
+   <span id="findCount" aria-live="polite" aria-atomic="true"></span>
+   <span id="findChevron" aria-hidden="true"></span>
+  </button>
+  <div id="findItems" role="group" aria-label="Tap an item for a hint"></div>
+ </section>
  <div id="status" role="status" aria-live="polite"></div>
  <div id="keeper" role="dialog" aria-modal="true" aria-labelledby="headline">
   <article id="letter">
@@ -37,6 +45,7 @@
 <script src="scenes/breadbox-hotel/story.js"></script>
 <script src="scenes/breadbox-hotel/world.js"></script>
 <script src="scenes/breadbox-hotel/label.js"></script>
+<script src="src/finds.js"></script>
 <script src="src/game.js"></script>
 </body>
 </html>

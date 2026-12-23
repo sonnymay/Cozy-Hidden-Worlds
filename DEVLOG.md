@@ -26,3 +26,27 @@ Add an optional three-object hunt in the hotel, with any-order collection, a cle
 ### Remaining before a Steam decision
 
 Only Scene 1 is playable. Reloading clears progress. The next milestones include a scene picker, saves, new worlds, feedback from players, performance checks, desktop builds and a review of assets and store materials. See [ROADMAP.md](ROADMAP.md) for the full list. The project owner makes the release decision.
+
+## 2026-12-23 · Little finds at Breadbox Hotel
+
+### Built
+
+- Finished the optional search for a blue sock, a travel camera and a teddy bear. The checklist uses pictures from the hotel illustration. Find the three in any order, even with the checklist folded away. Multiple matching socks count once.
+- Added keyboard selection, written clues and a gold ring that follows each object. Finding the highlighted object restores the previous view unless the player has panned or zoomed. With motion off, the ring stays still and the view changes immediately.
+- Kept breakfast independent. The checklist hides during delivery. **Keep exploring** preserves progress and **Play again** clears both activities.
+- Corrected an overlap between the teddy and desk bell on small screens. Fixed a 55-pixel shift that could clip the checklist when leaving the postcard.
+
+### Checked
+
+- All 18 Node tests passed, including nine new tests covering all six collection orders, repeat taps, different socks, optional play, postcard progress, hints, camera control, small screens and keyboard input. The offline build succeeded.
+- In desktop Chrome, collected two items, finished breakfast, returned to the hotel, completed the hunt and replayed. Checked the two hints, collapsed checklist, count and checkmarks. Both postcard buttons left the frame in place after the fix. No game errors appeared in the console.
+- Checked all three picture cutouts and rendered the gold rings with motion on and off. A long full-resolution render was terminated. Reran the position check using 241 smaller frames. All 6,748 checks passed for the three items and the bell across seven scales.
+- The extra phone layout preview returned HTTP 404. Portrait and small landscape input were simulated. Physical phone testing and listening checks remain open.
+
+### Next
+
+Have the pilot return the sock to the laundry crew, with a reaction in both rooms and a quiet version for players who turn off motion.
+
+### Remaining before a Steam decision
+
+Reloading still clears progress. Work remains on saves, more worlds, the scene picker and album, player and accessibility testing, performance, desktop packaging, asset review and store materials. See [ROADMAP.md](ROADMAP.md) for the full list.

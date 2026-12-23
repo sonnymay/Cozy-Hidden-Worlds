@@ -4,7 +4,8 @@
 :root{color-scheme:light;--brown:#643518;--butter:#fff0ce;--ink:#512c1b}
 html,body{width:100%;height:100%;margin:0;background:#442c1c;color:var(--ink);font:700 16px Nunito,"Trebuchet MS",sans-serif;overscroll-behavior:none;overflow:hidden}
 body{display:grid;place-items:center;isolation:isolate}
-#mat{position:absolute;inset:-55px;background-size:cover;background-position:center;filter:blur(30px) brightness(.48);z-index:-1;pointer-events:none}
+/* The extra blur margin must not scroll the hotel when a control gains focus. */
+#mat{position:fixed;inset:-55px;background-size:cover;background-position:center;filter:blur(30px) brightness(.48);z-index:-1;pointer-events:none}
 #frame{position:relative;overflow:hidden;isolation:isolate;width:min(100vw,150vh);width:min(100vw,150dvh);height:100%;height:100dvh;box-shadow:0 0 36px #26130066;touch-action:none}
 #game{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;outline:none;display:block}
 #game:focus-visible{outline:3px solid var(--butter);outline-offset:-4px}
@@ -45,3 +46,78 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 @media(max-width:355px){#tools{gap:3px}.tool{width:34px}#tag{width:126px}}
 @media(max-height:535px) and (orientation:landscape){#letter{width:min(97%,146vh);display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:9px;padding:10px}#letter .eyebrow{margin-top:0;font-size:10px}#letter h1{font-size:clamp(25px,6.5vh,39px)}#letter p{font-size:14px;line-height:1.2;margin:9px auto}#actions{gap:6px}#actions button{font-size:14px;padding:7px 13px}#save{top:17px;left:17px;right:auto}.tool{width:36px}#tools{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Keep the optional hunt in the roof margin, clear of the scene's tap targets. */
+#finds {
+  --size: clamp(42px, 5.5vh, 54px);
+  position: absolute;
+  z-index: 4;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 2px solid #713811;
+  border-radius: 36px;
+  color: #59290f;
+  background: #fff1cf;
+  box-shadow: inset 0 -3px #f2d19b, 0 2px 0 #67351855, 0 3px 8px #51230730;
+}
+#findToggle {
+  display: grid;
+  grid-template-columns: auto 15px;
+  align-items: center;
+  padding: 0 1px 0 7px;
+  border-radius: 24px;
+  min-height: var(--size);
+}
+#findTitle {font: 700 clamp(21px, 2.7vh, 26px)/1 Caveat, cursive; white-space: nowrap}
+#findCount {font-size: 13px; font-variant-numeric: tabular-nums; grid-area: 2 / 1; color: #884923}
+#findChevron {grid-area: 1 / 2 / 3 / 3; display: flex; margin-left: 1px}
+#findToggle[aria-expanded=false] #findChevron {transform: rotate(180deg)}
+#findItems {display: flex; gap: 5px}
+#findItems button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: #fff9e9;
+  border: 1px solid #cf9f66;
+  border-radius: 50%;
+}
+#findItems canvas {width: 90%; height: 90%; transform: rotate(-6deg)}
+#findItems button:nth-child(2) canvas {transform: rotate(6deg)}
+#findItems span {
+  display: none;
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  background: #46652f;
+  color: white;
+  padding: 2px;
+  width: 42%;
+  border: 1px solid #fff1cf;
+  border-radius: 50%;
+}
+#findItems svg, #findChevron svg {display: block; width: 100%; height: auto}
+#findItems .found {background: #e3edc8; border-color: #73964e}
+#findItems .found span {display: block}
+#finds.complete #findCount, #finds.complete #findTitle {color: #34551f}
+@media (max-height: 630px) {
+  #finds {--size: 39px; top: 4px; padding: 3px 5px; gap: 3px}
+  #findTitle {font-size: 19px}
+  #findItems {gap: 3px}
+  #findCount {font-size: 12px}
+}
+@media (max-width: 600px), (max-width: 700px) and (orientation: portrait), (max-height: 377px) {
+  #finds {top: auto; bottom: max(9px, env(safe-area-inset-bottom)); --size: 44px}
+  #status:not(.top) {bottom: calc(max(9px, env(safe-area-inset-bottom)) + 67px)}
+}
+@media (orientation: landscape) and (max-height: 419px) {
+  #finds {top: auto; bottom: 5px; left: auto; right: 6px; transform: none; --size: 36px}
+  #findTitle {font-size: 18px}
+  #status:not(.top) {bottom: 57px}
+}

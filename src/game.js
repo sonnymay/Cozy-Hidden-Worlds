@@ -1,6 +1,18 @@
 // Cozy Hidden Worlds. Shared input, audio, camera and play loop.
 const story = breadboxStory;
 const {files, guests:stars, after} = story;
+// Two finds already have keyboard stops (camera and teddy). Put the sock
+// immediately after the laundry, without changing the list of guest reactions.
+const focusables = stars.flatMap(guest => {
+  const item = story.finds.find(f => f.reaction===guest[0]);
+  if (!item) return [guest];
+  const stop = [item.id,item.x,item.y,item.r,item.name];
+  return item.addStop ? [guest, stop] : [stop];
+});
+function focusCenter(entry) {
+  const item = story.finds.find(f => f.id===entry[0]);
+  return item ? world.findCenter(item) : world.center(entry);
+}
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false}),tag=$('tagcanvas').getContext('2d'),statusNode=$('status');
 const createCanvas=(w,h)=>{let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv};
 const audioTrack=new Audio();audioTrack.loop=true;audioTrack.volume=.42;audioTrack.preload='none';
@@ -25,7 +37,8 @@ function music(){
  updateSound()
 }
 function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
-const state={stage:0,delivery:-1,hint:0,hintLevel:0};
+const state={stage:0,delivery:-1,hint:0,hintLevel:0,findHint:null};
+let finds, lastClue = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
 let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,lastFrame=0,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
@@ -38,6 +51,7 @@ function constrain(v){
  v.x=limit(v.x,dx,1536-dx);v.y=limit(v.y,dy,1024-dy)
 }
 function resize(){
+ clearFindHint();
  const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
@@ -49,6 +63,7 @@ function syncZoom(){
  if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?'See the whole hotel':'Zoom in');lastUI=mode}
 }
 function zoomAt(f,x=W/2,y=H/2,immediate=false){
+ state.findHint=null;
  let point=toWorld(x,y),s=limit(f,fit,Math.max(fit*2.6,full*1.92));
  goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
  if(immediate)cam={...goal};syncZoom()
@@ -67,10 +82,58 @@ function label(){
 function hint(){
  if(delivered){postcard();return}
  if(state.stage>=4)return;
+ clearFindHint(true);
  let target=world.task[state.stage];state.hintLevel++;
  if(state.hintLevel===1){message(target.tip,3.6,stageBottom());note(72);return}
  goal={s:Math.max(full,cam.s*.75),x:target.x,y:target.y};constrain(goal);syncZoom();state.hint=Math.max(now,.0001);
  message('Follow the glow.',2.3,stageBottom());chord([69,72])
+}
+// A visual clue borrows the camera until the player finds the object or
+// switches clues. A manual pan or zoom takes ownership of the view instead.
+function clearFindHint(restoreView=false){
+ const previous=state.findHint?.returnTo;
+ state.findHint = null;
+ lastClue = null;
+ if(restoreView && previous){
+   goal=previous;
+   if(paused) cam={...goal};
+   syncZoom();
+ }
+}
+function findClue(item,done){
+ if(inCard || (state.stage===4 && !delivered)) return;
+ if(done){message(item.name+' already found.');return}
+ state.hint=0;
+ focus=-1;
+ if(lastClue!==item.id){
+   clearFindHint(true);
+   lastClue=item.id;
+   message(item.name+' · '+item.hint+' Tap again to see it.',4.5);
+   note(72);
+   return;
+ }
+ const [x,y]=world.findCenter(item);
+ const returnTo=state.findHint?.returnTo || {...goal};
+ goal={x,y,s:Math.max(full,fit*1.65)};
+ constrain(goal);
+ if(paused) cam={...goal};
+ syncZoom();
+ state.findHint={item,start:now,returnTo};
+ message('Look inside the gold ring.',2.5);
+ chord([69,72]);
+}
+function collectFind(item,x,y){
+ const first=finds.collect(item);
+ if(lastClue===item.id) clearFindHint(true);
+ if(!paused) world.fire(item.reaction,x,y,now,first);
+ if(first){
+   const complete=finds.complete;
+   chord(complete?[65,69,72,77]:[72,76]);
+   message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,stageBottom());
+ }else{
+   const guest=stars.find(g=>g[0]===item.reaction);
+   message((delivered && after[item.reaction]) || guest[5]);
+ }
 }
 function stageBottom(){return state.stage===1||state.stage===2}
 function nearest(x,y){
@@ -82,13 +145,17 @@ function activate(x,y){
  if(inCard||!world)return;
  if(state.stage===4&&!delivered)return;
  if(delivered&&x>60&&x<302&&y>404&&y<578){postcard();return}
+ const match=story.findAt(x,y,cam.s,world.findCenter);
+ if(match){collectFind(match,x,y);return}
  const target=story.matches(state.stage,x,y,cam.s);
  let item=nearest(x,y);
  if(target){
+  clearFindHint();
   let id=state.stage,k=world.task[id].pic;
   world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
   state.hint=0;state.hintLevel=0;focus=-1;
   if(state.stage===4){
+   finds.hidden=true;
    state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
    if(paused)state.delivery=now-4.38;
   }else{
@@ -108,12 +175,15 @@ function finish(){
  delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
 }
 function postcard(){
+ clearFindHint();finds.hidden=true;
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
 function back(){
+ finds.hidden=false;
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;goal={x:768,y:512,s:full};syncZoom();focus=-1;
 }
 function reset(){
+ clearFindHint();finds.reset();
  back();delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
@@ -140,7 +210,7 @@ function draw(ms){
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
  world.draw(ctx,now,state);
  if(focus!==-1){
-  const obj=stars[focus], [gx,gy]=world.center(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
+  const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
  }
 }
 const points=new Map();let drag,pinch;
@@ -165,7 +235,9 @@ function listen(){
   if(points.size!==1||!drag)return;
   let dx=p.x-drag.x,dy=p.y-drag.y;
   if(Math.hypot(dx,dy)>6)drag.moved=true;
-  if(!drag.moved)return;canvas.classList.add('panning');goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;constrain(goal);cam={...goal}
+  if(!drag.moved)return;
+  state.findHint=null;
+  canvas.classList.add('panning');goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;constrain(goal);cam={...goal}
  });
  function up(e){
   if(!points.has(e.pointerId))return;
@@ -183,11 +255,12 @@ function listen(){
   const key=e.key.toLowerCase();
   if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();
   if(document.activeElement!==canvas)return;
-  if(key==='tab'&&!(focus===stars.length-1&&!e.shiftKey)&&!(focus<1&&e.shiftKey)){
-   e.preventDefault();focus=(focus+(e.shiftKey?-1:1)+stars.length)%stars.length;
-   const [x,y]=world.center(stars[focus]), name=stars[focus][4];goal.x=x;goal.y=y;constrain(goal);message(name,1.7);
+  if(key==='tab'||key.startsWith('arrow')) state.findHint=null;
+  if(key==='tab'&&!(focus===focusables.length-1&&!e.shiftKey)&&!(focus<1&&e.shiftKey)){
+   e.preventDefault();focus=(focus+(e.shiftKey?-1:1)+focusables.length)%focusables.length;
+   const [x,y]=focusCenter(focusables[focus]), name=focusables[focus][4];goal.x=x;goal.y=y;constrain(goal);message(name,1.7);
   }else if(key==='tab')focus=-1;
-  if((key==='enter'||key===' ')&&focus!==-1){e.preventDefault();activate(...world.center(stars[focus]))}
+  if((key==='enter'||key===' ')&&focus!==-1){e.preventDefault();activate(...focusCenter(focusables[focus]))}
   if(key.startsWith('arrow')){goal.x+=({arrowleft:-130,arrowright:130}[key]||0)/cam.s;goal.y+=({arrowup:-130,arrowdown:130}[key]||0)/cam.s;constrain(goal)}
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled)audioTrack.play().catch(()=>{})});
@@ -199,7 +272,9 @@ async function init(){
  await Promise.all(['source','clean','postcard','pip'].map(async k=>{let img=new Image();img.src=files[k];await img.decode();art[k]=img}));
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
- world=Breadbox(art,createCanvas,Path2D,story.tasks);resize();toggleMotion();label();listen();
+ world=Breadbox(art,createCanvas,Path2D,story.tasks);
+ finds=createFinds(story.finds,world,findClue);
+ resize();toggleMotion();label();listen();
  $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=files.postcard;
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(crop())message('Drag to explore. Tap Pip to begin.',4.5)

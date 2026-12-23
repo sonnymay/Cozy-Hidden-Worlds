@@ -21,7 +21,7 @@ async function start({width=1536, height=1024, reduced=false, offline=false}={})
   const dom = id => {
     const classes = new Set();
     return {
-      id, style:{}, classList: {
+      id, style:{}, children:[], append(...nodes){this.children.push(...nodes);}, classList: {
         add(...names){ for (const name of names) classes.add(name); },
         remove(name){ classes.delete(name); },
         toggle(name,on){ if(on)classes.add(name);else classes.delete(name); },
@@ -186,4 +186,202 @@ test('sound, zoom, keyboard hints and pause controls update',async()=>{
   key('h');assert.match(g.ui.status.textContent,/middle floor/);
   g.ui.motion.onclick();assert.equal(g.ui.motion.title,'Resume motion');
   g.ui.motion.onclick();assert.equal(g.ui.motion.title,'Pause motion');
+});
+
+const sock = [714,166], camera = [885,514], teddy = [700,529];
+const orders = [
+  [sock,camera,teddy], [sock,teddy,camera],
+  [camera,sock,teddy], [camera,teddy,sock],
+  [teddy,sock,camera], [teddy,camera,sock]
+];
+
+test('Little finds accepts all six orders and ignores duplicates, with or without the offline package', async()=>{
+  for (const [i,order] of orders.entries()) {
+    const g = await start({offline:i===5});
+    const {findToggle,findItems,findTitle,findCount} = g.ui;
+    assert.equal(findItems.children.length,3);
+    assert.equal(findCount.textContent,'0 / 3');
+    g.tap(40,800);
+    assert.equal(findCount.textContent,'0 / 3');
+    for (const [j,position] of order.entries()) {
+      g.tap(...position);
+      assert.equal(findCount.textContent,(j+1)+' / 3');
+      assert.equal(g.run('state.stage'),0);
+      if (j===2) assert.match(g.ui.status.textContent,/All three found/);
+      g.frames(4);
+      g.tap(...position);
+      assert.equal(findCount.textContent,(j+1)+' / 3');
+      assert.equal(findItems.children.filter(b=>b.classList.contains('found')).length,j+1);
+    }
+    assert.equal(findTitle.textContent,'All found!');
+    assert.ok(findItems.children.every(b=>b['aria-label'].includes('Found')));
+    assert.ok(!g.run('inCard'));
+    findToggle.onclick();
+    assert.equal(findToggle['aria-expanded'],'false');
+    assert.equal(findItems.hidden,true);
+    findToggle.onclick();
+    assert.equal(findToggle['aria-expanded'],'true');
+    assert.equal(findCount.textContent,'3 / 3');
+    deliver(g);
+    g.frames(143);
+    assert.equal(g.run('inCard'),true);
+  }
+});
+
+test('the clothesline accepts alternate blue socks but laundry and repeat taps give no extra credit',async()=>{
+  const g=await start();
+  g.tap(628,214);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  for(const xy of [[524,157],[598,159],sock]) {
+    g.tap(...xy);
+    assert.equal(g.ui.findCount.textContent,'1 / 3');
+  }
+  g.tap(840,370);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+});
+
+test('breakfast is optional for the hunt and hunting is optional for breakfast',async()=>{
+  const g=await start();
+  g.ui.findToggle.onclick();
+  deliver(g);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.finds.hidden,true);
+  g.tap(...camera);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  g.frames(145);
+  assert.ok(g.run('inCard'));
+  g.tap(...teddy);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  g.ui.explore.onclick();
+  assert.equal(g.ui.finds.hidden,false);
+  g.tap(...camera);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  g.ui.tag.onclick();
+  assert.equal(g.ui.finds.hidden,true);
+  g.ui.explore.onclick();
+  g.ui.findToggle.onclick();
+  g.tap(...teddy);
+  g.tap(...sock);
+  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.run('state.stage'),4);
+  g.ui.tag.onclick();
+  g.ui.again.onclick();
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.ok(g.ui.findItems.children.every(b=>!b.classList.contains('found')));
+  assert.equal(g.ui.findTitle.textContent,'Little finds');
+  assert.equal(g.run('state.stage'),0);
+});
+
+test('a partial hunt survives delivery and can be finished from Keep exploring',async()=>{
+  const g=await start({reduced:true});
+  g.tap(...sock);
+  g.tap(...targets[0]);
+  g.tap(...camera);
+  for(const xy of targets.slice(1))g.tap(...xy);
+  g.frames(34);
+  assert.ok(g.run('inCard'));
+  g.ui.explore.onclick();
+  assert.equal(g.ui.findCount.textContent,'2 / 3');
+  g.tap(...teddy);
+  assert.ok(g.run('finds.complete'));
+  assert.equal(g.run('delivered'),true);
+  g.tap(589,455);
+  assert.match(g.ui.status.textContent,/table for two/);
+});
+
+test('requesting an item clue never awards it or consumes breakfast hints, including in portrait',async()=>{
+  for(const [n,pos] of [sock,camera,teddy].entries()) {
+    const g=await start({width:390,height:844,reduced:n===1});
+    g.ui.hint.onclick();
+    const button=g.ui.findItems.children[n];
+    button.onclick();
+    assert.match(g.ui.status.textContent,/clothesline|camera|bear/);
+    assert.match(g.ui.status.textContent,/Tap again/);
+    assert.equal(g.run('state.findHint'),null);
+    button.onclick();
+    g.frames(25);
+    const {x,y}=g.run('screen('+pos.join(',')+')');
+    assert.ok(x>0 && x<390 && y>0 && y<844);
+    assert.ok(g.run('state.findHint'));
+    assert.equal(g.run('state.hintLevel'),1);
+    assert.equal(g.ui.findCount.textContent,'0 / 3');
+    g.tap(x,y);
+    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.run('state.findHint'),null);
+    button.onclick();
+    assert.match(g.ui.status.textContent,/already found/);
+    assert.equal(g.run('state.stage'),0);
+    g.ui.hint.onclick();
+    assert.ok(g.run('state.hint')>0);
+  }
+});
+
+test('collecting a highlighted find restores the breakfast view, even after asking three times',async()=>{
+  for(const reduced of [true,false]){
+    const g=await start({reduced});
+    const button=g.ui.findItems.children[0];
+    button.onclick();button.onclick();
+    g.frames(30);
+    assert.ok(g.run('cam.s')>1.5);
+    button.onclick();
+    const {x,y}=g.run('screen(714,166)');
+    g.tap(x,y);
+    if(!reduced)g.frames(30);
+    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.ok(Math.abs(g.run('cam.s')-1)<.001);
+    assert.equal(g.ui.zoom.title,'Zoom in');
+    deliver(g);
+  }
+});
+
+test('switching clues restores the previous view and manual movement takes precedence',async()=>{
+  const g=await start({width:390,height:844});
+  g.drag(300,370,140,370);
+  const original=g.run('cam.x');
+  const [sockButton,cameraButton]=g.ui.findItems.children;
+  sockButton.onclick();sockButton.onclick();
+  g.frames(30);
+  assert.ok(Math.abs(g.run('cam.x')-original)>100);
+  cameraButton.onclick();
+  g.frames(30);
+  assert.ok(Math.abs(g.run('cam.x')-original)<.01);
+  cameraButton.onclick();
+  g.frames(30);
+  g.drag(180,280,240,280);
+  const manual=g.run('cam.x');
+  const {x,y}=g.run('screen(885,514)');
+  g.tap(x,y);
+  g.frames(30);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.ok(Math.abs(g.run('cam.x')-manual)<.01);
+});
+
+test('teddy and bell remain separate at small touch sizes, even with repeated teddy taps',async()=>{
+  const g=await start({width:540,height:360});
+  const hit=([x,y])=>g.tap(x*540/1536,y*360/1024);
+  hit([690,497]);
+  assert.equal(g.ui.findCount.textContent,'0 / 3','an early ring of the bell is not a teddy');
+  assert.equal(g.ui.status.textContent,'Ding!');
+  for (const pos of targets.slice(0,3)) hit(pos);
+  assert.equal(g.run('state.stage'),3);
+  hit([698,523]);hit([700,530]);
+  assert.equal(g.run('state.stage'),3);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  hit([682,490]);
+  assert.equal(g.run('state.stage'),4);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+});
+
+test('keyboard users can reach all three items and drag gestures never collect',async()=>{
+  const g=await start();
+  g.drag(625,165,...sock);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  g.ui.game.focus();
+  const key = k => g.handlers.keydown({key:k,preventDefault(){}});
+  for(let i=0; i<26 && !g.run('finds.complete'); i++){
+    key('Tab');
+    if(['Blue sock','Teddy bear','Travel camera'].includes(g.ui.status.textContent)) key('Enter');
+  }
+  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.run('state.stage'),0);
 });
