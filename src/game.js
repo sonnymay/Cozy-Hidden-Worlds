@@ -1,6 +1,6 @@
 // Cozy Hidden Worlds. Shared input, audio, camera and play loop.
 const story = breadboxStory;
-const {files, guests:stars, after} = story;
+const {files, guests:stars} = story;
 // Two finds already have keyboard stops (camera and teddy). Put the sock
 // immediately after the laundry, without changing the list of guest reactions.
 const focusables = stars.flatMap(guest => {
@@ -38,11 +38,13 @@ function music(){
 }
 function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
 const state={stage:0,delivery:-1,hint:0,hintLevel:0,findHint:null};
-let finds, lastClue = null;
+let finds, lastClue = null, exchangeView = null, exchangeReply = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
 let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,lastFrame=0,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
 function message(txt,span=2.7,top=false){
+ // A newer hint or guest reply takes priority over a pending thank-you.
+ exchangeReply=null;
  statusNode.textContent=txt;statusNode.classList.add('on');statusNode.classList.toggle('top',top);toastUntil=performance.now()/1000+span;
 }
 function constrain(v){
@@ -51,6 +53,7 @@ function constrain(v){
  v.x=limit(v.x,dx,1536-dx);v.y=limit(v.y,dy,1024-dy)
 }
 function resize(){
+ exchangeView=null;
  clearFindHint();
  const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
@@ -63,6 +66,7 @@ function syncZoom(){
  if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?'See the whole hotel':'Zoom in');lastUI=mode}
 }
 function zoomAt(f,x=W/2,y=H/2,immediate=false){
+ exchangeView=null;
  state.findHint=null;
  let point=toWorld(x,y),s=limit(f,fit,Math.max(fit*2.6,full*1.92));
  goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
@@ -80,6 +84,7 @@ function label(){
  if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
 }
 function hint(){
+ exchangeView=null;
  if(delivered){postcard();return}
  if(state.stage>=4)return;
  clearFindHint(true);
@@ -102,6 +107,7 @@ function clearFindHint(restoreView=false){
 }
 function findClue(item,done){
  if(inCard || (state.stage===4 && !delivered)) return;
+ exchangeView=null;
  if(done){message(item.name+' already found.');return}
  state.hint=0;
  focus=-1;
@@ -122,17 +128,34 @@ function findClue(item,done){
  message('Look inside the gold ring.',2.5);
  chord([69,72]);
 }
+// A phone or a zoomed-in view can crop out the other room. Temporarily
+// frame both rooms without changing the player's chosen camera position.
+function showExchange(item){
+ world.startExchange(item.id);
+ if(paused)return;
+ const {x,y,width,height}=item.exchange.view;
+ if(Math.abs(goal.x-x)+width/2<=W/(2*goal.s) &&
+    Math.abs(goal.y-y)+height/2<=H/(2*goal.s))return;
+ exchangeView={x,y,s:Math.min(goal.s,W/width,H/height)};
+ constrain(exchangeView);
+}
 function collectFind(item,x,y){
  const first=finds.collect(item);
  if(lastClue===item.id) clearFindHint(true);
- if(!paused) world.fire(item.reaction,x,y,now,first);
+ if(item.exchange){
+   if(first) showExchange(item);
+ }else if(!paused)world.fire(item.reaction,x,y,now,first);
  if(first){
    const complete=finds.complete;
-   chord(complete?[65,69,72,77]:[72,76]);
-   message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,stageBottom());
+   if(!item.exchange||!paused)chord(complete?[65,69,72,77]:[72,76]);
+   if(item.exchange){
+     const prefix=complete?'All three found! ':'';
+     message(prefix+(paused?item.exchange.thanks:item.exchange.launch),3.6);
+     if(!paused)exchangeReply=item.exchange.thanks;
+   }else message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,stageBottom());
  }else{
    const guest=stars.find(g=>g[0]===item.reaction);
-   message((delivered && after[item.reaction]) || guest[5]);
+   message(story.reply(guest,delivered,world.sockReturned));
  }
 }
 function stageBottom(){return state.stage===1||state.stage===2}
@@ -144,8 +167,9 @@ function nearest(x,y){
 function activate(x,y){
  if(inCard||!world)return;
  if(state.stage===4&&!delivered)return;
+ exchangeView=null;
  if(delivered&&x>60&&x<302&&y>404&&y<578){postcard();return}
- const match=story.findAt(x,y,cam.s,world.findCenter);
+ const match=story.findAt(x,y,cam.s,world.findCenter,world.exchange.pilot);
  if(match){collectFind(match,x,y);return}
  const target=story.matches(state.stage,x,y,cam.s);
  let item=nearest(x,y);
@@ -155,6 +179,7 @@ function activate(x,y){
   world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
   state.hint=0;state.hintLevel=0;focus=-1;
   if(state.stage===4){
+   exchangeReply=null;
    finds.hidden=true;
    state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
    if(paused)state.delivery=now-4.38;
@@ -165,16 +190,17 @@ function activate(x,y){
   label();return
  }
  if(item){
-  const [k,cx,cy,r,name,txt]=item;world.fire(k,x,y,now,false);
+  const [k]=item;world.fire(k,x,y,now,false);
   if(k==='bell')chord([79,84]);else if(k==='kittens')chord([76,72,69]);else if(k==='duck'||k==='bath'){note(74,.17,.044);note(81,.16,.041,.085)}
   else note([60,62,64,65,67,69,72,74,76,77][stars.indexOf(item)%10],.65,.065);
-  message(delivered?(after[k]||txt):txt,2.32,screen(x,y).y>H*.7)
+  message(story.reply(item,delivered,world.sockReturned),2.32,screen(x,y).y>H*.7)
  }else{world.fire('',x,y,now,false);note(65,.41,.028)}
 }
 function finish(){
  delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
 }
 function postcard(){
+ exchangeView=null;exchangeReply=null;
  clearFindHint();finds.hidden=true;
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
@@ -183,10 +209,12 @@ function back(){
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;goal={x:768,y:512,s:full};syncZoom();focus=-1;
 }
 function reset(){
+ exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();
  back();delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
+ if(paused&&exchangeView){exchangeView=null;cam={...goal}}
  world.quiet(paused);tool('motion',paused?'Play':'Pause',paused?'Resume motion':'Pause motion');
  if(paused&&state.stage===4&&!delivered)state.delivery=now-4.38
 }
@@ -204,11 +232,14 @@ function draw(ms){
   if(d>=4.33&&lastHop!==20){chord([69,72,77,81]);lastHop=20}
   if(d>=5.57){finish();return}
  }
- const k=1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(goal[p]-cam[p])*k;constrain(cam);
+ if(exchangeView&&world.exchange.phase==='home')exchangeView=null;
+ const view=exchangeView||goal;
+ const k=1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
  world.draw(ctx,now,state);
+ if(exchangeReply && world.sockReturned)message(exchangeReply,2.8);
  if(focus!==-1){
   const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
  }
@@ -223,6 +254,7 @@ function listen(){
  $('save').onclick=()=>{const a=document.createElement('a');a.href=files.postcard;a.download='Pip-and-Fox.webp';a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
+  exchangeView=null;
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
   if(points.size===1){drag={...p,cx:cam.x,cy:cam.y,moved:false};goal={...cam}}
   if(points.size===2){pinch=two();drag.moved=true}
@@ -255,7 +287,7 @@ function listen(){
   const key=e.key.toLowerCase();
   if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();
   if(document.activeElement!==canvas)return;
-  if(key==='tab'||key.startsWith('arrow')) state.findHint=null;
+  if(key==='tab'||key.startsWith('arrow')){state.findHint=null;exchangeView=null}
   if(key==='tab'&&!(focus===focusables.length-1&&!e.shiftKey)&&!(focus<1&&e.shiftKey)){
    e.preventDefault();focus=(focus+(e.shiftKey?-1:1)+focusables.length)%focusables.length;
    const [x,y]=focusCenter(focusables[focus]), name=focusables[focus][4];goal.x=x;goal.y=y;constrain(goal);message(name,1.7);

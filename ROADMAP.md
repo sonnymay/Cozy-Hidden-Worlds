@@ -11,6 +11,7 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Scene 1, Breadbox Hotel. Four clues lead to an animated breakfast delivery and illustrated postcard.
 - [x] Twenty-five interactive areas, guest reactions after the story, two levels of hints, optional music, zoom and reduced-motion support.
 - [x] Dec 23 · Little finds. Collect a blue sock, a travel camera and a teddy bear in any order. The picture checklist offers clues and tracks each item once. The hunt can continue after the postcard.
+- [x] Dec 23 · Second pass, completed the Dec 24 exchange early. The pilot catches a loose blue sock and returns it to the squirrels’ basket. Both rooms react. Reduced motion gives an immediate, silent thank-you.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Remaining priorities for the first week
@@ -19,7 +20,6 @@ These are priorities, subject to playtest feedback and bugs. A date is a target.
 
 | Target date | Work | How to check it |
 | --- | --- | --- |
-| Dec 24 | Connect a find to an animated exchange between guests. | Have the pilot return the sock to the laundry crew. Show a reaction in both rooms and a quiet alternative when motion is off. |
 | Dec 25 | Refine hints and touch controls. | At narrow phone and desktop sizes, keep clues clear of targets. A second hint brings an offscreen object into view. |
 | Dec 26 | Save each scene's progress, settings and earned postcards locally. | Reload mid-hunt, complete it and reopen. Test missing, invalid and unavailable storage. Keep replay separate from clearing saved data. |
 | Dec 27 | Add a world picker and postcard album. | Resume the hotel, view its postcard and return to the picker. Only playable worlds have start buttons. |

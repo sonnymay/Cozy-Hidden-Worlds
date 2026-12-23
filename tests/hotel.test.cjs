@@ -385,3 +385,163 @@ test('keyboard users can reach all three items and drag gestures never collect',
   assert.equal(g.ui.findCount.textContent,'3 / 3');
   assert.equal(g.run('state.stage'),0);
 });
+
+const flight = g => g.run('world.exchange');
+const sockPosition = g => Array.from(g.run('world.findCenter(story.finds[0])'));
+const pilotPosition = g => Array.from(g.run('world.center(stars[0])'));
+
+test('a loose sock meets the pilot, travels on the plane and lands in the laundry basket',async()=>{
+  const g=await start();
+  g.tap(...camera);
+  g.tap(...teddy);
+  assert.equal(flight(g).phase,'line');
+  g.tap(...sock);
+  assert.match(g.ui.status.textContent,/All three found!.*pilot/);
+  g.frames(18);
+  assert.equal(flight(g).phase,'drift');
+  assert.ok(flight(g).signal>0);
+  assert.ok(sockPosition(g)[0]<sock[0]);
+  g.frames(28);
+  const {pilot:p,sock:s,phase}=flight(g);
+  assert.equal(phase,'carry');
+  assert.deepEqual(pilotPosition(g),[p.x,p.y]);
+  assert.deepEqual(sockPosition(g),[s.x,s.y]);
+  assert.ok(s.x>p.x && s.x-p.x<50 && s.y>p.y);
+  g.tap(s.x,s.y);
+  g.tap(524,157);
+  g.frames(16);
+  assert.equal(flight(g).phase,'carry','repeat taps must not restart the flight');
+  assert.ok(sockPosition(g)[0]>s.x+40);
+  g.frames(12);
+  assert.equal(flight(g).phase,'drop');
+  assert.ok(sockPosition(g)[1]>200);
+  g.frames(30);
+  const reaction=flight(g);
+  assert.equal(reaction.phase,'thanks');
+  assert.ok(reaction.thanks>0 && reaction.wag>0 && reaction.salute>0);
+  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.run('state.stage'),0);
+  g.frames(30);
+  assert.equal(flight(g).phase,'home');
+  assert.deepEqual(sockPosition(g),[475,270]);
+  g.tap(...pilotPosition(g));
+  assert.match(g.ui.status.textContent,/safely delivered/);
+  g.tap(576,219);
+  assert.match(g.ui.status.textContent,/Thank you, Captain/);
+  g.tap(...sockPosition(g));
+  assert.equal(flight(g).phase,'home');
+});
+
+test('reduced motion gives an instant, silent thank-you with stationary hearts, including offline',async()=>{
+  const g=await start({reduced:true,offline:true});
+  const initialPilot=pilotPosition(g);
+  g.run('let heard=0; chord=note=()=>{heard++}');
+  g.tap(598,159);
+  assert.match(g.ui.status.textContent,/pilot returned.*sock.*Thank you/);
+  assert.equal(g.run('heard'),0);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  for(const n of [0,1,45,30]){
+    g.frames(n);
+    const pose=flight(g);
+    assert.equal(pose.phase,'home');
+    assert.equal(pose.wag,undefined);
+    assert.equal(pose.salute,1);
+    assert.equal(pose.thanks,1);
+    assert.deepEqual(pilotPosition(g),initialPilot);
+    assert.deepEqual(sockPosition(g),[475,270]);
+  }
+  g.ui.motion.onclick();
+  g.frames(80);
+  assert.equal(flight(g).phase,'home');
+  assert.equal(flight(g).thanks,0);
+  assert.deepEqual(sockPosition(g),[475,270]);
+  assert.equal(g.run('heard'),0);
+});
+
+test('pausing during drift, carry, drop or thanks settles the sock without replaying it',async()=>{
+  for(const step of [15,52,75,100]){
+    const g=await start();
+    g.tap(...sock);
+    g.frames(step);
+    g.ui.motion.onclick();
+    assert.equal(flight(g).phase,'home');
+    assert.deepEqual(sockPosition(g),[475,270]);
+    assert.equal(flight(g).thanks,1);
+    const pilot=pilotPosition(g);
+    g.frames(10);
+    assert.match(g.ui.status.textContent,/pilot returned.*Thank you/);
+    assert.deepEqual(pilotPosition(g),pilot);
+    g.ui.motion.onclick();
+    g.tap(598,159);
+    g.frames(35);
+    assert.equal(flight(g).phase,'home');
+    assert.equal(g.ui.findCount.textContent,'1 / 3');
+  }
+});
+
+test('the thank-you replaces only its own launch message, never a newer breakfast clue',async()=>{
+  for(const ask of [false,true]){
+    const g=await start();
+    g.tap(...sock);
+    g.frames(45);
+    if(ask)g.ui.hint.onclick();
+    g.frames(38);
+    assert.equal(flight(g).phase,'thanks');
+    assert.match(g.ui.status.textContent,ask?/middle floor/:/pilot returned.*Thank you/);
+  }
+});
+
+test('breakfast can proceed during a return, Keep exploring preserves it and replay restores the line',async()=>{
+  const g=await start();
+  g.tap(524,157);
+  g.frames(20);
+  deliver(g);
+  g.frames(145);
+  assert.ok(g.run('inCard'));
+  g.ui.explore.onclick();
+  assert.deepEqual(sockPosition(g),[475,270]);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  g.ui.tag.onclick();
+  g.ui.again.onclick();
+  assert.equal(flight(g).phase,'line');
+  assert.ok(Math.abs(sockPosition(g)[0]-714)<4);
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  g.tap(...sock);
+  assert.equal(flight(g).phase,'drift');
+});
+
+test('portrait framing shows both rooms, restores the previous view and respects a manual drag',async()=>{
+  for(const drag of [false,true]){
+    const g=await start({width:390,height:844});
+    const before=g.run('cam.x');
+    const button=g.ui.findItems.children[0];
+    button.onclick();button.onclick();
+    g.frames(28);
+    const pt=g.run('screen(714,166)');
+    g.tap(pt.x,pt.y);
+    g.frames(26);
+    assert.ok(g.run('screen(210,190).x')>0);
+    assert.ok(g.run('screen(795,200).x')<390);
+    if(drag)g.drag(177,328,89,345);
+    const expected=drag?g.run('cam.x'):before;
+    g.frames(140);
+    assert.ok(Math.abs(g.run('cam.x')-expected)<.01);
+    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.run('state.stage'),0);
+  }
+});
+
+test('on a small screen the player can tap the pilot while the sock hangs from the plane',async()=>{
+  const g=await start({width:540,height:360});
+  const tap=([x,y])=>g.tap(x*540/1536,y*360/1024);
+  tap(sock);
+  g.frames(54);
+  assert.equal(flight(g).phase,'carry');
+  tap(pilotPosition(g));
+  assert.equal(g.ui.status.textContent,'Air mail!');
+  tap(sockPosition(g));
+  assert.match(g.ui.status.textContent,/Fresh sheets/);
+  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  g.frames(85);
+  assert.equal(flight(g).phase,'home');
+});

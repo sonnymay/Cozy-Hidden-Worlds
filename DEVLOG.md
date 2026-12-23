@@ -50,3 +50,26 @@ Have the pilot return the sock to the laundry crew, with a reaction in both room
 ### Remaining before a Steam decision
 
 Reloading still clears progress. Work remains on saves, more worlds, the scene picker and album, player and accessibility testing, performance, desktop packaging, asset review and store materials. See [ROADMAP.md](ROADMAP.md) for the full list.
+
+## 2026-12-23 · Second pass · A special delivery
+
+### Built
+
+- Completed the Dec 24 guest exchange early. When the blue sock comes loose, the mouse pilot catches it on the paper plane and drops it into the laundry basket. The squirrels wag their tails and the pilot answers their hearts with one of his own. The pilot and laundry crew have new replies after the delivery.
+- Kept the exchange optional and playable alongside breakfast. A narrow view briefly frames both rooms. Players can take over by dragging. The sock stays in the basket through **Keep exploring** and goes back on the line with **Play again**.
+- Added a quiet alternative. With reduced motion or pause active, the sock arrives immediately with still hearts, a written thank-you and no sock chime. Pausing during the flight completes the return once. Newer clues take priority over the thank-you.
+
+### Checked
+
+- All 25 Node tests passed, including the 18 existing checks and seven new ones. The new checks cover the flight and both reactions, offline reduced motion, pausing in four phases, message timing, breakfast and replay, portrait framing and tapping the pilot separately from the sock. The standalone HTML build succeeded.
+- Inspected rendered animation frames and played the scene in desktop Chrome. Verified the flight, basket, both replies, paused collection, mid-flight pause, resuming, all three finds, the breakfast postcard and replay. No game errors appeared in the console.
+- Fixed two issues found during testing. A small-screen tap on the pilot could select the sock, and pausing mid-flight could leave the launch message visible after delivery. Both fixes have regression tests.
+- Phone sizes and the system reduced-motion preference were simulated. Physical phone testing and listening checks remain open.
+
+### Next
+
+Refine hints and touch controls. Keep the clues clear of their targets and check that a second hint brings an offscreen object into view on narrow screens.
+
+### Remaining before a Steam decision
+
+Progress still resets on reload. Remaining work includes saves and recovery, more worlds, a picker and album, accessibility and player testing, desktop builds and performance checks, asset review and store materials. See [ROADMAP.md](ROADMAP.md) for the full list.

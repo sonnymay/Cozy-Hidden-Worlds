@@ -15,6 +15,10 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 **Little finds** is an optional hunt. Spot a blue sock, a travel camera and a teddy bear in any order. Tap the objects in the hotel to check them off. Each counts once. You can skip the hunt or finish it after breakfast with **Keep exploring**. **Play again** resets both the hunt and the breakfast story.
 
+**A special delivery.** Find a blue sock and watch the mouse pilot catch it on a paper plane and carry it to the squirrels’ laundry basket. Tap the pilot and the laundry crew afterward to see what they say. You can keep playing throughout.
+
+With reduced motion enabled when the game opens, or with motion paused, the sock goes straight to the basket with still hearts and a written thank-you. There’s no flight or sock chime. Pausing mid-flight also finishes the delivery. Resuming motion leaves the sock in the basket.
+
 Sound starts off. Progress lasts until the page is closed or reloaded. The postcard download is a separate WebP image.
 
 | What you want to do | Controls |
@@ -43,7 +47,7 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for breakfast, Little finds, controls, motion, hints, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, Little finds, the sock delivery, controls, motion, hints, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.

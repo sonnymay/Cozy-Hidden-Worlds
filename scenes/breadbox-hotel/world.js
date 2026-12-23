@@ -30,7 +30,26 @@ function Breadbox(art,newCanvas,Path2D,task){
  // White kitten stays in front of the bed.
  cut('cotton',[946,196,93,73],'M959 236 Q950 220 969 227 L985 227 Q978 199 998 211 L1007 210 Q1022 191 1021 215 Q1040 234 1016 245 Q1034 255 1011 259 Q1009 268 989 257 L982 258 Q959 268 958 248Z',false);
  cut('yarn',[1022,230,42,37],'M1027 249 C1027 232 1056 231 1057 249 C1058 268 1025 267 1027 249Z',false);
- cut('sock',[696,138,36,57],'M702 145 L723 141 L728 177 Q726 199 702 181 L705 165Z');
+ // Both illustrations contain the sock. Borrow a clean strip of paneling,
+ // then keep the line and its wooden peg in place when the sock flies off.
+ bg.save();
+ bg.clip(new Path2D('M704 147 L724 145 L725 164 Q733 179 721 186 L716 190 L704 184 L702 178 L706 169Z'));
+ bg.drawImage(clean,656,155,32,46,699,145,32,46);
+ bg.beginPath();bg.moveTo(700,148.6);bg.lineTo(729,145);
+ bg.lineWidth=5;bg.strokeStyle='#63351c';bg.stroke();
+ bg.lineWidth=2.5;bg.strokeStyle='#f3bc46';bg.stroke();bg.restore();
+ cut('peg',[709,131,9,22],'M710 135 Q713 130 717 134 L717 151 L711 152Z',false);
+ // Trace just the fur. The paws, ladder and sheet stay in the foreground.
+ const tails=[
+   {key:'blueTail',box:[495,189,66,75],x:554,y:256,side:-1,
+     path:'M550 204 Q535 188 518 192 C490 198 491 239 515 238 Q520 238 524 235 Q520 267 559 260 Q552 255 552 249 Q542 250 546 239 L550 232 L555 232 L555 215 Q550 212 550 204Z'},
+   {key:'pinkTail',box:[756,195,53,71],x:769,y:258,side:1,
+     path:'M771 202 C789 188 812 207 804 226 Q798 243 784 238 Q788 258 772 264 L770 254 Q776 251 767 246 Q770 232 759 240 L757 230 Q771 224 768 207Z'}
+ ];
+ for(const tail of tails){
+   cut(tail.key,tail.box,tail.path,false);
+   tail.mask=new Path2D(tail.path);
+ }
  cut('bird',[26,261,56,52],'M32 301 Q46 295 47 281 Q58 257 72 269 L78 276 L72 279 Q72 300 54 299 L52 306 L42 305 L45 300Z');
  cut('gardener',[1290,151,116,110],'M1333 185 C1305 148 1344 144 1356 182 Q1361 181 1366 190 Q1402 182 1385 202 L1382 205 Q1391 233 1363 241 L1344 246 L1326 238 Q1299 254 1309 229 L1321 213 L1317 202 Q1275 177 1304 170 Q1322 170 1333 185Z');
  cut('cloth',[445,126,68,74],'M460 130 L508 138 L505 194 Q477 197 451 185Z');
@@ -60,7 +79,13 @@ function Breadbox(art,newCanvas,Path2D,task){
  cut('penguin',[1386,737,92,79],'M1394 778 Q1402 764 1417 761 Q1416 735 1447 748 L1453 747 Q1474 756 1467 777 L1462 790 L1450 803 L1417 806 L1394 799Z');
  cut('camera',[867,490,37,37],'M870 502 L874 499 L883 497 L899 501 L899 523 L870 524Z',false);
  // The checklist uses the objects from the scene, without their surroundings.
- cut('findSock',[700,145,29,44],'M705 149 L723 148 L724 165 Q733 178 716 187 L702 180 Q709 170 705 149Z',false);
+ cut('findSock',[701,146,28,43],'M705 148 L723 147 L724 168 Q731 180 717 188 Q711 187 702 180 L707 170Z',false);
+ // Replace the bit of peg on the cuff with a stitched blue hem.
+ const cuff=sprites.findSock.img.getContext('2d');
+ cuff.save();cuff.setTransform(1,0,0,1,0,0);
+ cuff.fillStyle='#f4f6ff';cuff.strokeStyle='#67381f';cuff.lineWidth=1.5;
+ cuff.beginPath();cuff.roundRect(4,1.7,18,7,2);cuff.fill();cuff.stroke();
+ cuff.fillStyle='#97bce7';cuff.fillRect(5,5,16,2);cuff.restore();
  cut('findCamera',[870,501,30,24],'M872 508 L875 504 L880 504 Q885 498 892 504 L898 505 L899 522 L896 524 L872 522Z',false);
  cut('findTeddy',[687,511,26,37],'M691 520 Q685 510 696 513 L699 515 Q711 511 708 521 L706 526 L712 525 L708 532 L712 534 L708 540 L707 546 L701 546 L699 543 L695 547 Q690 548 693 539 Q684 539 691 528 L695 527Z',false);
  cut('bunny',[519,726,70,81],'M521 783 C515 742 562 747 539 777 L553 779 C563 754 603 766 565 789 L555 781 L538 778Z');
@@ -124,16 +149,69 @@ function Breadbox(art,newCanvas,Path2D,task){
   for(let a of [-1,1]){c.beginPath();c.ellipse(a*gap,0,size+1.5,size+1,0,0,TAU);c.fill();c.beginPath();c.moveTo(a*gap-size,0);c.quadraticCurveTo(a*gap,2.5,a*gap+size,0);c.stroke()}
   c.restore();
  }
- // Use the same offsets for painting, keyboard focus and hit testing.
- function pilotOffset(){
-   const fly = pulse('pilot', 2.6);
-   return [38*sin(1.54*t)+152*fly, 13*sin(2.23*t)-10*fly];
+ // One pose per frame keeps the plane, its passenger and the sock in sync
+ // with taps and keyboard focus. The same game clock drives both quests.
+ let trip=null;
+ const basket={x:475,y:270,angle:-.25,scale:1.09};
+ function idlePilot(){
+   const fly=soft?0:pulse('pilot',2.6);
+   return {x:284+38*sin(1.54*t)+152*fly, y:201+13*sin(2.23*t)-10*fly,
+     angle:.09*sin(2.23*t-.5)-.06*cos(t*1.54)+(soft?0:.22*jiggle('pilot'))};
+ }
+ function atticPose(){
+   const pilot=idlePilot();
+   const angle=.125*sin(2.12*t)+(soft?0:.4*jiggle('wash'));
+   const sock={x:714-22*sin(angle),y:144+22*cos(angle),angle,scale:1};
+   if(!trip) return {phase:'line',pilot,sock};
+   const d=now-trip.start;
+   if(trip.quiet || d>=5){
+     const thanks=trip.quiet && d<3.6 ? 1 : 0;
+     return {phase:'home',pilot,sock:basket,thanks,salute:thanks};
+   }
+
+   // The plane dips to intercept the falling sock, then lifts it on its nose.
+   const mix=(a,b,u)=>a+(b-a)*u;
+   const reach=ease(d/1.65), carry=ease((d-1.65)/1.05), home=ease((d-2.8)/1.55);
+   const bank=sin(PI*home);
+   const plane={
+     x:mix(mix(trip.pilot.x,355,reach)+77*carry,pilot.x,home),
+     y:mix(mix(trip.pilot.y,198,reach)+14*sin(PI*reach)-36*carry,pilot.y,home)+20*bank,
+     angle:mix(mix(trip.pilot.angle,0,reach)-.27*sin(PI*carry),pilot.angle,home)
+       +.17*sin(2*PI*reach)+.24*bank,
+     left: home>0 && home<1
+   };
+   if(d<1.65){
+     const u=ease((d-.22)/1.43), wind=sin(PI*u);
+     const start=trip.sock;
+     return {phase:'drift',pilot:plane,signal:sin(PI*clamp(d/.95)),
+       sock:{x:mix(start.x,399,u),y:mix(start.y,222,u*u)-51*wind+11*sin(4*PI*u),
+         angle:mix(start.angle,.12,u)+.78*sin(3*PI*u),scale:1+.27*wind+.12*u}};
+   }
+   if(d<2.7){
+     const swing=.12+.54*sin(PI*carry);
+     return {phase:'carry',pilot:plane,
+       sock:{x:plane.x+44-20*(sin(swing)-sin(.12)),y:plane.y+24+44*sin(plane.angle),
+         angle:swing,scale:1.12}};
+   }
+   // Gravity carries the sock down to the rim. The cuff settles over it.
+   const drop=clamp((d-2.7)/.56), bounce=sin(PI*clamp((d-3.26)/.32));
+   const landed=drop===1;
+   return {phase:landed?'thanks':'drop',pilot:plane,
+     sock:{x:mix(476,basket.x,drop)+8*sin(PI*drop),y:mix(186,basket.y,drop*drop)-6*bounce,
+       angle:mix(.12,basket.angle,drop)-.32*sin(PI*drop)+.14*bounce,scale:mix(1.12,basket.scale,drop)},
+     thanks:sin(PI*clamp((d-3.15)/1.8)),salute:sin(PI*clamp((d-3.86)/1.14)),
+     wag:clamp((d-3.18)/1.75)};
+ }
+ let atticFrame=atticPose();
+ function startExchange(id){
+   if(id!=='sock'||trip)return;
+   trip={start:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
+   atticFrame=atticPose();
  }
  function liftOffset(){
    const swing = sin(t*1.28);
    return 26*swing + 12*max(0,swing) + 12*pulse('lift',1.3);
  }
- const sockAngle = () => .125*sin(2.12*t)+.4*jiggle('wash');
  const cameraAngle = () => .04*sin(t*2);
  const juniorAngle = () => .03*sin(2.3*t);
  const juniorHop = () => -12*pulse('junior',.6);
@@ -143,25 +221,54 @@ function Breadbox(art,newCanvas,Path2D,task){
      const dx = x-px, ry = y-py;
      return [px + dx*cos(angle) - ry*sin(angle), py + dy + dx*sin(angle) + ry*cos(angle)];
    }
-   if(id==='sock') return rotate(714,144,sockAngle());
+   if(id==='sock') return [atticFrame.sock.x,atticFrame.sock.y];
    if(id==='camera') return rotate(884,502,cameraAngle());
    if(id==='teddy') return rotate(725,570,juniorAngle(),juniorHop());
    return [x,y];
  }
  function center(guest){
    const [key,x,y] = guest;
-   if (key === 'pilot') {
-     const [dx,dy] = pilotOffset();
-     return [x+dx,y+dy];
-   }
+   if(key==='pilot') return [atticFrame.pilot.x,atticFrame.pilot.y];
    if (key === 'lift') return [x,y+liftOffset()];
    return [x,y];
  }
  function attic(){
-  const [dx,dy] = pilotOffset();
-  sprite('pilot',282,201,.09*sin(2.23*t-.5)-.06*cos(t*1.54)+.22*jiggle('pilot'),dx,dy);
-  for(let j=0;j<3;j++){let v=frac(t*.94+j/3);twinkle(244+dx-v*40,203+dy+7*sin(v*5+j),sin(v*PI)*4.7,t+j)}
-  sprite('cloth',490,138,.054*sin(2*t)+.18*jiggle('wash'));sprite('sock',714,144,sockAngle());
+  const {pilot:p,sock:s,phase,thanks,salute,signal,wag}=atticFrame;
+  const facing=p.left?-1:1;
+  sprite('cloth',490,138,.054*sin(2*t)+.18*jiggle('wash'));
+  if(wag>0 && wag<1){
+    for(const tail of tails){
+      const u=clamp((wag-(tail.side===1 ? .1 : 0))/.9);
+      const swing=.16*tail.side*sin(PI*u)*sin(2*PI*u)**2;
+      c.save();c.clip(tail.mask);c.drawImage(clean,...tail.box,...tail.box);c.restore();
+      sprite(tail.key,tail.x,tail.y,swing);
+    }
+  }
+  c.save();c.translate(p.x,p.y);c.scale(facing,1);c.rotate(p.angle);
+  c.drawImage(sprites.pilot.img,-53,-52);
+  for(let j=0;j<3;j++){
+    const v=frac(t*.94+j/3);
+    twinkle(-40-v*40,2+7*sin(v*5+j),sin(v*PI)*4.7,t+j);
+  }
+  c.restore();
+  if(signal>0)twinkle(p.x+52,p.y-33,signal*16,.24);
+  if(phase==='drift'||phase==='carry'||phase==='drop'){
+    shine(s.x,s.y,42,.52);
+    for(let j=0;j<3;j++){
+      const v=frac(t*1.7+j/3);
+      twinkle(s.x+27*cos(j*2.1),s.y+27*sin(j*2.1)-9*v,5*sin(PI*v),j);
+    }
+  }
+  if(phase==='home'||phase==='thanks')shadow(s.x,s.y+12,16,9,.21);
+  sprite('findSock',714,166,s.angle,s.x-714,s.y-166,s.scale);
+  sprite('peg',713,145);
+  if(thanks>0){
+    // The laundry crew cheer together and the pilot answers back home.
+    heart(541,199-19*thanks,15*thanks,-.21);
+    heart(781,197-16*thanks,14*thanks,.22);
+    twinkle(451,246,9*thanks,.2);twinkle(502,258,7*thanks,.5);
+  }
+  if(salute>0)heart(p.x+52,p.y-17-13*salute,15*salute,.18);
   const h=frac(.34*t),hop=h<.22?4*h/.22*(1-h/.22):0;
   sprite('bird',52,298,.08*sin(t*4),11*hop,-10*hop-36*pulse('bird',1.2));
   // Pendular weight shifts on landing. The cats rebound at different phases.
@@ -280,6 +387,7 @@ function Breadbox(art,newCanvas,Path2D,task){
  }
  function draw(ctx,time,state={}){
   c=ctx;now=time;t=(soft?pauseAt:time)-offset;stage=state.stage||0;delivery=state.delivery??-1;
+  atticFrame=atticPose();
   c.drawImage(bake,0,0);
   attic();middle();bakery();
   for(let [i,x,y] of [[1,691,114],[2,1226,429],[3,263,465],[4,1293,634],[5,515,385],[6,1111,206],[7,66,395]])shine(x,y,44,.12+.05*sin(2.47*t+i));
@@ -322,6 +430,23 @@ function Breadbox(art,newCanvas,Path2D,task){
   if(!obj)return;
   let r=size/max(obj.w,obj.h);ctx.drawImage(obj.img,x-r*obj.w/2,y-r*obj.h/2,r*obj.w,r*obj.h)
  }
- return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet:q=>{if(q&&!soft)pauseAt=now;else if(!q&&soft)offset+=now-pauseAt;soft=q},reset:()=>{for(let k in fires)delete fires[k];pops.length=0}};
+ function quiet(q){
+   if(q&&!soft)pauseAt=now;
+   else if(!q&&soft)offset+=now-pauseAt;
+   soft=q;
+   if(q && trip && atticFrame.phase!=='home'){
+     trip.quiet=true;
+     trip.start=now;
+   }
+   atticFrame=atticPose();
+ }
+ function reset(){
+   for(const k in fires)delete fires[k];
+   pops.length=0;trip=null;atticFrame=atticPose();
+ }
+ return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,
+   get exchange(){return atticFrame},
+   get sockReturned(){return atticFrame.phase==='thanks'||atticFrame.phase==='home'}
+ };
 }
 if(typeof module!=='undefined') module.exports=Breadbox;

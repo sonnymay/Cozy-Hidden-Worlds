@@ -20,7 +20,12 @@ const breadboxStory = (() => {
     {
       id: 'sock', name: 'Blue sock', sprite: 'findSock', reaction: 'wash', addStop: true,
       x: 714, y: 166, r: 27, also: [[524, 157], [598, 159]],
-      hint: 'Check the clothesline in the attic.'
+      hint: 'Check the clothesline in the attic.',
+      exchange: {
+        launch: 'A runaway sock! Here comes the pilot.',
+        thanks: 'The pilot returned our blue sock. Thank you!',
+        view: {x: 502, y: 206, width: 624, height: 340}
+      }
     },
     {
       id: 'camera', name: 'Travel camera', sprite: 'findCamera', reaction: 'camera',
@@ -34,7 +39,7 @@ const breadboxStory = (() => {
     }
   ];
 
-  function findAt(x, y, scale, center) {
+  function findAt(x, y, scale, center, pilot) {
     for (const item of finds) {
       const [cx, cy] = center(item);
       const distance = Math.hypot(x-cx, y-cy);
@@ -43,6 +48,8 @@ const breadboxStory = (() => {
         // The teddy and desk bell share some tap padding. Respect the closer
         // object even when the player rings the bell early or repeats a find.
         if (tasks.some(t => Math.hypot(x-t.x, y-t.y) <= distance)) continue;
+        // While the pilot carries the sock, both remain individually tappable.
+        if (item.id==='sock' && pilot && Math.hypot(x-pilot.x,y-pilot.y)<distance) continue;
         return item;
       }
       if (item.also?.some(([ax, ay]) => Math.hypot(x-ax, y-ay) <= radius)) {
@@ -103,6 +110,13 @@ const after = {
  penguin:'My favorite ending is the one where they share.'
 };
 
+  function reply(guest, breakfastDone, sockReturned) {
+    const key=guest[0];
+    if (sockReturned && key==='pilot') return 'One tiny sock, safely delivered!';
+    if (sockReturned && key==='wash') return 'Back in the basket! Thank you, Captain!';
+    return (breakfastDone && after[key]) || guest[5];
+  }
+
   // Accept the whole character and alternate jam jars, even on a small screen.
   function matches(stage, x, y, scale) {
     const target = tasks[stage];
@@ -120,6 +134,6 @@ const after = {
   return {
     id: 'breadbox-hotel',
     title: 'Breadbox Hotel',
-    files, tasks, guests, after, matches, finds, findAt
+    files, tasks, guests, after, matches, finds, findAt, reply
   };
 })();
