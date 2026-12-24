@@ -46,11 +46,15 @@ addWorld((() => {
     ...breadboxHidingPlaces()
   ];
 
+  // The gingham narrows to a tie just inside the bed's postcard area.
+  const onCurtain = (x,y) => y>=352 && y<=441 && x>=68 && x<=(y<=404 ? 121 : 105);
+
   function findAt(x, y, scale, world) {
     const {pilot} = world.exchange;
     for (const item of finds) {
       if(item.cover){
         if(world.exchangeStage(item.id)!=='waiting')continue;
+        if(item.cover.kind==='curtain' && onCurtain(x,y))return item;
         const {width,height}=item.cover;
         const reach=Math.min(41,19/scale);
         if(Math.abs(x-item.x)<=Math.max(width/2,reach) &&
@@ -178,6 +182,14 @@ const after = {
     title: 'Breadbox Hotel',
     size: {width: 1536, height: 1024},
     art, tasks, guests, after, matches, finds, findAt, reply, gone, sounds, ending,
+    surprises: [
+      {id:'blankets',name:'Blanket chest',x:709,y:295,r:22,
+        line:'One sheep… Oh, that’s me. Good night!'},
+      {id:'mail',name:'Mail cubby',x:728,y:433,r:21,
+        line:'Express delivery! I left last Tuesday.'},
+      {id:'flour',name:'Flour jar',x:543,y:725,r:21,
+        line:'Boo! Sorry. I’m just very well floured.'}
+    ],
     melody: 'scenes/breadbox-hotel/melody.mp3',
     moreMusic: ['scenes/breadbox-hotel/morning.mp3'],
     roomAt: (x,y) => rooms[y<326 ? 0 : y<595 ? 1 : 2],
@@ -201,6 +213,6 @@ const after = {
     drawTag: breadboxTag,
     build: (images, {createCanvas, Path2D}) => Breadbox(images,createCanvas,Path2D,tasks,finds),
     // Fox's bed, once breakfast has arrived.
-    opensPostcard: (x, y) => x>60 && x<302 && y>404 && y<578
+    opensPostcard: (x, y) => x>60 && x<302 && y>404 && y<578 && !onCurtain(x,y)
   };
 })());

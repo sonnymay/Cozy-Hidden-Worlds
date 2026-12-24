@@ -20,6 +20,9 @@
 //              An optional cover {name} takes a separate tap before collection.
 //              Its shape, opening and contents belong to the scene.
 //              Set addStop to keep the guest's own keyboard stop as well.
+//   surprises  Optional repeatable interactions {id, name, x, y, r, line}.
+//              Each gets a keyboard stop and calls scene.openSurprise(item, time).
+//              Their temporary state stays in the scene, outside the save.
 //   guests     [id, x, y, radius, spoken name, first line]
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.

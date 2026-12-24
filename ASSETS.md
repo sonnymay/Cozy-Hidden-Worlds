@@ -41,3 +41,17 @@ Codex authored the following original Canvas 2D drawings in JavaScript for Bread
 | Honey roll, flour butterfly, mint macaron, honey tea | `treasures.js` draws the four bakery and café pictures. |
 | Trunk, hampers, drawers, gingham curtains and flap, book, bread box, flour tin and tea tin | `hunt.js` draws each moving front, lining, clasp and green check at the coordinates in `treasures.js`. |
 | Instant photo, scarf, return effects and illustrated finale | `hunt.js` draws the photo frame, scarf, flowers, thread, writing, bubbles, lights, ribbon, garland and confetti. The photo uses the lobby crop from `source.webp` at (680, 426), 333 × 154. The garland reuses the twelve drawings and the original sock, camera and teddy cutouts from `world.js`. |
+
+## 2026-12-24 · Hiding places and room jokes
+
+Codex drew the following layers with JavaScript and Canvas 2D. All paths and cutouts use the coordinates of the existing 1536 × 1024 `scenes/breadbox-hotel/source.webp` from `3154150`. The source images and sound files are unchanged. These fronts replace the earlier clasp and glint design.
+
+| Layer | Source and treatment |
+| --- | --- |
+| Attic suitcase, fruit basket, bookshelf and window box | `treasures.js` traces the original contours. A paper tag, basket weave, book bands and wood edges follow those surfaces. The fruit lifts as a separate piece. |
+| Gingham curtain, towel basket, desk drawer and green book | `treasures.js` clips the original cloth, towels, desk grain and single 11 × 27 book spine. The night sky, drawer pull, lining and open pages are drawn paths. |
+| Van crate, flour tin, pastry drawer and tea caddy | `treasures.js` uses the original crate slats, tin lid, counter and shelf. New strokes draw the rolled rim, wood recess and leaf motif. |
+| Sheep in a nightcap | `hunt.js` draws the sheep above the chest lid cut from (688, 278), 43 × 14. |
+| Snail in a post cap | `hunt.js` draws the shell, snail, cap and flap over the envelope cut from (724, 427), 19 × 14. |
+| Flour puff | `hunt.js` draws the visitor and flour specks with a jar lid cut from (530, 705), 28 × 11. |
+| Whole hotel comparison for Sonny | Playwright and Chromium captured the unobstructed game canvas at 1536 × 1024 with reduced motion and the same camera. `Breadbox-Hotel-Before.png` uses `d9be634` and `Breadbox-Hotel-After.png` uses this change. Both are for review only. |

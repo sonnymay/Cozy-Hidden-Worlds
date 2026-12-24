@@ -1,4 +1,5 @@
-// Hidden treasures sit behind their own moving fronts. The painting is untouched.
+// Dimensions describe the painted fronts. Tap tolerance is independent of
+// the illustration, so even a narrow spine can be selected on a phone.
 function breadboxHidingPlaces(){
   function hide(id,name,reaction,x,y,width,height,kind,cover,hint,launch,thanks,tx,ty){
     return {
@@ -12,30 +13,30 @@ function breadboxHidingPlaces(){
     };
   }
   return [
-    hide('letter','Sealed letter','bird',214,285,62,45,'case','trunk',
+    hide('letter','Sealed letter','bird',214,285,41,43,'case','trunk',
       'Try the little suitcase under the pilot.','A letter for the bluebird!','A letter from my summer nest!',66,263),
-    hide('yarn','Ball of yarn','kittens',804,283,62,43,'basket','hamper',
-      'Peek in the hamper between the washing and the little boat.','A loose thread leads to the bed…','We saved the last bit for our mittens!',988,272),
-    hide('star','Night star','kittens',1174,272,54,49,'drawer','drawer',
-      'Try the bedside drawer below the attic lantern.','One star is still awake.','Our night-light shines again!',1177,190),
-    hide('bee','Bumblebee','garden',1412,288,69,40,'cloth','gingham flap',
-      'Lift the gingham below the far-right strawberries.','A sleepy bee follows the blossoms.','The little bee found my strawberry flowers!',1254,247),
-    hide('moon','Crescent moon','fox',112,381,63,58,'curtains','curtains',
-      'Part the curtains just above the sleeping guest.','A little moonbeam slips inside.','Five more minutes under my moon, please.',205,413),
-    hide('shell','Pink seashell','bath',340,552,58,44,'basket','towel basket',
+    hide('yarn','Ball of yarn','kittens',804,283,54,43,'basket','fruit basket',
+      'Look under the fruit between the washing and the little boat.','A loose thread leads to the bed…','We saved the last bit for our mittens!',988,272),
+    hide('star','Night star','kittens',1177,256,37,33,'shelf','bookshelf',
+      'Try the row of books below the attic lantern.','One star is still awake.','Our night-light shines again!',1177,190),
+    hide('bee','Bumblebee','garden',1408,295,73,33,'planter','window box',
+      'Check the window box beyond the gardener’s watering can.','A sleepy bee follows the blossoms.','The little bee found my strawberry flowers!',1254,247),
+    hide('moon','Crescent moon','fox',97,390,34,66,'curtain','curtain',
+      'Peek behind the checked curtain above the sleeping guest.','A little moonbeam slips inside.','Five more minutes under my moon, please.',205,413),
+    hide('shell','Pink seashell','bath',339,546,58,52,'towels','towel basket',
       'Look inside the basket beside the bathtub.','Can you hear the sea?','My bath smells like the seaside!',427,458),
-    hide('key','Copper key','cathead',628,546,78,46,'drawer','desk drawer',
+    hide('key','Copper key','cathead',628,542,66,35,'drawer','desk drawer',
       'Slide out the drawer under the guest book.','The last room key!','The little attic room is open again.',649,386),
-    hide('quill','Peacock quill','owl',1404,388,56,60,'book','book',
-      'Open the green book high above the owl.','A feather takes down a story.','My first story has an ending!',1434,527),
-    hide('roll','Honey roll','delivery',176,856,46,59,'case','bread box',
-      'Check the box in the back of the bread van.','One bun missed the delivery.','A warm roll for the very last stop!',318,857),
-    hide('butterfly','Flour butterfly','bunnies',477,895,54,54,'tin','flour tin',
+    hide('quill','Peacock quill','owl',1426,418,11,27,'book','green book',
+      'Try the slim green spine just above the owl’s head.','A feather takes down a story.','My first story has an ending!',1434,527),
+    hide('roll','Honey roll','delivery',176,865,42,40,'crate','lower crate',
+      'Check the lower crate in the bread van.','One bun missed the delivery.','A warm roll for the very last stop!',318,857),
+    hide('butterfly','Flour butterfly','bunnies',474,893,50,62,'tin','flour tin',
       'Lift the lid beside the rolling pin.','A pair of floury wings!','The flour learned to fly!',558,783),
-    hide('macaron','Mint macaron','panda',916,850,69,44,'drawer','pastry drawer',
+    hide('macaron','Mint macaron','panda',933,853,52,26,'pastry','pastry drawer',
       'Try the drawer under the little cakes.','A finishing touch for the cake.','Mint and berries. Just right!',1018,689),
-    hide('tea','Honey tea','deer',1167,731,48,49,'tin','tea tin',
-      'Look in the little tin to the left of the deer.','The last bag of honey tea!','One cup for me, one for my neighbour.',1250,731)
+    hide('tea','Honey tea','deer',1168,724,35,19,'caddy','tea caddy',
+      'Check the little caddy under the café lamp.','The last bag of honey tea!','One cup for me, one for my neighbour.',1250,731)
   ];
 }
 
@@ -161,5 +162,189 @@ function breadboxTreasures(items,newCanvas,Path2D){
     if(!picture)return false;
     ctx.drawImage(picture,x-size/2,y-size/2,size,size);
     return true;
+  };
+}
+
+// Trace the existing contours in the painting's 1536 × 1024 coordinates.
+// Each front uses the room's own paint, including the grain and shadows.
+// The aperture, moving part and extra brushwork can have different shapes.
+function breadboxFronts(source,Path2D){
+  const masks={
+    case:   'M199 266L230 267Q240 268 239 277L239 300Q238 308 231 308L198 307Z',
+    basket: 'M777 283L783 278L789 276L791 267L799 266L803 261L813 269L820 269L826 278L829 286L825 303L778 301Z',
+    shelf:  'M1159 240L1195 240V271H1159Z',
+    planter:'M1371 280L1445 279L1443 307H1374Z',
+    curtain:'M90 352L120 354Q112 405 83 441L68 436Q77 400 90 352Z',
+    towels: 'M310 522Q321 515 334 521Q345 513 364 525L367 543L363 561L312 561Z',
+    drawer: 'M596 524L660 523L660 558L596 559Z',
+    book:   'M1420 405L1431 405L1431 432H1420Z',
+    crate:  'M153 852L196 844L196 877L154 886Z',
+    tin:    'M449 875Q452 871 462 871L462 861Q465 852 480 856L487 871Q498 872 497 880L496 912H450Z',
+    pastry: 'M907 840L959 840L959 865L907 865Z',
+    caddy:  'M1151 713L1185 713V731H1151Z'
+  };
+  const paths=Object.fromEntries(Object.entries(masks).map(([kind,d])=>[kind,new Path2D(d)]));
+  const ink='#683517', wheat='#ffe4af';
+  let c;
+  function stroke(d,col=ink,w=1){
+    c.strokeStyle=col;c.lineWidth=w;c.stroke(new Path2D(d));
+  }
+  function paint(d,col,border,w){
+    c.fillStyle=col;c.fill(new Path2D(d));
+    if(border)stroke(d,border,w);
+  }
+  // Keep the original object recognisable right up to the hinge. The drawers
+  // follow the perspective of the desk and cake counter, with different pulls.
+  function details(kind){
+    switch(kind){
+      case 'case':
+        stroke('M203 267Q206 276 213 278','#815023',1.2);
+        paint('M210 276L217 275L222 283L214 287L209 280Z','#f6deb0','#814423',.85);
+        stroke('M213 280L217 278M214 282L218 280','#b45236',1);break;
+      case 'basket':
+        stroke('M780 292L824 291M780 300L824 299','#a05c26',.8);
+        stroke('M782 288L782 303M795 288L796 303M810 288L810 303M822 288L822 303','#ffdb8c',1);break;
+      case 'shelf':
+        stroke('M1168 248H1174M1168 265H1174M1185 245H1192M1185 267H1192','#fcd597',1);
+        break;
+      case 'planter':
+        stroke('M1375 290H1440M1382 291L1383 306M1429 290L1428 305','#fcd198',.9);
+        stroke('M1439 288L1438 306','#824322',1.1);break;
+      case 'curtain':
+        stroke('M96 354Q93 386 75 434M112 355Q106 389 83 430','#fff6ce99',1.2);break;
+      case 'towels':
+        stroke('M313 543Q339 550 366 542','#ffe5a1',1.6);
+        stroke('M318 552Q336 557 363 551','#98501c',.9);break;
+      case 'drawer':
+        stroke(masks.drawer,'#66351a',1.4);
+        stroke('M598 556L598 526L658 525','#f6bd79',1.2);
+        stroke('M599 557L658 556V526','#90502d',1.5);
+        paint('M618 534Q627 531 637 534L635 538Q628 542 620 538Z','#874121',ink);
+        stroke('M621 537Q627 540 634 537','#dd9458',1.4);break;
+      case 'book':
+        // One spine on the lower shelf. The pages only fan out on opening.
+        paint(masks.book,'#39734b99');
+        stroke('M1421 408H1430M1421 410H1430M1421 427H1430','#ffe5a6',.85);
+        stroke('M1425 416L1427 418L1425 420L1423 418Z','#ffd27b',.85);break;
+      case 'crate':
+        stroke('M156 861L194 853M157 875L194 867','#fdd696',1);
+        stroke('M176 859L176 869M180 859L180 869','#ab622d',.75);break;
+      case 'tin':
+        stroke('M453 891Q474 896 494 891M453 915Q477 921 493 915','#be804b',.8);
+        stroke('M455 878Q474 883 492 878','#fff9ef',1.4);break;
+      case 'pastry':
+        stroke(masks.pastry,'#8c4921',1.45);
+        stroke('M909 863V842H957','#ffd098',1);
+        paint('M926 840Q933 849 940 840Z','#643318');
+        stroke('M926 840Q933 849 940 840','#ecac6d',1.1);
+        stroke('M912 846V860H953V846','#a96334',.85);break;
+      case 'caddy':
+        paint('M1153 716H1183V728Q1168 731 1153 728Z','#f9e3bbba',ink);
+        stroke('M1154 719L1182 719M1154 726Q1168 728 1182 726','#829a8a',1);
+        paint('M1168 725Q1161 721 1164 720Q1168 720 1168 725Q1171 719 1173 721Q1172 724 1168 725','#547d63');
+        break;
+    }
+  }
+  function turn(kind,x,y,u){
+    c.translate(x,y);
+    switch(kind){
+      case 'case': c.translate(20*u,0);c.scale(1-.97*u,1);break;
+      case 'basket': c.translate(-5*u,-19*u);c.rotate(-.15*u);break;
+      case 'shelf': c.translate(-17*u,0);c.scale(1-.96*u,1);break;
+      case 'planter': c.translate(0,12*u);c.scale(1,1-.8*u);break;
+      case 'curtain': c.translate(-16*u,0);c.scale(1-.65*u,1);break;
+      case 'towels': c.translate(-3*u,-19*u);c.rotate(-.17*u);break;
+      case 'drawer': c.translate(0,18*u);c.scale(1+.05*u,1-.51*u);break;
+      case 'book': c.translate(-20*u,0);c.scale(1+.28*u,1+.22*u);break;
+      case 'crate': c.translate(-2*u,17*u);c.scale(1+.06*u,1-.62*u);break;
+      case 'tin': c.translate(3*u,-22*u);c.rotate(.17*u);break;
+      case 'pastry': c.translate(0,14*u);c.scale(1+.12*u,1-.5*u);break;
+      case 'caddy': c.translate(0,10*u);c.scale(1+.08*u,1-.45*u);break;
+    }
+    c.translate(-x,-y);
+  }
+  const lifts={
+    basket:new Path2D('M768 247H834V287H768Z'),
+    towels:new Path2D('M305 508H370V543Q331 550 305 543Z'),
+    tin:new Path2D('M445 850H501V886Q471 891 445 886Z')
+  };
+  function lining(kind,x,y,width,height){
+    const path=paths[kind];
+    c.save();c.clip(path);
+    // The compartment is recessed inside the original lip. Leave a textured
+    // back behind the raised fruit, towels and tin lid rather than a silhouette.
+    if(kind==='basket')c.drawImage(source,800,250,17,18,770,257,62,29);
+    if(kind==='towels')c.drawImage(source,327,555,22,11,305,512,66,32);
+    if(kind==='tin'){
+      c.drawImage(source,482,900,10,8,447,854,52,33);
+      // A rolled rim and a little flour under the raised lid.
+      paint('M449 879Q472 862 497 879V887H449Z','#ffe4ba',ink,1.1);
+      stroke('M453 879Q473 869 493 879','#fff6de',3);
+    }
+    const inside=c.createLinearGradient(x,y-height/2,x,y+height/2);
+    inside.addColorStop(0,kind==='curtain'?'#293d68':'#4e281a');
+    inside.addColorStop(1,kind==='curtain'?'#8195ac':'#b36a37');
+    c.fillStyle=inside;
+    if(lifts[kind]){
+      const rim=kind==='basket'?279:kind==='tin'?881:539;
+      c.beginPath();c.roundRect(x-width/2,rim,width,45,9);c.fill();
+      c.strokeStyle=ink;c.lineWidth=1.4;c.stroke();
+      c.beginPath();c.ellipse(x,rim+7,width*.48,7,0,0,Math.PI*2);
+      c.fillStyle='#4e291a';c.fill();c.strokeStyle=kind==='tin'?'#fff4e9':'#ffc47a';c.stroke();
+    }else{
+      c.fill(path);stroke(masks[kind],ink,1.9);
+      if(kind==='curtain'){
+        for(const [sx,sy] of [[100,362],[107,374],[88,408],[80,416],[93,369],[99,395]]){
+          c.fillStyle=wheat;c.fillRect(sx,sy,1.5,1.5);
+        }
+      }else{
+        c.fillStyle='#38150872';c.fillRect(x-width/2,y-height/2,width,4);
+        stroke('M'+(x-width/2+3)+' '+(y-height/2+2)+'v'+height,'#ffce873a',2);
+      }
+    }
+    c.restore();
+  }
+  function openBook(x,y,u){
+    c.save();c.translate(x,y);c.scale(u,u);
+    paint('M-24 -14Q-12 -18 0 -13Q11 -17 24 -14V15Q12 12 0 17Q-12 12 -24 15Z','#48774f',ink,1.4);
+    paint('M-22 -16Q-12 -20 0 -14Q9 -19 22 -16V12Q9 10 0 15Q-11 10 -22 12Z','#fff0c9',ink,1);
+    stroke('M0 -13V14','#c48f53',1);
+    for(let i=-10;i<=9;i+=4)stroke('M-18 '+i+'l14 1M5 '+i+'l12 -1','#caa76f',.8);
+    c.restore();
+  }
+  return (ctx,item,u,done,reveal)=>{
+    c=ctx;
+    const {x,y,cover:{kind,width,height}}=item;
+    const path=paths[kind];
+    c.save();c.lineJoin=c.lineCap='round';
+    if(u>0){
+      lining(kind,x,y,width,height);
+      if(kind==='book')openBook(x,y,u);
+      // Move a layer cut from our own artwork. Only the lid or towel rolls
+      // lift, leaving the body of each container planted on its surface.
+      c.save();turn(kind,x,y,u);c.clip(path);
+      if(lifts[kind])c.clip(lifts[kind]);
+      c.drawImage(source,x-50,y-54,100,108,x-50,y-54,100,108);
+      details(kind);c.restore();
+      if(lifts[kind]){
+        c.save();c.clip(path);
+        const rim=y+(kind==='basket'?4:kind==='tin'?-6:-2)+19*u;
+        c.drawImage(source,x-46,rim,92,46,x-46,rim,92,46);
+        stroke('M'+(x-40)+' '+rim+'q40 3 80 0','#f9bc76',1.7);
+        c.restore();
+      }
+      if(u>.1){
+        c.save();c.translate(x,y);c.scale(u,u);c.translate(-x,-y);
+        reveal();c.restore();
+      }
+    }else{
+      details(kind);
+      if(done){
+        c.translate(x+width*.28,y+height*.18);
+        stroke('M-4 0L-1 3L5 -4','#ffefcb',3.5);
+        stroke('M-4 0L-1 3L5 -4','#447149',1.9);
+      }
+    }
+    c.restore();
   };
 }

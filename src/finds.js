@@ -10,20 +10,22 @@ function createFinds(items, world, requestClue, save) {
   const buttons = new Map();
   const next = document.getElementById('findNext');
   const pageSize = 3, pages = Math.ceil(items.length / pageSize);
-  const firstMissing = items.findIndex(item => !found.has(item.id));
-  let page = Math.max(0, Math.floor(firstMissing / pageSize));
+  let page = 0, remaining = [], activePages = 1;
 
   function showPage(index) {
-    page = index;
-    items.forEach((item,i) => {
-      buttons.get(item.id).hidden = Math.floor(i / pageSize) !== page;
-    });
-    next.hidden = pages < 2 || list.hidden;
-    next.title = 'Next pictures · Page '+(page+1)+' of '+pages;
+    // Pack the remaining pictures together without reordering the buttons.
+    // Keep the original page numbers for progress, skipping completed groups.
+    page = Math.min(index, activePages - 1);
+    const number = pages - activePages + page + 1;
+    const first = page * pageSize;
+    const visible = remaining.length ? remaining.slice(first,first+pageSize) : items.slice(-pageSize);
+    for (const item of items) buttons.get(item.id).hidden = !visible.includes(item);
+    next.hidden = activePages < 2 || list.hidden;
+    next.title = 'Next missing pictures · Page '+number+' of '+pages;
     next.setAttribute('aria-label',next.title);
-    document.getElementById('findPage').textContent = (page+1)+'/'+pages;
+    document.getElementById('findPage').textContent = number+'/'+pages;
   }
-  next.onclick = () => showPage((page+1)%pages);
+  next.onclick = () => showPage((page+1)%activePages);
 
   document.getElementById('findChevron').innerHTML = icons.ChevronLeft;
   list.hidden = save.data.folded;
@@ -54,7 +56,9 @@ function createFinds(items, world, requestClue, save) {
   }
 
   function refresh() {
-    const complete = found.size === items.length;
+    remaining = items.filter(item => !found.has(item.id));
+    activePages = Math.max(1, Math.ceil(remaining.length / pageSize));
+    const complete = remaining.length === 0;
     title.textContent = complete ? 'All found!' : 'Little finds';
     count.textContent = found.size + ' / ' + items.length;
     panel.classList.toggle('complete',complete);
@@ -75,7 +79,7 @@ function createFinds(items, world, requestClue, save) {
       found.add(item.id);
       save.update({found:[...found], opened:save.data.opened.filter(id=>id!==item.id)});
       refresh();
-      showPage(Math.floor(items.indexOf(item)/pageSize));
+      showPage(page);
       return true;
     },
     get complete() {return found.size === items.length;},

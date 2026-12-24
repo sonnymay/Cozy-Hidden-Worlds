@@ -6,11 +6,12 @@ const {width:WW, height:WH} = story.size, middle = {x:WW/2,y:WH/2};
 const journal=openSave(story);
 // A find usually takes the keyboard stop of the guest who holds it. Finds marked
 // addStop get their own, just after that guest.
+const surprises = story.surprises || [];
 const focusables = stars.flatMap(guest => {
   const items = story.finds.filter(f => f.reaction===guest[0]);
   const stops = items.map(f=>[f.id,f.x,f.y,f.r,f.name]);
   return items.every(f=>f.addStop) ? [guest,...stops] : stops;
-});
+}).concat(surprises.map(s=>[s.id,s.x,s.y,s.r,s.name]));
 function focusCenter(entry) {
   const item = story.finds.find(f => f.id===entry[0]);
   return item ? world.findCenter(item) : world.center(entry);
@@ -254,6 +255,13 @@ function activate(x,y){
    if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
   }
   label();return
+ }
+ // A room surprise is independent of both the story and the checklist.
+ const extra=surprises.find(s=>Math.hypot(x-s.x,y-s.y)<=Math.max(s.r,Math.min(40,19/cam.s)));
+ if(extra){
+  world.openSurprise(extra,now);
+  message(extra.line,4.5,extra);
+  return;
  }
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);

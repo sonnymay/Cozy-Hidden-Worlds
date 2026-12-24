@@ -453,6 +453,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  }
  return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,exchangeStage,
    openFind:(item,restored)=>hunt.open(item,now,restored),
+   openSurprise:hunt.openSurprise,
    drawOverlay:hunt.finale,
    reactedAt:guest=>fires[guest],
    get celebrating(){return hunt.celebrating},

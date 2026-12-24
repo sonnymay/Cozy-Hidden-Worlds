@@ -179,3 +179,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Guests react when their gift arrives. The owl's page no longer covers its face, and the finale heart no longer touches the lettering.
 - All 58 tests pass, including two new ones for the double tap and the reactions. Drawing order was checked by eye, not by a test. Physical phones, Safari, Firefox and listening remain untested.
 - Still open: the twelve covers look added on top of the painting and share the same gold catch, so they are easy to spot. See the [roadmap](ROADMAP.md).
+
+## 2026-12-24 · Breadbox Hotel hiding places, jokes and missing pictures
+
+- Started from PR #4 on `d9be634`. All 58 existing tests and the offline build passed before changes.
+- Matched the twelve moving fronts to the painted room objects, removed the shared gold catch and glint, and sized the green book to one spine. The hotel and all fifteen find ids are unchanged. Covers still draw before guests. A tap on the curtain tie now opens the curtain even after breakfast, and the bed still opens the postcard.
+- Added a sleepy sheep, an express delivery snail and a flour puff. Each opens with a tap or keyboard selection. Reduced motion shows a still pose. These repeatable jokes leave the checklist, breakfast and saves alone.
+- The picture list fills gaps with missing finds, skips completed groups and hides the arrow when one group remains. Reload starts with the first missing picture. Updated play instructions and the [asset record](ASSETS.md).
+- All 65 tests passed with `npm test`. Seven new tests cover stable ids and book taps, Pip in front of open furniture, repeat visits to jokes, keyboard and reduced motion, out-of-order pictures, missing pictures on reload and replay, and the curtain after breakfast. `npm run build` produced the standalone game.
+- In Chromium, completed all 15 finds and breakfast at 1366 × 768, 390 × 844, 844 × 390, 320 × 568 and 568 × 320 across served and offline builds. Checked mouse and emulated touch, jokes, two-level hints, the open curtain on reload, the finale, postcard and replay. Completed the keyboard hunt and all three jokes at 1366 × 768 and 390 × 844. Also resumed a saved breakfast with two missing pictures and one open book at desktop and both phone orientations.
+- Stop here for Claude Code's review. No new world started. Fresh-player testing, a physical iPhone with sound, Safari and Firefox remain unchecked. The [roadmap](ROADMAP.md) tracks further playtests, accessibility, rights and disclosures, desktop packaging and hardware checks before Sonny's release decision.

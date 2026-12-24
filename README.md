@@ -13,9 +13,11 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
-**Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more surprises hide on each floor. Look for little gold catches on drawers, curtains, baskets and other hiding places. Tap once to open, then tap the treasure inside to collect it. A green check marks a place you've finished.
+**Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more treasures hide on each floor. Try sliding out a drawer, peeking behind a curtain or lifting a lid. Tap once to open, then tap the treasure inside to collect it. A small green check marks a place you've finished.
 
-Use the arrow beside the pictures to flip through five pages. A find counts once, even if its page is hidden. Try finding the yarn to see what the kittens do with it. Each find starts a little scene. Once all 15 are home, the guests send a thank-you. With motion paused, you'll see still pictures instead. You can skip the hunt or finish it after breakfast with **Keep exploring**.
+Three other spots open to a little joke, one on each floor. Visit them as often as you like. Your breakfast and hunt progress stay the same.
+
+The picture list fills gaps with things you still need. Use the arrow to see the next group of missing pictures. It disappears when three or fewer are left. You can collect any find even with the list folded. Try finding the yarn to see what the kittens do with it. Each find starts a little scene. Once all 15 are home, the guests send a thank-you. With motion paused, you'll see still pictures instead. You can skip the hunt or finish it after breakfast with **Keep exploring**.
 
 **A special delivery.** Find a blue sock and watch the mouse pilot catch it on a paper plane and carry it to the squirrels’ laundry basket. Tap the pilot and the laundry crew afterward to see what they say. You can keep playing throughout.
 
@@ -56,13 +58,13 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, opening hiding places, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, missing pictures, opening hiding places, room jokes, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
 - `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
-- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds. The new objects and their drawings live in `treasures.js`. Their hiding places, reactions and finale live in `hunt.js`.
+- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds. `treasures.js` contains the hidden objects and their painted covers. `hunt.js` handles the openings, room jokes, returns and finale.
 - `src/worlds.js` describes what a world must provide. The rest of `src/` never names a world.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.

@@ -3,12 +3,16 @@
 function breadboxHunt(items,tools){
   const {source,heart,shine,twinkle,lens,findCenter,Path2D,newCanvas}=tools;
   const icon=breadboxTreasures(items,newCanvas,Path2D);
+  const fronts=breadboxFronts(source,Path2D);
   const opened=new Map(), gifts=new Map();
   const {PI,sin,cos,min,max}=Math;
   const clamp=n=>min(1,max(0,n));
   const smooth=n=>{const u=clamp(n);return u*u*(3-2*u)};
   const ink='#673617', cream='#ffefc8', gold='#ffce6b';
-  let c,still=false,awaiting=false,party=null;
+  let c,still=false,awaiting=false,party=null,surprise=null;
+  function openSurprise(item,time){
+    surprise={item,start:time,quiet:still};
+  }
   function open(item,now,restored){
     opened.set(item.id,restored || still ? -Infinity : now);
   }
@@ -30,10 +34,11 @@ function breadboxHunt(items,tools){
     for(const id of opened.keys())opened.set(id,-Infinity);
     for(const gift of gifts.values())gift.quiet=true;
     if(party)party.quiet=true;
+    if(surprise)surprise.quiet=true;
   }
   function reset(){
     opened.clear();gifts.clear();
-    awaiting=false;party=null;
+    awaiting=false;party=null;surprise=null;
   }
 
   function fill(color,stroke=ink,weight=1.9){
@@ -51,104 +56,17 @@ function breadboxHunt(items,tools){
     for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);
     fill(null,color,w);
   }
-  function wash(top,bottom){
-    const paint=c.createLinearGradient(0,-22,0,24);
-    paint.addColorStop(0,top);paint.addColorStop(1,bottom);return paint;
-  }
-  function gingham(x,y,w,h){
-    c.save();box(x,y,w,h,4,'#fff2ce');c.clip();
-    for(let i=x+2;i<x+w;i+=10)line('#da474765',5,i,y,i,y+h);
-    for(let j=y+2;j<y+h;j+=10)line('#d53d395e',5,x,j,x+w,j);
-    c.restore();
-  }
-  function clasp(x,y,complete){
-    oval(x,y,7,6,complete?'#67985b':gold,ink,1.55);
-    if(complete)line('#fffcd8',2,x-3,y,x-1,y+2,x+3,y-2);
-    else oval(x-1.8,y-1.5,2.7,1.9,'#fff9c1',null);
-  }
-  // Fronts share a 64 × 48 design space. The depth of the interior is visible
-  // only as the particular fabric, door, drawer or lid moves out of the way.
+  // The original paint stays in place until the room object moves.
   function cover(item,time){
-    const {id,x,y,cover:{kind,width,height}}=item;
-    const gift=gifts.get(id);
-    const part=opened.has(id)?smooth((time-opened.get(id))/.36):
+    const gift=gifts.get(item.id);
+    const part=opened.has(item.id)?smooth((time-opened.get(item.id))/.36):
       gift && !gift.quiet?1-smooth((time-gift.start-.18)/.4):0;
-    const done=!!gift;
-    c.save();c.translate(x,y);c.scale(width/64,height/48);
-    c.lineJoin=c.lineCap='round';
-    oval(0,22,33,5,'#60271255',null);
-    const wood=wash('#efb364','#a75e35');
-    const trim=kind==='book'?'#427761':kind==='tin'?'#e3a65f':'#af6939';
-    box(-32,-23,64,47,kind==='tin'?10:5,trim);
-    box(-29,-20,58,40,4,wash('#64301c','#b86e3b'));
-    if(part>0&&!done){
-      shine(0,0,32,.84);
-      c.save();c.scale(64/width,48/height);
-      icon(c,item.sprite,0,0,min(42,height-5));
-      c.restore();
-    }
-    if(kind==='curtains' || kind==='cloth'){
-      for(const side of [-1,1]){
-        c.save();c.scale(side,1);
-        const left=25*part;
-        gingham(left-1,-22,33-left,44);
-        if(left<18)line('#fff4c9',1.7,left+5,-18,left+2,17);
-        box(left-2,0,34-left,7,2,'#ffda85',ink,1.3);
-        c.restore();
-      }
-      line(ink,4,-35,-24,35,-24);
-      line(gold,1.6,-35,-25,35,-25);
-      clasp(-25*part,4,done);
-    }else if(kind==='drawer'){
-      const drop=35*part;
-      box(-31,-22+drop,62,45-drop*.68,4,wood);
-      box(-26,-17+drop,52,35-drop*.68,3,null,'#844522',1.2);
-      line('#ffdf90',2,-24,-14+drop,23,-14+drop);
-      clasp(0,drop*.68,done);
-    }else if(kind==='book'){
-      c.save();c.translate(-31,0);c.scale(1-.94*part,1);
-      box(0,-23,62,47,3,wash('#679477','#2b6153'));
-      box(5,-18,52,37,1,null,gold,1.6);
-      line(gold,2,11,-13,11,14);
-      oval(34,-1,12,14,'#365b42',gold,1.6);
-      clasp(34,-1,done);
-      c.restore();
-    }else{
-      const lid=-20-18*part;
-      const edge=-12+26*part;
-      if(kind==='tin'){
-        box(-31,edge,62,35-26*part,7,wash('#fff5d8','#e8c795'));
-        line('#a74734',2,-26,edge+4,26,edge+4);
-        if(part<.45){
-          for(const dx of [-13,13]){
-            line('#91683c',1.6,dx,12,dx,0);
-            for(let j=0;j<3;j++)line('#996540',2,dx-4,j*4-2,dx,j*4,dx+4,j*4-2);
-          }
-        }
-        box(-33,lid-3,66,13,6,id==='tea'?'#80a783':'#c9694b');
-        box(-9,lid-8,18,6,3,gold);
-        line(cream,1.5,-26,lid+1,19,lid+1);
-      }else if(kind==='basket'){
-        box(-31,edge,62,35-26*part,4,wood);
-        for(let i=-26;i<30;i+=9)line('#ffdc8d',3,i,edge+1,i-2,20);
-        for(let j=edge+6;j<22;j+=8)line('#985425',1.6,-29,j,29,j);
-        gingham(-31,lid-3,62,14);
-        box(-33,lid+8,66,4,2,'#f2b96c');
-      }else{
-        box(-32,edge,64,35-26*part,5,wash('#c7844f','#874524'));
-        box(-32,lid-4,64,14,5,wood);
-        box(-11,lid-10,22,7,3,null,ink,3);
-        for(const dx of [-21,16]){
-          box(dx,edge,6,35-26*part,2,'#f0bf78',ink,1.4);
-          box(dx,lid-3,6,12,1,'#eab466',ink,1.4);
-        }
-      }
-      clasp(0,edge+min(12,18-14*part),done);
-    }
-    // A short glint travels between unopened catches, never the prize itself.
-    const glint=still?0:max(0,sin(time*1.35+x*.025))**18;
-    if(!done && !part && glint>.02)twinkle(5,-6,8*glint,.25);
-    c.restore();
+    fronts(c,item,part,!!gift,()=>{
+      if(gift)return;
+      const {x,y}=item;
+      shine(x,y,28,.6);
+      icon(c,item.sprite,x,y,item.cover.kind==='caddy'?30:37);
+    });
   }
 
   function stamp(key,x,y,side,angle=0){
@@ -266,10 +184,94 @@ function breadboxHunt(items,tools){
     if(u>.78)heart(endX+19,endY-29-13*u,8*smooth((u-.78)/.22),.23);
     c.restore();
   }
+  // Each joke borrows a real lid or envelope from the room. These visitors
+  // leave on their own. They never take a slot in either collection.
+  function drawSurprise(time){
+    if(!surprise)return;
+    const {item:{id,x,y},start,quiet}=surprise;
+    const age=time-start;
+    if(age>=4.5){surprise=null;return}
+    const u=quiet?1:smooth(age/.38)*smooth((4.5-age)/.4);
+    if(!u)return;
+    const bob=quiet?0:sin(age*4);
+    const peach='#ffb198', white='#fff7da', brown='#854827', blue='#789ea5';
+    function cheeks(gap,py){
+      for(const d of [-1,1])oval(d*gap,py,2.3,1.5,peach,null);
+    }
+    function visitor(dx,dy){
+      c.save();c.translate(dx*u,dy*u);c.scale(u,u);
+    }
+    c.save();c.translate(x,y);c.lineJoin=c.lineCap='round';
+    if(id==='blankets'){
+      // The lid tilts up. A sleepy sheep has packed its own nightcap.
+      box(-19,-11,38,11,3,'#62351e');
+      c.save();c.translate(16,-5);c.rotate(1.27*u);
+      c.drawImage(source,688,278,43,14,-37,-12,43,14);c.restore();
+      visitor(-2,-18+bob);
+      for(let i=0;i<10;i++){
+        const a=i*PI/5;
+        oval(13*cos(a),11*sin(a),6,6,white,ink,1.3);
+      }
+      oval(0,0,16,14,white,null);
+      for(const d of [-1,1])oval(d*12,1,5,3,brown,ink,1.2);
+      oval(0,2,11,10,'#e6ae7b',ink,1.5);cheeks(7,4);
+      for(const d of [-1,1]){
+        const a=d*5;
+        line(ink,1.5,a-2,1,a,2.3,a+2,1);
+      }
+      oval(0,5,1.6,1.1,ink,null);
+      c.beginPath();c.moveTo(-12,-8);c.quadraticCurveTo(1,-27,19,-15);
+      c.quadraticCurveTo(11,-14,10,-7);c.closePath();fill(blue,ink,1.3);
+      box(-13,-10,25,5,2,white,ink,1.3);oval(19,-15,3,3,white,ink,1.2);
+      c.restore();
+    }else if(id==='mail'){
+      // The envelope unfolds and a snail in a post cap takes the long way out.
+      c.save();c.translate(5,8);c.rotate(-.23*u);
+      c.drawImage(source,724,427,19,14,-12,-15,24,18);
+      c.beginPath();c.moveTo(-12,-14);c.lineTo(0,-15-10*u);c.lineTo(12,-14);fill(white,ink,1);
+      c.restore();
+      visitor(-4+3*bob,-10);
+      oval(-1,4,19,5,'#ffdc9a',ink,1.5);
+      oval(-6,-2,11,11,'#ee9064',ink,1.6);
+      c.beginPath();
+      for(let i=0;i<=40;i++){
+        const t=i/4,dx=-6+(.75*t)*cos(t),dy=-2+(.75*t)*sin(t);
+        if(i)c.lineTo(dx,dy);else c.moveTo(dx,dy);
+      }
+      fill(null,brown,1.6);
+      oval(10,-3,7,9,'#ffe5ac',ink,1.3);
+      for(const d of [-1,1]){
+        line(ink,1.5,10+3*d,-9,10+5*d,-15-bob);
+        oval(10+5*d,-15-bob,2,2.2,ink,null);
+      }
+      line(ink,1.2,9,-5,11,-4,13,-5);
+      box(-14,-17,16,6,2,blue,ink,1.3);line(ink,2,-14,-11,6,-11);
+      c.restore();
+    }else if(id==='flour'){
+      // The flour puff carries the jar lid off like a hat.
+      oval(0,-11,13,4,brown,ink,1.3);
+      visitor(0,-18+2*bob);
+      c.beginPath();c.moveTo(-14,9);c.bezierCurveTo(-13,-18,11,-22,14,7);
+      c.quadraticCurveTo(12,14,6,9);c.quadraticCurveTo(1,15,-4,9);
+      c.quadraticCurveTo(-11,14,-14,9);fill('#fff9e9',ink,1.5);
+      cheeks(8,3);
+      for(const d of [-1,1])oval(5*d,0,1.3,1.9,ink,null);
+      oval(0,4,1.6,2,ink,null);
+      for(let i=0;i<6;i++){
+        const d=i%2?1:-1;
+        oval(d*(16+i),7-4*i+bob*i,1.6,1.6,white,'#bb8664',.7);
+      }
+      c.rotate(.18+bob*.12);
+      c.drawImage(source,530,705,28,11,-15,-20,28,11);
+      c.restore();
+    }
+    c.restore();
+  }
   // Fronts belong to the room, so guests can walk past them.
   function drawCovers(ctx,time){
     c=ctx;
     for(const item of items)if(item.cover)cover(item,time);
+    drawSurprise(time);
   }
   function draw(ctx,time){
     c=ctx;
@@ -318,6 +320,6 @@ function breadboxHunt(items,tools){
     });
     c.restore();
   }
-  return {draw,drawCovers,icon,open,collect,quiet,phase,reset,finale,
+  return {draw,drawCovers,icon,open,openSurprise,collect,quiet,phase,reset,finale,
     get celebrating(){return !!party}};
 }

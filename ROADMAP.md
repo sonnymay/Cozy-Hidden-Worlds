@@ -20,18 +20,16 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · A second instrumental, three room sounds and separate saved volume controls for music, rooms and effects.
 - [x] Dec 24 · Fifteen Little finds. Twelve new treasures sit behind moving covers across three floors. Hints, touch and keyboard support both opening and collecting. Open places and earned finds survive reloads.
 - [x] Dec 24 · A short scene for every find, a thank-you when all fifteen finish and still alternatives with reduced motion.
+- [x] Dec 24 · All twelve hiding places follow the original painting. The green book fits its shelf. The shared gold catches and glints are gone. Pip crosses in front of open furniture.
+- [x] Dec 24 · Three repeatable jokes, one on each floor, leave the hunt and breakfast unchanged.
+- [x] Dec 24 · The picture list fills gaps with missing finds after each pickup and on reload. The arrow disappears when all remaining pictures fit.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
-## Next up · Make the finds truly hidden
+## Next up · Claude Code review
 
-The review is complete and the game logic works. The hotel is not finished yet. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and only reusable behavior belongs in `src/`.
+Pause development for Claude Code to review the three changes above. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and reusable behavior belongs in `src/`.
 
-| Order | Work | How to check it |
-| --- | --- | --- |
-| 1 | Repaint the twelve covers so they match the painting. Drop the shared gold catch and the glint. Use objects already in the scene where possible, and make the green book the size of its neighbours. | Someone new cannot point out all twelve at first glance. |
-| 2 | Add a few things that open to a small joke instead of a prize. | Opening is a surprise, and nothing counts as a mistake. |
-| 3 | Let the picture list move on to finds that are still missing. | A player never pages through finished pictures. |
-| 4 | Test with 3 to 5 new players and on a real iPhone with sound. | Note where they get stuck, missed taps and sound levels. |
+- [ ] Step 4 remains open. After review, test with 3 to 5 new players and on a real iPhone with sound. Check whether new players can spot every cover immediately, where they get stuck, which taps they miss and how the sound levels feel.
 
 After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 
