@@ -203,9 +203,9 @@ function Breadbox(art,newCanvas,Path2D,task){
      wag:clamp((d-3.18)/1.75)};
  }
  let atticFrame=atticPose();
- function startExchange(id){
+ function startExchange(id,completed=false){
    if(id!=='sock'||trip)return;
-   trip={start:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
+   trip={start:completed?now-5:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
    atticFrame=atticPose();
  }
  function liftOffset(){

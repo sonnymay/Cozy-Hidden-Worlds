@@ -109,3 +109,23 @@ Fix the frame limiter in `src/game.js`. It draws 30 times a second on a 60 Hz sc
 ### Next
 
 Save progress, settings and postcards, then hand off to Claude Code. Before a Steam decision, the hotel still needs more hidden finds, reactions, audio, player testing and the remaining desktop and asset checks in [ROADMAP.md](ROADMAP.md).
+
+## 2026-12-24 · Return visits and earned postcards
+
+### Built
+
+- Save the current breakfast step, collected item IDs, checklist position, pause and sound choices and earned postcard locally. The hotel uses the versioned browser storage key `cozy-hidden-worlds:v1:breadbox-hotel`. An interrupted delivery resumes in its finished state.
+- Replaying starts both hunts over. The photo button keeps the earned postcard available during a new hunt. Closing it preserves the player's current view. The illustration is the existing postcard, with no new media. [ASSETS.md](ASSETS.md) records the available sources and gaps.
+- Sound waits for an interaction on return. A system request for reduced motion takes priority at startup. If browser storage fails, the game warns the player and continues in memory.
+
+### Checked
+
+- All 43 Node tests passed and the offline build succeeded. Five new tests cover reloads, replay, settings, damaged saves, unknown and duplicate item IDs, denied reads and failed writes.
+- Played the reload and postcard sequence in Chromium at 1366 × 768, 768 × 1024, 844 × 390, 568 × 320, 390 × 844 and 320 × 568 across the local server and standalone HTML. Checked interrupted flights, the breakfast ending, all finds, downloads, replay, saved preferences and returning to a zoomed view. Reran all seven hints at 12 sizes and two-finger gestures in both phone orientations.
+- Simulated blocked storage, exhausted quota, missing data and malformed JSON in Chromium. Verified playback state and the first gesture, including muting first. No listening test, physical phones, Safari, Firefox or cross-version save migrations were tested.
+
+### Handoff
+
+Both assigned changes are complete. Claude Code takes the shared code separation next. Leave `src/game.js` untouched until Sonny confirms the merge. The next gameplay work is 12–15 hiding places and finds, followed by individual reactions, a finale and sound. The hotel comes before the Floating Market.
+
+Before a Steam decision, migration and recovery, player and hardware tests, desktop builds, asset provenance and rights review, and store preparation remain open. See [ROADMAP.md](ROADMAP.md).

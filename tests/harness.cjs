@@ -10,7 +10,8 @@ const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m =>
 
 // Run the real startup, pointer handlers, quest, animation loop and end dialog.
 // This harness stubs pixels, audio output and the browser's layout service.
-async function start({width=1536, height=1024, reduced=false, offline=false}={}) {
+async function start({width=1536, height=1024, reduced=false, offline=false,
+  storage={getItem:()=>null, setItem(){}}}={}) {
   const ctx = new Proxy({}, {
     get: (obj,k) => obj[k] || (() => ({addColorStop(){}}))
   });
@@ -45,7 +46,7 @@ async function start({width=1536, height=1024, reduced=false, offline=false}={})
     fonts:{load:async()=>{}}, addEventListener(){}
   };
   const sandbox = vm.createContext({
-    window:{devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
+    window:{localStorage:storage,devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
     document, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
     Image: class {width=1536; height=1024; async decode(){}},
     Audio: class {play(){return Promise.resolve();} pause(){}},

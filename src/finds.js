@@ -1,18 +1,21 @@
 // Optional picture checklist. The story controls when the panel is available.
 // The panel never advances the main quest or awards an item for requesting a hint.
-function createFinds(items, world, requestClue) {
+function createFinds(items, world, requestClue, save) {
   const panel = document.getElementById('finds');
   const toggle = document.getElementById('findToggle');
   const list = document.getElementById('findItems');
   const count = document.getElementById('findCount');
   const title = document.getElementById('findTitle');
-  const found = new Set();
+  const found = new Set(save.data.found);
   const buttons = new Map();
 
   document.getElementById('findChevron').innerHTML = icons.ChevronLeft;
+  list.hidden = save.data.folded;
+  toggle.setAttribute('aria-expanded', String(!list.hidden));
   toggle.onclick = () => {
     list.hidden = !list.hidden;
     toggle.setAttribute('aria-expanded', String(!list.hidden));
+    save.update({folded:list.hidden});
   };
 
   for (const item of items) {
@@ -52,6 +55,7 @@ function createFinds(items, world, requestClue) {
     collect(item) {
       if (found.has(item.id)) return false;
       found.add(item.id);
+      save.update({found:[...found]});
       refresh();
       return true;
     },

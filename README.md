@@ -19,7 +19,13 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 With reduced motion enabled when the game opens, or with motion paused, the sock goes straight to the basket with still hearts and a written thank-you. There’s no flight or sock chime. Pausing mid-flight also finishes the delivery. Resuming motion leaves the sock in the basket.
 
-Sound starts off. Progress lasts until the page is closed or reloaded. The postcard download is a separate WebP image.
+### Returning to the hotel
+
+Your browser automatically saves breakfast progress, Little finds, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
+
+After breakfast, tap the luggage tag to see the postcard. **Play again** starts both hunts over and keeps your settings and postcard. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
+
+Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
 
 | What you want to do | Controls |
 | --- | --- |
@@ -47,15 +53,15 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, the sock delivery, controls, motion, hints, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, the sock delivery, controls, motion, hints, saves, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
-- `src/` contains speech bubbles, input, the camera, sound, the play loop, controls and styles.
+- `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
 - `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations and the music.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.
 - `assets/fonts/` and `licenses/` contain Caveat and Nunito fonts and notices for both fonts and the Lucide icons. The illustrations were created with generative image tools for this game. The music-box theme and interaction sounds were composed programmatically for the scene.
 
-See [the roadmap](ROADMAP.md) for upcoming work and [the development log](DEVLOG.md) for tested changes and open issues. This is a browser prototype. The project owner makes the Steam release decision.
+See [the asset record](ASSETS.md) for sources, [the roadmap](ROADMAP.md) for upcoming work and [the development log](DEVLOG.md) for tested changes and open issues. This is a browser prototype. The project owner makes the Steam release decision.

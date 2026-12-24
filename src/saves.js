@@ -1,0 +1,50 @@
+// Keep each scene in its own versioned slot. Only save decisions and unlocks,
+// never animation timers, camera coordinates, downloaded images or audio.
+function openSave(story) {
+  const key = 'cozy-hidden-worlds:v1:' + story.id;
+  const unavailable = 'Saving is unavailable. New progress lasts only until you reload.';
+  let storage, notice = '', raw;
+  try {
+    storage = window.localStorage;
+    raw = storage.getItem(key);
+  } catch {
+    storage = null;
+    notice = unavailable;
+  }
+
+  let saved;
+  if (raw != null) {
+    try { saved = JSON.parse(raw); } catch { /* Start fresh below. */ }
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+      saved = null;
+      notice = 'Couldn’t read this save. Starting a new visit.';
+    }
+  }
+  const last = story.tasks.length;
+  const step = saved?.stage;
+  const data = {
+    stage: Number.isInteger(step) && step >= 0 && step <= last ? step : 0,
+    found: story.finds.map(item => item.id).filter(id =>
+      Array.isArray(saved?.found) && saved.found.includes(id)),
+    postcard: saved?.postcard === true || step === last,
+    folded: saved?.folded === true,
+    paused: saved?.paused === true,
+    sound: saved?.sound === true
+  };
+
+  const save = {data, notice, update};
+  function update(changes) {
+    Object.assign(data, changes);
+    // The last tap earns the postcard even if the page closes during delivery.
+    if (data.stage === last) data.postcard = true;
+    if (!storage) return;
+    try {
+      storage.setItem(key, JSON.stringify(data));
+    } catch {
+      storage = null;
+      save.notice = unavailable;
+    }
+  }
+
+  return save;
+}

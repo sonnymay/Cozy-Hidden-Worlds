@@ -15,19 +15,19 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · Guests talk. Lines appear in speech bubbles beside the speaker, change on repeat taps and can bring an answer from a neighbour. See [CLAUDE_REVIEW.md](CLAUDE_REVIEW.md) for the full review behind this change.
 - [x] Dec 24 · [PR #2](https://github.com/sonnymay/Cozy-Hidden-Worlds/pull/2) fixed the frame limiter and postcard focus issues reported in the review.
 - [x] Dec 24 · Hints and touch controls. Wide phones use the space beside the hotel. The second hint frames a gold ring clear of the controls. Pinching follows both fingers and a drag takes over a hint pan.
+- [x] Dec 24 · Local saves. Breakfast progress, finds, settings and earned postcards survive reloads in the same browser when storage is available. Replay keeps the postcard.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Next priorities
 
-Finish Breadbox Hotel before beginning the Floating Market. Check off work only when implemented and tested.
+**Handoff to Claude Code.** Both hints and local saves are complete. Stop gameplay changes here. Leave `src/game.js` untouched until Sonny confirms Claude Code's separation of shared code from the hotel has merged. During the wait, limit work to planning new finds and preparing their art and sounds. Finish Breadbox Hotel before beginning the Floating Market.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
-| 1 | Save progress, settings and earned postcards locally. | Reload during a hunt and after breakfast. Test invalid and unavailable storage. Replaying must keep earned postcards. |
-| 2 | Hand off to Claude Code to separate the shared code from the hotel. | After saves land on main, stop development and leave `src/game.js` untouched until Sonny confirms the separation has merged. |
-| 3 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
-| 4 | Give every find a small animated scene and add a finale. | Check every order, replay and reduced motion. |
-| 5 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
+| 1 | Claude Code separates shared code from the hotel. | Keep existing saves, hints, guest interactions, delivery and replay working. |
+| 2 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
+| 3 | Give every find a small animated scene and add a finale. | Check different orders, replay and reduced motion. |
+| 4 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
 
 After the hotel, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 
@@ -44,7 +44,7 @@ After the hotel, add a world picker and postcard album, then build an original F
 - [ ] Test saves, migration, interrupted play, recovery, offline use and reset behavior across updates. Check that leaving a world releases its resources.
 - [ ] Check readability, keyboard navigation, controller support, reduced motion, separate sound controls, localization and small displays with players.
 - [ ] Select the desktop runtime and target systems. Profile load time, memory and frame pacing. Test windowed and full-screen modes, clean installs, updates and uninstalls on actual target hardware.
-- [ ] Inventory original, generated and third-party assets. Keep source and license records, review commercial rights, and check applicable Steamworks requirements and disclosures before submission.
+- [ ] Complete the [asset record](ASSETS.md), recover missing tool and source details, review commercial rights and check applicable Steamworks requirements and disclosures before submission.
 - [ ] Prepare a reproducible desktop build and a recovery procedure. Validate any selected Steam features. Collect and triage playtest issues.
 - [ ] Draft store materials from real gameplay, review the product description and support plan, and present the remaining risks to the owner for a decision.
 

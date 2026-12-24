@@ -1,6 +1,7 @@
 // Cozy Hidden Worlds. Shared input, audio, camera and play loop.
 const story = breadboxStory;
 const {files, guests:stars} = story;
+const journal=openSave(story);
 // Two finds already have keyboard stops (camera and teddy). Put the sock
 // immediately after the laundry, without changing the list of guest reactions.
 const focusables = stars.flatMap(guest => {
@@ -16,7 +17,7 @@ function focusCenter(entry) {
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false}),tag=$('tagcanvas').getContext('2d'),statusNode=$('status');
 const createCanvas=(w,h)=>{let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv};
 const audioTrack=new Audio();audioTrack.loop=true;audioTrack.volume=.42;audioTrack.preload='none';
-let ac,enabled=false;
+let ac,enabled=journal.data.sound;
 function note(pitch=72,len=.45,level=.085,delay=0){
  if(!ac||!enabled)return;
  let at=ac.currentTime+delay;
@@ -28,12 +29,15 @@ function note(pitch=72,len=.45,level=.085,delay=0){
 }
 function chord(ns){ns.forEach((n,i)=>note(n,1.05,.067,i*.088))}
 function tool(el,name,title){$(el).innerHTML=icons[name];$(el).title=title;$(el).setAttribute('aria-label',title)}
+function startAudio(){
+ try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ if(!audioTrack.src)audioTrack.src=files.melody;
+ audioTrack.play().catch(()=>{if(!audioTrack.paused)return;enabled=false;updateSound()});
+}
 function music(){
  enabled=!enabled;
- if(enabled){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
- if(!audioTrack.src)audioTrack.src=files.melody;
- audioTrack.play().catch(()=>{enabled=false;updateSound()});chord([65,69,72])
- }else{audioTrack.pause()}
+ if(enabled){startAudio();chord([65,69,72])}else audioTrack.pause();
+ journal.update({sound:enabled});
  updateSound()
 }
 function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
@@ -109,6 +113,7 @@ function zoom(){if(state.stage===4&&!delivered)return;
 function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
+ $('souvenir').hidden=!journal.data.postcard || state.stage===4;
  let i=delivered?5:state.stage;tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);drawTag(tag,world,i);
  const text=delivered?'View postcard':(state.stage===4?'Breakfast delivery':world.task[i].label+'. Tap for a hint.');
  $('tag').title=text;$('tag').setAttribute('aria-label',text);
@@ -215,6 +220,7 @@ function activate(x,y){
   clearFindHint();
   let id=state.stage,k=world.task[id].pic;
   world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
+  journal.update({stage:state.stage});
   state.hint=0;state.hintLevel=0;focus=-1;
   if(state.stage===4){
    exchangeReply=null;chats.hush();
@@ -244,21 +250,23 @@ function trapTab(e){
  e.preventDefault();stops[next].focus();
 }
 function postcard(){
- opener=[$('tag'),$('hint')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
+ opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.hidden=true;chats.hush();
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
-function back(){
+function back(recenter=delivered){
  const returnTo=inCard?opener:null;canvas.inert=false;
  finds.hidden=false;
- $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;goal={x:768,y:512,s:full};syncZoom();focus=-1;
+ $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;
+ if(recenter){goal={x:768,y:512,s:full};syncZoom();focus=-1}
  returnTo?.focus({preventScroll:true});
 }
 function reset(){
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();chats.reset();
- back();delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
+ journal.update({stage:0,found:[]});
+ back(true);delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
  if(paused&&exchangeView){exchangeView=null;cam={...goal}}
@@ -273,7 +281,12 @@ function draw(ms){
  nextFrame=Math.max(nextFrame,ms-1000/60)+1000/60;
  const dt=prev?limit((ms-prev)/1000,0,.1):0;prev=ms;
  if(inCard)return;now+=dt;
- if(ms*.001>=toastUntil)statusNode.classList.remove('on');
+ if(ms*.001>=toastUntil){
+  statusNode.classList.remove('on');
+  if(journal.notice && $('bubble').hidden && !exchangeReply){
+   message(journal.notice,5);journal.notice='';
+  }
+ }
  if(state.stage===4&&!delivered){
   const d=now-state.delivery,g=world.hopState(d);
   if(!paused&&d<4.33){goal.s=full;goal.x=g.x;goal.y=512;constrain(goal);
@@ -300,8 +313,17 @@ const points=new Map();let drag,pinch;
 function local(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function two(){let [a,b]=points.values();return {d:Math.hypot(b.x-a.x,b.y-a.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
 function listen(){
- $('motion').onclick=()=>{paused=!paused;toggleMotion()};$('sound').onclick=music;
- $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();$('explore').onclick=()=>{back();message('Tap any guest. The tag opens your photo.',3.2)};
+ // A remembered sound preference still requires a gesture to start playback.
+ if(enabled){
+  const resume=e=>{
+   if(enabled && !audioTrack.src && !e.target.closest?.('#sound') && e.key?.toLowerCase()!=='m')startAudio();
+  };
+  for(const event of ['pointerup','keydown'])document.addEventListener(event,resume,{capture:true,once:true});
+ }
+ $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};$('sound').onclick=music;
+ $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();
+ $('souvenir').onclick=postcard;
+ $('explore').onclick=()=>{back();message(delivered?'Tap any guest. The tag opens your photo.':world.task[state.stage].clue,3.2,world.task[state.stage])};
  $('again').onclick=reset;$('keeper').onclick=e=>{if(e.target===$('keeper'))back()};
  $('save').onclick=()=>{const a=document.createElement('a');a.href=files.postcard;a.download='Pip-and-Fox.webp';a.click()};
  canvas.addEventListener('pointerdown',e=>{
@@ -348,7 +370,7 @@ function listen(){
   if((key==='enter'||key===' ')&&focus!==-1){e.preventDefault();activate(...focusCenter(focusables[focus]))}
   if(key.startsWith('arrow')){goal.x+=({arrowleft:-130,arrowright:130}[key]||0)/cam.s;goal.y+=({arrowup:-130,arrowdown:130}[key]||0)/cam.s;constrain(goal)}
  });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled)audioTrack.play().catch(()=>{})});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled&&audioTrack.src)audioTrack.play().catch(()=>{})});
  window.addEventListener('resize',resize)
 }
 async function init(){
@@ -358,11 +380,19 @@ async function init(){
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
  world=Breadbox(art,createCanvas,Path2D,story.tasks);
- finds=createFinds(story.finds,world,findClue);
+ const saved=journal.data;
+ state.stage=saved.stage;
+ delivered=state.stage===story.tasks.length;
+ if(delivered)state.delivery=-6; // Render the completed breakfast without replaying the hops.
+ paused=paused || saved.paused;
+ for(const id of saved.found)world.startExchange(id,true);
+ finds=createFinds(story.finds,world,findClue,journal);
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
- $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=files.postcard;
+ $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=$('thumbnail').src=files.postcard;
  $('loading').hidden=true;requestAnimationFrame(draw);
- if(crop())message('Drag to explore. Tap Pip to begin.',4.5)
+ if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
+ else if(state.stage || saved.found.length)message('Welcome back! '+world.task[state.stage].clue,4,world.task[state.stage]);
+ else if(crop())message('Drag to explore. Tap Pip to begin.',4.5)
 }
 init().catch(e=>{console.error(e);$('loading').querySelector('small').textContent='Open in a browser to play.'});
