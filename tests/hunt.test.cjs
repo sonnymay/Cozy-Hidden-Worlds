@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start, deliver, collectHidden} = require('./harness.cjs');
+const {replay, start, deliver, collectHidden} = require('./harness.cjs');
 
 const count = game => game.run('journal.data.found.length');
 const phase = (game, id) => game.run('world.exchangeStage('+JSON.stringify(id)+')');
@@ -133,7 +133,7 @@ test('the finale waits for the longest concurrent return and replay resets it',a
   assert.equal(celebrating(g),true);
   deliver(g);
   g.frames(160);
-  g.ui.again.onclick();
+  replay(g);
   g.frames(3);
   assert.equal(celebrating(g),false);
   assert.equal(count(g),0);

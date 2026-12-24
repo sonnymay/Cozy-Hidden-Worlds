@@ -75,6 +75,7 @@ function createChats(chats, {screen, size, controls, spoken}) {
 
   return {
     has: id => id in chats,
+    get talking() {return !!(current || answer || pending);},
     say(id, opening, afterStory, time, shiftOf) {
       const [line, neighbour, reply] = nextLine(id,opening,afterStory);
       hush();

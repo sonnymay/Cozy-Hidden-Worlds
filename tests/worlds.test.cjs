@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {start, targets} = require('./harness.cjs');
+const {replay, start, targets} = require('./harness.cjs');
 const root = path.resolve(__dirname,'..');
 
 test('the shared game never names a world or its characters',() => {
@@ -68,7 +68,7 @@ test('a new world plays from first clue to replay without changing the shared ga
     g.frames(30);
     assert.equal(g.run('inCard'),true);
     assert.equal(g.run('heard.join()'),reduced?'62,72':'62,70,72');
-    g.ui.again.onclick();
+    replay(g);
     assert.equal(g.run('state.stage'),0);
     assert.equal(entries.get('cozy-hidden-worlds:v1:breadbox-hotel'),'{"stage":3}');
     assert.equal(JSON.parse(entries.get('cozy-hidden-worlds:v1:pond')).postcard,true);

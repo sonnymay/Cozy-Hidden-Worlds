@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start, targets, deliver, collectHidden} = require('./harness.cjs');
+const {replay: playAgain, start, targets, deliver, collectHidden} = require('./harness.cjs');
 
 const slot = 'cozy-hidden-worlds:v1:breadbox-hotel';
 function memory(value) {
@@ -49,7 +49,7 @@ test('replay resets both hunts, keeps the postcard and lets you visit it mid-sto
   g.ui.motion.onclick();
   deliver(g);
   g.frames(35);
-  g.ui.again.onclick();
+  playAgain(g);
   const replay = await start({storage,offline:true});
   assert.equal(replay.run('state.stage'),0);
   assert.equal(replay.ui.findCount.textContent,'0 / 15');
@@ -126,7 +126,7 @@ test('denied reads or a full disk allow a complete visit, replay and an in-memor
     deliver(g);
     g.frames(145);
     assert.equal(g.run('inCard'),true);
-    g.ui.again.onclick();
+    playAgain(g);
     assert.equal(g.ui.souvenir.hidden,false);
     assert.equal(g.ui.findCount.textContent,'0 / 15');
     g.ui.souvenir.onclick();
@@ -161,7 +161,7 @@ test('the original completed hunt upgrades in place and an open hiding place sur
   assert.ok(g.run('finds.complete && delivered && !world.celebrating'));
   assert.equal(g.run('story.finds.every(f=>world.exchangeStage(f.id)==="done")'),true);
   g.ui.tag.onclick();
-  g.ui.again.onclick();
+  playAgain(g);
   assert.deepEqual(storage.read().found,[]);
   assert.equal(storage.read().postcard,true);
 });

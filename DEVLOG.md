@@ -196,3 +196,10 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - The closed covers now read as part of the painting.
 - Fixed one clue. The bee's hint mentioned a watering can that is not in the picture.
 - Opening a cover or a joke is silent. A soft opening sound would help. Physical phones, Safari, Firefox, listening and new players remain untested.
+
+## 2026-12-24 · Calmer clues and a safe Play again
+
+- After breakfast the bulb used to become Play again and cleared everything in one tap. It now always gives hints, and moves on to finds that are still missing. Play again is only on the postcard. It asks first, says what will be cleared and puts Keep my progress where a fast second tap lands.
+- Written clues and the gold ring stay until the object is found. Guests, jokes and short messages borrow the space, then the clue returns. Tapping the clue or pressing Escape puts it away. Moving the picture hides a find's ring and shows its written clue again.
+- On phones, the end of a tap could close a clue that had just appeared under the finger. Only a tap that starts on the clue closes it now.
+- All 73 tests pass, including eight new ones. Older tests now confirm before replaying, and one chat test expects the waiting clue to return. Checked in Chromium on desktop, emulated phones down to 320 × 568, reduced motion and the offline file. Physical phones, Safari, Firefox and listening remain untested.

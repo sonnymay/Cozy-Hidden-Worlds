@@ -29,6 +29,7 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 
 The hiding places are reviewed and approved. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and reusable behavior belongs in `src/`.
 
+- [x] Dec 24 · Playing again asks first, the bulb always gives hints and clues wait for the player.
 - [ ] Add a soft sound when a cover or a joke opens, using the Effects volume.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
 - [ ] Test on a real iPhone with sound, and in Safari and Firefox.

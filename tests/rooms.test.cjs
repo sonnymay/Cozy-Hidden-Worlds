@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {start,deliver}=require('./harness.cjs');
+const {replay, start,deliver}=require('./harness.cjs');
 
 test('old saves still name the same finds and the narrow book keeps a forgiving tap area',async()=>{
   const g=await start({reduced:true});
@@ -145,7 +145,7 @@ test('reload shows only the last missing pictures, then completion and replay re
   assert.ok(g.ui.findItems.children.filter(b=>!b.hidden).every(b=>b.classList.contains('found')));
   deliver(g);
   g.frames(146);
-  g.ui.again.onclick();
+  replay(g);
   assert.deepEqual(pictures(g),['sock','camera','teddy']);
   assert.equal(g.ui.findPage.textContent,'1/5');
   assert.equal(g.ui.findNext.hidden,false);

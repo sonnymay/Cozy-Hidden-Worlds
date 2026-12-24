@@ -23,7 +23,7 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
     return {
       id, style:{}, children:[], append(...nodes){this.children.push(...nodes);}, classList: {
         add(...names){ for (const name of names) classes.add(name); },
-        remove(name){ classes.delete(name); },
+        remove(...names){ for (const name of names) classes.delete(name); },
         toggle(name,on){ if(on)classes.add(name);else classes.delete(name); },
         contains(name){ return classes.has(name); }
       },
@@ -90,4 +90,10 @@ function collectHidden(game) {
     game.tap(x,y);
   }
 }
-module.exports = {start, targets, deliver, collectHidden};
+// Playing again always asks first.
+function replay(game) {
+  game.ui.again.onclick();
+  assert.equal(game.ui.ask.hidden,false);
+  game.ui.restart.onclick();
+}
+module.exports = {replay, start, targets, deliver, collectHidden};

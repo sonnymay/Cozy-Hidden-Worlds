@@ -40,11 +40,16 @@
   <article id="letter">
    <img id="photo" width="1170" height="780" alt="">
    <button id="save" class="tool" title="Save the postcard" aria-label="Save the postcard"></button>
-   <div>
+   <div id="cardText">
     <div id="eyebrow" class="eyebrow"></div>
     <h1 id="headline"></h1>
     <p id="postcardText"></p>
-    <div id="actions"><button id="again">Play again</button><button id="explore">Keep exploring</button></div>
+    <div id="actions" class="choices"><button id="again">Play again</button><button id="explore">Keep exploring</button></div>
+   </div>
+   <div id="ask" hidden>
+    <h1 id="askTitle">Start over?</h1>
+    <p id="askText"></p>
+    <div class="choices"><button id="keep">Keep my progress</button><button id="restart">Yes, start over</button></div>
    </div>
   </article>
  </div>

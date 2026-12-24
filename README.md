@@ -10,7 +10,7 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 1. Download the project with **Code → Download ZIP** on GitHub, or clone it. Extract the whole folder.
 2. Open **index.html** in a current desktop browser. Keep the folders alongside it. The first screen says **Find Pip**. If your browser limits local files, use the local server below.
-3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
+3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. A clue stays until you find the object or tap the clue away. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
 **Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more treasures hide on each floor. Try sliding out a drawer, peeking behind a curtain or lifting a lid. Tap once to open, then tap the treasure inside to collect it. A small green check marks a place you've finished.
@@ -27,7 +27,7 @@ With reduced motion enabled when the game opens, or with motion paused, the sock
 
 Your browser automatically saves breakfast progress, finds, open hiding places, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. The checklist opens to the first missing item. A save from the three-item hunt keeps those finds. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
 
-After breakfast, tap the luggage tag to see the postcard. **Play again** starts both hunts over and keeps your settings and postcard. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
+After breakfast, tap the luggage tag to see the postcard. **Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
 Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
 
@@ -42,7 +42,7 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | Pause background movement | Use the pause button. The story still works. |
 | Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |
 | Balance the sounds | Adjust Music, Rooms and Effects separately. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
-| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Press once to open a hiding place, then again to collect. Arrow keys pan. **Esc** closes the postcard. |
+| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Press once to open a hiding place, then again to collect. Arrow keys pan. **Esc** puts away a clue or closes the postcard. |
 
 <details>
 <summary>Show the breakfast solution</summary>
