@@ -386,7 +386,7 @@ function Breadbox(art,newCanvas,Path2D,task){
   if(age('jam')<1.4)for(let i=0;i<5;i++){let u=clamp((age('jam')-i*.065)/.95);twinkle(774+sin(i*5.7)*u*66,894-u*105,9*sin(PI*u),t)}
  }
  function draw(ctx,time,state={}){
-  c=ctx;now=time;t=(soft?pauseAt:time)-offset;stage=state.stage||0;delivery=state.delivery??-1;
+  c=ctx;now=time;t=(soft?pauseAt:time)-offset;stage=state.stage||0;delivery=state.endingAt??-1;
   atticFrame=atticPose();
   c.drawImage(bake,0,0);
   attic();middle();bakery();
@@ -399,17 +399,6 @@ function Breadbox(art,newCanvas,Path2D,task){
    if(a.k==='poof')twinkle(a.x+u*a.dx,a.y+u*a.dy+79*u*(u-1),s*a.r,a.r+u*1.42);
    else if(a.k==='love')heart(a.x+u*a.dx+sin(7*u)*3,a.y+u*a.dy,s*a.r,a.dx*.01);
    else if(a.k==='ring'){c.save();c.globalAlpha=(1-u)*.95;c.beginPath();c.lineWidth=3.2;c.strokeStyle='#fff3bd';c.arc(a.x,a.y,9+32*ease(u),0,TAU);c.stroke();c.restore()}
-  }
-  const target=state.findHint?.item || (state.hint && task[stage]);
-  const age=time-(state.findHint?.start ?? state.hint);
-  if(target && age<4.6){
-   const [x,y]=state.findHint ? findCenter(target) : [target.x,target.y];
-   const radius=min(50,target.r+7)+(soft?0:4*sin(age*4));
-   c.save();
-   c.beginPath();c.arc(x,y,radius,0,TAU);
-   c.lineWidth=8;c.strokeStyle='#86441f';c.stroke();
-   c.lineWidth=5;c.strokeStyle='#fff3a0';c.stroke();
-   c.restore();
   }
  }
  function fire(k,x,y,time,good){
@@ -441,7 +430,12 @@ function Breadbox(art,newCanvas,Path2D,task){
    for(const k in fires)delete fires[k];
    pops.length=0;trip=null;atticFrame=atticPose();
  }
- return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,
+ // Tell the shared game how far a find's little scene has come.
+ function exchangeStage(id){
+   if(id!=='sock'||!trip)return 'waiting';
+   return {thanks:'thanks',home:'done'}[atticFrame.phase]||'playing';
+ }
+ return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,exchangeStage,
    get exchange(){return atticFrame},
    get sockReturned(){return atticFrame.phase==='thanks'||atticFrame.phase==='home'}
  };

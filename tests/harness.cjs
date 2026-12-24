@@ -11,7 +11,7 @@ const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m =>
 // Run the real startup, pointer handlers, quest, animation loop and end dialog.
 // This harness stubs pixels, audio output and the browser's layout service.
 async function start({width=1536, height=1024, reduced=false, offline=false,
-  storage={getItem:()=>null, setItem(){}}}={}) {
+  storage={getItem:()=>null, setItem(){}}, world}={}) {
   const ctx = new Proxy({}, {
     get: (obj,k) => obj[k] || (() => ({addColorStop(){}}))
   });
@@ -46,14 +46,16 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
     fonts:{load:async()=>{}}, addEventListener(){}
   };
   const sandbox = vm.createContext({
-    window:{localStorage:storage,devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
-    document, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
+    window:{localStorage:storage,location:{search:world?'?world='+world:''},devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
+    document, URLSearchParams, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
     Image: class {width=1536; height=1024; async decode(){}},
     Audio: class {play(){return Promise.resolve();} pause(){}},
     Path2D:class {}, requestAnimationFrame(fn){handlers.frame=fn;}
   });
   const run = code => vm.runInContext(code, sandbox);
-  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : scripts;
+  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...scripts];
+  // The second test world loads exactly like a shipped one, just before the game.
+  if (world) js.splice(-1,0,read('tests/fixtures/pond.js'));
   for (const part of js) await run(part);
   assert.equal(elements.loading.hidden,true,'Startup must finish');
   const frames = n => {for(let i=0;i<n;i++){time+=40;handlers.frame(time);}};

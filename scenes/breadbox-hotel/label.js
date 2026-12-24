@@ -1,4 +1,5 @@
-function drawTag(ctx,world,stage,wide=1){
+// Paint the hanging luggage tag for each breakfast clue.
+function breadboxTag(ctx,world,stage){
  const tag=world.sprites.tag.img;
  if(stage===0){ctx.drawImage(tag,0,0);return}
  const titles=[[],['Find','jam'],['The','baker'],['Ring','bell'],['For','Fox'],['Our','photo']];
@@ -11,4 +12,4 @@ function drawTag(ctx,world,stage,wide=1){
  world.icon(ctx,stage>=4?'pip':world.task[stage].pic,104,77,stage===3?85:93);
  ctx.restore()
 }
-if(typeof module!=='undefined')module.exports=drawTag;
+if(typeof module!=='undefined')module.exports=breadboxTag;
