@@ -48,7 +48,7 @@ function updateSound(){
  $('sound').setAttribute('aria-pressed',String(enabled))
 }
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
-let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
+let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justOpened = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
 let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
@@ -195,11 +195,14 @@ function showExchange(item,keepView){
 function collectFind(item,x,y){
  if(item.cover && !journal.data.found.includes(item.id) && !journal.data.opened.includes(item.id)){
    world.openFind(item);
+   justOpened={id:item.id,until:now+.36};
    journal.update({opened:[...journal.data.opened,item.id]});
    if(state.findHint?.item===item)state.findHint.start=now;
    message(item.name+'! Select it to collect.',3,item);
    return;
  }
+ // A fast double tap must not collect a prize before the player has seen it.
+ if(justOpened?.id===item.id && now<justOpened.until)return;
  const first=finds.collect(item);
  // Manual movement dismisses the ring but keeps the selected clue.
  const keepView=lastClue===item.id && !state.findHint;

@@ -151,6 +151,7 @@ test('the original completed hunt upgrades in place and an open hiding place sur
   assert.deepEqual(storage.read().opened,[]);
   for(const {x,y} of g.run('story.finds.slice(4)')){
     g.tap(x,y);
+    g.frames(10);
     g.tap(x,y);
   }
   g.frames(85);

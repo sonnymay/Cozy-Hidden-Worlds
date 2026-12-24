@@ -170,3 +170,12 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - All 56 Node tests passed, including the 49 from `f65a87f` with updated collection totals. Seven new hunt and save tests cover opening, hints, keyboard play, overlapping returns, pausing, replay and a three-find save. The offline build passed.
 - In Chromium, completed the hunt and breakfast, reloaded mid-hunt and after the finale, opened the postcard and replayed. Tested server and offline builds across 1366 × 768, 1024 × 768, 844 × 390, 568 × 320, 390 × 844 and 320 × 568 with normal or reduced motion. Finished the hunt by keyboard at 1366 × 768, 390 × 844 and 568 × 320. Phone sizes were emulated. Physical phones, Safari, Firefox and player testing remain unchecked.
 - Stop here for Claude Code's review. No new world started. The [roadmap](ROADMAP.md) lists remaining playtests, hardware, accessibility, asset rights and desktop work before Sonny's release decision.
+
+## 2026-12-24 · Review of the fifteen finds
+
+- Reviewed `108a4c5`. All 56 tests passed. Opened and collected all fifteen finds in Chromium on desktop, emulated portrait and landscape phones, reduced motion and the offline file, with a reload partway through. The finale played once each time and did not repeat after a reload.
+- Fixed Pip running behind the new desk drawer and towel basket during breakfast. Hiding places now belong to the room and are drawn before the guests.
+- A fast double tap no longer collects a prize before it is seen. Four older tests and one test helper tapped twice in the same instant, so they now wait for the cover to open.
+- Guests react when their gift arrives. The owl's page no longer covers its face, and the finale heart no longer touches the lettering.
+- All 58 tests pass, including two new ones for the double tap and the reactions. Drawing order was checked by eye, not by a test. Physical phones, Safari, Firefox and listening remain untested.
+- Still open: the twelve covers look added on top of the painting and share the same gold catch, so they are easy to spot. See the [roadmap](ROADMAP.md).
