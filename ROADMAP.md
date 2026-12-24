@@ -9,9 +9,10 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 ## Playable now
 
 - [x] Scene 1, Breadbox Hotel. Four clues lead to an animated breakfast delivery and illustrated postcard.
-- [x] Twenty-five interactive areas, guest reactions after the story, two levels of hints, optional music, zoom and reduced-motion support.
+- [x] Thirty interactive guests and objects, guest reactions after the story, two levels of hints, optional music, zoom and reduced-motion support.
 - [x] Dec 23 · Little finds. Collect a blue sock, a travel camera and a teddy bear in any order. The picture checklist offers clues and tracks each item once. The hunt can continue after the postcard.
 - [x] Dec 23 · Second pass, completed the Dec 24 exchange early. The pilot catches a loose blue sock and returns it to the squirrels’ basket. Both rooms react. Reduced motion gives an immediate, silent thank-you.
+- [x] Dec 24 · Guests talk. Lines appear in speech bubbles beside the speaker, change on repeat taps and can bring an answer from a neighbour. See [CLAUDE_REVIEW.md](CLAUDE_REVIEW.md) for the full review behind this change.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Remaining priorities for the first week

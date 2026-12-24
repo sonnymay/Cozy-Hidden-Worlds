@@ -121,3 +121,42 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #findTitle {font-size: 18px}
   #status:not(.top) {bottom: 57px}
 }
+
+/* Speech grows from the guest who is talking. src/chats.js positions it. */
+#bubble {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(360px, 74%);
+  padding: 8px 15px 9px;
+  border: 2px solid #754225;
+  border-radius: 20px;
+  background: #fffaf0;
+  color: #5e331f;
+  box-shadow: 0 3px 0 #824d2566, 0 4px 14px #45331433;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+#bubble.pop {animation: speak .26s cubic-bezier(.2, .9, .3, 1.4) both}
+#bubbleTail {
+  position: absolute;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  background: #fffaf0;
+  border: solid #754225;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#bubble.under #bubbleTail {bottom: auto; top: -8px; transform: rotate(225deg)}
+/* Dreams trail off in two little puffs instead of a point. */
+#bubble.think {border-radius: 30px; font-style: italic}
+#bubble.think #bubbleTail {bottom: -11px; width: 10px; height: 10px; margin-left: -5px; border-width: 2px; border-radius: 50%; box-shadow: 5px 5px 0 -2px #fffaf0, 5px 5px 0 0 #754225}
+#bubble.think.under #bubbleTail {bottom: auto; top: -11px}
+@keyframes speak {from {opacity: 0; transform: translateY(5px) scale(.86)} to {opacity: 1; transform: none}}

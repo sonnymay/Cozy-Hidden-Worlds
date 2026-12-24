@@ -10,7 +10,7 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 1. Download the project with **Code → Download ZIP** on GitHub, or clone it. Extract the whole folder.
 2. Open **index.html** in a current desktop browser. Keep the folders alongside it. The first screen says **Find Pip**. If your browser limits local files, use the local server below.
-3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tapping other guests may reveal a joke or a reaction.
+3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
 **Little finds** is an optional hunt. Spot a blue sock, a travel camera and a teddy bear in any order. Tap the objects in the hotel to check them off. Each counts once. You can skip the hunt or finish it after breakfast with **Keep exploring**. **Play again** resets both the hunt and the breakfast story.
@@ -47,13 +47,13 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for breakfast, Little finds, the sock delivery, controls, motion, hints, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, the sock delivery, controls, motion, hints, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
-- `src/` contains input, the camera, sound, the play loop, controls and styles.
-- `scenes/breadbox-hotel/` contains story data, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations and the music.
+- `src/` contains speech bubbles, input, the camera, sound, the play loop, controls and styles.
+- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations and the music.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.
 - `assets/fonts/` and `licenses/` contain Caveat and Nunito fonts and notices for both fonts and the Lucide icons. The illustrations were created with generative image tools for this game. The music-box theme and interaction sounds were composed programmatically for the scene.
