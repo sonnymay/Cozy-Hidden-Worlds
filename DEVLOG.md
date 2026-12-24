@@ -189,3 +189,10 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - All 65 tests passed with `npm test`. Seven new tests cover stable ids and book taps, Pip in front of open furniture, repeat visits to jokes, keyboard and reduced motion, out-of-order pictures, missing pictures on reload and replay, and the curtain after breakfast. `npm run build` produced the standalone game.
 - In Chromium, completed all 15 finds and breakfast at 1366 × 768, 390 × 844, 844 × 390, 320 × 568 and 568 × 320 across served and offline builds. Checked mouse and emulated touch, jokes, two-level hints, the open curtain on reload, the finale, postcard and replay. Completed the keyboard hunt and all three jokes at 1366 × 768 and 390 × 844. Also resumed a saved breakfast with two missing pictures and one open book at desktop and both phone orientations.
 - Stop here for Claude Code's review. No new world started. Fresh-player testing, a physical iPhone with sound, Safari and Firefox remain unchecked. The [roadmap](ROADMAP.md) tracks further playtests, accessibility, rights and disclosures, desktop packaging and hardware checks before Sonny's release decision.
+
+## 2026-12-24 · Review of the hiding places
+
+- Reviewed `d32c5d0`. All 65 tests passed. Collected all fifteen finds in Chromium on desktop, emulated portrait and landscape phones, reduced motion and the offline file. Checked all three jokes, the missing-first list, three older saves, hint rings, keyboard play and Pip crossing in front of the open basket and drawer.
+- The closed covers now read as part of the painting.
+- Fixed one clue. The bee's hint mentioned a watering can that is not in the picture.
+- Opening a cover or a joke is silent. A soft opening sound would help. Physical phones, Safari, Firefox, listening and new players remain untested.
