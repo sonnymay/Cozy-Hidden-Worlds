@@ -25,11 +25,14 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · The picture list fills gaps with missing finds after each pickup and on reload. The arrow disappears when all remaining pictures fit.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
-## Next up · Claude Code review
+## Next up · Finish the hotel
 
-Pause development for Claude Code to review the three changes above. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and reusable behavior belongs in `src/`.
+The hiding places are reviewed and approved. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and reusable behavior belongs in `src/`.
 
-- [ ] Step 4 remains open. After review, test with 3 to 5 new players and on a real iPhone with sound. Check whether new players can spot every cover immediately, where they get stuck, which taps they miss and how the sound levels feel.
+- [ ] Add a soft sound when a cover or a joke opens, using the Effects volume.
+- [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
+- [ ] Test on a real iPhone with sound, and in Safari and Firefox.
+- [ ] Fix what those tests show. Sonny then decides whether the hotel is finished.
 
 After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 

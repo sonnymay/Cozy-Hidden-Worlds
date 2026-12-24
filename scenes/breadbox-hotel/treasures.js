@@ -20,7 +20,7 @@ function breadboxHidingPlaces(){
     hide('star','Night star','kittens',1177,256,37,33,'shelf','bookshelf',
       'Try the row of books below the attic lantern.','One star is still awake.','Our night-light shines again!',1177,190),
     hide('bee','Bumblebee','garden',1408,295,73,33,'planter','window box',
-      'Check the window box beyond the gardener’s watering can.','A sleepy bee follows the blossoms.','The little bee found my strawberry flowers!',1254,247),
+      'Check the strawberry box the gardener is reaching for.','A sleepy bee follows the blossoms.','The little bee found my strawberry flowers!',1254,247),
     hide('moon','Crescent moon','fox',97,390,34,66,'curtain','curtain',
       'Peek behind the checked curtain above the sleeping guest.','A little moonbeam slips inside.','Five more minutes under my moon, please.',205,413),
     hide('shell','Pink seashell','bath',339,546,58,52,'towels','towel basket',
