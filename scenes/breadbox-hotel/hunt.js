@@ -266,9 +266,13 @@ function breadboxHunt(items,tools){
     if(u>.78)heart(endX+19,endY-29-13*u,8*smooth((u-.78)/.22),.23);
     c.restore();
   }
-  function draw(ctx,time){
+  // Fronts belong to the room, so guests can walk past them.
+  function drawCovers(ctx,time){
     c=ctx;
     for(const item of items)if(item.cover)cover(item,time);
+  }
+  function draw(ctx,time){
+    c=ctx;
     for(const item of items)act(item,time);
   }
   // The celebration lives in the viewport so it also works on a zoomed phone.
@@ -301,7 +305,7 @@ function breadboxHunt(items,tools){
     box(-225,-35,450,82,30,'#ad483c');
     box(-222,-39,444,80,29,cream);
     box(-214,-31,428,64,23,null,'#b97337',1.4);
-    heart(-181,2,13,-.16);heart(181,2,13,.16);
+    heart(-194,2,12,-.16);heart(194,2,12,.16);
     c.font='bold 43px Caveat, cursive';c.textAlign='center';c.textBaseline='middle';
     c.fillStyle=ink;c.fillText('Thank you, neighbour!',0,0,320);
     c.beginPath();c.moveTo(-275,49);c.quadraticCurveTo(0,141,275,49);fill(null,ink,3);
@@ -314,6 +318,6 @@ function breadboxHunt(items,tools){
     });
     c.restore();
   }
-  return {draw,icon,open,collect,quiet,phase,reset,finale,
+  return {draw,drawCovers,icon,open,collect,quiet,phase,reset,finale,
     get celebrating(){return !!party}};
 }

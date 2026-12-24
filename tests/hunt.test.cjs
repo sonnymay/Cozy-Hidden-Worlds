@@ -61,6 +61,7 @@ test('five picture pages wrap and fold, and hints distinguish a cover from its c
   button.onclick();
   assert.match(status.textContent,/Look inside the gold ring/);
   assert.equal(count(g),0);
+  g.frames(10);
   g.tap(x,y);
   assert.equal(count(g),1);
   assert.ok(button.classList.contains('found'));
@@ -80,6 +81,7 @@ test('Tab reaches every prize, including multiple hiding places for one guest',a
     if(item.cover){
       press('Enter');
       assert.ok(opened(g).includes(item.id));
+      g.frames(10);
     }
     press(' ');
     assert.equal(phase(g,item.id),'done',item.id);
@@ -95,7 +97,7 @@ test('every find has a return and a thank-you, then one finale after the last re
   for(const [i,item] of g.run('story.finds').entries()){
     const {id,x,y,exchange}=item;
     assert.ok(exchange.launch && exchange.thanks && exchange.view.width>0,id);
-    if(item.cover)g.tap(x,y);
+    if(item.cover){g.tap(x,y);g.frames(10)}
     g.tap(x,y);
     assert.equal(count(g),i+1);
     assert.equal(phase(g,id),'playing');
@@ -158,4 +160,32 @@ test('pausing during the last exchange moves to a quiet finale without restartin
   g.frames(135);
   assert.equal(celebrating(g),false);
   assert.equal(count(g),15);
+});
+
+test('a fast double tap shows the prize before it can be collected',async () => {
+  for(const reduced of [false,true]){
+    const g=await start({reduced});
+    const at=()=>{const {x,y}=g.run('screen(214,285)');g.tap(x,y)};
+    at();at();
+    assert.deepEqual(opened(g),['letter']);
+    assert.equal(count(g),0);
+    g.frames(10);
+    at();
+    assert.equal(count(g),1);
+  }
+});
+
+test('each guest reacts once when the gift arrives, unless motion is paused',async () => {
+  const g=await start();
+  g.tap(214,285);g.frames(10);g.tap(214,285);
+  g.frames(20);
+  assert.ok(!(g.run("world.reactedAt('bird')")>0),'not before the letter lands');
+  g.frames(35);
+  const first=g.run("world.reactedAt('bird')");
+  assert.ok(first>0);
+  g.frames(60);
+  assert.equal(g.run("world.reactedAt('bird')"),first);
+  g.tap(628,546);g.frames(10);g.tap(628,546);
+  g.ui.motion.onclick();g.frames(5);g.ui.motion.onclick();g.frames(80);
+  assert.ok(!(g.run("world.reactedAt('cathead')")>0));
 });

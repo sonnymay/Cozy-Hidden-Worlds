@@ -86,6 +86,7 @@ function deliver(game) {
 function collectHidden(game) {
   for(const {x,y} of game.run('story.finds.filter(f=>f.cover)')){
     game.tap(x,y);
+    game.frames(10); // Let the cover open.
     game.tap(x,y);
   }
 }

@@ -106,7 +106,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
 
 
  let c,t=0,stage=0,delivery=-1,now=0,soft=false,pauseAt=0,offset=0;
- const fires={},pops=[];
+ const fires={},pops=[],arrivals=[];
  function sprite(k,x,y,a=0,dx=0,dy=0,scale=1){const s=sprites[k];c.save();c.translate(x+dx,y+dy);c.rotate(a);c.scale(scale,scale);c.drawImage(s.img,s.x-x,s.y-y);c.restore()}
  function shadow(x,y,rx,ry,a=.18){
   c.save();c.fillStyle='rgba(89,43,16,'+a+')';c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();c.restore();
@@ -206,6 +206,9 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  const hunt=breadboxHunt(finds,{source,icon,heart,shine,twinkle,lens,findCenter,Path2D,newCanvas});
  function startExchange(id,completed=false){
    hunt.collect(id,now,completed);
+   const item=finds.find(f=>f.id===id);
+   // The photographer reacts at once. Everyone else waits for the gift to arrive.
+   if(id!=='sock'&&!completed&&!soft)arrivals.push({item,time:now+(id==='camera'?0:1.95)});
    if(id!=='sock'||trip)return;
    trip={start:completed?now-5:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
    atticFrame=atticPose();
@@ -391,6 +394,11 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
   c=ctx;now=time;t=(soft?pauseAt:time)-offset;stage=state.stage||0;delivery=state.endingAt??-1;
   atticFrame=atticPose();
   c.drawImage(bake,0,0);
+  hunt.drawCovers(c,time);
+  for(let i=arrivals.length-1;i>=0;i--)if(time>=arrivals[i].time){
+   const {item}=arrivals.splice(i,1)[0];
+   fire(item.reaction,...(item.destination||findCenter(item)),time);
+  }
   attic();middle();bakery();
   hunt.draw(c,time);
   for(let [i,x,y] of [[1,691,114],[2,1226,429],[3,263,465],[4,1293,634],[5,515,385],[6,1111,206],[7,66,395]])shine(x,y,44,.12+.05*sin(2.47*t+i));
@@ -422,6 +430,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  }
  function quiet(q){
    hunt.quiet(q);
+   if(q)arrivals.length=0;
    if(q&&!soft)pauseAt=now;
    else if(!q&&soft)offset+=now-pauseAt;
    soft=q;
@@ -432,7 +441,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
    atticFrame=atticPose();
  }
  function reset(){
-   hunt.reset();
+   hunt.reset();arrivals.length=0;
    for(const k in fires)delete fires[k];
    pops.length=0;trip=null;atticFrame=atticPose();
  }
@@ -445,6 +454,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,exchangeStage,
    openFind:(item,restored)=>hunt.open(item,now,restored),
    drawOverlay:hunt.finale,
+   reactedAt:guest=>fires[guest],
    get celebrating(){return hunt.celebrating},
    get exchange(){return atticFrame},
    get sockReturned(){return atticFrame.phase==='thanks'||atticFrame.phase==='home'}

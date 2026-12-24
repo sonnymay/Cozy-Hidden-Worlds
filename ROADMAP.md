@@ -22,11 +22,16 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · A short scene for every find, a thank-you when all fifteen finish and still alternatives with reduced motion.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
-## Next up · Claude Code review
+## Next up · Make the finds truly hidden
 
-Sonny asked us to stop after the expanded hunt reaches main. Leave the hotel for Claude Code to review before making further changes. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and only reusable behavior belongs in `src/`.
+The review is complete and the game logic works. The hotel is not finished yet. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and only reusable behavior belongs in `src/`.
 
-Review the size of the catches on real phones, how easily players discover the next picture page, overlapping returns, old saves and sound levels on device speakers. Finish Breadbox Hotel before starting another world.
+| Order | Work | How to check it |
+| --- | --- | --- |
+| 1 | Repaint the twelve covers so they match the painting. Drop the shared gold catch and the glint. Use objects already in the scene where possible, and make the green book the size of its neighbours. | Someone new cannot point out all twelve at first glance. |
+| 2 | Add a few things that open to a small joke instead of a prize. | Opening is a surprise, and nothing counts as a mistake. |
+| 3 | Let the picture list move on to finds that are still missing. | A player never pages through finished pictures. |
+| 4 | Test with 3 to 5 new players and on a real iPhone with sound. | Note where they get stuck, missed taps and sound levels. |
 
 After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 

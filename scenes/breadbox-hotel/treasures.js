@@ -27,7 +27,7 @@ function breadboxHidingPlaces(){
     hide('key','Copper key','cathead',628,546,78,46,'drawer','desk drawer',
       'Slide out the drawer under the guest book.','The last room key!','The little attic room is open again.',649,386),
     hide('quill','Peacock quill','owl',1404,388,56,60,'book','book',
-      'Open the green book high above the owl.','A feather takes down a story.','My first story has an ending!',1434,491),
+      'Open the green book high above the owl.','A feather takes down a story.','My first story has an ending!',1434,527),
     hide('roll','Honey roll','delivery',176,856,46,59,'case','bread box',
       'Check the box in the back of the bread van.','One bun missed the delivery.','A warm roll for the very last stop!',318,857),
     hide('butterfly','Flour butterfly','bunnies',477,895,54,54,'tin','flour tin',
