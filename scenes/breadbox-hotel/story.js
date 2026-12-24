@@ -28,18 +28,35 @@ addWorld((() => {
     {
       id: 'camera', name: 'Travel camera', sprite: 'findCamera', reaction: 'camera',
       x: 885, y: 514, r: 26,
-      hint: 'Check the strap around a guest’s neck.'
+      hint: 'Check the strap around a guest’s neck.',
+      exchange: {
+        launch: 'Smile, everyone!', thanks: 'A family photo for the journey home.',
+        view: {x:935, y:456, width:450, height:310}
+      }
     },
     {
       id: 'teddy', name: 'Teddy bear', sprite: 'findTeddy', reaction: 'junior',
       x: 700, y: 529, r: 34,
-      hint: 'Who’s hugging a bear at the front desk?'
-    }
+      hint: 'Who’s hugging a bear at the front desk?',
+      exchange: {
+        launch: 'A chilly little bear…', thanks: 'Two friends, one very long scarf!',
+        view: {x:706, y:494, width:305, height:262}
+      }
+    },
+    ...breadboxHidingPlaces()
   ];
 
   function findAt(x, y, scale, world) {
     const {pilot} = world.exchange;
     for (const item of finds) {
+      if(item.cover){
+        if(world.exchangeStage(item.id)!=='waiting')continue;
+        const {width,height}=item.cover;
+        const reach=Math.min(41,19/scale);
+        if(Math.abs(x-item.x)<=Math.max(width/2,reach) &&
+           Math.abs(y-item.y)<=Math.max(height/2,reach))return item;
+        continue;
+      }
       const [cx, cy] = world.findCenter(item);
       const distance = Math.hypot(x-cx, y-cy);
       const radius = Math.max(item.r, Math.min(42, 19/scale));
@@ -178,11 +195,11 @@ const after = {
       instructions: 'Find Pip in the Breadbox Hotel. Drag to explore, pinch or scroll to zoom. H gives a hint. Tab through guests and press Enter to interact.',
       wholeView: 'See the whole hotel',
       ending: 'Breakfast delivery',
-      allFound: 'All three found!',
+      allFound: 'All 15 found!',
       allThanks: 'The hotel thanks you.'
     },
     drawTag: breadboxTag,
-    build: (images, {createCanvas, Path2D}) => Breadbox(images,createCanvas,Path2D,tasks),
+    build: (images, {createCanvas, Path2D}) => Breadbox(images,createCanvas,Path2D,tasks,finds),
     // Fox's bed, once breakfast has arrived.
     opensPostcard: (x, y) => x>60 && x<302 && y>404 && y<578
   };

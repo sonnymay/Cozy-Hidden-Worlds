@@ -43,7 +43,7 @@ test('a light tap during a pan lets the hint finish, a real drag takes control',
     g.frames(25);
     assert.ok(Math.abs(g.run('cam.x')-finish)<1);
     assert.equal(g.run('state.stage'),0);
-    assert.equal(g.ui.findCount.textContent,'0 / 3');
+    assert.equal(g.ui.findCount.textContent,'0 / 15');
     g.drag(60,400,650,400);
     hint.onclick(); hint.onclick();
     g.frames(2);
@@ -67,7 +67,7 @@ test('pinching follows a moving midpoint and lifting both fingers never taps',as
   assert.ok(g.run('cam.s')>1.5);
   finger('pointerup',1,610,480);
   finger('pointerup',2,1000,480);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   assert.equal(g.run('state.stage'),0);
   assert.equal(g.run('points.size'),0);
 });

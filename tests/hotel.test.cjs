@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {bundle} = require('../scripts/build.cjs');
-const {start, targets, deliver} = require('./harness.cjs');
+const {start, targets, deliver, collectHidden} = require('./harness.cjs');
 
 test('the standalone build embeds every game asset, script, style and notice',()=>{
   const output = bundle();
@@ -126,19 +126,21 @@ test('Little finds accepts all six orders and ignores duplicates, with or withou
   for (const [i,order] of orders.entries()) {
     const g = await start({offline:i===5});
     const {findToggle,findItems,findTitle,findCount} = g.ui;
-    assert.equal(findItems.children.length,3);
-    assert.equal(findCount.textContent,'0 / 3');
+    assert.equal(findItems.children.length,15);
+    assert.equal(findItems.children.filter(b=>!b.hidden).length,3);
+    assert.equal(findCount.textContent,'0 / 15');
     g.tap(40,800);
-    assert.equal(findCount.textContent,'0 / 3');
+    assert.equal(findCount.textContent,'0 / 15');
+    collectHidden(g);
     for (const [j,position] of order.entries()) {
       g.tap(...position);
-      assert.equal(findCount.textContent,(j+1)+' / 3');
+      assert.equal(findCount.textContent,(j+13)+' / 15');
       assert.equal(g.run('state.stage'),0);
-      if (j===2) assert.match(g.ui.status.textContent,/All three found/);
+      if (j===2) assert.match(g.ui.status.textContent,/All 15 found/);
       g.frames(4);
       g.tap(...position);
-      assert.equal(findCount.textContent,(j+1)+' / 3');
-      assert.equal(findItems.children.filter(b=>b.classList.contains('found')).length,j+1);
+      assert.equal(findCount.textContent,(j+13)+' / 15');
+      assert.equal(findItems.children.filter(b=>b.classList.contains('found')).length,j+13);
     }
     assert.equal(findTitle.textContent,'All found!');
     assert.ok(findItems.children.every(b=>b['aria-label'].includes('Found')));
@@ -148,7 +150,7 @@ test('Little finds accepts all six orders and ignores duplicates, with or withou
     assert.equal(findItems.hidden,true);
     findToggle.onclick();
     assert.equal(findToggle['aria-expanded'],'true');
-    assert.equal(findCount.textContent,'3 / 3');
+    assert.equal(findCount.textContent,'15 / 15');
     deliver(g);
     g.frames(143);
     assert.equal(g.run('inCard'),true);
@@ -158,42 +160,42 @@ test('Little finds accepts all six orders and ignores duplicates, with or withou
 test('the clothesline accepts alternate blue socks but laundry and repeat taps give no extra credit',async()=>{
   const g=await start();
   g.tap(628,214);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   for(const xy of [[524,157],[598,159],sock]) {
     g.tap(...xy);
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
   }
   g.tap(840,370);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
 });
 
 test('breakfast is optional for the hunt and hunting is optional for breakfast',async()=>{
   const g=await start();
   g.ui.findToggle.onclick();
   deliver(g);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   assert.equal(g.ui.finds.hidden,true);
   g.tap(...camera);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   g.frames(145);
   assert.ok(g.run('inCard'));
   g.tap(...teddy);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   g.ui.explore.onclick();
   assert.equal(g.ui.finds.hidden,false);
   g.tap(...camera);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   g.ui.tag.onclick();
   assert.equal(g.ui.finds.hidden,true);
   g.ui.explore.onclick();
   g.ui.findToggle.onclick();
   g.tap(...teddy);
   g.tap(...sock);
-  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.ui.findCount.textContent,'3 / 15');
   assert.equal(g.run('state.stage'),4);
   g.ui.tag.onclick();
   g.ui.again.onclick();
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   assert.ok(g.ui.findItems.children.every(b=>!b.classList.contains('found')));
   assert.equal(g.ui.findTitle.textContent,'Little finds');
   assert.equal(g.run('state.stage'),0);
@@ -208,8 +210,9 @@ test('a partial hunt survives delivery and can be finished from Keep exploring',
   g.frames(34);
   assert.ok(g.run('inCard'));
   g.ui.explore.onclick();
-  assert.equal(g.ui.findCount.textContent,'2 / 3');
+  assert.equal(g.ui.findCount.textContent,'2 / 15');
   g.tap(...teddy);
+  collectHidden(g);
   assert.ok(g.run('finds.complete'));
   assert.equal(g.run('delivered'),true);
   g.tap(589,455);
@@ -231,9 +234,9 @@ test('requesting an item clue never awards it or consumes breakfast hints, inclu
     assert.ok(x>0 && x<390 && y>0 && y<844);
     assert.ok(g.run('state.findHint'));
     assert.equal(g.run('state.hintLevel'),1);
-    assert.equal(g.ui.findCount.textContent,'0 / 3');
+    assert.equal(g.ui.findCount.textContent,'0 / 15');
     g.tap(x,y);
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
     assert.equal(g.run('state.findHint'),null);
     button.onclick();
     assert.match(g.ui.status.textContent,/already found/);
@@ -254,7 +257,7 @@ test('collecting a highlighted find restores the breakfast view, even after aski
     const {x,y}=g.run('screen(714,166)');
     g.tap(x,y);
     if(!reduced)g.frames(30);
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
     assert.ok(Math.abs(g.run('cam.s')-1)<.001);
     assert.equal(g.ui.zoom.title,'Zoom in');
     deliver(g);
@@ -279,7 +282,7 @@ test('switching clues restores the previous view and manual movement takes prece
   const {x,y}=g.run('screen(885,514)');
   g.tap(x,y);
   g.frames(30);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   assert.ok(Math.abs(g.run('cam.x')-manual)<.01);
 });
 
@@ -287,29 +290,29 @@ test('teddy and bell remain separate at small touch sizes, even with repeated te
   const g=await start({width:540,height:360});
   const hit=([x,y])=>g.tap(x*540/1536,y*360/1024);
   hit([690,497]);
-  assert.equal(g.ui.findCount.textContent,'0 / 3','an early ring of the bell is not a teddy');
+  assert.equal(g.ui.findCount.textContent,'0 / 15','an early ring of the bell is not a teddy');
   assert.equal(g.ui.status.textContent,'Ding!');
   for (const pos of targets.slice(0,3)) hit(pos);
   assert.equal(g.run('state.stage'),3);
   hit([698,523]);hit([700,530]);
   assert.equal(g.run('state.stage'),3);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   hit([682,490]);
   assert.equal(g.run('state.stage'),4);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
 });
 
-test('keyboard users can reach all three items and drag gestures never collect',async()=>{
+test('keyboard users can reach all three original items and drag gestures never collect',async()=>{
   const g=await start();
   g.drag(625,165,...sock);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   g.ui.game.focus();
   const key = k => g.handlers.keydown({key:k,preventDefault(){}});
   for(let i=0; i<26 && !g.run('finds.complete'); i++){
     key('Tab');
     if(['Blue sock','Teddy bear','Travel camera'].includes(g.ui.status.textContent)) key('Enter');
   }
-  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.ui.findCount.textContent,'3 / 15');
   assert.equal(g.run('state.stage'),0);
 });
 
@@ -321,9 +324,10 @@ test('a loose sock meets the pilot, travels on the plane and lands in the laundr
   const g=await start();
   g.tap(...camera);
   g.tap(...teddy);
+  collectHidden(g);
   assert.equal(flight(g).phase,'line');
   g.tap(...sock);
-  assert.match(g.ui.status.textContent,/All three found!.*pilot/);
+  assert.match(g.ui.status.textContent,/All 15 found!.*pilot/);
   g.frames(18);
   assert.equal(flight(g).phase,'drift');
   assert.ok(flight(g).signal>0);
@@ -346,7 +350,7 @@ test('a loose sock meets the pilot, travels on the plane and lands in the laundr
   const reaction=flight(g);
   assert.equal(reaction.phase,'thanks');
   assert.ok(reaction.thanks>0 && reaction.wag>0 && reaction.salute>0);
-  assert.equal(g.ui.findCount.textContent,'3 / 3');
+  assert.equal(g.ui.findCount.textContent,'15 / 15');
   assert.equal(g.run('state.stage'),0);
   g.frames(30);
   assert.equal(flight(g).phase,'home');
@@ -366,7 +370,7 @@ test('reduced motion gives an instant, silent thank-you with stationary hearts, 
   g.tap(598,159);
   assert.match(g.ui.status.textContent,/pilot returned.*sock.*Thank you/);
   assert.equal(g.run('heard'),0);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   for(const n of [0,1,45,30]){
     g.frames(n);
     const pose=flight(g);
@@ -402,7 +406,7 @@ test('pausing during drift, carry, drop or thanks settles the sock without repla
     g.tap(598,159);
     g.frames(35);
     assert.equal(flight(g).phase,'home');
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
   }
 });
 
@@ -427,12 +431,12 @@ test('breakfast can proceed during a return, Keep exploring preserves it and rep
   assert.ok(g.run('inCard'));
   g.ui.explore.onclick();
   assert.deepEqual(sockPosition(g),[475,270]);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   g.ui.tag.onclick();
   g.ui.again.onclick();
   assert.equal(flight(g).phase,'line');
   assert.ok(Math.abs(sockPosition(g)[0]-714)<4);
-  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
   g.tap(...sock);
   assert.equal(flight(g).phase,'drift');
 });
@@ -453,7 +457,7 @@ test('portrait framing shows both rooms, restores the previous view and respects
     const expected=drag?g.run('cam.x'):before;
     g.frames(140);
     assert.ok(Math.abs(g.run('cam.x')-expected)<.01);
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
     assert.equal(g.run('state.stage'),0);
   }
 });
@@ -468,7 +472,7 @@ test('on a small screen the player can tap the pilot while the sock hangs from t
   assert.equal(g.ui.status.textContent,'Air mail!');
   tap(sockPosition(g));
   assert.match(g.ui.status.textContent,/Fresh sheets/);
-  assert.equal(g.ui.findCount.textContent,'1 / 3');
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
   g.frames(85);
   assert.equal(flight(g).phase,'home');
 });

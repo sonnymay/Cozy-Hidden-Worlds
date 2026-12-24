@@ -13,7 +13,9 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
-**Little finds** is an optional hunt. Spot a blue sock, a travel camera and a teddy bear in any order. Tap the objects in the hotel to check them off. Each counts once. You can skip the hunt or finish it after breakfast with **Keep exploring**. **Play again** resets both the hunt and the breakfast story.
+**Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more surprises hide on each floor. Look for little gold catches on drawers, curtains, baskets and other hiding places. Tap once to open, then tap the treasure inside to collect it. A green check marks a place you've finished.
+
+Use the arrow beside the pictures to flip through five pages. A find counts once, even if its page is hidden. Try finding the yarn to see what the kittens do with it. Each find starts a little scene. Once all 15 are home, the guests send a thank-you. With motion paused, you'll see still pictures instead. You can skip the hunt or finish it after breakfast with **Keep exploring**.
 
 **A special delivery.** Find a blue sock and watch the mouse pilot catch it on a paper plane and carry it to the squirrels’ laundry basket. Tap the pilot and the laundry crew afterward to see what they say. You can keep playing throughout.
 
@@ -21,7 +23,7 @@ With reduced motion enabled when the game opens, or with motion paused, the sock
 
 ### Returning to the hotel
 
-Your browser automatically saves breakfast progress, Little finds, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
+Your browser automatically saves breakfast progress, finds, open hiding places, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. The checklist opens to the first missing item. A save from the three-item hunt keeps those finds. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
 
 After breakfast, tap the luggage tag to see the postcard. **Play again** starts both hunts over and keeps your settings and postcard. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
@@ -31,14 +33,14 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | --- | --- |
 | Find an object or talk to a guest | Tap or click |
 | Get a breakfast hint | Tap the tag or bulb, or press **H** for a written clue. Ask again to bring the target into view inside a gold ring. With motion off the view changes instantly and the ring stays still. |
-| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Finding the item returns you to your previous view unless you moved it yourself. |
+| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. The hint tells you what to open if the prize is still hidden. Finding the item returns you to your previous view unless you moved it yourself. |
 | Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
 | Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
 | Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |
 | Balance the sounds | Adjust Music, Rooms and Effects separately. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
-| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Arrow keys pan. **Esc** closes the postcard. |
+| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Press once to open a hiding place, then again to collect. Arrow keys pan. **Esc** closes the postcard. |
 
 <details>
 <summary>Show the breakfast solution</summary>
@@ -54,13 +56,13 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
-| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, the sock delivery, controls, motion, hints, saves, replay and packaging. |
+| `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, opening hiding places, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
 | `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
 - `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
-- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds.
+- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds. The new objects and their drawings live in `treasures.js`. Their hiding places, reactions and finale live in `hunt.js`.
 - `src/worlds.js` describes what a world must provide. The rest of `src/` never names a world.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.

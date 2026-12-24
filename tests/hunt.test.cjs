@@ -1,0 +1,161 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {start, deliver, collectHidden} = require('./harness.cjs');
+
+const count = game => game.run('journal.data.found.length');
+const phase = (game, id) => game.run('world.exchangeStage('+JSON.stringify(id)+')');
+const celebrating = game => game.run('world.celebrating');
+const opened = game => Array.from(game.run('journal.data.opened'));
+
+test('all twelve covers open independently and each prize counts only on its second tap', async () => {
+  const g = await start();
+  const items = g.run('story.finds');
+  assert.deepEqual(Array.from(items.slice(0,3), f=>f.id), ['sock','camera','teddy']);
+  assert.equal(new Set(items.map(item=>item.id)).size,15);
+  const covers = items.filter(item=>item.cover);
+  assert.equal(covers.length,12);
+  for(const {id,x,y} of covers){
+    g.tap(x,y);
+    assert.equal(phase(g,id),'waiting');
+    assert.match(g.ui.status.textContent,/Select it to collect/);
+  }
+  assert.equal(count(g),0);
+  assert.deepEqual(opened(g),Array.from(covers,f=>f.id));
+  g.frames(10);
+  for(const [i,{id,x,y}] of covers.reverse().entries()){
+    g.tap(x,y);
+    assert.equal(phase(g,id),'playing');
+    assert.ok(!opened(g).includes(id));
+    g.tap(x,y);
+    assert.equal(count(g),i+1,'no duplicate credit for '+id);
+  }
+  assert.equal(g.run('state.stage'),0);
+  assert.equal(g.run('finds.complete'),false);
+  g.frames(150);
+  assert.equal(celebrating(g),false);
+});
+
+test('five picture pages wrap and fold, and hints distinguish a cover from its contents', async () => {
+  const g=await start({reduced:true});
+  const {findItems,findPage,findNext,findToggle,status}=g.ui;
+  for(let page=0;page<5;page++){
+    assert.equal(findPage.textContent,(page+1)+'/5');
+    assert.deepEqual(findItems.children.filter(b=>!b.hidden),findItems.children.slice(page*3,page*3+3));
+    findNext.onclick();
+  }
+  assert.equal(findPage.textContent,'1/5');
+  findNext.onclick();
+  findToggle.onclick();
+  assert.ok(findNext.hidden && findItems.hidden);
+  findToggle.onclick();
+  assert.ok(!findNext.hidden && !findItems.hidden);
+  assert.equal(findPage.textContent,'2/5');
+  const button=findItems.children[3];
+  button.onclick();
+  assert.match(status.textContent,/suitcase/);
+  button.onclick();
+  assert.match(status.textContent,/Open the trunk/);
+  assert.deepEqual(opened(g),[]);
+  const {x,y}=g.run('screen(214,285)');
+  g.tap(x,y);
+  button.onclick();
+  assert.match(status.textContent,/Look inside the gold ring/);
+  assert.equal(count(g),0);
+  g.tap(x,y);
+  assert.equal(count(g),1);
+  assert.ok(button.classList.contains('found'));
+  assert.equal(findPage.textContent,'2/5');
+});
+
+test('Tab reaches every prize, including multiple hiding places for one guest',async () => {
+  const g=await start({width:390,height:844,reduced:true,offline:true});
+  const press=key=>g.handlers.keydown({key,preventDefault(){}});
+  const stops=g.run('focusables.length');
+  g.ui.game.focus();
+  for(let i=0;i<stops;i++){
+    press('Tab');
+    g.frames(1);
+    const item=g.run('story.finds.find(f=>f.id===focusables[focus][0])');
+    if(!item)continue;
+    if(item.cover){
+      press('Enter');
+      assert.ok(opened(g).includes(item.id));
+    }
+    press(' ');
+    assert.equal(phase(g,item.id),'done',item.id);
+  }
+  assert.equal(count(g),15);
+  assert.equal(g.run('state.stage'),0);
+  g.frames(1);
+  assert.equal(celebrating(g),true);
+});
+
+test('every find has a return and a thank-you, then one finale after the last return', async () => {
+  const g=await start();
+  for(const [i,item] of g.run('story.finds').entries()){
+    const {id,x,y,exchange}=item;
+    assert.ok(exchange.launch && exchange.thanks && exchange.view.width>0,id);
+    if(item.cover)g.tap(x,y);
+    g.tap(x,y);
+    assert.equal(count(g),i+1);
+    assert.equal(phase(g,id),'playing');
+    assert.ok(g.ui.status.textContent.includes(exchange.launch));
+    g.frames(id==='sock'?90:54);
+    assert.equal(phase(g,id),'thanks',id);
+    assert.equal(g.ui.status.textContent,exchange.thanks);
+    assert.equal(celebrating(g),false);
+    g.frames(40);
+    assert.equal(phase(g,id),'done',id);
+    assert.equal(celebrating(g),i===14);
+  }
+  assert.equal(g.ui.findCount.textContent,'15 / 15');
+  g.frames(135);
+  assert.equal(celebrating(g),false);
+  g.tap(885,514);
+  g.frames(12);
+  assert.equal(celebrating(g),false);
+});
+
+test('the finale waits for the longest concurrent return and replay resets it',async () => {
+  const g=await start();
+  collectHidden(g);
+  g.tap(700,529);
+  g.tap(714,166);
+  g.tap(885,514);
+  assert.equal(count(g),15);
+  g.frames(95);
+  assert.equal(phase(g,'camera'),'done');
+  assert.equal(phase(g,'sock'),'thanks');
+  assert.equal(celebrating(g),false);
+  g.frames(35);
+  assert.equal(celebrating(g),true);
+  deliver(g);
+  g.frames(160);
+  g.ui.again.onclick();
+  g.frames(3);
+  assert.equal(celebrating(g),false);
+  assert.equal(count(g),0);
+  assert.deepEqual(opened(g),[]);
+  g.tap(214,285);
+  assert.deepEqual(opened(g),['letter']);
+  assert.equal(count(g),0);
+});
+
+test('pausing during the last exchange moves to a quiet finale without restarting it',async () => {
+  const g=await start();
+  g.tap(700,529);
+  g.tap(885,514);
+  collectHidden(g);
+  g.tap(714,166);
+  g.frames(12);
+  assert.equal(celebrating(g),false);
+  g.ui.motion.onclick();
+  g.frames(1);
+  assert.ok(g.run('story.finds.every(f=>world.exchangeStage(f.id)==="done")'));
+  assert.equal(celebrating(g),true);
+  assert.equal(g.run('exchangeView'),null);
+  g.ui.motion.onclick();
+  g.frames(135);
+  assert.equal(celebrating(g),false);
+  assert.equal(count(g),15);
+});

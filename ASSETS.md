@@ -29,3 +29,15 @@ Sound generated all four originals for this game. FFmpeg encoded the files in `s
 | `sparrows.mp3` | An open attic window at sunrise, a couple of tiny sparrows chirping softly in the garden just outside, a light breeze rustling leaves below. A few short natural tweets separated by quiet air. No people, speech, music, or wind buffeting. Gentle close stereo field recording, soft onset and tail. |
 | `clock.mp3` | Close, warm room sound of an antique wooden pendulum clock in a peaceful hotel lobby. Soft regular tick tock with tiny wooden mechanism clicks, restrained room reflections and otherwise quiet air. No alarm or chiming, no voices, no music. |
 | `oven.mp3` | Quiet cozy bakery. Very gentle close-up crackling of a small wood fire in a brick bread oven. Tiny dry pops over the warm hushed sound of glowing embers, quiet and natural, no big bangs or voices or music. Soft start and tail. |
+
+## 2026-12-24 · Little finds illustrations
+
+Codex authored the following original Canvas 2D drawings in JavaScript for Breadbox Hotel. The game renders them as separate layers over the existing painting. The background and character images are unchanged. The source files below are in `scenes/breadbox-hotel/`.
+
+| Image or layer | Source |
+| --- | --- |
+| Sealed letter, ball of yarn, night star, bumblebee | `treasures.js` draws the four attic pictures for the checklist, hiding places and returns. |
+| Crescent moon, pink seashell, copper key, peacock quill | `treasures.js` draws the four middle-floor pictures. |
+| Honey roll, flour butterfly, mint macaron, honey tea | `treasures.js` draws the four bakery and café pictures. |
+| Trunk, hampers, drawers, gingham curtains and flap, book, bread box, flour tin and tea tin | `hunt.js` draws each moving front, lining, clasp and green check at the coordinates in `treasures.js`. |
+| Instant photo, scarf, return effects and illustrated finale | `hunt.js` draws the photo frame, scarf, flowers, thread, writing, bubbles, lights, ribbon, garland and confetti. The photo uses the lobby crop from `source.webp` at (680, 426), 333 × 154. The garland reuses the twelve drawings and the original sock, camera and teddy cutouts from `world.js`. |

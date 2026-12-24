@@ -8,6 +8,22 @@ function createFinds(items, world, requestClue, save) {
   const title = document.getElementById('findTitle');
   const found = new Set(save.data.found);
   const buttons = new Map();
+  const next = document.getElementById('findNext');
+  const pageSize = 3, pages = Math.ceil(items.length / pageSize);
+  const firstMissing = items.findIndex(item => !found.has(item.id));
+  let page = Math.max(0, Math.floor(firstMissing / pageSize));
+
+  function showPage(index) {
+    page = index;
+    items.forEach((item,i) => {
+      buttons.get(item.id).hidden = Math.floor(i / pageSize) !== page;
+    });
+    next.hidden = pages < 2 || list.hidden;
+    next.title = 'Next pictures · Page '+(page+1)+' of '+pages;
+    next.setAttribute('aria-label',next.title);
+    document.getElementById('findPage').textContent = (page+1)+'/'+pages;
+  }
+  next.onclick = () => showPage((page+1)%pages);
 
   document.getElementById('findChevron').innerHTML = icons.ChevronLeft;
   list.hidden = save.data.folded;
@@ -16,6 +32,7 @@ function createFinds(items, world, requestClue, save) {
     list.hidden = !list.hidden;
     toggle.setAttribute('aria-expanded', String(!list.hidden));
     save.update({folded:list.hidden});
+    showPage(page);
   };
 
   for (const item of items) {
@@ -51,12 +68,14 @@ function createFinds(items, world, requestClue, save) {
   }
 
   refresh();
+  showPage(page);
   return {
     collect(item) {
       if (found.has(item.id)) return false;
       found.add(item.id);
-      save.update({found:[...found]});
+      save.update({found:[...found], opened:save.data.opened.filter(id=>id!==item.id)});
       refresh();
+      showPage(Math.floor(items.indexOf(item)/pageSize));
       return true;
     },
     get complete() {return found.size === items.length;},
@@ -64,6 +83,7 @@ function createFinds(items, world, requestClue, save) {
     reset() {
       found.clear();
       refresh();
+      showPage(0);
     }
   };
 }

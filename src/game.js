@@ -7,10 +7,9 @@ const journal=openSave(story);
 // A find usually takes the keyboard stop of the guest who holds it. Finds marked
 // addStop get their own, just after that guest.
 const focusables = stars.flatMap(guest => {
-  const item = story.finds.find(f => f.reaction===guest[0]);
-  if (!item) return [guest];
-  const stop = [item.id,item.x,item.y,item.r,item.name];
-  return item.addStop ? [guest, stop] : [stop];
+  const items = story.finds.filter(f => f.reaction===guest[0]);
+  const stops = items.map(f=>[f.id,f.x,f.y,f.r,f.name]);
+  return items.every(f=>f.addStop) ? [guest,...stops] : stops;
 });
 function focusCenter(entry) {
   const item = story.finds.find(f => f.id===entry[0]);
@@ -130,14 +129,14 @@ function label(){
  if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
 }
 // Keep the ring above a bottom checklist, even close to the edge of the art.
-function reveal(x,y,s){
+function reveal(x,y,s,tip='Look inside the gold ring.'){
  const panel=controlAreas()[2];
  const roomBelow=WH-y-58; // maximum ring radius including its outline
  if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
  goal={x,y,s};constrain(goal);
  if(paused)cam={...goal};
  syncZoom();
- message('Look inside the gold ring.',2.5,{x,y});
+ message(tip,2.5,{x,y});
  chord([69,72]);
 }
 function hint(){
@@ -179,13 +178,14 @@ function findClue(item,done){
  const [x,y]=world.findCenter(item);
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
- reveal(x,y,Math.max(full,fit*1.65));
+ const closed=item.cover && !journal.data.opened.includes(item.id);
+ reveal(x,y,Math.max(full,fit*1.65),closed?'Open the '+item.cover.name+' inside the gold ring.':undefined);
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
 // frame all of it without changing the player's chosen camera position.
-function showExchange(item){
+function showExchange(item,keepView){
  world.startExchange(item.id);
- if(paused)return;
+ if(paused || keepView)return;
  const {x,y,width,height}=item.exchange.view;
  if(Math.abs(goal.x-x)+width/2<=W/(2*goal.s) &&
     Math.abs(goal.y-y)+height/2<=H/(2*goal.s))return;
@@ -193,10 +193,19 @@ function showExchange(item){
  constrain(exchangeView);
 }
 function collectFind(item,x,y){
+ if(item.cover && !journal.data.found.includes(item.id) && !journal.data.opened.includes(item.id)){
+   world.openFind(item);
+   journal.update({opened:[...journal.data.opened,item.id]});
+   if(state.findHint?.item===item)state.findHint.start=now;
+   message(item.name+'! Select it to collect.',3,item);
+   return;
+ }
  const first=finds.collect(item);
+ // Manual movement dismisses the ring but keeps the selected clue.
+ const keepView=lastClue===item.id && !state.findHint;
  if(lastClue===item.id) clearFindHint(true);
  if(item.exchange){
-   if(first) showExchange(item);
+   if(first) showExchange(item,keepView);
  }else if(!paused)world.fire(item.reaction,x,y,now,first);
  if(first){
    const complete=finds.complete;
@@ -276,7 +285,7 @@ function back(recenter=delivered){
 function reset(){
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();chats.reset();
- journal.update({stage:0,found:[]});
+ journal.update({stage:0,found:[],opened:[]});
  back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
@@ -331,6 +340,10 @@ function draw(ms){
  if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))message(exchangeReply.text,2.8);
  if(focus!==-1){
   const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
+ }
+ if(world.drawOverlay && !inEnding()){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  world.drawOverlay(ctx,now,W,H);
  }
 }
 const points=new Map();let drag,pinch;
@@ -420,6 +433,7 @@ async function init(){
  if(delivered)state.endingAt=-ending.duration-1; // Show the finished ending without replaying it.
  paused=paused || saved.paused;
  for(const id of saved.found)world.startExchange(id,true);
+ for(const id of saved.opened)world.openFind(story.finds.find(f=>f.id===id),true);
  finds=createFinds(story.finds,world,findClue,journal);
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();

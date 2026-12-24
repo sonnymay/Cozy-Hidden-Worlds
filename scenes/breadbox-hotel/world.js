@@ -1,5 +1,5 @@
 /* Breadbox Hotel • A little breakfast. Source regions are in the 1536 x 1024 painted world. */
-function Breadbox(art,newCanvas,Path2D,task){
+function Breadbox(art,newCanvas,Path2D,task,finds){
  const W=1536,H=1024,{source,clean,pip}=art;
  const {sin,cos,PI,floor,abs,sqrt,max,min}=Math,TAU=2*PI;
  const clamp=x=>min(1,max(0,x)), ease=x=>clamp(x)**2*(3-2*clamp(x)), frac=x=>x-floor(x);
@@ -203,7 +203,9 @@ function Breadbox(art,newCanvas,Path2D,task){
      wag:clamp((d-3.18)/1.75)};
  }
  let atticFrame=atticPose();
+ const hunt=breadboxHunt(finds,{source,icon,heart,shine,twinkle,lens,findCenter,Path2D,newCanvas});
  function startExchange(id,completed=false){
+   hunt.collect(id,now,completed);
    if(id!=='sock'||trip)return;
    trip={start:completed?now-5:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
    atticFrame=atticPose();
@@ -390,6 +392,7 @@ function Breadbox(art,newCanvas,Path2D,task){
   atticFrame=atticPose();
   c.drawImage(bake,0,0);
   attic();middle();bakery();
+  hunt.draw(c,time);
   for(let [i,x,y] of [[1,691,114],[2,1226,429],[3,263,465],[4,1293,634],[5,515,385],[6,1111,206],[7,66,395]])shine(x,y,44,.12+.05*sin(2.47*t+i));
   for(let i=0;i<pops.length;i++){
    const a=pops[i],v=(time-a.time)/a.duration;
@@ -412,11 +415,13 @@ function Breadbox(art,newCanvas,Path2D,task){
   }
  }
  function icon(ctx,key,x,y,size){
+  if(hunt.icon(ctx,key,x,y,size))return;
   const obj=sprites[key]; if(key==='pip'){ctx.drawImage(source,70,16,113,119,x-size/2,y-size/2,size,size);return}
   if(!obj)return;
   let r=size/max(obj.w,obj.h);ctx.drawImage(obj.img,x-r*obj.w/2,y-r*obj.h/2,r*obj.w,r*obj.h)
  }
  function quiet(q){
+   hunt.quiet(q);
    if(q&&!soft)pauseAt=now;
    else if(!q&&soft)offset+=now-pauseAt;
    soft=q;
@@ -427,15 +432,20 @@ function Breadbox(art,newCanvas,Path2D,task){
    atticFrame=atticPose();
  }
  function reset(){
+   hunt.reset();
    for(const k in fires)delete fires[k];
    pops.length=0;trip=null;atticFrame=atticPose();
  }
  // Tell the shared game how far a find's little scene has come.
  function exchangeStage(id){
-   if(id!=='sock'||!trip)return 'waiting';
+   if(id!=='sock')return hunt.phase(id,now);
+   if(!trip)return 'waiting';
    return {thanks:'thanks',home:'done'}[atticFrame.phase]||'playing';
  }
  return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,exchangeStage,
+   openFind:(item,restored)=>hunt.open(item,now,restored),
+   drawOverlay:hunt.finale,
+   get celebrating(){return hunt.celebrating},
    get exchange(){return atticFrame},
    get sockReturned(){return atticFrame.phase==='thanks'||atticFrame.phase==='home'}
  };

@@ -22,12 +22,15 @@ function openSave(story) {
   }
   const last = story.tasks.length;
   const step = saved?.stage;
+  const found = story.finds.map(item => item.id).filter(id =>
+    Array.isArray(saved?.found) && saved.found.includes(id));
   const level = (value, fallback) =>
     Number.isInteger(value) && value >= 0 && value <= 100 ? value : fallback;
   const data = {
     stage: Number.isInteger(step) && step >= 0 && step <= last ? step : 0,
-    found: story.finds.map(item => item.id).filter(id =>
-      Array.isArray(saved?.found) && saved.found.includes(id)),
+    found,
+    opened: story.finds.filter(item => item.cover && !found.includes(item.id) &&
+      Array.isArray(saved?.opened) && saved.opened.includes(item.id)).map(item=>item.id),
     postcard: saved?.postcard === true || step === last,
     folded: saved?.folded === true,
     paused: saved?.paused === true,

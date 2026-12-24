@@ -106,6 +106,19 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 #findItems svg, #findChevron svg {display: block; width: 100%; height: auto}
 #findItems .found {background: #e3edc8; border-color: #73964e}
 #findItems .found span {display: block}
+#findNext {
+  width: 38px;
+  height: var(--size);
+  border-radius: 18px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  font-size: 18px;
+  line-height: 1;
+  background: #f8db9e;
+  border: 1px solid #cb914a;
+}
+#findPage {font-size: 12px; margin-top: 1px}
 #finds.complete #findCount, #finds.complete #findTitle {color: #34551f}
 @media (max-height: 630px) {
   #finds {--size: 39px; top: 4px; padding: 3px 5px; gap: 3px}
@@ -113,7 +126,7 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #findItems {gap: 3px}
   #findCount {font-size: 12px}
 }
-@media (max-width: 740px), (max-height: 377px) {
+@media (max-width: 880px), (max-height: 377px) {
   #finds {top: auto; bottom: max(9px, env(safe-area-inset-bottom)); --size: 44px}
   #status:not(.top) {bottom: calc(max(9px, env(safe-area-inset-bottom)) + 67px)}
 }
@@ -163,11 +176,21 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #findTitle {grid-column: 1 / -1; white-space: normal; line-height: 1}
   #findChevron {grid-area: 2 / 2; transform: rotate(90deg)}
   #findToggle[aria-expanded=false] #findChevron {transform: rotate(-90deg)}
-  #findItems {flex-direction: column; gap: 6px}
+  #findItems {flex-direction: column; gap: 4px}
+  #findNext {height: 34px; width: min(48px, 100%)}
   #status {max-width: 78%; padding: 7px 13px 8px; text-wrap: balance}
   #status:not(.top) {bottom: max(9px, env(safe-area-inset-bottom))}
   #status.top {top: 12px}
   #keeper, #loading {position: fixed}
+}
+
+@media(max-width: 360px) {
+  #finds {--size: 40px; gap: 3px; padding-inline: 4px}
+  #findItems {gap: 3px}
+  #findTitle {font-size: 18px}
+}
+@media(max-height: 350px) and (min-aspect-ratio: 17/10) {
+  #finds {--size: 36px; gap: 3px; top: calc(var(--tag-width) / 2 + 7px)}
 }
 
 /* Speech grows from the guest who is talking. src/chats.js positions it. */

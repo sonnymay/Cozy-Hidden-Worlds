@@ -17,6 +17,9 @@
 //   tasks      Story steps in order: {label, pic, x, y, r, clue, tip, chime}.
 //   finds      Optional objects: {id, name, sprite, reaction, x, y, r, hint}.
 //              Add exchange {launch, thanks, view} when a find plays a scene.
+//              An optional cover {name} takes a separate tap before collection.
+//              Its shape, opening and contents belong to the scene.
+//              Set addStop to keep the guest's own keyboard stop as well.
 //   guests     [id, x, y, radius, spoken name, first line]
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
@@ -36,6 +39,10 @@
 //   center(guest), findCenter(find), icon(ctx, sprite, x, y, size),
 //   startExchange(findId, alreadySeen), and exchangeStage(findId), which is
 //   'waiting', 'playing', 'thanks' or 'done'.
+//   openFind(find, alreadyOpen) is required for covered finds. Both taps use
+//   the scene's findCenter. Saves restore open covers before the first frame.
+//   Optional drawOverlay(ctx, time, width, height) uses screen coordinates
+//   in CSS pixels, independent of the current pan or zoom.
 // state.endingAt is the time the ending began, or -1.
 const worlds = [];
 function addWorld(world) {

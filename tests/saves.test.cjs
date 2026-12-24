@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start, targets, deliver} = require('./harness.cjs');
+const {start, targets, deliver, collectHidden} = require('./harness.cjs');
 
 const slot = 'cozy-hidden-worlds:v1:breadbox-hotel';
 function memory(value) {
@@ -22,7 +22,7 @@ test('a visit resumes from each clue and a sock in flight comes home without rep
   for(const [index,xy] of targets.entries()){
     g = await start({storage,offline:index===1});
     assert.equal(g.run('state.stage'),index);
-    assert.equal(g.ui.findCount.textContent,'1 / 3');
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
     assert.equal(g.run('world.exchange.phase'),'home');
     assert.deepEqual(Array.from(g.run('world.findCenter(story.finds[0])')),[475,270]);
     assert.equal(g.ui.souvenir.hidden,true);
@@ -38,6 +38,7 @@ test('a visit resumes from each clue and a sock in flight comes home without rep
   finish.ui.explore.onclick();
   finish.tap(885,514);
   finish.tap(700,529);
+  collectHidden(finish);
   assert.equal((await start({storage})).run('finds.complete'),true);
 });
 
@@ -51,7 +52,7 @@ test('replay resets both hunts, keeps the postcard and lets you visit it mid-sto
   g.ui.again.onclick();
   const replay = await start({storage,offline:true});
   assert.equal(replay.run('state.stage'),0);
-  assert.equal(replay.ui.findCount.textContent,'0 / 3');
+  assert.equal(replay.ui.findCount.textContent,'0 / 15');
   assert.equal(replay.ui.souvenir.hidden,false);
   assert.equal(replay.run('paused'),true);
   replay.tap(...targets[0]);
@@ -68,7 +69,7 @@ test('replay resets both hunts, keeps the postcard and lets you visit it mid-sto
   assert.equal(replay.run('JSON.stringify(cam)'),view);
   assert.equal(replay.run('document.activeElement.id'),'souvenir');
   assert.equal(replay.run('state.stage'),1);
-  assert.equal(replay.ui.findCount.textContent,'1 / 3');
+  assert.equal(replay.ui.findCount.textContent,'1 / 15');
   assert.equal(storage.read().postcard,true);
 });
 
@@ -107,7 +108,7 @@ test('invalid data is isolated, known IDs survive once, and other save slots are
   for(const stage of [-1,1.5,5,'4']){
     const bad = memory(JSON.stringify({stage,found:['camera','camera','removed',42],sound:'yes',postcard:1}));
     const game = await start({storage:bad});
-    assert.equal(game.ui.findCount.textContent,'1 / 3');
+    assert.equal(game.ui.findCount.textContent,'1 / 15');
     assert.equal(game.run('state.stage'),0);
     assert.equal(game.ui.souvenir.hidden,true);
     assert.equal(game.run('enabled'),false);
@@ -127,8 +128,39 @@ test('denied reads or a full disk allow a complete visit, replay and an in-memor
     assert.equal(g.run('inCard'),true);
     g.ui.again.onclick();
     assert.equal(g.ui.souvenir.hidden,false);
-    assert.equal(g.ui.findCount.textContent,'0 / 3');
+    assert.equal(g.ui.findCount.textContent,'0 / 15');
     g.ui.souvenir.onclick();
     assert.equal(g.run('inCard'),true);
   }
+});
+
+test('the original completed hunt upgrades in place and an open hiding place survives reload',async () => {
+  const storage=memory(JSON.stringify({stage:4,found:['sock','camera','teddy'],postcard:true}));
+  let g=await start({storage});
+  assert.equal(g.ui.findCount.textContent,'3 / 15');
+  assert.equal(g.ui.findPage.textContent,'2/5');
+  assert.equal(g.ui.tag.title,'View postcard');
+  g.tap(214,285);
+  assert.deepEqual(storage.read().opened,['letter']);
+  // Reject unknown, already found, uncovered and duplicate entries.
+  storage.setItem(slot,JSON.stringify({...storage.read(),opened:['sock','letter','letter','missing']}));
+  g=await start({storage,offline:true});
+  assert.deepEqual(Array.from(g.run('journal.data.opened')),['letter']);
+  g.tap(214,285);
+  assert.equal(g.ui.findCount.textContent,'4 / 15');
+  assert.deepEqual(storage.read().opened,[]);
+  for(const {x,y} of g.run('story.finds.slice(4)')){
+    g.tap(x,y);
+    g.tap(x,y);
+  }
+  g.frames(85);
+  assert.equal(g.run('world.celebrating'),true);
+  g=await start({storage});
+  g.frames(12);
+  assert.ok(g.run('finds.complete && delivered && !world.celebrating'));
+  assert.equal(g.run('story.finds.every(f=>world.exchangeStage(f.id)==="done")'),true);
+  g.ui.tag.onclick();
+  g.ui.again.onclick();
+  assert.deepEqual(storage.read().found,[]);
+  assert.equal(storage.read().postcard,true);
 });

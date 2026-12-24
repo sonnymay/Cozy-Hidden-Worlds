@@ -18,16 +18,15 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · Local saves. Breakfast progress, finds, settings and earned postcards survive reloads in the same browser when storage is available. Replay keeps the postcard.
 - [x] Dec 24 · Worlds are separate from the shared game. A new world loads from its own folder with `?world=<id>`. See `src/worlds.js`.
 - [x] Dec 24 · A second instrumental, three room sounds and separate saved volume controls for music, rooms and effects.
+- [x] Dec 24 · Fifteen Little finds. Twelve new treasures sit behind moving covers across three floors. Hints, touch and keyboard support both opening and collecting. Open places and earned finds survive reloads.
+- [x] Dec 24 · A short scene for every find, a thank-you when all fifteen finish and still alternatives with reduced motion.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
-## Next priorities
+## Next up · Claude Code review
 
-The shared code separation is complete. New hotel finds, scenes and sounds belong in `scenes/breadbox-hotel/`. Finish Breadbox Hotel before beginning the Floating Market.
+Sonny asked us to stop after the expanded hunt reaches main. Leave the hotel for Claude Code to review before making further changes. Keep the hotel id and all find ids stable. Hotel content belongs in `scenes/breadbox-hotel/` and only reusable behavior belongs in `src/`.
 
-| Order | Work | How to check it |
-| --- | --- | --- |
-| 1 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
-| 2 | Give every find a small animated scene and add a finale. | Check different orders, replay and reduced motion. |
+Review the size of the catches on real phones, how easily players discover the next picture page, overlapping returns, old saves and sound levels on device speakers. Finish Breadbox Hotel before starting another world.
 
 After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 

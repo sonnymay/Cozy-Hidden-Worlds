@@ -50,7 +50,7 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
     document, URLSearchParams, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
     Image: class {width=1536; height=1024; async decode(){}},
     Audio: class {play(){return Promise.resolve();} pause(){}},
-    Path2D:class {}, requestAnimationFrame(fn){handlers.frame=fn;}
+    Path2D:class {ellipse(){} roundRect(){}}, requestAnimationFrame(fn){handlers.frame=fn;}
   });
   const run = code => vm.runInContext(code, sandbox);
   const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...scripts];
@@ -81,4 +81,12 @@ function deliver(game) {
   });
 }
 
-module.exports = {start, targets, deliver};
+
+// Collect the covered targets at the default 1:1 view by real input.
+function collectHidden(game) {
+  for(const {x,y} of game.run('story.finds.filter(f=>f.cover)')){
+    game.tap(x,y);
+    game.tap(x,y);
+  }
+}
+module.exports = {start, targets, deliver, collectHidden};
