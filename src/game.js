@@ -40,7 +40,7 @@ function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'
 const state={stage:0,delivery:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
-let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,lastFrame=0,lastUI=null;
+let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
 function message(txt,span=2.7,top=false){
  // A newer hint or guest reply takes priority over a pending thank-you.
@@ -226,14 +226,23 @@ function activate(x,y){
 function finish(){
  delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
 }
+// While the postcard is open, Tab stays on its buttons.
+function trapTab(e){
+ const stops=['save','again','explore'].map($), at=stops.indexOf(document.activeElement);
+ const next=e.shiftKey?(at<1?stops.length-1:at-1):(at+1)%stops.length;
+ e.preventDefault();stops[next].focus();
+}
 function postcard(){
+ opener=[$('tag'),$('hint')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.hidden=true;chats.hush();
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
 function back(){
+ const returnTo=inCard?opener:null;canvas.inert=false;
  finds.hidden=false;
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;goal={x:768,y:512,s:full};syncZoom();focus=-1;
+ returnTo?.focus({preventScroll:true});
 }
 function reset(){
  exchangeView=null;exchangeReply=null;
@@ -247,8 +256,11 @@ function toggleMotion(){
 }
 function draw(ms){
  requestAnimationFrame(draw);
- if(ms-lastFrame<1000/50)return;
- lastFrame=ms;const dt=prev?limit((ms-prev)/1000,0,.1):0;prev=ms;
+ // Draw at most 60 times a second on average. The deadline moves in fixed steps
+ // and allows for timer jitter, so a 60 Hz screen never skips every other frame.
+ if(ms<nextFrame-2)return;
+ nextFrame=Math.max(nextFrame,ms-1000/60)+1000/60;
+ const dt=prev?limit((ms-prev)/1000,0,.1):0;prev=ms;
  if(inCard)return;now+=dt;
  if(ms*.001>=toastUntil)statusNode.classList.remove('on');
  if(state.stage===4&&!delivered){
@@ -310,7 +322,7 @@ function listen(){
  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  canvas.addEventListener('wheel',e=>{e.preventDefault();let p=local(e);zoomAt(cam.s*Math.exp(-.0018*e.deltaY),p.x,p.y,true)},{passive:false});
  window.addEventListener('keydown',e=>{
-  if(inCard){if(e.key==='Escape')back();return}
+  if(inCard){if(e.key==='Escape')back();else if(e.key==='Tab')trapTab(e);return}
   if(e.ctrlKey || e.metaKey || e.altKey)return;
   const key=e.key.toLowerCase();
   if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();

@@ -472,3 +472,37 @@ test('on a small screen the player can tap the pilot while the sock hangs from t
   g.frames(85);
   assert.equal(flight(g).phase,'home');
 });
+
+test('the frame limiter keeps full speed at 60 Hz and caps faster screens near 60',async()=>{
+  // A little timer jitter is normal in browsers and must not drop frames.
+  for(const [hz,low,high] of [[30,29,31],[60,59,61],[120,59,61],[144,59,61]]){
+    const g=await start();
+    g.run('let draws=0;const paint=world.draw;world.draw=(...a)=>{draws++;paint(...a)}');
+    for(let i=0;i<hz*4;i++) g.handlers.frame(1000+i*1000/hz+(i%3-1)*.4);
+    const rate=g.run('draws')/4;
+    assert.ok(rate>=low && rate<=high,hz+' Hz drew '+rate);
+  }
+});
+
+test('Tab stays inside the postcard and closing it returns focus',async()=>{
+  const g=await start();
+  const active=()=>g.run('document.activeElement').id;
+  const key=(k,shiftKey=false)=>{
+    let stopped=false;
+    g.handlers.keydown({key:k,shiftKey,preventDefault(){stopped=true;}});
+    return stopped;
+  };
+  deliver(g);g.frames(145);
+  assert.equal(active(),'explore');
+  assert.equal(g.ui.game.inert,true);
+  for(const id of ['save','again','explore','save']){assert.ok(key('Tab'));assert.equal(active(),id);}
+  assert.ok(key('Tab',true));assert.equal(active(),'explore');
+  key('Escape');
+  assert.equal(g.ui.game.inert,false);
+  assert.equal(active(),'game');
+  g.ui.tag.focus();g.ui.tag.onclick();key('Escape');
+  assert.equal(active(),'tag');
+  // Replaying from the toolbar has no dialog to leave, so focus stays put.
+  g.ui.hint.focus();g.ui.hint.onclick();
+  assert.equal(active(),'hint');
+});
