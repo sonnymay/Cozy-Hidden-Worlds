@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start, deliver} = require('./harness.cjs');
+const {replay, start, deliver} = require('./harness.cjs');
 
 const said = g => g.ui.bubbleText.textContent;
 const showing = g => !g.ui.bubble.hidden;
@@ -70,7 +70,9 @@ test('nobody answers from a room outside the view',async()=>{
   assert.equal(said(g),'Buns going up! Mouse going up!');
   assert.ok(g.run('screen(1080,648).x')>390);
   g.frames(seconds(8));
-  assert.equal(g.ui.status.textContent,'Buns going up! Mouse going up!');
+  // The waiting clue is back, so the unseen neighbour stayed silent.
+  assert.equal(g.ui.bubble.hidden,true);
+  assert.equal(g.ui.status.textContent,'Drag to explore. Tap Pip to begin.');
 });
 
 test('a bubble follows the pilot around the attic',async()=>{
@@ -102,7 +104,7 @@ test('news replaces small talk after breakfast, the postcard is quiet and replay
   g.tap(...owl);
   g.ui.tag.onclick();
   assert.equal(showing(g),false);
-  g.ui.again.onclick();
+  replay(g);
   g.tap(...owl);
   assert.match(said(g),/eyes closed/);
 });

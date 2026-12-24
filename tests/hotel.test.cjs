@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {bundle} = require('../scripts/build.cjs');
-const {start, targets, deliver, collectHidden} = require('./harness.cjs');
+const {replay, start, targets, deliver, collectHidden} = require('./harness.cjs');
 
 test('the standalone build embeds every game asset, script, style and notice',()=>{
   const output = bundle();
@@ -40,7 +40,7 @@ test('finding the targets, watching the delivery, exploring and replaying work o
   assert.match(g.ui.status.textContent,/saved Pip/);
   g.tap(150,463);
   assert.equal(g.run('inCard'),true);
-  g.ui.again.onclick();
+  replay(g);
   assert.equal(g.run('state.stage'),0);
   assert.equal(g.run('delivered'),false);
   assert.match(g.ui.tag.title,/Find Pip/);
@@ -194,7 +194,7 @@ test('breakfast is optional for the hunt and hunting is optional for breakfast',
   assert.equal(g.ui.findCount.textContent,'3 / 15');
   assert.equal(g.run('state.stage'),4);
   g.ui.tag.onclick();
-  g.ui.again.onclick();
+  replay(g);
   assert.equal(g.ui.findCount.textContent,'0 / 15');
   assert.ok(g.ui.findItems.children.every(b=>!b.classList.contains('found')));
   assert.equal(g.ui.findTitle.textContent,'Little finds');
@@ -433,7 +433,7 @@ test('breakfast can proceed during a return, Keep exploring preserves it and rep
   assert.deepEqual(sockPosition(g),[475,270]);
   assert.equal(g.ui.findCount.textContent,'1 / 15');
   g.ui.tag.onclick();
-  g.ui.again.onclick();
+  replay(g);
   assert.equal(flight(g).phase,'line');
   assert.ok(Math.abs(sockPosition(g)[0]-714)<4);
   assert.equal(g.ui.findCount.textContent,'0 / 15');

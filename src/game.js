@@ -50,6 +50,8 @@ function updateSound(){
 }
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justOpened = null;
+let findNote = null, storyNote = null, clueShown = ''; // The clue that is waiting, and what it says now.
+const RING='Look inside the gold ring.', OPENED=item=>item.name+'! Select it to collect.';
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
 let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
@@ -60,8 +62,32 @@ function message(txt,span=2.7,target=null){
  // A newer hint or guest reply takes priority over a pending thank-you.
  exchangeReply=null;
  chats?.hush();
- clueTarget=target;
+ clueTarget=target;clueShown='';statusNode.classList.remove('clue');
  statusNode.textContent=txt;statusNode.classList.add('on');placeClue();toastUntil=performance.now()/1000+span;
+}
+// A clue waits on screen until its object is found or the player taps it away.
+// Short messages and speech may borrow its place, then it comes back.
+function clueText(){
+ const clue=findNote||storyNote;
+ if(!clue)return '';
+ return clue.ring && (clue===findNote?state.findHint:state.hint)?clue.ring:clue.text;
+}
+function showClue(){
+ const text=clueText();
+ if(!text)return;
+ message(text,Infinity,(findNote||storyNote).target);
+ clueShown=text;statusNode.classList.add('clue');
+}
+function dismissClue(){
+ if(!clueShown)return false;
+ clearFindHint();
+ storyNote=null;state.hint=0;state.hintLevel=0;
+ clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');
+ return true;
+}
+function storyClue(){
+ const task=story.tasks[state.stage];
+ storyNote={text:task.clue,target:task};
 }
 function placeClue(){
  statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H*.55);
@@ -80,7 +106,8 @@ function wander(id){
 }
 // Screen readers hear every line through the same live region as the toast.
 function spoken(id,line,answering){
- statusNode.classList.remove('on');statusNode.textContent=line;
+ statusNode.classList.remove('on','clue');statusNode.textContent=line;
+ clueShown='';toastUntil=0;
  if(!answering)return;
  const guest=stars.find(g=>g[0]===id);
  if(!paused)world.fire(id,...world.center(guest),now,false);
@@ -99,7 +126,10 @@ function constrain(v){
 }
 function resize(){
  exchangeView=null;
+ // Turning a phone moves the view but must not take the clue away.
+ const kept=findNote;
  clearFindHint();
+ if(kept)findNote={...kept,ring:''};
  const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
@@ -127,26 +157,35 @@ function label(){
  const text=delivered?'View postcard':(inEnding()?words.ending:story.tasks[i].label+'. Tap for a hint.');
  $('tag').title=text;$('tag').setAttribute('aria-label',text);
  $('tag').classList.remove('flash');void $('tag').offsetWidth;$('tag').classList.add('flash');
- if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
+ tool('hint','Lightbulb','Hint (H)')
 }
 // Keep the ring above a bottom checklist, even close to the edge of the art.
-function reveal(x,y,s,tip='Look inside the gold ring.'){
+function reveal(x,y,s){
  const panel=controlAreas()[2];
  const roomBelow=WH-y-58; // maximum ring radius including its outline
  if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
  goal={x,y,s};constrain(goal);
  if(paused)cam={...goal};
  syncZoom();
- message(tip,2.5,{x,y});
+ showClue();
  chord([69,72]);
 }
 function hint(){
  exchangeView=null;
- if(delivered){postcard();return}
  if(inEnding())return;
+ if(delivered){
+  // The story is done, so help with whatever is still hidden.
+  const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
+  if(item)findClue(item,false);else message(words.allFound+' '+words.allThanks,3.6);
+  return;
+ }
  clearFindHint(true);
  let target=story.tasks[state.stage];state.hintLevel++;
- if(state.hintLevel===1){message(target.tip+' Ask again for a gold ring.',4.5,target);note(72);return}
+ if(state.hintLevel===1){
+  storyNote={text:target.tip+' Ask again for a gold ring.',target};
+  showClue();note(72);return
+ }
+ storyNote={text:target.tip,ring:RING,target};
  focus=-1;
  state.hint=Math.max(now,.0001);
  reveal(target.x,target.y,Math.max(full,Math.min(.85,fit*1.65),cam.s*.75));
@@ -157,6 +196,7 @@ function clearFindHint(restoreView=false){
  const previous=state.findHint?.returnTo;
  state.findHint = null;
  lastClue = null;
+ findNote = null;
  if(restoreView && previous){
    goal=previous;
    if(paused) cam={...goal};
@@ -169,18 +209,21 @@ function findClue(item,done){
  if(done){message(item.name+' already found.');return}
  state.hint=0;
  focus=-1;
+ const closed=item.cover && !journal.data.opened.includes(item.id);
  if(lastClue!==item.id){
    clearFindHint(true);
    lastClue=item.id;
-   message(item.name+' · '+item.hint+' Tap again to see it.',4.5,item);
+   findNote={id:item.id,text:closed||!item.cover?item.name+' · '+item.hint+' Tap again to see it.':OPENED(item),target:item};
+   showClue();
    note(72);
    return;
  }
  const [x,y]=world.findCenter(item);
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
- const closed=item.cover && !journal.data.opened.includes(item.id);
- reveal(x,y,Math.max(full,fit*1.65),closed?'Open the '+item.cover.name+' inside the gold ring.':undefined);
+ findNote={id:item.id,target:{x,y},ring:closed?'Open the '+item.cover.name+' inside the gold ring.':RING,
+  text:closed||!item.cover?item.name+' · '+item.hint+' Tap again to see it.':OPENED(item)};
+ reveal(x,y,Math.max(full,fit*1.65));
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
 // frame all of it without changing the player's chosen camera position.
@@ -199,7 +242,8 @@ function collectFind(item,x,y){
    justOpened={id:item.id,until:now+.36};
    journal.update({opened:[...journal.data.opened,item.id]});
    if(state.findHint?.item===item)state.findHint.start=now;
-   message(item.name+'! Select it to collect.',3,item);
+   if(findNote?.id===item.id){findNote={...findNote,text:OPENED(item),ring:''};showClue()}
+   else message(OPENED(item),3,item);
    return;
  }
  // A fast double tap must not collect a prize before the player has seen it.
@@ -207,7 +251,7 @@ function collectFind(item,x,y){
  const first=finds.collect(item);
  // Manual movement dismisses the ring but keeps the selected clue.
  const keepView=lastClue===item.id && !state.findHint;
- if(lastClue===item.id) clearFindHint(true);
+ if(lastClue===item.id || findNote?.id===item.id) clearFindHint(true);
  if(item.exchange){
    if(first) showExchange(item,keepView);
  }else if(!paused)world.fire(item.reaction,x,y,now,first);
@@ -244,14 +288,14 @@ function activate(x,y){
   const {pic,chime}=story.tasks[state.stage];
   world.fire(pic,x,y,now,true);chord(chime);state.stage++;
   journal.update({stage:state.stage});
-  state.hint=0;state.hintLevel=0;focus=-1;
+  state.hint=0;state.hintLevel=0;focus=-1;storyNote=null;
   if(inEnding()){
    exchangeReply=null;chats.hush();
    finds.hidden=true;
-   state.endingAt=now;nextCue=0;statusNode.classList.remove('on');$('hint').hidden=true;
+   state.endingAt=now;nextCue=0;statusNode.classList.remove('on','clue');clueShown='';toastUntil=0;$('hint').hidden=true;
    if(paused)state.endingAt=now-ending.quietStart;
   }else{
-   message(story.tasks[state.stage].clue,2.9,story.tasks[state.stage]);
+   storyClue();showClue();
    if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
   }
   label();return
@@ -275,11 +319,25 @@ function finish(){
 }
 // While the postcard is open, Tab stays on its buttons.
 function trapTab(e){
- const stops=['save','again','explore'].map($), at=stops.indexOf(document.activeElement);
+ const stops=(asking()?['save','keep','restart']:['save','again','explore']).map($), at=stops.indexOf(document.activeElement);
  const next=e.shiftKey?(at<1?stops.length-1:at-1):(at+1)%stops.length;
  e.preventDefault();stops[next].focus();
 }
+// Starting over clears real progress, so the card always asks first.
+const asking=()=>!$('ask').hidden;
+function ask(on){
+ $('ask').hidden=!on;$('cardText').hidden=on;
+ $('keeper').setAttribute('aria-labelledby',on?'askTitle':'headline');
+ if(on){
+  const count=journal.data.found.length;
+  $('askText').textContent='This clears the story'+(count?' and your '+count+' of '+story.finds.length+' little finds':'')+'. Your postcard and settings stay.';
+  $('keeper').setAttribute('aria-describedby','askText');
+  $('keep').focus({preventScroll:true});
+ }else $('keeper').removeAttribute('aria-describedby');
+}
+function keepProgress(){ask(false);$('again').focus({preventScroll:true})}
 function postcard(){
+ ask(false);
  mixer.hide();mixer.stopRoom();
  opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
@@ -297,7 +355,7 @@ function reset(){
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();chats.reset();
  journal.update({stage:0,found:[],opened:[]});
- back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
+ back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
 }
 function toggleMotion(){
  if(paused)mixer.stopRoom();
@@ -317,7 +375,7 @@ function playEnding(){
 function drawHintRing(){
  const find=state.findHint, target=find?.item || (state.hint && story.tasks[state.stage]);
  const age=now-(find?.start ?? state.hint);
- if(!target || age>=4.6)return;
+ if(!target)return;
  const [x,y]=find?world.findCenter(target):[target.x,target.y];
  ctx.beginPath();ctx.arc(x,y,Math.min(50,target.r+7)+(paused?0:4*Math.sin(age*4)),0,2*Math.PI);
  ctx.lineWidth=8;ctx.strokeStyle='#86441f';ctx.stroke();
@@ -335,8 +393,10 @@ function draw(ms){
   statusNode.classList.remove('on');
   if(journal.notice && $('bubble').hidden && !exchangeReply){
    message(journal.notice,5);journal.notice='';
-  }
+  }else if(!chats.talking && !exchangeReply && !inEnding())showClue();
  }
+ // Moving the view puts the ring away, so go back to the written clue.
+ else if(clueShown && clueShown!==clueText())showClue();
  if(inEnding() && playEnding()){finish();return}
  if(exchangeView&&world.exchangeStage(exchangeView.id)==='done')exchangeView=null;
  const view=exchangeView||goal;
@@ -369,10 +429,16 @@ function listen(){
   for(const event of ['pointerup','keydown'])document.addEventListener(event,resume,{capture:true,once:true});
  }
  $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};
- $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();
+ $('zoom').onclick=zoom;$('tag').onclick=()=>delivered?postcard():hint();$('hint').onclick=hint;
+ // A clue can appear under the finger that just solved the last one. Only a tap
+ // that starts on the clue may close it. Assistive clicks have no detail count.
+ let onClue=false;
+ document.addEventListener('pointerdown',e=>{onClue=e.target===statusNode},true);
+ statusNode.onclick=e=>{if(onClue||!e.detail)dismissClue()};
  $('souvenir').onclick=postcard;
- $('explore').onclick=()=>{back();message(delivered?'Tap any guest. The tag opens your photo.':story.tasks[state.stage].clue,3.2,story.tasks[state.stage])};
- $('again').onclick=reset;$('keeper').onclick=e=>{if(e.target===$('keeper'))back()};
+ $('explore').onclick=()=>{back();if(delivered)message('Tap any guest. The tag opens your photo.',3.2);else{storyClue();showClue()}};
+ $('again').onclick=()=>ask(true);$('keep').onclick=keepProgress;$('restart').onclick=reset;
+ $('keeper').onclick=e=>{if(e.target===$('keeper')){if(asking())keepProgress();else back()}};
  $('save').onclick=()=>{const a=document.createElement('a');a.href=story.postcard.image;a.download=story.postcard.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
@@ -405,10 +471,11 @@ function listen(){
  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  canvas.addEventListener('wheel',e=>{e.preventDefault();let p=local(e);zoomAt(cam.s*Math.exp(-.0018*e.deltaY),p.x,p.y,true)},{passive:false});
  window.addEventListener('keydown',e=>{
-  if(inCard){if(e.key==='Escape')back();else if(e.key==='Tab')trapTab(e);return}
+  if(inCard){if(e.key==='Escape'){if(asking())keepProgress();else back()}else if(e.key==='Tab')trapTab(e);return}
   if(e.ctrlKey || e.metaKey || e.altKey)return;
   const key=e.key.toLowerCase();
   if(mixer.key(key))return;
+  if(key==='escape' && dismissClue())return;
   if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();
   if(document.activeElement!==canvas)return;
   if(key==='tab'||key.startsWith('arrow')){state.findHint=null;exchangeView=null}
@@ -451,7 +518,7 @@ async function init(){
  $('mat').style.backgroundImage='url('+story.art.source+')';$('photo').src=$('thumbnail').src=story.postcard.image;
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
- else if(state.stage || saved.found.length)message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage]);
- else if(crop())message(words.start,4.5)
+ else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}
+ else if(crop()){storyNote={text:words.start,target:story.tasks[0]};showClue()}
 }
 init().catch(e=>{console.error(e);$('loadingNote').textContent='Open in a browser to play.'});
