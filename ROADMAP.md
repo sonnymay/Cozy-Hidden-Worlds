@@ -17,6 +17,7 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · Hints and touch controls. Wide phones use the space beside the hotel. The second hint frames a gold ring clear of the controls. Pinching follows both fingers and a drag takes over a hint pan.
 - [x] Dec 24 · Local saves. Breakfast progress, finds, settings and earned postcards survive reloads in the same browser when storage is available. Replay keeps the postcard.
 - [x] Dec 24 · Worlds are separate from the shared game. A new world loads from its own folder with `?world=<id>`. See `src/worlds.js`.
+- [x] Dec 24 · A second instrumental, three room sounds and separate saved volume controls for music, rooms and effects.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Next priorities
@@ -27,7 +28,6 @@ The shared code separation is complete. New hotel finds, scenes and sounds belon
 | --- | --- | --- |
 | 1 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
 | 2 | Give every find a small animated scene and add a finale. | Check different orders, replay and reduced motion. |
-| 3 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
 
 After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 

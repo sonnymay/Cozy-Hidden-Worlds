@@ -19,6 +19,12 @@
   <button id="sound" class="tool" title="Play music and sound" aria-label="Play music and sound" aria-pressed="false"></button>
   <button id="souvenir" class="tool" title="View earned postcard" aria-label="View earned postcard" hidden><img id="thumbnail" alt="" draggable="false"></button>
  </nav>
+ <section id="mixer" aria-label="Sound settings" hidden>
+  <div><strong>Sound</strong><button id="mixPower" type="button">Turn on</button><button id="mixClose" aria-label="Close sound settings" type="button">×</button></div>
+  <label>Music <input id="musicLevel" type="range" min="0" max="100"><output id="musicValue" for="musicLevel"></output></label>
+  <label id="roomRow">Rooms <input id="roomLevel" type="range" min="0" max="100"><output id="roomValue" for="roomLevel"></output></label>
+  <label>Effects <input id="effectsLevel" type="range" min="0" max="100"><output id="effectsValue" for="effectsLevel"></output></label>
+ </section>
  <section id="finds" aria-label="Optional hidden objects">
   <button id="findToggle" aria-controls="findItems" aria-expanded="true">
    <span id="findTitle">Little finds</span>
@@ -51,6 +57,7 @@
 <script src="scenes/breadbox-hotel/label.js"></script>
 <script src="scenes/breadbox-hotel/story.js"></script>
 <script src="src/saves.js"></script>
+<script src="src/audio.js"></script>
 <script src="src/finds.js"></script>
 <script src="src/chats.js"></script>
 <script src="src/game.js"></script>

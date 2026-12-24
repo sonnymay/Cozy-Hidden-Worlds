@@ -36,7 +36,8 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
 | Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
-| Turn music and effects on or off | Speaker button or **M** |
+| Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |
+| Balance the sounds | Adjust Music, Rooms and Effects separately. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
 | Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Arrow keys pan. **Esc** closes the postcard. |
 
 <details>
@@ -59,11 +60,11 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
 - `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
-- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations and the music.
+- `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds.
 - `src/worlds.js` describes what a world must provide. The rest of `src/` never names a world.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.
-- `assets/fonts/` and `licenses/` contain Caveat and Nunito fonts and notices for both fonts and the Lucide icons. The illustrations were created with generative image tools for this game. The music-box theme and interaction sounds were composed programmatically for the scene.
+- `assets/fonts/` and `licenses/` contain Caveat and Nunito fonts and notices for both fonts and the Lucide icons. The illustrations were created with generative image tools for this game. The original music-box theme and interaction sounds were composed programmatically. Sound generated the second instrumental and room recordings.
 
 ### Add a world
 

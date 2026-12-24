@@ -9,6 +9,8 @@
 //              paintings are fine. Draw them scaled into this space.
 //   art        {name: image path}. Every image loads before the world opens.
 //   melody     Music path.
+//   moreMusic  Optional music paths to play in order before looping.
+//   roomAt(x, y)  Optional function returning a short ambience path or null.
 //   postcard   {image, alt, headline, text, download}
 //   words      Lines that mention this world: loading, start, instructions,
 //              wholeView, ending, allFound, allThanks.

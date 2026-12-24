@@ -154,3 +154,10 @@ Before a Steam decision, migration and recovery, player and hardware tests, desk
 ### Next
 
 Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-hotel/`.
+
+## 2026-12-24 · Sounds of the hotel
+
+- Verified PR #3 at `5ff475b`, the 47 baseline tests and offline build. Added a 90-second original instrumental after the 38-second opening theme, with brief sparrow, clock and bakery sounds for the three floors. All four new recordings and prompts are in [ASSETS.md](ASSETS.md).
+- Added a reusable mixer with saved Music, Rooms and Effects sliders. Sound starts off. Muting stops the room cue and pausing motion silences room interactions. Worlds without room sounds keep their single track and hide the unused slider.
+- All 49 Node tests and the offline build passed. Updated the package check to require five embedded recordings. Checked the recordings and track changes, keyboard access, mute, zero volume and reloading levels in Chromium on desktop and emulated portrait and landscape phones, including the offline file. Physical phones, Safari and device speaker levels remain unchecked.
+- Next up are the expanded hunt and finale, then Claude Code's review. Hardware tests, accessibility, save migration and asset review remain on the [roadmap](ROADMAP.md).

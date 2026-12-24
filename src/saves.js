@@ -22,6 +22,8 @@ function openSave(story) {
   }
   const last = story.tasks.length;
   const step = saved?.stage;
+  const level = (value, fallback) =>
+    Number.isInteger(value) && value >= 0 && value <= 100 ? value : fallback;
   const data = {
     stage: Number.isInteger(step) && step >= 0 && step <= last ? step : 0,
     found: story.finds.map(item => item.id).filter(id =>
@@ -29,7 +31,10 @@ function openSave(story) {
     postcard: saved?.postcard === true || step === last,
     folded: saved?.folded === true,
     paused: saved?.paused === true,
-    sound: saved?.sound === true
+    sound: saved?.sound === true,
+    music: level(saved?.music, 42),
+    room: level(saved?.room, 55),
+    effects: level(saved?.effects, 75)
   };
 
   const save = {data, notice, update};

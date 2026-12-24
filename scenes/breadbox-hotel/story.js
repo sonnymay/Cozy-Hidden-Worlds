@@ -141,6 +141,7 @@ const after = {
 
   const splash = {notes: [[74,.17,.044],[81,.16,.041,.085]]};
   const sounds = {bell: {chord: [79,84]}, kittens: {chord: [76,72,69]}, duck: splash, bath: splash};
+  const rooms = ['scenes/breadbox-hotel/sparrows.mp3', 'scenes/breadbox-hotel/clock.mp3', 'scenes/breadbox-hotel/oven.mp3'];
 
   // Pip crosses the hall in nine hops, then Fox wakes to a happy chord.
   const arrival = 4.33;
@@ -161,6 +162,8 @@ const after = {
     size: {width: 1536, height: 1024},
     art, tasks, guests, after, matches, finds, findAt, reply, gone, sounds, ending,
     melody: 'scenes/breadbox-hotel/melody.mp3',
+    moreMusic: ['scenes/breadbox-hotel/morning.mp3'],
+    roomAt: (x,y) => rooms[y<326 ? 0 : y<595 ? 1 : 2],
     chats: breadboxChats,
     postcard: {
       image: 'scenes/breadbox-hotel/postcard.webp',

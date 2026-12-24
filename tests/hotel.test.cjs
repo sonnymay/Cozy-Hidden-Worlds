@@ -8,7 +8,7 @@ test('the standalone build embeds every game asset, script, style and notice',()
   assert.match(output,/<title>Cozy Hidden Worlds<\/title>/);
   assert.doesNotMatch(output,/<script src=|<link rel="stylesheet"|@@\w+@@/);
   assert.equal((output.match(/data:image\/webp;base64,/g)||[]).length,4);
-  assert.equal((output.match(/data:audio\/mpeg;base64,/g)||[]).length,1);
+  assert.equal((output.match(/data:audio\/mpeg;base64,/g)||[]).length,5);
   assert.equal((output.match(/data:font\/woff;base64,/g)||[]).length,2);
   for (const license of ['Lucide Icons','The Caveat Project Authors','The Nunito Project Authors']) {
     assert.ok(output.includes(license));

@@ -18,3 +18,14 @@ Dates below are the first commits in this repository or the date of a change in 
 The lettering uses [Caveat](licenses/Caveat.txt) and [Nunito](licenses/Nunito.txt) from `assets/fonts/`. Both carry the SIL Open Font License 1.1.
 
 For each new image or sound, log its creation date, tool and prompt or source. Preserve the original and any licenses. Record which layers or edits were used in the game.
+
+## 2026-12-24 · Sound
+
+Sound generated all four originals for this game. FFmpeg encoded the files in `scenes/breadbox-hotel/`. The instrumental has a gentle fade at both ends. Room recordings were levelled and faded. The birds were high-pass filtered and trimmed to 5.6 seconds.
+
+| File | Prompt |
+| --- | --- |
+| `morning.mp3` | Original instrumental for a cozy picture-book hotel at sunrise. Slow lilting 72 bpm, warm felt piano and a delicate music box with muted upright bass and light pizzicato strings. A simple curious theme wanders into a softer contrasting middle and returns gently at the end. Keep it intimate, unhurried, acoustic and low in dynamics, no voices, drums or environmental sounds. End on a soft sustained resolution with a short natural decay. |
+| `sparrows.mp3` | An open attic window at sunrise, a couple of tiny sparrows chirping softly in the garden just outside, a light breeze rustling leaves below. A few short natural tweets separated by quiet air. No people, speech, music, or wind buffeting. Gentle close stereo field recording, soft onset and tail. |
+| `clock.mp3` | Close, warm room sound of an antique wooden pendulum clock in a peaceful hotel lobby. Soft regular tick tock with tiny wooden mechanism clicks, restrained room reflections and otherwise quiet air. No alarm or chiming, no voices, no music. |
+| `oven.mp3` | Quiet cozy bakery. Very gentle close-up crackling of a small wood fire in a brick bread oven. Tiny dry pops over the warm hushed sound of glowing embers, quiet and natural, no big bangs or voices or music. Soft start and tail. |

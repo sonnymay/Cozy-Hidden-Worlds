@@ -18,10 +18,11 @@ function focusCenter(entry) {
 }
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false}),tag=$('tagcanvas').getContext('2d'),statusNode=$('status');
 const createCanvas=(w,h)=>{let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv};
-const audioTrack=new Audio();audioTrack.loop=true;audioTrack.volume=.42;audioTrack.preload='none';
+const audioTrack=new Audio(), mixer=createMixer(story,journal,audioTrack,music);
 let ac,enabled=journal.data.sound;
 function note(pitch=72,len=.45,level=.085,delay=0){
- if(!ac||!enabled)return;
+ if(!ac||!enabled||!mixer.effects)return;
+ level*=mixer.effects;
  let at=ac.currentTime+delay;
  for(let [multiple,amount]of [[1,1],[2.002,.18],[3.009,.085]]){
   const osc=ac.createOscillator(),vol=ac.createGain();osc.frequency.value=440*2**((pitch-69)/12)*multiple;
@@ -34,7 +35,7 @@ function tool(el,name,title){$(el).innerHTML=icons[name];$(el).title=title;$(el)
 function startAudio(){
  try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
  if(!audioTrack.src)audioTrack.src=story.melody;
- audioTrack.play().catch(()=>{if(!audioTrack.paused)return;enabled=false;updateSound()});
+ audioTrack.play().catch(()=>{if(!audioTrack.paused||document.hidden)return;enabled=false;journal.update({sound:false});updateSound()});
 }
 function music(){
  enabled=!enabled;
@@ -42,7 +43,11 @@ function music(){
  journal.update({sound:enabled});
  updateSound()
 }
-function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
+function updateSound(){
+ mixer.power(enabled);
+ tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute and adjust volumes (V)':'Play music and adjust volumes (V)');
+ $('sound').setAttribute('aria-pressed',String(enabled))
+}
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
@@ -216,6 +221,7 @@ function activate(x,y){
  if(inEnding())return;
  exchangeView=null;
  if(delivered&&story.opensPostcard(x,y)){postcard();return}
+ if(enabled&&!paused)mixer.visit(x,y);
  const match=story.findAt(x,y,cam.s,world);
  if(match){collectFind(match,x,y);return}
  const target=story.matches(state.stage,x,y,cam.s);
@@ -254,6 +260,7 @@ function trapTab(e){
  e.preventDefault();stops[next].focus();
 }
 function postcard(){
+ mixer.hide();mixer.stopRoom();
  opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.hidden=true;chats.hush();
@@ -273,6 +280,7 @@ function reset(){
  back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
+ if(paused)mixer.stopRoom();
  if(paused&&exchangeView){exchangeView=null;cam={...goal}}
  world.quiet(paused);tool('motion',paused?'Play':'Pause',paused?'Resume motion':'Pause motion');
  if(paused&&inEnding())state.endingAt=now-ending.quietStart
@@ -336,7 +344,7 @@ function listen(){
   };
   for(const event of ['pointerup','keydown'])document.addEventListener(event,resume,{capture:true,once:true});
  }
- $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};$('sound').onclick=music;
+ $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};
  $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();
  $('souvenir').onclick=postcard;
  $('explore').onclick=()=>{back();message(delivered?'Tap any guest. The tag opens your photo.':story.tasks[state.stage].clue,3.2,story.tasks[state.stage])};
@@ -376,6 +384,7 @@ function listen(){
   if(inCard){if(e.key==='Escape')back();else if(e.key==='Tab')trapTab(e);return}
   if(e.ctrlKey || e.metaKey || e.altKey)return;
   const key=e.key.toLowerCase();
+  if(mixer.key(key))return;
   if(key==='h')hint();else if(key==='m')music();else if(key==='z')zoom();
   if(document.activeElement!==canvas)return;
   if(key==='tab'||key.startsWith('arrow')){state.findHint=null;exchangeView=null}
@@ -386,7 +395,7 @@ function listen(){
   if((key==='enter'||key===' ')&&focus!==-1){e.preventDefault();activate(...focusCenter(focusables[focus]))}
   if(key.startsWith('arrow')){goal.x+=({arrowleft:-130,arrowright:130}[key]||0)/cam.s;goal.y+=({arrowup:-130,arrowdown:130}[key]||0)/cam.s;constrain(goal)}
  });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled&&audioTrack.src)audioTrack.play().catch(()=>{})});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){audioTrack.pause();mixer.stopRoom()}else if(enabled&&audioTrack.src)audioTrack.play().catch(()=>{})});
  window.addEventListener('resize',resize)
 }
 // index.html has no world in it. Fill in the names before anything loads.
