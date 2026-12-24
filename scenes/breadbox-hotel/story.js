@@ -1,17 +1,15 @@
 // Scene 1. All coordinates use the original 1536 x 1024 illustration.
-const breadboxStory = (() => {
-  const files = {
+addWorld((() => {
+  const art = {
     source: 'scenes/breadbox-hotel/source.webp',
     clean: 'scenes/breadbox-hotel/clean.webp',
-    pip: 'scenes/breadbox-hotel/pip.webp',
-    postcard: 'scenes/breadbox-hotel/postcard.webp',
-    melody: 'scenes/breadbox-hotel/melody.mp3'
+    pip: 'scenes/breadbox-hotel/pip.webp'
   };
   const tasks = [
-  {label:'Find Pip',pic:'pip',x:1311,y:461,r:78,clue:'Look for a reader in a strawberry hood.',tip:'Pip is reading on the middle floor.'},
-  {label:'Strawberry jam',pic:'jam',x:772,y:897,r:70,clue:'Pip needs jam for a breakfast surprise.',tip:'Try the jars by the bowl of berries.'},
-  {label:'Find the baker',pic:'chef',x:438,y:743,r:89,clue:'Who can bake a warm croissant?',tip:'Look for the bear at the brick oven.'},
-  {label:'Ring the bell',pic:'bell',x:681,y:486,r:44,clue:'Call Pip to deliver breakfast.',tip:'Ring the gold bell at the front desk.'}
+  {label:'Find Pip',pic:'pip',x:1311,y:461,r:78,clue:'Look for a reader in a strawberry hood.',tip:'Pip is reading on the middle floor.',chime:[72,76,79]},
+  {label:'Strawberry jam',pic:'jam',x:772,y:897,r:70,clue:'Pip needs jam for a breakfast surprise.',tip:'Try the jars by the bowl of berries.',chime:[65,69,72]},
+  {label:'Find the baker',pic:'chef',x:438,y:743,r:89,clue:'Who can bake a warm croissant?',tip:'Look for the bear at the brick oven.',chime:[69,72,77]},
+  {label:'Ring the bell',pic:'bell',x:681,y:486,r:44,clue:'Call Pip to deliver breakfast.',tip:'Ring the gold bell at the front desk.',chime:[79,84]}
  ];
 
   // These finds are independent of the breakfast sequence. Each entry owns
@@ -39,9 +37,10 @@ const breadboxStory = (() => {
     }
   ];
 
-  function findAt(x, y, scale, center, pilot) {
+  function findAt(x, y, scale, world) {
+    const {pilot} = world.exchange;
     for (const item of finds) {
-      const [cx, cy] = center(item);
+      const [cx, cy] = world.findCenter(item);
       const distance = Math.hypot(x-cx, y-cy);
       const radius = Math.max(item.r, Math.min(42, 19/scale));
       if (distance <= radius) {
@@ -116,7 +115,7 @@ const after = {
  penguin:'My favorite ending is the one where they share.'
 };
 
-  function reply(guest, breakfastDone, sockReturned) {
+  function reply(guest, breakfastDone, {sockReturned}) {
     const key=guest[0];
     if (sockReturned && key==='pilot') return 'One tiny sock, safely delivered!';
     if (sockReturned && key==='wash') return 'Back in the basket! Thank you, Captain!';
@@ -140,10 +139,48 @@ const after = {
     }
   }
 
+  const splash = {notes: [[74,.17,.044],[81,.16,.041,.085]]};
+  const sounds = {bell: {chord: [79,84]}, kittens: {chord: [76,72,69]}, duck: splash, bath: splash};
+
+  // Pip crosses the hall in nine hops, then Fox wakes to a happy chord.
+  const arrival = 4.33;
+  const ending = {
+    duration: 5.57,
+    quietStart: 4.38,
+    view: (world, elapsed) => elapsed<arrival ? {x: world.hopState(elapsed).x, y: 512} : null,
+    cues: [
+      ...Array.from({length: 9}, (_, hop) => ({at: .28+.45*hop, notes: [[48+7*(hop%2),.19,.043]]})),
+      {at: arrival, chord: [69,72,77,81], always: true}
+    ]
+  };
+
   return {
     id: 'breadbox-hotel',
+    scene: 1,
     title: 'Breadbox Hotel',
-    files, tasks, guests, after, matches, finds, findAt, reply, gone,
-    chats: breadboxChats
+    size: {width: 1536, height: 1024},
+    art, tasks, guests, after, matches, finds, findAt, reply, gone, sounds, ending,
+    melody: 'scenes/breadbox-hotel/melody.mp3',
+    chats: breadboxChats,
+    postcard: {
+      image: 'scenes/breadbox-hotel/postcard.webp',
+      alt: 'Pip and Fox sharing a jam-filled croissant in bed',
+      headline: 'Breakfast for two',
+      text: 'Fox saved the other half for Pip.',
+      download: 'Pip-and-Fox.webp'
+    },
+    words: {
+      loading: 'Warming the oven…',
+      start: 'Drag to explore. Tap Pip to begin.',
+      instructions: 'Find Pip in the Breadbox Hotel. Drag to explore, pinch or scroll to zoom. H gives a hint. Tab through guests and press Enter to interact.',
+      wholeView: 'See the whole hotel',
+      ending: 'Breakfast delivery',
+      allFound: 'All three found!',
+      allThanks: 'The hotel thanks you.'
+    },
+    drawTag: breadboxTag,
+    build: (images, {createCanvas, Path2D}) => Breadbox(images,createCanvas,Path2D,tasks),
+    // Fox's bed, once breakfast has arrived.
+    opensPostcard: (x, y) => x>60 && x<302 && y>404 && y<578
   };
-})();
+})());

@@ -1,0 +1,49 @@
+// The meeting point between the shared game and its worlds. Each world calls
+// addWorld once from its own folder. Nothing else in src/ may name a world.
+//
+// A world definition holds:
+//   id         Folder name. Also names the save slot, so never change it.
+//   scene      Scene number, shown to players.
+//   title      World name, shown to players.
+//   size       {width, height} of the coordinate space, in a 3:2 shape. Larger
+//              paintings are fine. Draw them scaled into this space.
+//   art        {name: image path}. Every image loads before the world opens.
+//   melody     Music path.
+//   postcard   {image, alt, headline, text, download}
+//   words      Lines that mention this world: loading, start, instructions,
+//              wholeView, ending, allFound, allThanks.
+//   tasks      Story steps in order: {label, pic, x, y, r, clue, tip, chime}.
+//   finds      Optional objects: {id, name, sprite, reaction, x, y, r, hint}.
+//              Add exchange {launch, thanks, view} when a find plays a scene.
+//   guests     [id, x, y, radius, spoken name, first line]
+//   chats      More lines and bubble positions. A guest may be left out.
+//   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
+//   ending     {duration, quietStart, cues, view(world, elapsed)}. Times are
+//              seconds. quietStart is where a player without motion joins.
+//   build(art, tools)              Returns the animated scene described below.
+//   drawTag(ctx, scene, step)      Paints the 318 x 154 clue tag. The two steps
+//                                  after the last task are the ending and photo.
+//   matches(step, x, y, scale)     Did this tap complete the current task?
+//   findAt(x, y, scale, scene)     Which optional object is here, or null?
+//   reply(guest, done, scene)      The guest's current opening line.
+//   gone(id, done)                 Has this guest left their usual place?
+//   opensPostcard(x, y)            Spot that reopens the photo after the story.
+//
+// The scene that build returns provides:
+//   draw(ctx, time, state), fire(id, x, y, time, big), quiet(on), reset(),
+//   center(guest), findCenter(find), icon(ctx, sprite, x, y, size),
+//   startExchange(findId, alreadySeen), and exchangeStage(findId), which is
+//   'waiting', 'playing', 'thanks' or 'done'.
+// state.endingAt is the time the ending began, or -1.
+const worlds = [];
+function addWorld(world) {
+  if (worlds.some(other => other.id===world.id)) throw new Error('Two worlds share the id '+world.id);
+  worlds.push(world);
+}
+
+// Open a world with ?world=its-id. Anything else opens the first one. Each world
+// gets its own page visit, so leaving it frees its pictures, music and animation.
+function chooseWorld(search = '') {
+  const id = new URLSearchParams(search).get('world');
+  return worlds.find(world => world.id===id) || worlds[0];
+}

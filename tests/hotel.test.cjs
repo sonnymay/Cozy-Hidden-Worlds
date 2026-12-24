@@ -5,7 +5,7 @@ const {start, targets, deliver} = require('./harness.cjs');
 
 test('the standalone build embeds every game asset, script, style and notice',()=>{
   const output = bundle();
-  assert.match(output,/<title>Cozy Hidden Worlds · Scene 1 · Breadbox Hotel/);
+  assert.match(output,/<title>Cozy Hidden Worlds<\/title>/);
   assert.doesNotMatch(output,/<script src=|<link rel="stylesheet"|@@\w+@@/);
   assert.equal((output.match(/data:image\/webp;base64,/g)||[]).length,4);
   assert.equal((output.match(/data:audio\/mpeg;base64,/g)||[]).length,1);
@@ -30,7 +30,7 @@ test('finding the targets, watching the delivery, exploring and replaying work o
   deliver(g);
   assert.equal(g.run('inCard'),false);
   g.frames(55);
-  assert.ok(g.run('world.hopState(now-state.delivery).x')<1100);
+  assert.ok(g.run('world.hopState(now-state.endingAt).x')<1100);
   g.frames(90);
   assert.equal(g.ui.keeper.classList.contains('open'),true);
   g.ui.explore.onclick();

@@ -16,20 +16,20 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · [PR #2](https://github.com/sonnymay/Cozy-Hidden-Worlds/pull/2) fixed the frame limiter and postcard focus issues reported in the review.
 - [x] Dec 24 · Hints and touch controls. Wide phones use the space beside the hotel. The second hint frames a gold ring clear of the controls. Pinching follows both fingers and a drag takes over a hint pan.
 - [x] Dec 24 · Local saves. Breakfast progress, finds, settings and earned postcards survive reloads in the same browser when storage is available. Replay keeps the postcard.
+- [x] Dec 24 · Worlds are separate from the shared game. A new world loads from its own folder with `?world=<id>`. See `src/worlds.js`.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Next priorities
 
-**Handoff to Claude Code.** Both hints and local saves are complete. Stop gameplay changes here. Leave `src/game.js` untouched until Sonny confirms Claude Code's separation of shared code from the hotel has merged. During the wait, limit work to planning new finds and preparing their art and sounds. Finish Breadbox Hotel before beginning the Floating Market.
+The shared code separation is complete. New hotel finds, scenes and sounds belong in `scenes/breadbox-hotel/`. Finish Breadbox Hotel before beginning the Floating Market.
 
 | Order | Work | How to check it |
 | --- | --- | --- |
-| 1 | Claude Code separates shared code from the hotel. | Keep existing saves, hints, guest interactions, delivery and replay working. |
-| 2 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
-| 3 | Give every find a small animated scene and add a finale. | Check different orders, replay and reduced motion. |
-| 4 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
+| 1 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
+| 2 | Give every find a small animated scene and add a finale. | Check different orders, replay and reduced motion. |
+| 3 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
 
-After the hotel, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
+After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 
 ## Worlds after the first two
 
@@ -50,4 +50,4 @@ After the hotel, add a world picker and postcard album, then build an original F
 
 ## Daily practice
 
-Use the latest main branch and respect the handoff above. Implement one visible improvement, run the tests and offline build, and play on desktop and phone layouts. Update this file and append a dated entry in [DEVLOG.md](DEVLOG.md). Keep the README accurate. Record sources for new images and sounds in `ASSETS.md`. Commit tested work with a date and a concise description. Verify the result on main and record blockers honestly.
+Use the latest main branch. Implement one visible improvement, run the tests and offline build, and play on desktop and phone layouts. Update this file and append a dated entry in [DEVLOG.md](DEVLOG.md). Keep the README accurate. Record sources for new images and sounds in `ASSETS.md`. Commit tested work with a date and a concise description. Verify the result on main and record blockers honestly.

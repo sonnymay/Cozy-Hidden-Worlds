@@ -1,9 +1,11 @@
 // Cozy Hidden Worlds. Shared input, audio, camera and play loop.
-const story = breadboxStory;
-const {files, guests:stars} = story;
+// Everything about one world comes from its definition. See worlds.js.
+const story = chooseWorld(window.location?.search);
+const {guests:stars, words, ending} = story;
+const {width:WW, height:WH} = story.size, middle = {x:WW/2,y:WH/2};
 const journal=openSave(story);
-// Two finds already have keyboard stops (camera and teddy). Put the sock
-// immediately after the laundry, without changing the list of guest reactions.
+// A find usually takes the keyboard stop of the guest who holds it. Finds marked
+// addStop get their own, just after that guest.
 const focusables = stars.flatMap(guest => {
   const item = story.finds.find(f => f.reaction===guest[0]);
   if (!item) return [guest];
@@ -31,7 +33,7 @@ function chord(ns){ns.forEach((n,i)=>note(n,1.05,.067,i*.088))}
 function tool(el,name,title){$(el).innerHTML=icons[name];$(el).title=title;$(el).setAttribute('aria-label',title)}
 function startAudio(){
  try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
- if(!audioTrack.src)audioTrack.src=files.melody;
+ if(!audioTrack.src)audioTrack.src=story.melody;
  audioTrack.play().catch(()=>{if(!audioTrack.paused)return;enabled=false;updateSound()});
 }
 function music(){
@@ -41,11 +43,13 @@ function music(){
  updateSound()
 }
 function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
-const state={stage:0,delivery:-1,hint:0,hintLevel:0,findHint:null};
+const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
-let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
-let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
-const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
+let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
+let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
+const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
+const inEnding=()=>state.stage===story.tasks.length&&!delivered;
+function play({chord:tones,notes=[]}){if(tones)chord(tones);notes.forEach(n=>note(...n))}
 let clueTarget=null;
 function message(txt,span=2.7,target=null){
  // A newer hint or guest reply takes priority over a pending thank-you.
@@ -59,12 +63,12 @@ function placeClue(){
 }
 // Guests speak from where they stand. Hints and story clues keep the toast.
 function talk(guest){
- const [id]=guest, line=story.reply(guest,delivered,world.sockReturned);
+ const [id]=guest, line=story.reply(guest,delivered,world);
  if(!story.chats[id] || story.gone(id,delivered)){message(line);return}
  exchangeReply=null;
  chats.say(id,line,delivered,now,wander);
 }
-// Bubbles follow the characters who travel, such as the pilot and the lift.
+// Bubbles follow the characters who travel around the scene.
 function wander(id){
  const guest=stars.find(g=>g[0]===id), [x,y]=world.center(guest);
  return [x-guest[1],y-guest[2]];
@@ -85,8 +89,8 @@ function controlAreas(){
 }
 function constrain(v){
  v.s=limit(v.s,fit,Math.max(fit*2.6,full*1.92));
- const dx=Math.min(768,W/2/v.s),dy=Math.min(512,H/2/v.s);
- v.x=limit(v.x,dx,1536-dx);v.y=limit(v.y,dy,1024-dy)
+ const dx=Math.min(middle.x,W/2/v.s),dy=Math.min(middle.y,H/2/v.s);
+ v.x=limit(v.x,dx,WW-dx);v.y=limit(v.y,dy,WH-dy)
 }
 function resize(){
  exchangeView=null;
@@ -94,12 +98,12 @@ function resize(){
  const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
- fit=Math.min(W/1536,H/1024);full=Math.max(W/1536,H/1024);
- goal={x:768,y:512,s:full};cam={...goal};syncZoom()
+ fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
+ goal={...middle,s:full};cam={...goal};syncZoom()
 }
 function syncZoom(){
  const mode=goal.s>=full*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
- if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?'See the whole hotel':'Zoom in');lastUI=mode}
+ if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?words.wholeView:'Zoom in');lastUI=mode}
 }
 function zoomAt(f,x=W/2,y=H/2,immediate=false,point=toWorld(x,y)){
  exchangeView=null;
@@ -108,14 +112,14 @@ function zoomAt(f,x=W/2,y=H/2,immediate=false,point=toWorld(x,y)){
  goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
  if(immediate)cam={...goal};syncZoom()
 }
-function zoom(){if(state.stage===4&&!delivered)return;
+function zoom(){if(inEnding())return;
  let s=goal.s>=full*1.16?fit:(goal.s<=fit*1.05&&crop()?full:full*1.7);zoomAt(s);if(s>fit*1.12)message('Drag to explore',1.45)}
 function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
- $('souvenir').hidden=!journal.data.postcard || state.stage===4;
- let i=delivered?5:state.stage;tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);drawTag(tag,world,i);
- const text=delivered?'View postcard':(state.stage===4?'Breakfast delivery':world.task[i].label+'. Tap for a hint.');
+ $('souvenir').hidden=!journal.data.postcard || state.stage===story.tasks.length;
+ let i=state.stage+(delivered?1:0);tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);story.drawTag(tag,world,i);
+ const text=delivered?'View postcard':(inEnding()?words.ending:story.tasks[i].label+'. Tap for a hint.');
  $('tag').title=text;$('tag').setAttribute('aria-label',text);
  $('tag').classList.remove('flash');void $('tag').offsetWidth;$('tag').classList.add('flash');
  if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
@@ -123,7 +127,7 @@ function label(){
 // Keep the ring above a bottom checklist, even close to the edge of the art.
 function reveal(x,y,s){
  const panel=controlAreas()[2];
- const roomBelow=1024-y-58; // maximum ring radius including its outline
+ const roomBelow=WH-y-58; // maximum ring radius including its outline
  if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
  goal={x,y,s};constrain(goal);
  if(paused)cam={...goal};
@@ -134,9 +138,9 @@ function reveal(x,y,s){
 function hint(){
  exchangeView=null;
  if(delivered){postcard();return}
- if(state.stage>=4)return;
+ if(inEnding())return;
  clearFindHint(true);
- let target=world.task[state.stage];state.hintLevel++;
+ let target=story.tasks[state.stage];state.hintLevel++;
  if(state.hintLevel===1){message(target.tip+' Ask again for a gold ring.',4.5,target);note(72);return}
  focus=-1;
  state.hint=Math.max(now,.0001);
@@ -155,7 +159,7 @@ function clearFindHint(restoreView=false){
  }
 }
 function findClue(item,done){
- if(inCard || (state.stage===4 && !delivered)) return;
+ if(inCard || inEnding()) return;
  exchangeView=null;
  if(done){message(item.name+' already found.');return}
  state.hint=0;
@@ -172,15 +176,15 @@ function findClue(item,done){
  state.findHint={item,start:now,returnTo};
  reveal(x,y,Math.max(full,fit*1.65));
 }
-// A phone or a zoomed-in view can crop out the other room. Temporarily
-// frame both rooms without changing the player's chosen camera position.
+// A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
+// frame all of it without changing the player's chosen camera position.
 function showExchange(item){
  world.startExchange(item.id);
  if(paused)return;
  const {x,y,width,height}=item.exchange.view;
  if(Math.abs(goal.x-x)+width/2<=W/(2*goal.s) &&
     Math.abs(goal.y-y)+height/2<=H/(2*goal.s))return;
- exchangeView={x,y,s:Math.min(goal.s,W/width,H/height)};
+ exchangeView={id:item.id,x,y,s:Math.min(goal.s,W/width,H/height)};
  constrain(exchangeView);
 }
 function collectFind(item,x,y){
@@ -193,10 +197,10 @@ function collectFind(item,x,y){
    const complete=finds.complete;
    if(!item.exchange||!paused)chord(complete?[65,69,72,77]:[72,76]);
    if(item.exchange){
-     const prefix=complete?'All three found! ':'';
+     const prefix=complete?words.allFound+' ':'';
      message(prefix+(paused?item.exchange.thanks:item.exchange.launch),3.6);
-     if(!paused)exchangeReply=item.exchange.thanks;
-   }else message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,world.task[state.stage]);
+     if(!paused)exchangeReply={id:item.id,text:item.exchange.thanks};
+   }else message(complete?words.allFound+' '+words.allThanks:item.name+' found!',complete?3.6:2.2,story.tasks[state.stage]);
  }else{
    const guest=stars.find(g=>g[0]===item.reaction);
    talk(guest);
@@ -209,33 +213,33 @@ function nearest(x,y){
 }
 function activate(x,y){
  if(inCard||!world)return;
- if(state.stage===4&&!delivered)return;
+ if(inEnding())return;
  exchangeView=null;
- if(delivered&&x>60&&x<302&&y>404&&y<578){postcard();return}
- const match=story.findAt(x,y,cam.s,world.findCenter,world.exchange.pilot);
+ if(delivered&&story.opensPostcard(x,y)){postcard();return}
+ const match=story.findAt(x,y,cam.s,world);
  if(match){collectFind(match,x,y);return}
  const target=story.matches(state.stage,x,y,cam.s);
  let item=nearest(x,y);
  if(target){
   clearFindHint();
-  let id=state.stage,k=world.task[id].pic;
-  world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
+  const {pic,chime}=story.tasks[state.stage];
+  world.fire(pic,x,y,now,true);chord(chime);state.stage++;
   journal.update({stage:state.stage});
   state.hint=0;state.hintLevel=0;focus=-1;
-  if(state.stage===4){
+  if(inEnding()){
    exchangeReply=null;chats.hush();
    finds.hidden=true;
-   state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
-   if(paused)state.delivery=now-4.38;
+   state.endingAt=now;nextCue=0;statusNode.classList.remove('on');$('hint').hidden=true;
+   if(paused)state.endingAt=now-ending.quietStart;
   }else{
-   message(world.task[state.stage].clue,2.9,world.task[state.stage]);
+   message(story.tasks[state.stage].clue,2.9,story.tasks[state.stage]);
    if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
   }
   label();return
  }
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
-  if(k==='bell')chord([79,84]);else if(k==='kittens')chord([76,72,69]);else if(k==='duck'||k==='bath'){note(74,.17,.044);note(81,.16,.041,.085)}
+  if(story.sounds?.[k])play(story.sounds[k]);
   else note(voice(item),.65,.065);
   talk(item)
  }else{world.fire('',x,y,now,false);note(65,.41,.028)}
@@ -259,19 +263,37 @@ function back(recenter=delivered){
  const returnTo=inCard?opener:null;canvas.inert=false;
  finds.hidden=false;
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;
- if(recenter){goal={x:768,y:512,s:full};syncZoom();focus=-1}
+ if(recenter){goal={...middle,s:full};syncZoom();focus=-1}
  returnTo?.focus({preventScroll:true});
 }
 function reset(){
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();chats.reset();
  journal.update({stage:0,found:[]});
- back(true);delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
+ back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
  if(paused&&exchangeView){exchangeView=null;cam={...goal}}
  world.quiet(paused);tool('motion',paused?'Play':'Pause',paused?'Resume motion':'Pause motion');
- if(paused&&state.stage===4&&!delivered)state.delivery=now-4.38
+ if(paused&&inEnding())state.endingAt=now-ending.quietStart
+}
+// Let the world's ending lead the camera and play its sounds on time. Without
+// motion it joins near the end, and only cues marked always are heard.
+function playEnding(){
+ const elapsed=now-state.endingAt, look=paused?null:ending.view(world,elapsed);
+ if(look){goal={...look,s:full};constrain(goal)}
+ for(let cue;(cue=ending.cues[nextCue])&&elapsed>=cue.at;nextCue++)if(!paused||cue.always)play(cue);
+ return elapsed>=ending.duration;
+}
+// The gold ring belongs to the hint system, so it looks the same in every world.
+function drawHintRing(){
+ const find=state.findHint, target=find?.item || (state.hint && story.tasks[state.stage]);
+ const age=now-(find?.start ?? state.hint);
+ if(!target || age>=4.6)return;
+ const [x,y]=find?world.findCenter(target):[target.x,target.y];
+ ctx.beginPath();ctx.arc(x,y,Math.min(50,target.r+7)+(paused?0:4*Math.sin(age*4)),0,2*Math.PI);
+ ctx.lineWidth=8;ctx.strokeStyle='#86441f';ctx.stroke();
+ ctx.lineWidth=5;ctx.strokeStyle='#fff3a0';ctx.stroke();
 }
 function draw(ms){
  requestAnimationFrame(draw);
@@ -287,15 +309,8 @@ function draw(ms){
    message(journal.notice,5);journal.notice='';
   }
  }
- if(state.stage===4&&!delivered){
-  const d=now-state.delivery,g=world.hopState(d);
-  if(!paused&&d<4.33){goal.s=full;goal.x=g.x;goal.y=512;constrain(goal);
-   let n=Math.floor((d-.28)/.45);
-   if(n>=0&&n!==lastHop){lastHop=n;note(48+7*(n%2),.19,.043)}}
-  if(d>=4.33&&lastHop!==20){chord([69,72,77,81]);lastHop=20}
-  if(d>=5.57){finish();return}
- }
- if(exchangeView&&world.exchange.phase==='home')exchangeView=null;
+ if(inEnding() && playEnding()){finish();return}
+ if(exchangeView&&world.exchangeStage(exchangeView.id)==='done')exchangeView=null;
  const view=exchangeView||goal;
  const k=paused?1:1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
  if(clueTarget && statusNode.classList.contains('on'))placeClue();
@@ -303,8 +318,9 @@ function draw(ms){
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
  world.draw(ctx,now,state);
+ drawHintRing();
  chats.update(now);
- if(exchangeReply && world.sockReturned)message(exchangeReply,2.8);
+ if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))message(exchangeReply.text,2.8);
  if(focus!==-1){
   const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
  }
@@ -323,9 +339,9 @@ function listen(){
  $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};$('sound').onclick=music;
  $('zoom').onclick=zoom;$('tag').onclick=hint;$('hint').onclick=()=>delivered?reset():hint();
  $('souvenir').onclick=postcard;
- $('explore').onclick=()=>{back();message(delivered?'Tap any guest. The tag opens your photo.':world.task[state.stage].clue,3.2,world.task[state.stage])};
+ $('explore').onclick=()=>{back();message(delivered?'Tap any guest. The tag opens your photo.':story.tasks[state.stage].clue,3.2,story.tasks[state.stage])};
  $('again').onclick=reset;$('keeper').onclick=e=>{if(e.target===$('keeper'))back()};
- $('save').onclick=()=>{const a=document.createElement('a');a.href=files.postcard;a.download='Pip-and-Fox.webp';a.click()};
+ $('save').onclick=()=>{const a=document.createElement('a');a.href=story.postcard.image;a.download=story.postcard.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
@@ -373,26 +389,35 @@ function listen(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)audioTrack.pause();else if(enabled&&audioTrack.src)audioTrack.play().catch(()=>{})});
  window.addEventListener('resize',resize)
 }
+// index.html has no world in it. Fill in the names before anything loads.
+function introduce(){
+ const scene='Scene '+story.scene+' · '+story.title, full='Cozy Hidden Worlds · '+scene;
+ document.title=full;$('frame').setAttribute('aria-label',full);
+ canvas.setAttribute('aria-label',words.instructions);
+ $('sceneName').textContent=$('eyebrow').textContent=scene;$('loadingNote').textContent=words.loading;
+ $('photo').alt=story.postcard.alt;$('headline').textContent=story.postcard.headline;$('postcardText').textContent=story.postcard.text;
+}
 async function init(){
+ introduce();
  tool('save','Download','Save the postcard');
  updateSound();
- await Promise.all(['source','clean','postcard','pip'].map(async k=>{let img=new Image();img.src=files[k];await img.decode();art[k]=img}));
+ await Promise.all(Object.entries({...story.art,postcard:story.postcard.image}).map(async([k,src])=>{let img=new Image();img.src=src;await img.decode();art[k]=img}));
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
- world=Breadbox(art,createCanvas,Path2D,story.tasks);
+ world=story.build(art,{createCanvas,Path2D});
  const saved=journal.data;
  state.stage=saved.stage;
  delivered=state.stage===story.tasks.length;
- if(delivered)state.delivery=-6; // Render the completed breakfast without replaying the hops.
+ if(delivered)state.endingAt=-ending.duration-1; // Show the finished ending without replaying it.
  paused=paused || saved.paused;
  for(const id of saved.found)world.startExchange(id,true);
  finds=createFinds(story.finds,world,findClue,journal);
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
- $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=$('thumbnail').src=files.postcard;
+ $('mat').style.backgroundImage='url('+story.art.source+')';$('photo').src=$('thumbnail').src=story.postcard.image;
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
- else if(state.stage || saved.found.length)message('Welcome back! '+world.task[state.stage].clue,4,world.task[state.stage]);
- else if(crop())message('Drag to explore. Tap Pip to begin.',4.5)
+ else if(state.stage || saved.found.length)message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage]);
+ else if(crop())message(words.start,4.5)
 }
-init().catch(e=>{console.error(e);$('loading').querySelector('small').textContent='Open in a browser to play.'});
+init().catch(e=>{console.error(e);$('loadingNote').textContent='Open in a browser to play.'});

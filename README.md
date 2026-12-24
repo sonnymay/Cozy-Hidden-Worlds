@@ -60,8 +60,17 @@ The tests simulate browser input and the frame clock. Check the real art, motion
 
 - `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
 - `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations and the music.
+- `src/worlds.js` describes what a world must provide. The rest of `src/` never names a world.
 - `scripts/` contains the local server and offline packager.
 - `tests/` contains repeatable gameplay and packaging checks.
 - `assets/fonts/` and `licenses/` contain Caveat and Nunito fonts and notices for both fonts and the Lucide icons. The illustrations were created with generative image tools for this game. The music-box theme and interaction sounds were composed programmatically for the scene.
+
+### Add a world
+
+1. Create `scenes/<world-id>/` with its art, music and a `story.js` that calls `addWorld({...})`. The full list of parts is at the top of `src/worlds.js`. Use the hotel as the example.
+2. Give its files unique top-level names, because all worlds share one page.
+3. Add its scripts to `index.html` after the hotel's, with `story.js` last.
+4. Open it with `?world=<world-id>`. The first world listed opens by default.
+5. Run `npm test`. It checks that each world has every part the game needs. No change to `src/` should be necessary.
 
 See [the asset record](ASSETS.md) for sources, [the roadmap](ROADMAP.md) for upcoming work and [the development log](DEVLOG.md) for tested changes and open issues. This is a browser prototype. The project owner makes the Steam release decision.

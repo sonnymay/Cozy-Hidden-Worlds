@@ -129,3 +129,28 @@ Save progress, settings and postcards, then hand off to Claude Code. Before a St
 Both assigned changes are complete. Claude Code takes the shared code separation next. Leave `src/game.js` untouched until Sonny confirms the merge. The next gameplay work is 12–15 hiding places and finds, followed by individual reactions, a finale and sound. The hotel comes before the Floating Market.
 
 Before a Steam decision, migration and recovery, player and hardware tests, desktop builds, asset provenance and rights review, and store preparation remain open. See [ROADMAP.md](ROADMAP.md).
+
+## 2026-12-24 · Worlds separate from the shared game
+
+### Built
+
+- Started from `e54b2b4`. Each world now registers one definition with its art, words, tasks, finds, sounds, ending and rules. The shared code in `src/` no longer names the hotel, its guests or its coordinates. `src/worlds.js` documents every part.
+- Moved the breakfast timing, hop sounds, postcard text, clue tag and special guest sounds into the hotel's folder. Moved the gold hint ring from the hotel into the shared game, so every world gets it.
+- `?world=<id>` opens a world. One world loads per page visit, so leaving it frees its pictures, music and animation. The hotel stays the default and keeps its save slot.
+- No visible change for players.
+
+### Checked
+
+- All 47 Node tests passed, including four new ones, and the offline build succeeded. A tiny test-only world plays from first clue to replay with its own save and no change to `src/`. Another test fails if shared code names a world.
+- Compared with `e54b2b4`: 2,537 recorded states of messages, sounds, camera, controls and saves were identical, and 23 rendered frames had no different pixels.
+- Played finds, a mid-story reload, breakfast, postcard and replay in Chromium on desktop, emulated portrait and landscape phones, reduced motion and the offline file. Physical phones, Safari, Firefox and listening checks remain untested.
+
+### Known limits
+
+- Sound and motion choices are saved per world. Share them before adding a world picker.
+- The offline file embeds the media of every world, so it will grow with each one.
+- Scenes must have a 3:2 shape. Sparkles and character motion are still drawn by each world.
+
+### Next
+
+Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-hotel/`.
