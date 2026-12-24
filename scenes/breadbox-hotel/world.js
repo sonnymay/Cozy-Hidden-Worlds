@@ -400,19 +400,16 @@ function Breadbox(art,newCanvas,Path2D,task){
    else if(a.k==='love')heart(a.x+u*a.dx+sin(7*u)*3,a.y+u*a.dy,s*a.r,a.dx*.01);
    else if(a.k==='ring'){c.save();c.globalAlpha=(1-u)*.95;c.beginPath();c.lineWidth=3.2;c.strokeStyle='#fff3bd';c.arc(a.x,a.y,9+32*ease(u),0,TAU);c.stroke();c.restore()}
   }
-  if(state.findHint && time-state.findHint.start < 4.6){
-   const {item,start} = state.findHint;
-   const [x,y] = findCenter(item);
-   const radius = item.r+7+(soft?0:4*sin((time-start)*4));
+  const target=state.findHint?.item || (state.hint && task[stage]);
+  const age=time-(state.findHint?.start ?? state.hint);
+  if(target && age<4.6){
+   const [x,y]=state.findHint ? findCenter(target) : [target.x,target.y];
+   const radius=min(50,target.r+7)+(soft?0:4*sin(age*4));
    c.save();
    c.beginPath();c.arc(x,y,radius,0,TAU);
    c.lineWidth=8;c.strokeStyle='#86441f';c.stroke();
    c.lineWidth=5;c.strokeStyle='#fff3a0';c.stroke();
    c.restore();
-  }else if(state.hint&&stage<4){
-   const goal=task[stage],age=time-state.hint,level=state.hintLevel||1;
-   const rr=(level===1?130:53)+sin(age*3.5)*6;
-   c.save();c.globalAlpha=clamp(age*4)*clamp((4.6-age)*2);c.strokeStyle='#ffe67e';c.shadowColor='#754219';c.shadowBlur=3;c.setLineDash([9,7]);c.lineDashOffset=-age*19;c.lineWidth=4.5;c.beginPath();c.arc(goal.x,goal.y,rr,0,TAU);c.stroke();c.restore()
   }
  }
  function fire(k,x,y,time,good){

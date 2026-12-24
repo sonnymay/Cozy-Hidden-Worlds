@@ -1,6 +1,6 @@
 # Cozy Hidden Worlds roadmap
 
-Updated December 23, 2026. The project owner alone decides whether to offer the game for sale on Steam.
+Updated December 24, 2026. The project owner alone decides whether to offer the game for sale on Steam.
 
 ## Direction
 
@@ -13,19 +13,23 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 23 · Little finds. Collect a blue sock, a travel camera and a teddy bear in any order. The picture checklist offers clues and tracks each item once. The hunt can continue after the postcard.
 - [x] Dec 23 · Second pass, completed the Dec 24 exchange early. The pilot catches a loose blue sock and returns it to the squirrels’ basket. Both rooms react. Reduced motion gives an immediate, silent thank-you.
 - [x] Dec 24 · Guests talk. Lines appear in speech bubbles beside the speaker, change on repeat taps and can bring an answer from a neighbour. See [CLAUDE_REVIEW.md](CLAUDE_REVIEW.md) for the full review behind this change.
+- [x] Dec 24 · [PR #2](https://github.com/sonnymay/Cozy-Hidden-Worlds/pull/2) fixed the frame limiter and postcard focus issues reported in the review.
+- [x] Dec 24 · Hints and touch controls. Wide phones use the space beside the hotel. The second hint frames a gold ring clear of the controls. Pinching follows both fingers and a drag takes over a hint pan.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
-## Remaining priorities for the first week
+## Next priorities
 
-These are priorities, subject to playtest feedback and bugs. A date is a target. Check off work only when implemented and tested.
+Finish Breadbox Hotel before beginning the Floating Market. Check off work only when implemented and tested.
 
-| Target date | Work | How to check it |
+| Order | Work | How to check it |
 | --- | --- | --- |
-| Dec 25 | Refine hints and touch controls. | At narrow phone and desktop sizes, keep clues clear of targets. A second hint brings an offscreen object into view. |
-| Dec 26 | Save each scene's progress, settings and earned postcards locally. | Reload mid-hunt, complete it and reopen. Test missing, invalid and unavailable storage. Keep replay separate from clearing saved data. |
-| Dec 27 | Add a world picker and postcard album. | Resume the hotel, view its postcard and return to the picker. Only playable worlds have start buttons. |
-| Dec 28 | Create the first playable Floating Market search. | Enter a distinct illustrated Scene 2, find three items with hints, finish, then revisit Scene 1 with its own progress intact. |
-| Dec 29 | Animate the market and test performance. | Align boat and vendor interactions with the artwork. Measure frame times and repeat scene changes to check for accumulating animation loops or music. |
+| 1 | Save progress, settings and earned postcards locally. | Reload during a hunt and after breakfast. Test invalid and unavailable storage. Replaying must keep earned postcards. |
+| 2 | Hand off to Claude Code to separate the shared code from the hotel. | After saves land on main, stop development and leave `src/game.js` untouched until Sonny confirms the separation has merged. |
+| 3 | Grow the hotel to 12–15 hidden finds behind drawers, curtains, lids and other objects. | Check touch, keyboard and hints for closed and open hiding places. |
+| 4 | Give every find a small animated scene and add a finale. | Check every order, replay and reduced motion. |
+| 5 | Add room sounds, longer music and separate volume controls. | Check audio settings on reload and keep silent play available. |
+
+After the hotel, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 
 ## Worlds after the first two
 
@@ -46,4 +50,4 @@ These are priorities, subject to playtest feedback and bugs. A date is a target.
 
 ## Daily practice
 
-Use the latest main branch. Prioritize a regression or the next highest-impact playable change, implement it, test it, update this file and append a dated entry in [DEVLOG.md](DEVLOG.md). Keep the README accurate. Commit tested work with a date and a concise description. Verify the result on main. Record blockers honestly and keep the queue moving beyond this first week.
+Use the latest main branch and respect the handoff above. Implement one visible improvement, run the tests and offline build, and play on desktop and phone layouts. Update this file and append a dated entry in [DEVLOG.md](DEVLOG.md). Keep the README accurate. Record sources for new images and sounds in `ASSETS.md`. Commit tested work with a date and a concise description. Verify the result on main and record blockers honestly.

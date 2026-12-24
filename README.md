@@ -24,11 +24,11 @@ Sound starts off. Progress lasts until the page is closed or reloaded. The postc
 | What you want to do | Controls |
 | --- | --- |
 | Find an object or talk to a guest | Tap or click |
-| Get a breakfast hint | Tap the tag or bulb, or press **H**. Ask again to highlight the target. |
+| Get a breakfast hint | Tap the tag or bulb, or press **H** for a written clue. Ask again to bring the target into view inside a gold ring. With motion off the view changes instantly and the ring stays still. |
 | Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Finding the item returns you to your previous view unless you moved it yourself. |
 | Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
-| Move around | Drag the picture. On phones, landscape shows more rooms. |
-| Zoom | Pinch, scroll or use the zoom button or **Z** |
+| Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
+| Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn music and effects on or off | Speaker button or **M** |
 | Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Arrow keys pan. **Esc** closes the postcard. |

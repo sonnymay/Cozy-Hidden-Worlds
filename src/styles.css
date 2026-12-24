@@ -116,10 +116,57 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #finds {top: auto; bottom: max(9px, env(safe-area-inset-bottom)); --size: 44px}
   #status:not(.top) {bottom: calc(max(9px, env(safe-area-inset-bottom)) + 67px)}
 }
-@media (orientation: landscape) and (max-height: 419px) {
-  #finds {top: auto; bottom: 5px; left: auto; right: 6px; transform: none; --size: 36px}
+@media (orientation: landscape) and (max-height: 535px) {
+  #tag {width: min(134px, 26dvh)}
+  #finds {top: auto; bottom: max(5px, env(safe-area-inset-bottom)); left: auto; right: 6px; transform: none; --size: 40px}
   #findTitle {font-size: 18px}
-  #status:not(.top) {bottom: 57px}
+  #status:not(.top) {bottom: calc(max(5px, env(safe-area-inset-bottom)) + 58px)}
+}
+
+/* A wide phone has space beside the 3:2 picture. Put the controls there
+   instead of covering the pilot, kittens and breakfast table. */
+@media (max-height: 535px) and (min-aspect-ratio: 17/10) {
+  #frame {
+    overflow: visible;
+    --margin: calc(50vw - 75dvh);
+    --left: clamp(0px, var(--margin) - env(safe-area-inset-left) - 5px, 138px);
+    --right: clamp(0px, var(--margin) - env(safe-area-inset-right) - 5px, 138px);
+    --tag-width: clamp(90px, var(--left) + 16dvh, 134px);
+  }
+  #tag {
+    left: calc(-1 * var(--left));
+    width: var(--tag-width);
+    top: 3px;
+  }
+  #tools {
+    right: calc(-1 * var(--right) + max(0px, (var(--right) - 44px) / 2));
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 9px;
+  }
+  #tools .tool {width: 44px}
+  #finds {
+    --size: clamp(36px, 13dvh, 44px);
+    top: calc(var(--tag-width) / 2 + 14px);
+    left: calc(-1 * var(--left) + max(0px, (var(--left) - 94px) / 2));
+    bottom: auto;
+    right: auto;
+    width: clamp(56px, var(--left), 94px);
+    padding: 8px 3px 5px;
+    border-radius: 24px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  #findToggle {padding: 0; grid-template-columns: auto 13px; justify-content: center}
+  #findTitle {grid-column: 1 / -1; white-space: normal; line-height: 1}
+  #findChevron {grid-area: 2 / 2; transform: rotate(90deg)}
+  #findToggle[aria-expanded=false] #findChevron {transform: rotate(-90deg)}
+  #findItems {flex-direction: column; gap: 6px}
+  #status {max-width: 78%; padding: 7px 13px 8px; text-wrap: balance}
+  #status:not(.top) {bottom: max(9px, env(safe-area-inset-bottom))}
+  #status.top {top: 12px}
+  #keeper, #loading {position: fixed}
 }
 
 /* Speech grows from the guest who is talking. src/chats.js positions it. */

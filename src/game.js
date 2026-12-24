@@ -42,11 +42,16 @@ let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
 let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
-function message(txt,span=2.7,top=false){
+let clueTarget=null;
+function message(txt,span=2.7,target=null){
  // A newer hint or guest reply takes priority over a pending thank-you.
  exchangeReply=null;
  chats?.hush();
- statusNode.textContent=txt;statusNode.classList.add('on');statusNode.classList.toggle('top',top);toastUntil=performance.now()/1000+span;
+ clueTarget=target;
+ statusNode.textContent=txt;statusNode.classList.add('on');placeClue();toastUntil=performance.now()/1000+span;
+}
+function placeClue(){
+ statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H*.55);
 }
 // Guests speak from where they stand. Hints and story clues keep the toast.
 function talk(guest){
@@ -92,10 +97,10 @@ function syncZoom(){
  const mode=goal.s>=full*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
  if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?'See the whole hotel':'Zoom in');lastUI=mode}
 }
-function zoomAt(f,x=W/2,y=H/2,immediate=false){
+function zoomAt(f,x=W/2,y=H/2,immediate=false,point=toWorld(x,y)){
  exchangeView=null;
  state.findHint=null;
- let point=toWorld(x,y),s=limit(f,fit,Math.max(fit*2.6,full*1.92));
+ let s=limit(f,fit,Math.max(fit*2.6,full*1.92));
  goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
  if(immediate)cam={...goal};syncZoom()
 }
@@ -110,15 +115,27 @@ function label(){
  $('tag').classList.remove('flash');void $('tag').offsetWidth;$('tag').classList.add('flash');
  if(delivered)tool('hint','RotateCcw','Play again');else tool('hint','Lightbulb','Hint (H)')
 }
+// Keep the ring above a bottom checklist, even close to the edge of the art.
+function reveal(x,y,s){
+ const panel=controlAreas()[2];
+ const roomBelow=1024-y-58; // maximum ring radius including its outline
+ if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
+ goal={x,y,s};constrain(goal);
+ if(paused)cam={...goal};
+ syncZoom();
+ message('Look inside the gold ring.',2.5,{x,y});
+ chord([69,72]);
+}
 function hint(){
  exchangeView=null;
  if(delivered){postcard();return}
  if(state.stage>=4)return;
  clearFindHint(true);
  let target=world.task[state.stage];state.hintLevel++;
- if(state.hintLevel===1){message(target.tip,3.6,stageBottom());note(72);return}
- goal={s:Math.max(full,cam.s*.75),x:target.x,y:target.y};constrain(goal);syncZoom();state.hint=Math.max(now,.0001);
- message('Follow the glow.',2.3,stageBottom());chord([69,72])
+ if(state.hintLevel===1){message(target.tip+' Ask again for a gold ring.',4.5,target);note(72);return}
+ focus=-1;
+ state.hint=Math.max(now,.0001);
+ reveal(target.x,target.y,Math.max(full,Math.min(.85,fit*1.65),cam.s*.75));
 }
 // A visual clue borrows the camera until the player finds the object or
 // switches clues. A manual pan or zoom takes ownership of the view instead.
@@ -141,19 +158,14 @@ function findClue(item,done){
  if(lastClue!==item.id){
    clearFindHint(true);
    lastClue=item.id;
-   message(item.name+' · '+item.hint+' Tap again to see it.',4.5);
+   message(item.name+' · '+item.hint+' Tap again to see it.',4.5,item);
    note(72);
    return;
  }
  const [x,y]=world.findCenter(item);
  const returnTo=state.findHint?.returnTo || {...goal};
- goal={x,y,s:Math.max(full,fit*1.65)};
- constrain(goal);
- if(paused) cam={...goal};
- syncZoom();
  state.findHint={item,start:now,returnTo};
- message('Look inside the gold ring.',2.5);
- chord([69,72]);
+ reveal(x,y,Math.max(full,fit*1.65));
 }
 // A phone or a zoomed-in view can crop out the other room. Temporarily
 // frame both rooms without changing the player's chosen camera position.
@@ -179,13 +191,12 @@ function collectFind(item,x,y){
      const prefix=complete?'All three found! ':'';
      message(prefix+(paused?item.exchange.thanks:item.exchange.launch),3.6);
      if(!paused)exchangeReply=item.exchange.thanks;
-   }else message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,stageBottom());
+   }else message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,world.task[state.stage]);
  }else{
    const guest=stars.find(g=>g[0]===item.reaction);
    talk(guest);
  }
 }
-function stageBottom(){return state.stage===1||state.stage===2}
 function nearest(x,y){
  let score=Infinity,best=null;
  for(const item of stars){const [gx,gy]=world.center(item);let d=Math.hypot(x-gx,y-gy);if(d<item[3]+8&&d<score){score=d;best=item}}
@@ -211,7 +222,7 @@ function activate(x,y){
    state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
    if(paused)state.delivery=now-4.38;
   }else{
-   message(world.task[state.stage].clue,2.9,stageBottom());
+   message(world.task[state.stage].clue,2.9,world.task[state.stage]);
    if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
   }
   label();return
@@ -273,7 +284,8 @@ function draw(ms){
  }
  if(exchangeView&&world.exchange.phase==='home')exchangeView=null;
  const view=exchangeView||goal;
- const k=1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
+ const k=paused?1:1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
+ if(clueTarget && statusNode.classList.contains('on'))placeClue();
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
@@ -294,20 +306,21 @@ function listen(){
  $('save').onclick=()=>{const a=document.createElement('a');a.href=files.postcard;a.download='Pip-and-Fox.webp';a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
-  exchangeView=null;
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
-  if(points.size===1){drag={...p,cx:cam.x,cy:cam.y,moved:false};goal={...cam}}
+  if(points.size===1)drag={...p,moved:false};
   if(points.size===2){pinch=two();drag.moved=true}
  });
  canvas.addEventListener('pointermove',e=>{
   const p=local(e);
   if(!points.has(e.pointerId))return;
   points.set(e.pointerId,p);
-  if(points.size===2&&pinch){let v=two();zoomAt(cam.s*v.d/Math.max(.1,pinch.d),v.x,v.y,true);pinch=v;drag.moved=true;return}
+  if(points.size===2&&pinch){let v=two();zoomAt(cam.s*v.d/Math.max(.1,pinch.d),v.x,v.y,true,toWorld(pinch.x,pinch.y));pinch=v;drag.moved=true;return}
   if(points.size!==1||!drag)return;
   let dx=p.x-drag.x,dy=p.y-drag.y;
-  if(Math.hypot(dx,dy)>6)drag.moved=true;
-  if(!drag.moved)return;
+  // A tap during a hint must not leave the camera halfway to the target.
+  if(!drag.moved && Math.hypot(dx,dy)<=6)return;
+  if(!drag.moved){drag.moved=true;drag.cx=cam.x;drag.cy=cam.y;goal={...cam}}
+  exchangeView=null;
   state.findHint=null;
   canvas.classList.add('panning');goal.x=drag.cx-dx/cam.s;goal.y=drag.cy-dy/cam.s;constrain(goal);cam={...goal}
  });

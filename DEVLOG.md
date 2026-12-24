@@ -90,3 +90,22 @@ Progress still resets on reload. Remaining work includes saves and recovery, mor
 ### Next
 
 Fix the frame limiter in `src/game.js`. It draws 30 times a second on a 60 Hz screen instead of the intended 50. Then continue with hints, touch controls and saves.
+
+## 2026-12-24 · Hints and touch controls
+
+### Built
+
+- Started from `203d9c6`. Claude Code had already fixed the frame limiter and postcard focus in PR #2. Both fixes are covered by the 35 baseline tests.
+- Moved controls into the side margins on wide phones. The pilot is visible beneath the tag even at 568 × 320.
+- The first breakfast clue explains how to ask again. The next hint shows the target in a gold ring, keeping it above the checklist. Clues change sides when their targets move. Reduced motion shows a stationary ring immediately.
+- A light tap lets a hint pan finish. A drag takes control. Pinching follows the point between both fingers.
+
+### Checked
+
+- All 38 Node tests passed and the standalone HTML build succeeded. Three new tests cover all four breakfast hints above a bottom panel, interrupted pans and two-finger input.
+- Played all seven targets with both hints through the postcard, continued exploring and replayed in Chromium at 12 sizes from 320 × 568 to 1366 × 768. Covered the source and offline builds, normal and reduced motion. Checked the pilot on landscape layouts and two-finger zoom and drag in both phone orientations.
+- Phone sizes and touch were emulated. Physical devices, Safari, Firefox and listening checks remain untested.
+
+### Next
+
+Save progress, settings and postcards, then hand off to Claude Code. Before a Steam decision, the hotel still needs more hidden finds, reactions, audio, player testing and the remaining desktop and asset checks in [ROADMAP.md](ROADMAP.md).
