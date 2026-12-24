@@ -38,14 +38,41 @@ function music(){
 }
 function updateSound(){tool('sound',enabled?'Volume2':'VolumeX',enabled?'Mute':'Play music and sound');$('sound').setAttribute('aria-pressed',String(enabled))}
 const state={stage:0,delivery:-1,hint:0,hintLevel:0,findHint:null};
-let finds, lastClue = null, exchangeView = null, exchangeReply = null;
+let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null;
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,lastHop=-1;
 let goal={x:768,y:512,s:1},cam={...goal},fit=1,full=1,toastUntil=0,lastFrame=0,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-1.5)>.05;
 function message(txt,span=2.7,top=false){
  // A newer hint or guest reply takes priority over a pending thank-you.
  exchangeReply=null;
+ chats?.hush();
  statusNode.textContent=txt;statusNode.classList.add('on');statusNode.classList.toggle('top',top);toastUntil=performance.now()/1000+span;
+}
+// Guests speak from where they stand. Hints and story clues keep the toast.
+function talk(guest){
+ const [id]=guest, line=story.reply(guest,delivered,world.sockReturned);
+ if(!story.chats[id] || story.gone(id,delivered)){message(line);return}
+ exchangeReply=null;
+ chats.say(id,line,delivered,now,wander);
+}
+// Bubbles follow the characters who travel, such as the pilot and the lift.
+function wander(id){
+ const guest=stars.find(g=>g[0]===id), [x,y]=world.center(guest);
+ return [x-guest[1],y-guest[2]];
+}
+// Screen readers hear every line through the same live region as the toast.
+function spoken(id,line,answering){
+ statusNode.classList.remove('on');statusNode.textContent=line;
+ if(!answering)return;
+ const guest=stars.find(g=>g[0]===id);
+ if(!paused)world.fire(id,...world.center(guest),now,false);
+ note(voice(guest),.65,.05);
+}
+const voice=guest=>[60,62,64,65,67,69,72,74,76,77][stars.indexOf(guest)%10];
+function controlAreas(){
+ const frame=$('frame').getBoundingClientRect();
+ return ['tag','tools','finds'].map(id=>$(id).getBoundingClientRect()).map(r=>({
+  left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top}));
 }
 function constrain(v){
  v.s=limit(v.s,fit,Math.max(fit*2.6,full*1.92));
@@ -155,7 +182,7 @@ function collectFind(item,x,y){
    }else message(complete?'All three found! The hotel thanks you.':item.name+' found!',complete?3.6:2.2,stageBottom());
  }else{
    const guest=stars.find(g=>g[0]===item.reaction);
-   message(story.reply(guest,delivered,world.sockReturned));
+   talk(guest);
  }
 }
 function stageBottom(){return state.stage===1||state.stage===2}
@@ -179,7 +206,7 @@ function activate(x,y){
   world.fire(k,x,y,now,true);chord([[72,76,79],[65,69,72],[69,72,77],[79,84]][id]);state.stage++;
   state.hint=0;state.hintLevel=0;focus=-1;
   if(state.stage===4){
-   exchangeReply=null;
+   exchangeReply=null;chats.hush();
    finds.hidden=true;
    state.delivery=now;lastHop=-1;statusNode.classList.remove('on');$('hint').hidden=true;
    if(paused)state.delivery=now-4.38;
@@ -192,8 +219,8 @@ function activate(x,y){
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
   if(k==='bell')chord([79,84]);else if(k==='kittens')chord([76,72,69]);else if(k==='duck'||k==='bath'){note(74,.17,.044);note(81,.16,.041,.085)}
-  else note([60,62,64,65,67,69,72,74,76,77][stars.indexOf(item)%10],.65,.065);
-  message(story.reply(item,delivered,world.sockReturned),2.32,screen(x,y).y>H*.7)
+  else note(voice(item),.65,.065);
+  talk(item)
  }else{world.fire('',x,y,now,false);note(65,.41,.028)}
 }
 function finish(){
@@ -201,7 +228,7 @@ function finish(){
 }
 function postcard(){
  exchangeView=null;exchangeReply=null;
- clearFindHint();finds.hidden=true;
+ clearFindHint();finds.hidden=true;chats.hush();
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
 function back(){
@@ -210,7 +237,7 @@ function back(){
 }
 function reset(){
  exchangeView=null;exchangeReply=null;
- clearFindHint();finds.reset();
+ clearFindHint();finds.reset();chats.reset();
  back();delivered=false;state.stage=0;state.delivery=-1;state.hint=0;state.hintLevel=0;world.reset();label();statusNode.classList.remove('on');note(65);
 }
 function toggleMotion(){
@@ -239,6 +266,7 @@ function draw(ms){
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
  world.draw(ctx,now,state);
+ chats.update(now);
  if(exchangeReply && world.sockReturned)message(exchangeReply,2.8);
  if(focus!==-1){
   const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
@@ -306,6 +334,7 @@ async function init(){
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
  world=Breadbox(art,createCanvas,Path2D,story.tasks);
  finds=createFinds(story.finds,world,findClue);
+ chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
  $('mat').style.backgroundImage='url('+files.source+')';$('photo').src=files.postcard;
  $('loading').hidden=true;requestAnimationFrame(draw);

@@ -73,3 +73,20 @@ Refine hints and touch controls. Keep the clues clear of their targets and check
 ### Remaining before a Steam decision
 
 Progress still resets on reload. Remaining work includes saves and recovery, more worlds, a picker and album, accessibility and player testing, desktop builds and performance checks, asset review and store materials. See [ROADMAP.md](ROADMAP.md) for the full list.
+
+## 2026-12-24 · Guests talk, with an independent review
+
+### Built
+
+- Moved guest replies from the distant toast into speech bubbles that follow the speaker and avoid the controls. Hints and story clues keep the toast.
+- Gave every guest more lines. Many start a short exchange that a neighbour answers. Added the deer, badger, chipmunk and two more hedgehogs, for 30 guests.
+- Wrote [CLAUDE_REVIEW.md](CLAUDE_REVIEW.md) with scores, confirmed bugs, ten ranked improvements and a 30-day plan.
+
+### Checked
+
+- All 33 Node tests passed, including eight new ones. The standalone build succeeded and played from the first clue through the finds, postcard and replay in Chromium without errors.
+- Checked the bubble position for every guest at five screen sizes, plus keyboard and reduced-motion play. Phones were emulated. Physical phones and listening checks remain open.
+
+### Next
+
+Fix the frame limiter in `src/game.js`. It draws 30 times a second on a 60 Hz screen instead of the intended 50. Then continue with hints, touch controls and saves.

@@ -1,80 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const fs = require('node:fs');
-const vm = require('node:vm');
 const {bundle} = require('../scripts/build.cjs');
-const root = path.resolve(__dirname,'..');
-const read = file => fs.readFileSync(path.join(root,file),'utf8');
-const html = read('index.html');
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => read(m[1]));
-
-// Run the real startup, pointer handlers, quest, animation loop and end dialog.
-// This harness stubs pixels, audio output and the browser's layout service.
-async function start({width=1536, height=1024, reduced=false, offline=false}={}) {
-  const ctx = new Proxy({}, {
-    get: (obj,k) => obj[k] || (() => ({addColorStop(){}}))
-  });
-  let time = 0;
-  const handlers = {};
-  const elements = {};
-  const dom = id => {
-    const classes = new Set();
-    return {
-      id, style:{}, children:[], append(...nodes){this.children.push(...nodes);}, classList: {
-        add(...names){ for (const name of names) classes.add(name); },
-        remove(name){ classes.delete(name); },
-        toggle(name,on){ if(on)classes.add(name);else classes.delete(name); },
-        contains(name){ return classes.has(name); }
-      },
-      setAttribute(k,v){this[k]=v;},
-      removeAttribute(k){delete this[k];},
-      focus(){document.activeElement=this;},
-      getContext(){return ctx;},
-      setPointerCapture(){},
-      getBoundingClientRect(){return {left:0,top:0,width,height};},
-      addEventListener(name,handler){handlers[name]=handler;},
-      querySelector(){return {};}
-    };
-  };
-  for (const m of html.matchAll(/\bid="([^"]+)"/g)) elements[m[1]]=dom(m[1]);
-  const document = {
-    getElementById:id=>elements[id], createElement:dom,
-    fonts:{load:async()=>{}}, addEventListener(){}
-  };
-  const sandbox = vm.createContext({
-    window:{devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
-    document, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
-    Image: class {width=1536; height=1024; async decode(){}},
-    Audio: class {play(){return Promise.resolve();} pause(){}},
-    Path2D:class {}, requestAnimationFrame(fn){handlers.frame=fn;}
-  });
-  const run = code => vm.runInContext(code, sandbox);
-  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : scripts;
-  for (const part of js) await run(part);
-  assert.equal(elements.loading.hidden,true,'Startup must finish');
-  const frames = n => {for(let i=0;i<n;i++){time+=40;handlers.frame(time);}};
-  const point = (x,y) => ({clientX:x,clientY:y,pointerId:1,button:0});
-  function tap(x,y) {
-    handlers.pointerdown(point(x,y));
-    handlers.pointerup({...point(x,y),type:'pointerup'});
-  }
-  function drag(x,y,x2,y2) {
-    handlers.pointerdown(point(x,y));
-    handlers.pointermove(point(x2,y2));
-    handlers.pointerup({...point(x2,y2),type:'pointerup'});
-  }
-  frames(2);
-  return {run,frames,point,tap,drag,ui:elements,handlers};
-}
-
-const targets=[[1311,461],[772,897],[438,743],[681,486]];
-function deliver(game) {
-  targets.forEach(([x,y],i)=>{
-    game.tap(x,y);
-    assert.equal(game.run('state.stage'), i+1);
-  });
-}
+const {start, targets, deliver} = require('./harness.cjs');
 
 test('the standalone build embeds every game asset, script, style and notice',()=>{
   const output = bundle();
@@ -92,7 +19,7 @@ test('the standalone build embeds every game asset, script, style and notice',()
 test('all guests and quest centers are in the scene with unique IDs',async()=>{
   const g=await start();
   const guests=g.run('stars');
-  assert.equal(guests.length,25);
+  assert.equal(guests.length,30);
   assert.equal(new Set(guests.map(guest=>guest[0])).size,guests.length);
   for(const [id,x,y,r] of guests) assert.ok(x>0 && x<1536 && y>0 && y<1024 && r>0,id);
   for(const task of g.run('world.task')) assert.ok(guests.some(g=>g[0]===task.pic));
@@ -141,7 +68,7 @@ test('the pilot and lift keep their interactive centers while moving',async()=>{
   const [x,y]=g.run("world.center(stars.find(g=>g[0]==='pilot'))");
   assert.ok(x>395);
   g.tap(x,y);
-  assert.equal(g.ui.status.textContent,'Air mail!');
+  assert.equal(g.ui.status.textContent,'My plane runs on crumbs.','the second tap still reaches the pilot');
   const [lx,ly]=g.run("world.center(stars.find(g=>g[0]==='lift'))");
   assert.ok(ly>751);
   g.tap(lx,ly);

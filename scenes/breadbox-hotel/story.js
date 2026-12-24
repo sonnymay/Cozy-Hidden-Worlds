@@ -66,13 +66,15 @@ const breadboxStory = (() => {
  ['wash',629,213,173,'Laundry','Fresh sheets for every room.'],
  ['kittens',1011,185,116,'Jumping kittens','Five more jumps until nap time!'],
  ['garden',1350,228,130,'Garden','The first strawberries are ripe!'],
- ['fox',154,463,91,'Sleeping fox','Fox is dreaming of breakfast.'],
+ ['fox',154,463,91,'Sleeping fox','Mmm… breakfast in bed…'],
  ['bath',389,462,85,'Bubble bath','More bubbles!'],
  ['duck',441,469,24,'Rubber duck','Squeak!'],
  ['cathead',589,455,76,'Hotel cat','Welcome to the Breadbox Hotel!'],
  ['bell',683,486,35,'Front desk bell','Ding!'],
  ['junior',700,529,51,'Teddy bear','My bear needs his own pillow.'],
  ['camera',885,514,78,'Travel camera','Say croissant!'],
+ ['mama',818,505,45,'Hedgehog in a straw hat','We booked the crusty side.'],
+ ['beret',978,520,42,'Hedgehog in a red beret','I carried my own suitcase!'],
  ['porter',1103,504,80,'Luggage cart','Just one more bag.'],
  ['pip',1312,465,84,'Pip','Just one more page…'],
  ['owl',1415,499,60,'Owl','I’m reading with my eyes closed.'],
@@ -82,12 +84,16 @@ const breadboxStory = (() => {
  ['jam',767,897,80,'Jam','Made with berries from the roof.'],
  ['lift',790,730,66,'Bread lift','Going up!'],
  ['panda',1054,717,80,'Cake chef','Strawberries on top, of course.'],
+ ['deer',1235,705,45,'Deer','The tea is just right today.'],
+ ['badger',1345,705,48,'Badger','Two sugars. Possibly three.'],
  ['chick',1417,725,46,'Chick','Peep!'],
  ['mouse',1160,818,73,'Tea guests','Tea for two.'],
  ['penguin',1422,802,68,'Penguin','The last page is the best part.'],
+ ['chipmunk',1345,850,45,'Chipmunk','Cake first. Questions later.'],
  ['clock',837,387,44,'Clock','There is always time for tea.']
 ];
 const after = {
+ fox:'Best breakfast I ever woke up to.',
  pip:'Pip left a bookmark in the chair.',
  pilot:'A thank-you note from Fox! Special delivery.',
  wash:'How did jam get on a pillowcase?',
@@ -117,6 +123,9 @@ const after = {
     return (breakfastDone && after[key]) || guest[5];
   }
 
+  // Pip leaves the rocking chair for good once the breakfast bell rings.
+  const gone = (id, breakfastDone) => id==='pip' && breakfastDone;
+
   // Accept the whole character and alternate jam jars, even on a small screen.
   function matches(stage, x, y, scale) {
     const target = tasks[stage];
@@ -134,6 +143,7 @@ const after = {
   return {
     id: 'breadbox-hotel',
     title: 'Breadbox Hotel',
-    files, tasks, guests, after, matches, finds, findAt, reply
+    files, tasks, guests, after, matches, finds, findAt, reply, gone,
+    chats: breadboxChats
   };
 })();
