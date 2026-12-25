@@ -36,6 +36,11 @@ function addScene(data) {
     const {x, y, r} = who(task.find);
     return {chime: [67,71,74], ...task, pic: task.find, x, y, r};
   });
+  // Finds and characters may name their own place. Otherwise the piece decides.
+  const placeOf = item => {
+    const from = who(item.pic) || item;
+    return data.places.find(place => place.id===(from.place || from.piece?.place));
+  };
   const art = {}, chats = {};
   for (const piece of data.pieces) {
     for (const layer of layerSets[piece.layers].layers) art[piece.id+'/'+layer.id] = layer.file;
@@ -46,7 +51,7 @@ function addScene(data) {
   art.source = Object.values(art)[0]; // Soft colour behind the page.
 
   addWorld({
-    ...data, art, tasks, finds, toys, chats,
+    ...data, art, tasks, finds, toys, chats, placeOf,
     guests: characters.map(item => [item.id,item.x,item.y,item.r,item.name,item.says[0]]),
     ending: {duration: data.ending.duration, quietStart: data.ending.duration-1.2, cues: data.ending.cues, view: () => null},
     matches: (step, x, y) => !!tasks[step] && near(tasks[step],x,y),
@@ -63,10 +68,11 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   const {PI, sin, cos} = Math;
   const playing = new Map(), collected = new Map(), hearts = [];
   let still = false, now = 0, ended = false;
-  // Keep only as many pixels as the world shows. Artboards are painted larger.
-  const pieces = data.pieces.map(piece => ({...piece, layers: layerSets[piece.layers].layers.map(layer => {
+  // Keep only the pixels the world shows. Artboards are painted larger. A piece
+  // may ask to stay sharp when the player leans in close.
+  const pieces = data.pieces.map(piece => ({...piece, grain: Math.min(1,piece.scale*(piece.sharp||1))})).map(piece => ({...piece, layers: layerSets[piece.layers].layers.map(layer => {
     const image = images[piece.id+'/'+layer.id];
-    const picture = createCanvas(Math.ceil(layer.width*piece.scale),Math.ceil(layer.height*piece.scale));
+    const picture = createCanvas(Math.ceil(layer.width*piece.grain),Math.ceil(layer.height*piece.grain));
     const c = picture.getContext('2d');
     c.imageSmoothingQuality = 'high';
     c.drawImage(image,0,0,picture.width,picture.height);
@@ -83,7 +89,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     for (const layer of piece.layers) {
       const last = layers[layers.length-1], fixed = !alone.has(layer.id) && layer.visible!==false;
       if (!fixed || !last?.fixed || sway(last.id)!==sway(layer.id)) {layers.push({...layer, fixed});continue}
-      const x = Math.min(last.x,layer.x), y = Math.min(last.y,layer.y), k = piece.scale;
+      const x = Math.min(last.x,layer.x), y = Math.min(last.y,layer.y), k = piece.grain;
       const width = Math.max(last.x+last.width,layer.x+layer.width)-x, height = Math.max(last.y+last.height,layer.y+layer.height)-y;
       const picture = createCanvas(Math.ceil(width*k),Math.ceil(height*k)), c = picture.getContext('2d');
       for (const part of [last,layer]) c.drawImage(part.picture,(part.x-x)*k,(part.y-y)*k,part.width*k,part.height*k);
@@ -149,13 +155,19 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   }
   // Part of a layer, copied to a box in artboard coordinates.
   function copy(c, piece, name, [x, y, w, h], [tx, ty, tw, th]) {
-    const layer = piece.layers.find(item => item.id===name), k = piece.scale;
+    const layer = piece.layers.find(item => item.id===name), k = piece.grain;
     c.drawImage(layer.picture,(x-layer.x)*k,(y-layer.y)*k,w*k,h*k,tx,ty,tw,th);
   }
-  function drawPiece(c, piece) {
+  // Skip what is out of view, with room for things that swing into it.
+  const visible = (piece, {x, y, width, height}, view) => {
+    if (!view) return true;
+    const [left, top] = place(piece,[x,y]), room = 60;
+    return left<view.right+room && left+width*piece.scale>view.left-room && top<view.bottom+room && top+height*piece.scale>view.top-room;
+  };
+  function drawPiece(c, piece, view) {
     c.save();c.translate(piece.x,piece.y);c.scale(piece.scale,piece.scale);
     for (const layer of piece.layers) {
-      if (!shown(piece,layer)) continue;
+      if (!shown(piece,layer) || !visible(piece,layer,view)) continue;
       const string = piece.ties?.find(item => item.layer===layer.id);
       c.save();
       for (const {pivot: [x, y], dx = 0, dy = 0, turn = 0, wide = 1, tall = 1} of string ? tie(piece,string) : motions(piece,layer.id)) {
@@ -164,7 +176,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       c.drawImage(layer.picture,layer.x,layer.y,layer.width,layer.height);
       // A find that has been taken leaves what was around it.
       for (const item of piece.finds||[]) {
-        if (item.layer!==layer.id || !collected.has(item.id)) continue;
+        if (item.layer!==layer.id || !item.fill || !collected.has(item.id)) continue;
         c.save();outline(c,item);c.clip();copy(c,piece,item.layer,item.fill,item.cut);c.restore();
       }
       c.restore();
@@ -181,7 +193,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   }
 
   const scene = {
-    draw(c, time, state) {
+    draw(c, time, state, view) {
       now = time;
       if (state.endingAt<0 || state.stage<tasks.length) ended = false;
       else if (!ended) {
@@ -192,7 +204,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
           for (const spot of spots) cheer(...place(pieces.find(item => item.id===piece),spot),5);
         }
       }
-      for (const piece of pieces) drawPiece(c,piece);
+      for (const piece of pieces) drawPiece(c,piece,view);
       for (const h of hearts) {
         const v = (now-h.start)/1.3;
         if (v>0 && v<1) heart(c,h.x+7*sin(5*v+h.r),h.y-70*v,h.r*Math.min(1,5*v),1-v*v);

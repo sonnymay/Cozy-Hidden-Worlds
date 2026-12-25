@@ -52,7 +52,7 @@ function check({scenes, sets} = load()) {
         const file = path.join(root, layer.file);
         if (!fs.existsSync(file)) {bad(false, 'missing ' + layer.file);continue;}
         bytes += fs.statSync(file).size;
-        pixels += layer.width*layer.height*piece.scale**2;
+        pixels += layer.width*layer.height*Math.min(1, piece.scale*(piece.sharp||1))**2;
         bad(webpSize(file).join() === [layer.width, layer.height].join(), layer.id + ' is ' + webpSize(file).join(' x ') + ', not the listed size');
         bad(layer.x >= 0 && layer.y >= 0 && layer.x+layer.width <= set.width && layer.y+layer.height <= set.height, layer.id + ' leaves the artboard');
       }

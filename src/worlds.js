@@ -13,6 +13,8 @@
 //   art        {name: image path}. Every image loads before the world opens.
 //   melody     Music path.
 //   moreMusic  Optional music paths to play in order before looping.
+//   arrival    Optional {x, y, across} for a world larger than one screen.
+//   placeOf(item)  Optional. The part of a big world, {x, y}, that a clue visits.
 //   roomAt(x, y)  Optional function returning a short ambience path or null.
 //              A guest only answers taps in their own room.
 //   postcard   {image, alt, headline, text, download}
@@ -53,7 +55,7 @@
 //   opensPostcard(x, y)            Spot that reopens the photo after the story.
 //
 // The scene that build returns provides:
-//   draw(ctx, time, state), fire(id, x, y, time, big), quiet(on), reset(),
+//   draw(ctx, time, state, view), where view is the visible part of the world, fire(id, x, y, time, big), quiet(on), reset(),
 //   center(guest), findCenter(find), icon(ctx, sprite, x, y, size),
 //   startExchange(findId, alreadySeen), and exchangeStage(findId), which is
 //   'waiting', 'playing', 'thanks' or 'done'.

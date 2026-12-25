@@ -17,13 +17,15 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 | Part | Holds |
 | --- | --- |
 | `size` | World size, always 3:2 |
-| `places` | `id, name` and the area it covers. Aim for three finds in each. The camera does not use this yet. |
+| `places` | `id, name` and the area it covers. Aim for three finds in each. A clue glides to its place, using the piece's `place` or the item's own. |
+| `arrival` | Where the player starts in a big world. The first visit steps back and looks towards `across`, then comes home. |
 | `tasks` | The short story. `find` names a character. `tag` is two words. |
 | `words`, `postcard` | Every other line the player sees |
 | `ending` | Which move plays, how long it lasts and its chords |
 | `pieces` | `layers`, position, `characters`, `finds`, `toys`, `moves`, `idle`, `ties` |
 | `preview` | A note that the world is unfinished. Nothing links to it and it is left out of the player build. |
 
+- **Piece** · `sharp: 2` keeps a small piece crisp when the player leans in close.
 - **Character** · centre and tap radius, the `face` for the tag, its `layers`, what it `says`, and the move that a `tap` plays. `above` and `below` are where speech bubbles point.
 - **Find** · `cut` is its box in a layer and `shape` an optional outline. `fill` is a nearby patch that covers the gap once it is taken. `reaction` names who says thanks.
 - **Toy** · an area that plays a move when tapped. No words, no points.
@@ -31,6 +33,10 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
 
 Words stay short. The checker allows 32 letters for a clue and 40 for a spoken line.
+
+## The camera
+
+Guests are the same size on screen in every world. A world larger than 1536 × 1024 opens at that **normal** view. The player can lean in **close** or see it all from **far** away, where a tap steps closer. Nothing needs to be set for this.
 
 ## Layer rules for the art
 
