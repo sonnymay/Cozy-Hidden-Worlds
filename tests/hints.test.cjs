@@ -18,7 +18,7 @@ test('two hints bring every breakfast target into reach on a phone, even above t
     assert.equal(g.run('JSON.stringify(cam)'),g.run('JSON.stringify(goal)'));
     const {x,y} = g.run('screen('+wx+','+wy+')');
     assert.ok(x>35 && x<355 && y>70 && y<752);
-    assert.equal(g.ui.status.classList.contains('top'),y>844*.55);
+    assert.equal(g.ui.status.classList.contains('top'),y>844*.88);
     g.frames(2);
     const first = rings.at(-1);
     assert.deepEqual(first.slice(0,2),[wx,wy]);

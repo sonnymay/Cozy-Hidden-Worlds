@@ -30,6 +30,10 @@
 //   guests     [id, x, y, radius, spoken name, first line]
 //   lookalikes Optional things that resemble a find: {x, y, width, height,
 //              guest, line}. That guest makes a short joke about it.
+//   toys       Optional {id, x, y, width, height}. The scene's playToy(toy, time)
+//              answers a tap with a short, wordless animation.
+//   groupPhoto Optional {image, alt, headline, text, download}, earned with the
+//              last find and shown when the scene stops celebrating.
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
 //   ending     {duration, quietStart, cues, view(world, elapsed)}. Times are

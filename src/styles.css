@@ -349,3 +349,43 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 }
 @keyframes tick {from {transform: scale(0)} to {transform: none}}
 @keyframes bump {0%, 100% {scale: 1} 40% {scale: 1.07}}
+
+/* The clue lies on the grass along the bottom edge, below every guest. */
+#status:not(.top) {bottom: max(8px, env(safe-area-inset-bottom))}
+#flip {position: absolute; top: 22px; left: 22px}
+
+/* An upright phone sets a wooden shelf under the picture for the clue and the
+   pictures of the finds. Nothing with words lies on the guests any more, and a
+   clue can wait there for as long as the player likes. */
+@media (max-width: 880px) and (max-aspect-ratio: 1/1) {
+  #frame {
+    --edge: max(5px, env(safe-area-inset-bottom));
+    --shelf: calc(103px + var(--edge));
+    background: linear-gradient(#8a5128 0 4px, #6d3c1c 4px 6px, #a96a37 6px, #8f5529);
+  }
+  #game {height: calc(100% - var(--shelf))}
+  #finds {bottom: var(--edge); padding-block: 2px; box-shadow: inset 0 -3px #f2d19b, 0 2px 0 #4e280f77}
+  #status, #status.top, #status:not(.top) {
+    top: auto;
+    bottom: calc(var(--edge) + 54px);
+    display: grid;
+    align-content: center;
+    width: calc(100% - 12px);
+    max-width: 560px;
+    min-height: 41px;
+    padding: 2px 12px 3px;
+    border: 0;
+    border-radius: 9px;
+    box-shadow: 0 2px 0 #4e280f77;
+    font-size: 15px;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  #status.on.clue {padding-right: 34px}
+  #flip {top: 18px; left: 18px}
+}
+@media (max-height: 535px) and (min-aspect-ratio: 17/10) {
+  #status {max-width: 96%; padding-block: 3px 4px; border-width: 1.5px; font-size: 14px}
+  #status:not(.top) {bottom: max(3px, env(safe-area-inset-bottom))}
+  #flip {top: 17px; left: 69px}
+}

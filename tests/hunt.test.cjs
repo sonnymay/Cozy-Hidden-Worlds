@@ -101,6 +101,8 @@ test('every find has a return and a thank-you, then one finale after the last re
   assert.equal(g.ui.findCount.textContent,'15 / 15');
   g.frames(135);
   assert.equal(celebrating(g),false);
+  assert.equal(g.run('inCard'),true,'the party ends with the group photo');
+  g.ui.explore.onclick();
   g.tap(885,514);
   g.frames(12);
   assert.equal(celebrating(g),false);

@@ -37,6 +37,7 @@ function openSave(story) {
     opened: story.finds.filter(item => item.cover && !found.includes(item.id) &&
       Array.isArray(saved?.opened) && saved.opened.includes(item.id)).map(item=>item.id),
     postcard: saved?.postcard === true || step === last,
+    group: !!story.groupPhoto && (saved?.group === true || found.length === story.finds.length),
     folded: saved?.folded === true,
     paused: saved?.paused === true,
     sound: saved?.sound === true,
@@ -52,6 +53,7 @@ function openSave(story) {
     Object.assign(data, changes);
     // The last tap earns the postcard even if the page closes during delivery.
     if (data.stage === last) data.postcard = true;
+    if (story.groupPhoto && data.found.length === story.finds.length) data.group = true;
     if (!storage) return;
     try {
       storage.setItem(key, JSON.stringify(data));

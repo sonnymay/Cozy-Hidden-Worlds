@@ -14,6 +14,7 @@ Dates below are the first commits in this repository or the date of a change in 
 | 2026-12-23 | Sock, camera and bear pictures and delivery effects | Canvas 2D. `world.js` cuts the finds from the hotel illustration and draws the effects. See `e711e73` and `4f44e62`. |
 | 2026-12-24 | Review screenshots | Chromium captures from `7dded94` in `docs/review/` include `before-fox.jpg`, `after-fox.jpg`, `after-phone.jpg` and `after-conversation.jpg`. Documentation only. |
 | 2026-12-24 | Postcard toolbar thumbnail | The browser scales the existing `postcard.webp` with CSS. No additional image file. |
+| 2026-12-25 | Group photo | `family.webp`. Guests, finds and background cut from `source.webp`, `clean.webp`, `pip.webp` and the in-game drawings, then arranged with Python (Pillow and OpenCV). The tablecloth is drawn in code. No outside images. |
 
 The lettering uses [Caveat](licenses/Caveat.txt) and [Nunito](licenses/Nunito.txt) from `assets/fonts/`. Both carry the SIL Open Font License 1.1.
 

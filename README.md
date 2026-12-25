@@ -27,6 +27,8 @@ With reduced motion enabled when the game opens, or with motion paused, the sock
 
 Your browser automatically saves breakfast progress, finds, open hiding places, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. The checklist opens to the first missing item. A save from the three-item hunt keeps those finds. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit, and the game offers once to turn it on. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
 
+Find all 15 and every guest gathers for a group photo. Once you have both photos, the round button on the card turns to the other one.
+
 After breakfast, tap the luggage tag to see the postcard. **Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
 Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
@@ -38,6 +40,7 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Five finds start with a riddle, and the next tap gives the clue. The game explains the second tap only the first time. Guests may help while you look for those five. The hint tells you what to open if the prize is still hidden. Finding the item returns you to your previous view unless you moved it yourself. |
 | Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
 | Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
+| Play | Tap things in the painting that are not guests. Some do something silly. |
 | Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |

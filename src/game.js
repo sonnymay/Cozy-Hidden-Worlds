@@ -104,8 +104,10 @@ function storyClue(){
  const task=story.tasks[state.stage];
  storyNote={text:task.clue,target:task};
 }
+// The clue rests on the grass at the very bottom. It only moves up when the
+// thing it talks about is down there. On an upright phone it has its own shelf.
 function placeClue(){
- statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H*.55);
+ statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H-Math.max(80,H*.12));
 }
 // While the player looks for a find, a guest may help instead of making small talk.
 function helpLine(id){
@@ -151,7 +153,7 @@ function resize(){
  const kept=findNote;
  clearFindHint();
  if(kept)findNote={...kept,ring:''};
- const rect=$('frame').getBoundingClientRect();W=rect.width;H=rect.height;
+ const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height; // An upright phone keeps a shelf below it.
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
@@ -174,7 +176,7 @@ function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
  mixer.endInvite();
- $('souvenir').hidden=!journal.data.postcard || state.stage===story.tasks.length;
+ showSouvenir();
  let i=state.stage+(delivered?1:0);tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);story.drawTag(tag,world,i);
  const text=delivered?'View postcard':(inEnding()?words.ending:story.tasks[i].label+'. Tap for a hint.');
  $('tag').title=text;$('tag').setAttribute('aria-label',text);
@@ -283,8 +285,8 @@ function collectFind(item,x,y){
    finds.fly(item,from,paused,now);
    if(covered){
      // The end of a double tap must not start a chat over the prize.
-     justFound={x,y,until:now+.65};
-     if(!paused)holdUntil=now+.65;
+     justFound={x,y,until:now+.8};
+     if(!paused)holdUntil=now+.8;
    }
    if(!item.exchange||!paused)chord(complete?[65,69,72,77]:[72,76]);
    if(item.exchange){
@@ -349,12 +351,16 @@ function activate(x,y){
   message(extra.line,4.5,extra);
   return;
  }
- const double=story.lookalikes?.find(s=>Math.abs(x-s.x)<=s.width/2 && Math.abs(y-s.y)<=s.height/2);
+ const under=s=>Math.abs(x-s.x)<=s.width/2 && Math.abs(y-s.y)<=s.height/2;
+ const double=story.lookalikes?.find(under);
  if(double){
   world.fire(double.guest,x,y,now,false);
   tell(double.guest,double.line,double);
   return;
  }
+ // Toys are silly for a moment and say nothing, so a waiting clue stays put.
+ const toy=story.toys?.find(under);
+ if(toy){world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)]),.5,.05);return}
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
   if(story.sounds?.[k])play(story.sounds[k]);
@@ -362,12 +368,34 @@ function activate(x,y){
   talk(item)
  }else{world.fire('',x,y,now,false);note(65,.41,.028)}
 }
+// Photos the player has earned, newest story first. The toolbar keeps them close
+// while the tag still has a clue to give.
+const album=()=>[journal.data.postcard&&story.postcard,journal.data.group&&story.groupPhoto].filter(Boolean);
+let photo=story.postcard, celebrated=false;
+function showSouvenir(){
+ $('souvenir').hidden=!album().length || state.stage===story.tasks.length;
+ $('thumbnail').src=(album()[0]||story.postcard).image;
+}
+function showPhoto(next){
+ photo=next;
+ $('photo').src=photo.image;$('photo').alt=photo.alt;
+ $('headline').textContent=photo.headline;$('postcardText').textContent=photo.text;
+ const left=finds.missing;
+ $('cardFinds').hidden=!story.finds.length || photo!==story.postcard;
+ $('cardFinds').textContent=left?left+' little '+(left===1?'find is':'finds are')+' still hiding.':words.allFound;
+ $('flip').hidden=album().length<2;
+}
+function flip(){
+ const photos=album();
+ showPhoto(photos[(photos.indexOf(photo)+1)%photos.length]);
+}
 function finish(){
  delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
 }
 // While the postcard is open, Tab stays on its buttons.
 function trapTab(e){
- const stops=(asking()?['save','keep','restart']:['save','again','explore']).map($), at=stops.indexOf(document.activeElement);
+ const extra=$('flip').hidden?[]:['flip'];
+ const stops=['save',...extra,...(asking()?['keep','restart']:['again','explore'])].map($), at=stops.indexOf(document.activeElement);
  const next=e.shiftKey?(at<1?stops.length-1:at-1):(at+1)%stops.length;
  e.preventDefault();stops[next].focus();
 }
@@ -384,12 +412,10 @@ function ask(on){
  }else $('keeper').removeAttribute('aria-describedby');
 }
 function keepProgress(){ask(false);$('again').focus({preventScroll:true})}
-function postcard(){
+function postcard(next=album()[0]||story.postcard){
  ask(false);
  mixer.endInvite();
- const left=finds.missing;
- $('cardFinds').hidden=!story.finds.length;
- $('cardFinds').textContent=left?left+' little '+(left===1?'find is':'finds are')+' still hiding.':words.allFound;
+ showPhoto(next);
  mixer.hide();mixer.stopRoom();
  opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
@@ -404,7 +430,7 @@ function back(recenter=delivered){
  returnTo?.focus({preventScroll:true});
 }
 function reset(){
- exchangeView=null;exchangeReply=null;
+ exchangeView=null;exchangeReply=null;celebrated=false;
  clearFindHint();finds.reset();chats.reset();clued.clear();
  journal.update({stage:0,found:[],opened:[]});
  back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();goal=home();constrain(goal);storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
@@ -471,6 +497,10 @@ function draw(ms){
  if(world.drawOverlay && !inEnding()){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   world.drawOverlay(ctx,now,W,H);
+  // The party ends with everyone in one picture.
+  const party=world.celebrating;
+  if(celebrated && !party && story.groupPhoto && finds.complete){celebrated=false;showSouvenir();postcard(story.groupPhoto);return}
+  celebrated=party;
  }
 }
 const points=new Map();let drag,pinch;
@@ -491,11 +521,11 @@ function listen(){
  let onClue=false;
  document.addEventListener('pointerdown',e=>{onClue=e.target===statusNode},true);
  statusNode.onclick=e=>{if(onClue||!e.detail)dismissClue()};
- $('souvenir').onclick=postcard;
+ $('souvenir').onclick=()=>postcard();$('flip').onclick=flip;
  $('explore').onclick=()=>{back();if(delivered)message('Tap any guest. The tag opens your photo.',3.2);else{storyClue();showClue()}};
  $('again').onclick=()=>ask(true);$('keep').onclick=keepProgress;$('restart').onclick=reset;
  $('keeper').onclick=e=>{if(e.target===$('keeper')){if(asking())keepProgress();else back()}};
- $('save').onclick=()=>{const a=document.createElement('a');a.href=story.postcard.image;a.download=story.postcard.download;a.click()};
+ $('save').onclick=()=>{const a=document.createElement('a');a.href=photo.image;a.download=photo.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
@@ -551,11 +581,10 @@ function introduce(){
  document.title=full;$('frame').setAttribute('aria-label',full);
  canvas.setAttribute('aria-label',words.instructions);
  $('sceneName').textContent=$('eyebrow').textContent=scene;$('loadingNote').textContent=words.loading;
- $('photo').alt=story.postcard.alt;$('headline').textContent=story.postcard.headline;$('postcardText').textContent=story.postcard.text;
 }
 async function init(){
  introduce();
- tool('save','Download','Save the postcard');
+ tool('save','Download','Save the picture');tool('flip','Image','Other photo');
  updateSound();
  await Promise.all(Object.entries({...story.art,postcard:story.postcard.image}).map(async([k,src])=>{let img=new Image();img.src=src;await img.decode();art[k]=img}));
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
@@ -571,7 +600,7 @@ async function init(){
  finds=createFinds(story.finds,world,findClue,journal);
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
- $('mat').style.backgroundImage='url('+story.art.source+')';$('photo').src=$('thumbnail').src=story.postcard.image;
+ $('mat').style.backgroundImage='url('+story.art.source+')';showPhoto(story.postcard);showSouvenir();
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}

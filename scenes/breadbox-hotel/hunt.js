@@ -18,7 +18,7 @@ function breadboxHunt(items,tools){
   }
   // One tap opens a cover and collects its prize. The prize shows itself for a
   // moment before its own little story begins.
-  const POP=.65;
+  const POP=.8;
   function collect(id,now,restored){
     if(gifts.has(id))return 0;
     const hidden=items.find(f=>f.id===id).cover && !opened.has(id);
@@ -62,19 +62,49 @@ function breadboxHunt(items,tools){
     for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);
     fill(null,color,w);
   }
+  // Not every hiding place gives up the same way. Some rattle first, some peek
+  // out and change their mind, and some fling the prize into the air.
+  const style={case:'rattle',crate:'rattle',drawer:'rattle',curtain:'peek',basket:'peek',towels:'peek',
+    caddy:'peek',tin:'jump',pastry:'jump',planter:'jump',shelf:'swing',book:'swing'};
+  function opening(kind,age){
+    switch(style[kind]){
+      case 'rattle': return age<.34?.09+.09*sin(48*age):.1+.9*smooth((age-.34)/.16);
+      case 'peek': return age<.4?.42*sin(PI*clamp(age/.4)):smooth((age-.4)/.2);
+      case 'jump': return smooth(age/.14);
+      default: return smooth(age/.3);
+    }
+  }
+  // A little of what the hiding place holds escapes with the prize.
+  function burst({x,y,cover:{kind}},age){
+    const from=style[kind]==='rattle'?.36:style[kind]==='peek'?.42:.06;
+    for(let i=0;i<8;i++){
+      const v=clamp((age-from-i*.012)/.44);
+      if(!v || v===1)continue;
+      const a=-PI/2+(i-3.5)*.36, r=20+34*v;
+      const px=x+r*cos(a), py=y+r*sin(a)+16*v*v;
+      if(kind==='tin')oval(px,py,4+7*v,3+6*v,'rgba(255,250,238,'+.9*(1-v)+')',null);
+      else if(kind==='towels')lens(px,py,4+i%3*2,v);
+      else if(kind==='basket'||kind==='planter')oval(px,py,5*(1-v),3*(1-v),['#7fa650','#e8604f','#f4bd59'][i%3],ink,.9);
+      else if(kind==='pastry')box(px-2,py-2,5*(1-v*.5),3,1,['#ed7862','#8ec59a','#ffcb55','#9bc5d7'][i%4],null);
+      else if(kind==='caddy')heart(px,py,5*sin(PI*v),0);
+      else twinkle(px,py,7*sin(PI*v),i);
+    }
+  }
   // The original paint stays in place until the room object moves.
   function cover(item,time){
     const gift=gifts.get(item.id);
     const showing=!!gift && !gift.quiet && time<gift.start;
     const part=opened.has(item.id)?smooth((time-opened.get(item.id))/.36):
-      showing?smooth((time-gift.popped)/.3):
+      showing?opening(item.cover.kind,time-gift.popped):
       gift && !gift.quiet?1-smooth((time-gift.start-.18)/.4):0;
     fronts(c,item,part,!!gift && !showing,()=>{
       if(gift && !showing)return;
       const {x,y}=item;
       shine(x,y,28,.6);
-      icon(c,item.sprite,x,y,item.cover.kind==='caddy'?30:37);
+      const jump=showing && style[item.cover.kind]==='jump'?30*sin(PI*clamp((time-gift.popped-.12)/.6)):0;
+      icon(c,item.sprite,x,y-jump,item.cover.kind==='caddy'?30:37);
     });
+    if(showing)burst(item,time-gift.popped);
   }
 
   function stamp(key,x,y,side,angle=0){
@@ -299,7 +329,7 @@ function breadboxHunt(items,tools){
     if(age>=5){party=null;return}
     c=ctx;
     const t=party.quiet?1:age;
-    const appear=party.quiet?1:smooth(age/.55)*(1-smooth((age-4.35)/.65));
+    const appear=party.quiet?1:smooth(age/.55);
     c.save();c.globalAlpha=appear;c.lineCap=c.lineJoin='round';
     const size=min(1.15,(width-28)/560,height/385);
     c.translate(width/2,max(107,height*.35)-(1-appear)*38);
@@ -317,7 +347,7 @@ function breadboxHunt(items,tools){
     box(-214,-31,428,64,23,null,'#b97337',1.4);
     heart(-194,2,12,-.16);heart(194,2,12,.16);
     c.font='bold 43px Caveat, cursive';c.textAlign='center';c.textBaseline='middle';
-    c.fillStyle=ink;c.fillText('Thank you, neighbour!',0,0,320);
+    c.fillStyle=ink;c.fillText(age<2.7?'Thank you, neighbour!':'Say croissant!',0,0,320);
     c.beginPath();c.moveTo(-275,49);c.quadraticCurveTo(0,141,275,49);fill(null,ink,3);
     items.forEach(({sprite},i)=>{
       const x=(i-7)*36, y=95-46*(x/275)**2;
@@ -327,6 +357,10 @@ function breadboxHunt(items,tools){
       tools.icon(c,sprite,0,21,29);c.restore();
     });
     c.restore();
+    // One soft flash, then the shared game opens the picture.
+    if(!party.quiet && age>4.4){
+      c.fillStyle='rgba(255,249,232,'+smooth((age-4.4)/.4)+')';c.fillRect(0,0,width,height);
+    }
   }
   return {draw,drawCovers,icon,open,openSurprise,collect,quiet,phase,reset,finale,
     get celebrating(){return !!party}};
