@@ -43,7 +43,7 @@ addWorld((() => {
         view: {x:706, y:494, width:305, height:262}
       }
     },
-    ...breadboxHidingPlaces()
+    ...breadboxHidingPlaces().map(item => ({...item, riddle: breadboxRiddles[item.id]?.riddle}))
   ];
 
   // The gingham narrows to a tie just inside the bed's postcard area.
@@ -194,6 +194,7 @@ const after = {
     moreMusic: ['scenes/breadbox-hotel/morning.mp3'],
     roomAt: (x,y) => rooms[y<326 ? 0 : y<595 ? 1 : 2],
     chats: breadboxChats,
+    help: breadboxHelp,
     postcard: {
       image: 'scenes/breadbox-hotel/postcard.webp',
       alt: 'Pip and Fox sharing a jam-filled croissant in bed',

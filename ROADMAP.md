@@ -31,6 +31,7 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 
 - [x] Dec 24 · Playing again asks first, the bulb always gives hints and clues wait for the player.
 - [ ] Add a soft sound when a cover or a joke opens, using the Effects volume.
+- [ ] Run the [five-find fun test](FUN_TEST.md) with riddles and helpful guests, then decide on the other ten.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
 - [ ] Test on a real iPhone with sound, and in Safari and Firefox.
 - [ ] Fix what those tests show. Sonny then decides whether the hotel is finished.
