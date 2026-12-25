@@ -213,3 +213,7 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - iPhones and iPads ignore the volume a page asks for, so music played at full level there. The music files are now 7.5 dB quieter and the room sounds 4.5 dB quieter, changed without re-encoding. Desktop starts slightly softer than before. Levels saved earlier are raised to match. On devices with fixed volume, Music and Rooms become on/off switches with a short note. A page cannot offer a smooth music slider there, and cannot detect the Silent switch that mutes tap sounds.
 - Fixed a save warning that could wait forever behind a clue.
 - All 79 tests pass, including six new ones. One chat test now puts the welcome clue away first. Checked in Chromium on desktop and six emulated phone layouts. A real iPhone still has to confirm the volume switches and the loudness.
+
+## 2026-12-25 · Shorter riddles
+
+- The five trial riddles and the guests' help are now one short sentence each. A test limits them to 36 characters. The [fun test](FUN_TEST.md) lists "too much reading or confusing" as a failure sign.

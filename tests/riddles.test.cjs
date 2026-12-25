@@ -50,7 +50,7 @@ test('a riddle is asked once, survives a turned phone and returns on replay',asy
   g.run('story.tasks.forEach(t=>activate(t.x,t.y))');g.frames(100);
   replay(g);
   button(g,'shell').onclick();
-  assert.match(text(g),/seaside/);
+  assert.match(text(g),/misses the sea/);
 });
 
 test('guests help with the riddle, then the clue comes back',async()=>{
@@ -60,22 +60,22 @@ test('guests help with the riddle, then the clue comes back',async()=>{
   button(g,'shell').onclick();
   const riddle=text(g);
   ask(g,'bath');
-  assert.equal(said(g),'I can hear the sea! It’s coming from my towels.');
+  assert.equal(said(g),'I hear the sea in my towels!');
   g.frames(200);
   assert.equal(text(g),riddle);
   ask(g,'penguin');
-  assert.equal(said(g),'A seashell? Someone here has been in the bath since Monday…');
+  assert.equal(said(g),'Who is in the bath?');
   // A second tap still brings the guest's own jokes.
   ask(g,'penguin');
-  assert.doesNotMatch(said(g),/seashell/);
+  assert.doesNotMatch(said(g),/in the bath/);
   ask(g,'bell');
-  assert.doesNotMatch(said(g),/seashell/,'a bell cannot answer');
+  assert.doesNotMatch(said(g),/in the bath/,'a bell cannot answer');
   button(g,'yarn').onclick();
   ask(g,'penguin');
-  assert.match(said(g),/Yarn\? Ask the kittens/,'help follows the picture the player chose');
+  assert.match(said(g),/^Ask the kittens!$/,'help follows the picture the player chose');
   button(g,'sock').onclick();
   ask(g,'penguin');
-  assert.doesNotMatch(said(g),/kittens|seashell/,'other finds bring ordinary talk');
+  assert.doesNotMatch(said(g),/kittens|in the bath/,'other finds bring ordinary talk');
 });
 
 test('help ends when the place is open, and never comes from a guest who left',async()=>{
@@ -85,7 +85,7 @@ test('help ends when the place is open, and never comes from a guest who left',a
   g.tap(x,y);
   assert.equal(text(g),'Pink seashell! Select it to collect.');
   ask(g,'penguin');
-  assert.doesNotMatch(said(g),/seashell/);
+  assert.doesNotMatch(said(g),/in the bath/);
   g.frames(150);g.tap(x,y);
   assert.ok(g.run("journal.data.found.includes('shell')"));
   const later=await start();
@@ -111,5 +111,16 @@ test('a riddle moves off the part of the picture where its answer hides',async()
     button(g,id).onclick();
     g.run(`goal={x:${x},y:${y},s:full};constrain(goal);cam={...goal}`);g.frames(2);
     assert.equal(g.ui.status.classList.contains('top'),g.run(`screen(${x},${y}).y`)>664*.55,id);
+  }
+});
+
+test('riddles and helpful lines stay one short sentence',async()=>{
+  const g=await start();
+  for(const [id,{riddle,others,guests}] of Object.entries(JSON.parse(g.run('JSON.stringify(breadboxRiddles)')))){
+    for(const line of [riddle,others,...Object.values(guests)]){
+      assert.ok(line.length<=36,id+' is too long: '+line);
+      // A one-word sneeze or cheer may come first.
+      assert.match(line.replace(/^\w+! /,''),/^[^.!?…]+[.!?…]$/,id+' has more than one sentence: '+line);
+    }
   }
 });
