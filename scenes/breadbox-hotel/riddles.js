@@ -2,54 +2,56 @@
 // guests help while the player is looking for it. The other ten finds keep the
 // plain clue, so a playtest can compare them. See FUN_TEST.md.
 //
+// Keep every line to one short, simple sentence. A tired player or a kid should
+// get it at once. If it needs a few seconds of thought, simplify it.
+//
 // riddle  Points at the place without naming it.
-// guests  What someone who knows says. These lines are true before and after
-//         breakfast, and they stay easier than the riddle.
+// guests  What someone who knows says, true before and after breakfast.
 // others  Said by everyone else who can talk. It points to a guest who knows.
 const breadboxRiddles = {
   yarn: {
-    riddle: 'It rolled away from a game and hid under somebody’s snack.',
-    others: 'Yarn? Ask the kittens. It is always the kittens.',
+    riddle: 'It rolled under a snack.',
+    others: 'Ask the kittens!',
     guests: {
-      kittens: 'This one is ours! The other rolled past the boat, under the fruit.',
-      wash: 'Something soft rolled under the fruit beside us.',
-      garden: 'Not under my berries. Try the other fruit.'
+      kittens: 'It rolled under the fruit!',
+      wash: 'Look under our fruit.',
+      garden: 'Look by the laundry.'
     }
   },
   moon: {
-    riddle: 'A little bit of night is still up, right beside someone who isn’t.',
-    others: 'The moon? Try whoever is still in bed at this hour.',
+    riddle: 'It shines by a sleepyhead.',
+    others: 'Who is still in bed?',
     guests: {
-      fox: 'So bright behind that curtain… five more minutes…',
-      bath: 'My neighbour sleeps with the curtain closed. Even at noon!',
-      cathead: 'Our sleepiest guest asked for a room with a moon.'
+      fox: 'So bright behind that curtain…',
+      bath: 'Look by the curtain next door.',
+      cathead: 'Our sleepy guest has it.'
     }
   },
   shell: {
-    riddle: 'Someone in the suds dreams of the seaside. It hides where it’s warm and fluffy.',
-    others: 'A seashell? Someone here has been in the bath since Monday…',
+    riddle: 'Someone in the bath misses the sea.',
+    others: 'Who is in the bath?',
     guests: {
-      bath: 'I can hear the sea! It’s coming from my towels.',
-      cathead: 'I sent it up with the fresh bath towels. Oops.',
-      wash: 'We folded those bath towels ourselves. One went crunch.'
+      bath: 'I hear the sea in my towels!',
+      cathead: 'Check the bath towels.',
+      wash: 'One bath towel went crunch!'
     }
   },
   roll: {
-    riddle: 'The village is waiting for one last bun. It’s lying low, ready to ride.',
-    others: 'A honey roll? The raccoon packs all the deliveries.',
+    riddle: 'It’s ready for a ride.',
+    others: 'Ask the raccoon!',
     guests: {
-      delivery: 'Did I miss one? I never check the bottom crate.',
-      chef: 'Baked, buttered and sent to the van!',
-      bunnies: 'We waved goodbye to it. It was sitting in the van.'
+      delivery: 'Is it in my bottom crate?',
+      chef: 'It’s in the bread van.',
+      bunnies: 'We put it in the van!'
     }
   },
   butterfly: {
-    riddle: 'It has wings but no garden. Its whole world is white and powdery.',
-    others: 'A butterfly? Ask the bunnies. They keep sneezing.',
+    riddle: 'It loves flour.',
+    others: 'Ask the bunnies!',
     guests: {
-      bunnies: 'Achoo! Something is fluttering in our flour tin!',
-      chef: 'I heard tiny wings near the rolling pin.',
-      garden: 'Not one of mine. Mine don’t leave flour everywhere.'
+      bunnies: 'Achoo! Check the flour tin!',
+      chef: 'Look by the rolling pin.',
+      garden: 'Try the kitchen!'
     }
   }
 };

@@ -4,7 +4,7 @@ Updated December 24, 2026. The project owner alone decides whether to offer the 
 
 ## Direction
 
-Build a collection of original, lively hidden-object scenes. A player should be able to start with one tap, explore without pressure and see how helping someone changes the scene. Keep timed challenges out of the main path. Let small surprises reward curiosity even if the player picks another object.
+Build a collection of original, lively hidden-object scenes. A player should be able to start with one tap, explore without pressure and see how helping someone changes the scene. Keep timed challenges out of the main path. Keep every line short and simple, with little to read and no puzzles that need hard thinking. Let small surprises reward curiosity even if the player picks another object.
 
 ## Playable now
 
