@@ -16,6 +16,8 @@ Dates below are the first commits in this repository or the date of a change in 
 | 2026-12-24 | Postcard toolbar thumbnail | The browser scales the existing `postcard.webp` with CSS. No additional image file. |
 | 2026-12-25 | Group photo | `family.webp`. Guests, finds and background cut from `source.webp`, `clean.webp`, `pip.webp` and the in-game drawings, then arranged with Python (Pillow and OpenCV). The tablecloth is drawn in code. No outside images. |
 
+Floating Market art is recorded in [its own folder](scenes/floating-market/ASSETS.md).
+
 The lettering uses [Caveat](licenses/Caveat.txt) and [Nunito](licenses/Nunito.txt) from `assets/fonts/`. Both carry the SIL Open Font License 1.1.
 
 For each new image or sound, log its creation date, tool and prompt or source. Preserve the original and any licenses. Record which layers or edits were used in the game.

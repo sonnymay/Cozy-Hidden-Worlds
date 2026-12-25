@@ -10,6 +10,14 @@ const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m =>
 
 // Run the real startup, pointer handlers, quest, animation loop and end dialog.
 // This harness stubs pixels, audio output and the browser's layout service.
+// Storage with one slot per key, like a browser. A bare value fills the first
+// world's save. read() joins its progress with the shared settings.
+const slot='cozy-hidden-worlds:v1:breadbox-hotel', shared='cozy-hidden-worlds:settings:v1';
+function memory(value){
+  const entries=new Map(value==null?[]:[[slot,value]]);
+  return {entries,getItem:k=>entries.get(k)??null,setItem:(k,v)=>{entries.set(k,v)},
+    read:()=>entries.has(slot)?{...JSON.parse(entries.get(slot)),...JSON.parse(entries.get(shared)||'{}')}:null};
+}
 async function start({width=1536, height=1024, reduced=false, offline=false,
   storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false}={}) {
   const ctx = new Proxy({}, {
@@ -94,4 +102,4 @@ function replay(game) {
   assert.equal(game.ui.ask.hidden,false);
   game.ui.restart.onclick();
 }
-module.exports = {replay, start, targets, deliver, collectHidden};
+module.exports = {replay, start, targets, deliver, collectHidden, memory};

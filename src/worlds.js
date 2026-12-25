@@ -1,6 +1,9 @@
 // The meeting point between the shared game and its worlds. Each world calls
 // addWorld once from its own folder. Nothing else in src/ may name a world.
 //
+// New scenes are written as data and turned into this by src/scenes.js. See
+// docs/SCENES.md. The first world is written by hand.
+//
 // A world definition holds:
 //   id         Folder name. Also names the save slot, so never change it.
 //   scene      Scene number, shown to players.

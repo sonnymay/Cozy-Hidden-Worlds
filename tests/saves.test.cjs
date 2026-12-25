@@ -1,18 +1,8 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {replay: playAgain, start, targets, deliver, collectHidden} = require('./harness.cjs');
+const {replay: playAgain, start, targets, deliver, collectHidden, memory} = require('./harness.cjs');
 
 const slot = 'cozy-hidden-worlds:v1:breadbox-hotel';
-function memory(value) {
-  const entries = new Map();
-  if (value !== undefined) entries.set(slot,value);
-  return {
-    getItem: key => entries.get(key) ?? null,
-    setItem: (key,text) => entries.set(key,text),
-    read: () => JSON.parse(entries.get(slot))
-  };
-}
-
 test('a visit resumes from each clue and a sock in flight comes home without replaying', async () => {
   const storage = memory();
   let g = await start({storage});

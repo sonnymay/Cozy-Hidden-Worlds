@@ -5,6 +5,7 @@
   "description": "An illustrated hidden-object game. Scene 1 takes place at Breadbox Hotel.",
   "scripts": {
     "dev": "node scripts/serve.cjs",
+    "check": "node scripts/check.cjs",
     "build": "node scripts/build.cjs",
     "test": "node --test"
   },

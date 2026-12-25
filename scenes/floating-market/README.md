@@ -20,13 +20,25 @@ The 1536 × 1024 postcard sets the layout of a 2304 × 1536 world. Multiply sket
 
 ![An apron-wearing otter reaches for the noodle a goose is stealing from the pot](noodle-boat.webp)
 
-The boat has its own 3072 × 2048 artboard. Use [layers.json](noodle-boat/layers.json) to place the 21 cropped WebPs in order, back to front, at their top-left pixel coordinates. Draw layers marked `visible` for the pictured pose. The water is independent of the boat.
+The boat has its own 3072 × 2048 artboard. Use [layers.js](noodle-boat/layers.js) to place the 21 cropped WebPs in order, back to front, at their top-left pixel coordinates. Draw layers marked `visible` for the pictured pose. The water is independent of the boat.
 
 - Hide the `otter-` and `goose-` layers, `noodle` and `surprise` for a clean, stocked boat. Hide `water` to isolate the boat and wake.
 - The two heads, reaching paw, ladle arm, wing and shadows have separate layers. Toggle `otter-blink` over the head to close the cook's eyes. The goose already has a closed eye. These pieces are cut for the study pose. Moving them far enough to reveal their joins would require painting the hidden surfaces.
 
-## Handoff
+## Playable test corner
 
-Art only. The game still loads the hotel. This branch keeps the unregistered folder separate because the world-count test treats every folder under `scenes/` as a playable world. Check that assumption before merging. Next, try three finds on an iPhone using the rough layout before committing to final painting.
+`?world=floating-market` opens the boat as a small world with two clues, three finds and two toys. It is built from [scene.js](scene.js) alone, following [the scene guide](../../docs/SCENES.md). Players cannot reach it from the game and it is left out of the player build. `npm run build` writes it to `dist/Noodle-Boat-Preview.html`.
+
+The boat is shown close up here, at half its artboard. In the market it should be about a tenth, so the otter stands as tall as a hotel guest.
+
+**Layer check, December 25, 2026**
+
+- **Alignment · good.** The 21 layers rebuild the reference picture. Fewer than 1 in 10,000 pixels differ visibly.
+- **Style · good.** Outlines, blush, texture and warmth sit well beside the hotel. The boat's wood is a little grainier than the painted characters.
+- **Movement · limited.** Nothing is painted behind the head, arms and wing, so they can only move slightly. Whole characters move freely.
+- **Finds · need their own layers.** The egg, shrimp and chili are part of the pot and snack layers. A copied patch covers the gap for now.
+- **Still missing** · hiding places with a closed and an open version.
+
+The current market sketch shows a different noodle boat, with a dog and a bear. Decide which one stays before the final painting.
 
 [Art sources](ASSETS.md)

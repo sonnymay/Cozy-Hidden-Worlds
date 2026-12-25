@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {replay, start,deliver}=require('./harness.cjs');
+const {replay, start,deliver,memory}=require('./harness.cjs');
 
 test('old saves still name the same finds and the narrow book keeps a forgiving tap area',async()=>{
   const g=await start({reduced:true});
@@ -125,8 +125,7 @@ test('collecting out of order fills gaps and cycles once through every missing p
 
 test('reload shows only the last missing pictures, then completion and replay restore the right list',async()=>{
   const ids=Array.from((await start()).run('story.finds'),f=>f.id);
-  let value=JSON.stringify({found:ids.filter(id=>!['camera','quill'].includes(id)),opened:['quill']});
-  const storage={getItem:()=>value,setItem:(key,s)=>{value=s}};
+  const storage=memory(JSON.stringify({found:ids.filter(id=>!['camera','quill'].includes(id)),opened:['quill']}));
   let g=await start({reduced:true,storage});
   assert.deepEqual(pictures(g),['camera','quill']);
   assert.equal(g.ui.findNext.hidden,true);

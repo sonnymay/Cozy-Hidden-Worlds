@@ -17,6 +17,8 @@ These historical credits apply only to the separate boat study. The study's orig
 | `goose-body`, `goose-head`, `goose-wing` | OpenAI image generation. Standing white goose facing left, bill open for a noodle, smiling with a closed eye. Pose and style references credited above. Separated in Canvas. |
 | `pot`, `snacks` | OpenAI image generation. Paint a brass noodle pot on a charcoal stove, then a separate sheet of herbs, a small cup and a blue-and-white noodle bowl. Referenced the supplied market, hotel and new cook. |
 | `deck`, `rail`, `stem`, `wake`, `props-shadow`, `otter-shadow`, `goose-shadow`, `noodle`, `steam`, `surprise` | Original paths, gradients, brush marks and seeded texture drawn with Node Canvas at 3072 × 2048. Wooden skiff, multicolored cloth ties, water disturbance, cast shadows and the noodle between the pot and bill. |
-| `noodle-boat.webp` | Composite of the visible [study layers](noodle-boat/layers.json) in their recorded order. Canvas and Sharp provided raster composition and WebP export. |
+| `noodle-boat.webp` | Composite of the visible [study layers](noodle-boat/layers.js) in their recorded order. Canvas and Sharp provided raster composition and WebP export. |
 
 The character and prop sources were drawn separately and placed at or below their native pixel sizes. No audio was added.
+
+`postcard.webp` is `noodle-boat.webp` reduced to 1170 × 780 with Pillow. The test corner borrows the hotel's `melody.mp3`.

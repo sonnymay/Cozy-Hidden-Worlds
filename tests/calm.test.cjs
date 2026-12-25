@@ -1,10 +1,9 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {start,deliver,replay,collectHidden}=require('./harness.cjs');
+const {start,deliver,replay,collectHidden,memory}=require('./harness.cjs');
 const LONG=1500; // One minute of play.
 const text=g=>g.ui.status.textContent;
 const showing=g=>g.ui.status.classList.contains('on');
-const memory=()=>{let value=null;return {getItem:()=>value,setItem:(k,v)=>{value=v},read:()=>JSON.parse(value)}};
 const at=(g,x,y)=>{const p=g.run(`screen(${x},${y})`);g.tap(p.x,p.y)};
 async function finished(options){
   const g=await start(options);

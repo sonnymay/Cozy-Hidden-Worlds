@@ -1,7 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {start,targets,deliver,replay}=require('./harness.cjs');
-const memory=value=>({getItem:()=>value??null,setItem:(k,v)=>{value=v},read:()=>value==null?null:JSON.parse(value)});
+const {start,targets,deliver,replay,memory}=require('./harness.cjs');
 const seen=(g,x,y)=>g.run(`(()=>{const p=screen(${x},${y});return p.x>40&&p.x<W-40&&p.y>0&&p.y<H})()`);
 const text=g=>g.ui.status.textContent;
 
@@ -60,7 +59,7 @@ test('music is offered once on a first visit and never again after any answer',a
     assert.equal(g.ui.invite.hidden,true,name);
     assert.equal(g.run('enabled'),['yes','speaker','key'].includes(name),name);
     assert.equal(storage.read().invited,true,name);
-    storage.setItem('',JSON.stringify({...storage.read(),stage:0,found:[],sound:false}));
+    storage.entries.delete('cozy-hidden-worlds:v1:breadbox-hotel');
     assert.equal((await start({storage})).ui.invite.hidden,true,name);
   }
   // Someone already playing chose silence before this question existed.
