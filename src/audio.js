@@ -3,6 +3,9 @@
 function createMixer(story, save, track, toggle) {
   const get = id => document.getElementById(id);
   const panel = get('mixer'), speaker = get('sound');
+  const invite = get('invite'), probe = new Audio();
+  probe.volume = .5;
+  let fixedVolume = false;
   const tracks = [story.melody, ...(story.moreMusic || [])];
   const room = new Audio();
   let index = 0, roomSource = '';
@@ -21,19 +24,36 @@ function createMixer(story, save, track, toggle) {
     track.muted = !save.data.music;
     room.muted = !save.data.room;
   }
+  function show(key, value) {
+    get(key+'Value').textContent = fixedVolume && key!=='effects' ? (Number(value) ? 'On' : 'Off') : value+'%';
+  }
   for (const key of ['music','room','effects']) {
-    const input = get(key+'Level'), output = get(key+'Value');
+    const input = get(key+'Level');
     input.value = String(save.data[key]);
-    output.textContent = input.value+'%';
+    show(key,input.value);
     input.oninput = () => {
       save.update({[key]:Number(input.value)});
-      output.textContent = input.value+'%';
+      show(key,input.value);
       mix();
     };
   }
   mix();
+  // iPhones and iPads ignore the volume a page asks for and later report 1.
+  // Turn the two recorded-sound sliders into honest on/off switches there.
+  function checkVolume() {
+    if (fixedVolume || probe.volume === .5) return;
+    fixedVolume = true;
+    get('volumeNote').hidden = false;
+    for (const key of ['music','room']) {
+      const input = get(key+'Level');
+      input.step = '100';
+      input.value = save.data[key] ? '100' : '0';
+      show(key,input.value);
+    }
+  }
   get('roomRow').hidden = !story.roomAt;
   function setOpen(open) {
+    if (open) { checkVolume(); endInvite(); }
     panel.hidden = !open;
     speaker.setAttribute('aria-expanded',String(open));
   }
@@ -41,6 +61,13 @@ function createMixer(story, save, track, toggle) {
     setOpen(false);
     speaker.focus({preventScroll:true});
   }
+  function endInvite() {
+    if (invite.hidden) return;
+    invite.hidden = true;
+    save.update({invited:true});
+  }
+  get('inviteYes').onclick = () => { endInvite(); toggle(); speaker.focus({preventScroll:true}); };
+  get('inviteNo').onclick = endInvite;
   get('mixPower').onclick = toggle;
   get('mixClose').onclick = close;
   speaker.setAttribute('aria-controls','mixer');
@@ -64,9 +91,16 @@ function createMixer(story, save, track, toggle) {
       room.play().catch(() => {});
     },
     power(on) {
-      if (!on) room.pause();
+      if (on) endInvite();
+      else room.pause();
       get('mixPower').textContent = on ? 'Mute' : 'Turn on';
     },
+    // Ask once, on a first visit. Playing on without an answer means no.
+    invite() {
+      if (save.data.invited || save.data.sound) return;
+      invite.hidden = false;
+    },
+    endInvite,
     hide() { setOpen(false); },
     key(key) {
       if (key==='v') {

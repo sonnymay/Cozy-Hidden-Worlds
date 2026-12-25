@@ -24,6 +24,11 @@
   <label>Music <input id="musicLevel" type="range" min="0" max="100"><output id="musicValue" for="musicLevel"></output></label>
   <label id="roomRow">Rooms <input id="roomLevel" type="range" min="0" max="100"><output id="roomValue" for="roomLevel"></output></label>
   <label>Effects <input id="effectsLevel" type="range" min="0" max="100"><output id="effectsValue" for="effectsLevel"></output></label>
+  <p id="volumeNote" hidden>This device sets loudness with its own volume buttons. For tap sounds, turn off Silent Mode.</p>
+ </section>
+ <section id="invite" aria-label="Music and sounds" hidden>
+  <button id="inviteYes" type="button"><span aria-hidden="true">♪</span> Turn on music and sounds</button>
+  <button id="inviteNo" type="button" title="No thanks" aria-label="No thanks">×</button>
  </section>
  <section id="finds" aria-label="Optional hidden objects">
   <button id="findToggle" aria-controls="findItems" aria-expanded="true">
@@ -44,6 +49,7 @@
     <div id="eyebrow" class="eyebrow"></div>
     <h1 id="headline"></h1>
     <p id="postcardText"></p>
+    <p id="cardFinds"></p>
     <div id="actions" class="choices"><button id="again">Play again</button><button id="explore">Keep exploring</button></div>
    </div>
    <div id="ask" hidden>

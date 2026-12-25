@@ -55,6 +55,12 @@ const RING='Look inside the gold ring.', OPENED=item=>item.name+'! Select it to 
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
 let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
+// On a tall phone the first goal may lie outside the middle of the picture.
+const home=()=>{
+ const fresh=!state.stage && !delivered && !journal.data.found.length;
+ const {x,y}=fresh&&crop()?story.tasks[0]:middle;
+ return {x,y,s:full};
+};
 const inEnding=()=>state.stage===story.tasks.length&&!delivered;
 function play({chord:tones,notes=[]}){if(tones)chord(tones);notes.forEach(n=>note(...n))}
 let clueTarget=null;
@@ -116,7 +122,7 @@ function spoken(id,line,answering){
 const voice=guest=>[60,62,64,65,67,69,72,74,76,77][stars.indexOf(guest)%10];
 function controlAreas(){
  const frame=$('frame').getBoundingClientRect();
- return ['tag','tools','finds'].map(id=>$(id).getBoundingClientRect()).map(r=>({
+ return ['tag','tools','finds','invite'].map(id=>$(id).getBoundingClientRect()).map(r=>({
   left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top}));
 }
 function constrain(v){
@@ -134,7 +140,7 @@ function resize(){
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
- goal={...middle,s:full};cam={...goal};syncZoom()
+ goal=home();constrain(goal);cam={...goal};syncZoom()
 }
 function syncZoom(){
  const mode=goal.s>=full*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
@@ -152,6 +158,7 @@ function zoom(){if(inEnding())return;
 function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
+ mixer.endInvite();
  $('souvenir').hidden=!journal.data.postcard || state.stage===story.tasks.length;
  let i=state.stage+(delivered?1:0);tag.setTransform(2,0,0,2,0,0);tag.clearRect(0,0,318,154);story.drawTag(tag,world,i);
  const text=delivered?'View postcard':(inEnding()?words.ending:story.tasks[i].label+'. Tap for a hint.');
@@ -237,6 +244,7 @@ function showExchange(item,keepView){
  constrain(exchangeView);
 }
 function collectFind(item,x,y){
+ mixer.endInvite();
  if(item.cover && !journal.data.found.includes(item.id) && !journal.data.opened.includes(item.id)){
    world.openFind(item);
    justOpened={id:item.id,until:now+.36};
@@ -338,6 +346,10 @@ function ask(on){
 function keepProgress(){ask(false);$('again').focus({preventScroll:true})}
 function postcard(){
  ask(false);
+ mixer.endInvite();
+ const left=finds.missing;
+ $('cardFinds').hidden=!story.finds.length;
+ $('cardFinds').textContent=left?left+' little '+(left===1?'find is':'finds are')+' still hiding.':words.allFound;
  mixer.hide();mixer.stopRoom();
  opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
@@ -355,7 +367,7 @@ function reset(){
  exchangeView=null;exchangeReply=null;
  clearFindHint();finds.reset();chats.reset();
  journal.update({stage:0,found:[],opened:[]});
- back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
+ back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();goal=home();constrain(goal);storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
 }
 function toggleMotion(){
  if(paused)mixer.stopRoom();
@@ -389,7 +401,9 @@ function draw(ms){
  nextFrame=Math.max(nextFrame,ms-1000/60)+1000/60;
  const dt=prev?limit((ms-prev)/1000,0,.1):0;prev=ms;
  if(inCard)return;now+=dt;
- if(ms*.001>=toastUntil){
+ if(now>20)mixer.endInvite(); // It covers a little of the picture, so it does not linger.
+ // A save warning must not wait behind a clue that stays on screen.
+ if(ms*.001>=toastUntil || (journal.notice && clueShown)){
   statusNode.classList.remove('on');
   if(journal.notice && $('bubble').hidden && !exchangeReply){
    message(journal.notice,5);journal.notice='';
@@ -519,6 +533,9 @@ async function init(){
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}
- else if(crop()){storyNote={text:words.start,target:story.tasks[0]};showClue()}
+ else{
+  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0]};showClue();
+  mixer.invite();
+ }
 }
 init().catch(e=>{console.error(e);$('loadingNote').textContent='Open in a browser to play.'});

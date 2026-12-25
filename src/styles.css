@@ -16,7 +16,7 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 #tag{position:absolute;z-index:4;top:max(0px,env(safe-area-inset-top));left:max(0px,calc(env(safe-area-inset-left) - 9px));width:clamp(134px,21%,340px);transform-origin:top left;filter:drop-shadow(0 3px 2px #5b331336)}
 #tagcanvas{display:block;width:100%;height:auto}
 #tools{position:absolute;z-index:4;right:max(12px,env(safe-area-inset-right));top:max(11px,env(safe-area-inset-top));display:flex;gap:7px;align-items:center}
-.tool{display:grid;place-items:center;width:clamp(38px,3.7vw,52px);aspect-ratio:1;border:2px solid #713811;border-radius:50%;background:#fff1cf;box-shadow:inset 0 -3px #f2d19b,0 2px 0 #67351855,0 3px 8px #51230730;color:#6d3a1e}
+.tool{display:grid;place-items:center;width:clamp(44px,3.7vw,52px);aspect-ratio:1;border:2px solid #713811;border-radius:50%;background:#fff1cf;box-shadow:inset 0 -3px #f2d19b,0 2px 0 #67351855,0 3px 8px #51230730;color:#6d3a1e}
 .tool svg{display:block;width:55%;height:55%}
 #thumbnail{width:78%;border:1px solid #713811;border-radius:3px;transform:rotate(-9deg);pointer-events:none}
 .tool[aria-pressed=true]{color:#68431d;background:#ffdb76;box-shadow:inset 0 -3px #e4ac43,0 2px #572f1233}
@@ -47,8 +47,8 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 @keyframes rock{0%,100%{transform:none}35%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}}
 .flash{animation:rock .46s ease}
 @media(max-width:500px){#tools{gap:5px;right:max(8px,env(safe-area-inset-right))}#letter{width:100%;max-width:390px;padding:9px}.choices{gap:7px}.choices button{padding:11px 13px}#letter h1{font-size:37px}}
-@media(max-width:355px){#tools{gap:3px}.tool{width:34px}#tag{width:126px}}
-@media(max-height:535px) and (orientation:landscape){#letter{width:min(97%,146vh);display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:9px;padding:10px}#letter .eyebrow{margin-top:0;font-size:10px}#letter h1{font-size:clamp(25px,6.5vh,39px)}#letter p{font-size:14px;line-height:1.2;margin:9px auto}.choices{gap:6px}.choices button{font-size:14px;padding:7px 13px}#save{top:17px;left:17px;right:auto}.tool{width:36px}#tools{gap:5px}}
+@media(max-width:355px){#tools{gap:3px}#tag{width:126px}}
+@media(max-height:535px) and (orientation:landscape){#letter{width:min(97%,146vh);display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:9px;padding:10px}#letter .eyebrow{margin-top:0;font-size:10px}#letter h1{font-size:clamp(25px,6.5vh,39px)}#letter p{font-size:14px;line-height:1.2;margin:9px auto}.choices{gap:6px}.choices button{font-size:14px;padding:7px 13px}#save{top:17px;left:17px;right:auto}#tools{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Keep the optional hunt in the roof margin, clear of the scene's tap targets. */
@@ -135,7 +135,7 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 }
 @media (orientation: landscape) and (max-height: 535px) {
   #tag {width: min(134px, 26dvh)}
-  #finds {top: auto; bottom: max(5px, env(safe-area-inset-bottom)); left: auto; right: 6px; transform: none; --size: 40px}
+  #finds {top: auto; bottom: max(5px, env(safe-area-inset-bottom)); left: auto; right: 6px; transform: none}
   #findTitle {font-size: 18px}
   #status:not(.top) {bottom: calc(max(5px, env(safe-area-inset-bottom)) + 58px)}
 }
@@ -164,7 +164,7 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   }
   #tools .tool {width: 44px}
   #finds {
-    --size: clamp(36px, 13dvh, 44px);
+    --size: 44px;
     top: calc(var(--tag-width) / 2 + 14px);
     left: calc(-1 * var(--left) + max(0px, (var(--left) - 94px) / 2));
     bottom: auto;
@@ -180,7 +180,7 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #findChevron {grid-area: 2 / 2; transform: rotate(90deg)}
   #findToggle[aria-expanded=false] #findChevron {transform: rotate(-90deg)}
   #findItems {flex-direction: column; gap: 4px}
-  #findNext {height: 34px; width: min(48px, 100%)}
+  #findNext {width: 48px}
   #status {max-width: 78%; padding: 7px 13px 8px; text-wrap: balance}
   #status:not(.top) {bottom: max(9px, env(safe-area-inset-bottom))}
   #status.top {top: 12px}
@@ -188,12 +188,12 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 }
 
 @media(max-width: 360px) {
-  #finds {--size: 40px; gap: 3px; padding-inline: 4px}
+  #finds {gap: 3px; padding-inline: 4px}
   #findItems {gap: 3px}
   #findTitle {font-size: 18px}
 }
 @media(max-height: 350px) and (min-aspect-ratio: 17/10) {
-  #finds {--size: 36px; gap: 3px; top: calc(var(--tag-width) / 2 + 7px)}
+  #finds {gap: 3px; top: calc(var(--tag-width) / 2 + 7px)}
 }
 
 /* Speech grows from the guest who is talking. src/chats.js positions it. */
@@ -260,4 +260,48 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 #mixer output {text-align: right; font-size: 14px}
 @media(max-height: 535px) and (min-aspect-ratio: 17/10) {
   #mixer {top: 50%; transform: translateY(-50%); right: 7%; max-height: 96%}
+}
+
+/* Asked once, on a first visit, beside the speaker button it belongs to. */
+#invite {
+  position: absolute;
+  z-index: 4;
+  top: calc(max(11px, env(safe-area-inset-top)) + clamp(44px, 3.7vw, 52px) + 10px);
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  border: 2px solid #754225;
+  border-radius: 24px;
+  background: #fff2d7;
+  color: #5e331f;
+  box-shadow: 0 3px 0 #824d2566, 0 4px 14px #45331433;
+  font-size: 15px;
+}
+#invite button {min-height: 44px; white-space: nowrap}
+#inviteYes {padding: 0 2px 0 15px}
+#inviteNo {flex: 0 0 46px; font-size: 22px; color: #a0683f}
+#letter #cardFinds {margin-top: -8px; color: #46652f}
+#volumeNote {margin: 6px 0 2px; font-size: 14px; line-height: 1.3}
+
+/* Every control on a phone is at least 44 px, a comfortable fingertip. */
+#tools {pointer-events: none}
+#tools button {pointer-events: auto}
+@media (max-width: 880px), (max-height: 535px) {
+  #findNext {min-width: 44px}
+  .choices button {min-height: 44px}
+  #mixClose, #mixPower {min-width: 44px; min-height: 44px}
+  #mixer input {height: 44px}
+}
+/* The earned postcard moves to a second row when five buttons cannot fit. */
+@media (max-width: 500px) {
+  #tools {flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 142px)}
+}
+@media (max-width: 355px) {
+  #tools {max-width: calc(100% - 134px)}
+}
+@media (max-height: 535px) and (min-aspect-ratio: 17/10) {
+  #invite {top: 8px; right: auto; left: 50%; width: max-content; transform: translateX(-50%)}
+}
+@media (max-height: 360px) and (min-aspect-ratio: 17/10) {
+  #finds {gap: 3px; top: calc(var(--tag-width) / 2 + 7px)}
 }

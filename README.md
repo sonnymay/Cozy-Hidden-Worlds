@@ -25,7 +25,7 @@ With reduced motion enabled when the game opens, or with motion paused, the sock
 
 ### Returning to the hotel
 
-Your browser automatically saves breakfast progress, finds, open hiding places, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. The checklist opens to the first missing item. A save from the three-item hunt keeps those finds. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
+Your browser automatically saves breakfast progress, finds, open hiding places, the folded checklist, the motion and sound settings and the postcard you earn. Return in the same browser at the same address. The checklist opens to the first missing item. A save from the three-item hunt keeps those finds. A delivery interrupted by a reload finishes offscreen. Sound starts off on a first visit, and the game offers once to turn it on. If you left it on, playback waits for an interaction. Your device's reduced-motion preference takes priority when opening the hotel.
 
 After breakfast, tap the luggage tag to see the postcard. **Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
@@ -41,7 +41,7 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |
-| Balance the sounds | Adjust Music, Rooms and Effects separately. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
+| Balance the sounds | Adjust Music, Rooms and Effects separately. On an iPhone or iPad, Music and Rooms are on/off switches because the device sets loudness with its own buttons. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
 | Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Press once to open a hiding place, then again to collect. Arrow keys pan. **Esc** puts away a clue or closes the postcard. |
 
 <details>
