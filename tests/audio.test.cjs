@@ -1,10 +1,9 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start} = require('./harness.cjs');
+const {start, memory} = require('./harness.cjs');
 
 test('three volume settings are independent and survive offline reload, including zero',async()=>{
-  let text;
-  const storage={getItem:()=>text,setItem:(_,s)=>{text=s}};
+  const storage=memory();
   const g=await start({storage});
   g.ui.sound.onclick();
   assert.equal(g.ui.mixer.hidden,false);

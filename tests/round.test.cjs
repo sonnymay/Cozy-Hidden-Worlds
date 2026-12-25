@@ -2,10 +2,9 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {start,replay,deliver,targets,collectHidden}=require('./harness.cjs');
+const {start,replay,deliver,targets,collectHidden,memory}=require('./harness.cjs');
 const css=fs.readFileSync(path.join(__dirname,'..','src/styles.css'),'utf8');
 const progress=g=>g.run('JSON.stringify(journal.data)');
-const memory=value=>({getItem:()=>value??null,setItem:(k,v)=>{value=v},read:()=>JSON.parse(value)});
 function findAll(g){g.tap(714,166);g.tap(885,514);g.tap(700,529);collectHidden(g)}
 
 test('on an upright phone the clue has its own shelf and the picture ends above it',async()=>{

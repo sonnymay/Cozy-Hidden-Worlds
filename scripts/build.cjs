@@ -10,8 +10,10 @@ function embed(file) {
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
 
-function bundle() {
-  const shell = read('index.html');
+// Each file holds one world, so a world in progress never reaches players.
+function bundle(world = 'breadbox-hotel') {
+  const shell = read('index.html').replace(/<script src="scenes\/([\w-]+)\/[^"]+"><\/script>\n/g,
+    (tag, id) => id === world ? tag : '');
   const css = read('src/styles.css').replace(/url\(\.\.\/(assets\/[\w/-]+\.woff)\)/g,
     (_, file) => 'url(' + embed(file) + ')');
   const scripts = shell.replace(/<script src="([\w/.-]+)"><\/script>/g, (_, file) => {
@@ -28,9 +30,11 @@ function bundle() {
 }
 
 if (require.main === module) {
-  const html = bundle();
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'dist', 'Cozy-Hidden-Worlds.html'), html);
-  console.log('Wrote dist/Cozy-Hidden-Worlds.html (' + Buffer.byteLength(html) + ' bytes)');
+  for (const [name, world] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market']]) {
+    const html = bundle(world);
+    fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
+    console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
+  }
 }
 module.exports = { bundle };

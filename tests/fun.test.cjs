@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {start,replay,deliver}=require('./harness.cjs');
+const {start,replay,deliver,memory}=require('./harness.cjs');
 const said=g=>g.ui.bubbleText.textContent;
 const progress=g=>g.run('JSON.stringify(journal.data)');
 
@@ -69,8 +69,7 @@ test('a find flies to the list with its check mark, or simply appears there with
 });
 
 test('second taps are explained once, also after a reload and a replay',async()=>{
-  let value=null;
-  const storage={getItem:()=>value,setItem:(k,v)=>{value=v}};
+  const storage=memory();
   let g=await start({storage,reduced:true});
   g.ui.findItems.children[4].onclick();
   assert.match(g.ui.status.textContent,/Tap again for a clue\.$/);

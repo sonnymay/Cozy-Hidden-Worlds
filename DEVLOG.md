@@ -236,3 +236,10 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - The last find ends in a group photo with every guest and all 15 finds. It is kept like the postcard. The picture is assembled from the hotel's own artwork.
 - Neighbours cheer as Pip hops past with breakfast.
 - All 102 tests pass, including eight new ones. Changed on purpose: two tests of the old clue position, the embedded picture count and the end of the party. Checked in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones, Safari, Firefox and new players remain untested.
+
+## 2026-12-25 · First scene built from data
+
+- `src/scenes.js` turns a data file and painted layers into a playable world. `docs/SCENES.md` describes the format and the layer rules. `npm run check` finds missing layers, long lines, overlapping finds and heavy art.
+- One Floating Market corner uses it. The otter cook and the noodle thief play from first clue to photo with no code of their own. It opens with `?world=floating-market`, is not linked from the game and is left out of the player build.
+- Sound, volume, motion and the lessons already seen are now shared by all worlds. An older hotel save supplies them the first time. Hotel progress stays in its own slot.
+- All 109 tests pass, including seven new ones. Older tests now use storage with one slot per key, as in a browser. Their checks are unchanged. Played in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones and Safari remain untested.

@@ -39,7 +39,10 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 - [ ] Test on a real iPhone with sound, and in Safari and Firefox.
 - [ ] Fix what those tests show. Sonny then decides whether the hotel is finished.
 
-After the hotel, share sound and motion settings between worlds, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
+- [x] Dec 25 · Worlds share sound, motion and lessons already seen. Each keeps its own progress.
+- [x] Dec 25 · One Floating Market test corner built from data and painted layers. See [docs/SCENES.md](docs/SCENES.md).
+
+After the hotel, add a world picker and postcard album, then build an original Floating Market with layered art. Test switching scenes, independent progress, interactions and animation performance.
 
 ## Worlds after the first two
 

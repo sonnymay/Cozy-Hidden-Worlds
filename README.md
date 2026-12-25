@@ -31,7 +31,7 @@ Find all 15 and every guest gathers for a group photo. Once you have both photos
 
 After breakfast, tap the luggage tag to see the postcard. **Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
-Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
+Sound, motion and the lessons you have seen are shared by every world. Each world keeps its own progress. Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
 
 | What you want to do | Controls |
 | --- | --- |
@@ -62,10 +62,12 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
 | `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, missing pictures, opening hiding places, room jokes, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
-| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline. |
+| `npm run check` | Check the art, words and layout of every scene made from data. |
+| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline, and a separate preview of the noodle boat. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 
+- `docs/SCENES.md` explains how to make a scene from data and painted layers.
 - `src/` contains speech bubbles, input, the camera, sound, local saves, the play loop, controls and styles.
 - `scenes/breadbox-hotel/` contains story data, guest conversations, interaction areas, the animation renderer, the luggage tag, the four WebP illustrations, two music tracks and three room sounds. `treasures.js` contains the hidden objects and their painted covers. `hunt.js` handles the openings, room jokes, returns and finale.
 - `src/worlds.js` describes what a world must provide. The rest of `src/` never names a world.

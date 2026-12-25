@@ -3,7 +3,7 @@
 const story = chooseWorld(window.location?.search);
 const {guests:stars, words, ending} = story;
 const {width:WW, height:WH} = story.size, middle = {x:WW/2,y:WH/2};
-const journal=openSave(story);
+const journal=openSave(story,worlds);
 // A find usually takes the keyboard stop of the guest who holds it. Finds marked
 // addStop get their own, just after that guest.
 const surprises = story.surprises || [];
