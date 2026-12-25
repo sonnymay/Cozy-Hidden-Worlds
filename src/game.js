@@ -50,7 +50,7 @@ function updateSound(){
 }
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justOpened = null;
-let findNote = null, storyNote = null, clueShown = ''; // The clue that is waiting, and what it says now.
+let findNote = null, storyNote = null, clueShown = '', clued = new Set(); // The clue that is waiting, and what it says now.
 const RING='Look inside the gold ring.', OPENED=item=>item.name+'! Select it to collect.';
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
 let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
@@ -98,9 +98,15 @@ function storyClue(){
 function placeClue(){
  statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H*.55);
 }
+// While the player looks for a find, a guest may help instead of making small talk.
+function helpLine(id){
+ const sought=findNote?.id;
+ if(!sought || journal.data.opened.includes(sought) || story.gone(id,delivered))return null;
+ return story.help?.(id,sought);
+}
 // Guests speak from where they stand. Hints and story clues keep the toast.
 function talk(guest){
- const [id]=guest, line=story.reply(guest,delivered,world);
+ const [id]=guest, line=helpLine(id) || story.reply(guest,delivered,world);
  if(!story.chats[id] || story.gone(id,delivered)){message(line);return}
  exchangeReply=null;
  chats.say(id,line,delivered,now,wander);
@@ -217,10 +223,20 @@ function findClue(item,done){
  state.hint=0;
  focus=-1;
  const closed=item.cover && !journal.data.opened.includes(item.id);
- if(lastClue!==item.id){
+ const plain=item.name+' · '+item.hint+' Tap again to see it.';
+ const riddled=findNote?.id===item.id && findNote.riddle;
+ if(lastClue!==item.id || riddled){
    clearFindHint(true);
    lastClue=item.id;
-   findNote={id:item.id,text:closed||!item.cover?item.name+' · '+item.hint+' Tap again to see it.':OPENED(item),target:item};
+   // The riddle comes first, once. The next tap always gives the plain clue.
+   if(item.riddle && closed && !riddled && !clued.has(item.id)){
+     findNote={id:item.id,riddle:true,target:item,text:item.name+' · '+item.riddle+' Tap again for a clue.'};
+     showClue();
+     note(72);
+     return;
+   }
+   clued.add(item.id);
+   findNote={id:item.id,text:closed||!item.cover?plain:OPENED(item),target:item};
    showClue();
    note(72);
    return;
@@ -229,7 +245,7 @@ function findClue(item,done){
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
  findNote={id:item.id,target:{x,y},ring:closed?'Open the '+item.cover.name+' inside the gold ring.':RING,
-  text:closed||!item.cover?item.name+' · '+item.hint+' Tap again to see it.':OPENED(item)};
+  text:closed||!item.cover?plain:OPENED(item)};
  reveal(x,y,Math.max(full,fit*1.65));
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
@@ -365,7 +381,7 @@ function back(recenter=delivered){
 }
 function reset(){
  exchangeView=null;exchangeReply=null;
- clearFindHint();finds.reset();chats.reset();
+ clearFindHint();finds.reset();chats.reset();clued.clear();
  journal.update({stage:0,found:[],opened:[]});
  back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();goal=home();constrain(goal);storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
 }

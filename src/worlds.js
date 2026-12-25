@@ -21,6 +21,7 @@
 //              An optional cover {name} takes a separate tap before collection.
 //              Its shape, opening and contents belong to the scene.
 //              Set addStop to keep the guest's own keyboard stop as well.
+//              An optional riddle is offered before the plain hint.
 //   surprises  Optional repeatable interactions {id, name, x, y, r, line}.
 //              Each gets a keyboard stop and calls scene.openSurprise(item, time).
 //              Their temporary state stays in the scene, outside the save.
@@ -35,6 +36,8 @@
 //   matches(step, x, y, scale)     Did this tap complete the current task?
 //   findAt(x, y, scale, scene)     Which optional object is here, or null?
 //   reply(guest, done, scene)      The guest's current opening line.
+//   help(guest id, find id)        Optional. What this guest says while the
+//                                  player looks for that find, or null.
 //   gone(id, done)                 Has this guest left their usual place?
 //   opensPostcard(x, y)            Spot that reopens the photo after the story.
 //
