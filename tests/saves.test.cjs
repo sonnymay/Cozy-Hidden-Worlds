@@ -140,10 +140,8 @@ test('the original completed hunt upgrades in place and an open hiding place sur
   assert.equal(g.ui.findCount.textContent,'3 / 15');
   assert.equal(g.ui.findPage.textContent,'2/5');
   assert.equal(g.ui.tag.title,'View postcard');
-  g.tap(214,285);
-  assert.deepEqual(storage.read().opened,['letter']);
   // Reject unknown, already found, uncovered and duplicate entries.
-  storage.setItem(slot,JSON.stringify({...storage.read(),opened:['sock','letter','letter','missing']}));
+  storage.setItem(slot,JSON.stringify({stage:4,found:['sock','camera','teddy'],postcard:true,opened:['sock','letter','letter','missing']}));
   g=await start({storage,offline:true});
   assert.deepEqual(Array.from(g.run('journal.data.opened')),['letter']);
   g.tap(214,285);
@@ -152,9 +150,8 @@ test('the original completed hunt upgrades in place and an open hiding place sur
   for(const {x,y} of g.run('story.finds.slice(4)')){
     g.tap(x,y);
     g.frames(10);
-    g.tap(x,y);
   }
-  g.frames(85);
+  g.frames(100);
   assert.equal(g.run('world.celebrating'),true);
   g=await start({storage});
   g.frames(12);

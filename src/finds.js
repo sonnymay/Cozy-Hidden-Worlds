@@ -27,6 +27,7 @@ function createFinds(items, world, requestClue, save) {
   }
   next.onclick = () => showPage((page+1)%activePages);
 
+  document.getElementById('flyerCheck').innerHTML = icons.Check;
   document.getElementById('findChevron').innerHTML = icons.ChevronLeft;
   list.hidden = save.data.folded;
   toggle.setAttribute('aria-expanded', String(!list.hidden));
@@ -73,7 +74,32 @@ function createFinds(items, world, requestClue, save) {
 
   refresh();
   showPage(page);
+
+  // A round sticker of the find flies to the list and gets a check mark. Its
+  // resting place is the list itself, so without motion it simply appears there.
+  const flyer = document.getElementById('flyer');
+  let landed = 0;
   return {
+    fly(item, from, still, time) {
+      const frame = document.getElementById('frame').getBoundingClientRect();
+      const spot = toggle.getBoundingClientRect();
+      const x = spot.left-frame.left+spot.width/2, y = spot.top-frame.top+spot.height/2;
+      const picture = document.getElementById('flyerPicture').getContext('2d');
+      picture.clearRect(0,0,88,88);
+      world.icon(picture,item.sprite,44,44,76);
+      flyer.classList.remove('fly');panel.classList.remove('bump');
+      flyer.setAttribute('style',`left:${x}px;top:${y}px;--dx:${from.x-x}px;--dy:${from.y-y}px`);
+      flyer.hidden = false;
+      landed = time+1.7;
+      if (still) return;
+      void flyer.offsetWidth;
+      flyer.classList.add('fly');panel.classList.add('bump');
+    },
+    settle(time) {
+      if (flyer.hidden || time<landed) return;
+      flyer.hidden = true;
+      panel.classList.remove('bump');
+    },
     collect(item) {
       if (found.has(item.id)) return false;
       found.add(item.id);
@@ -85,7 +111,7 @@ function createFinds(items, world, requestClue, save) {
     get firstMissing() {return remaining[0];},
     get missing() {return remaining.length;},
     get complete() {return found.size === items.length;},
-    set hidden(value) {panel.hidden = value;},
+    set hidden(value) {panel.hidden = value; if (value) document.getElementById('flyer').hidden = true;},
     reset() {
       found.clear();
       refresh();

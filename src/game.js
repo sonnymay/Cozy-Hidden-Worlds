@@ -49,9 +49,15 @@ function updateSound(){
  $('sound').setAttribute('aria-pressed',String(enabled))
 }
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
-let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justOpened = null;
+let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justFound = null, holdUntil = 0;
 let findNote = null, storyNote = null, clueShown = '', clued = new Set(); // The clue that is waiting, and what it says now.
-const RING='Look inside the gold ring.', OPENED=item=>item.name+'! Select it to collect.';
+const RING='Look inside the gold ring.';
+// Explain a second tap once. After that the player knows.
+function once(id,text){
+ if(journal.data.taught.includes(id))return '';
+ journal.update({taught:[...journal.data.taught,id]});
+ return ' '+text;
+}
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
 let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
@@ -73,6 +79,9 @@ function message(txt,span=2.7,target=null){
 }
 // A clue waits on screen until its object is found or the player taps it away.
 // Short messages and speech may borrow its place, then it comes back.
+function quietToast(){
+ clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');
+}
 function clueText(){
  const clue=findNote||storyNote;
  if(!clue)return '';
@@ -195,7 +204,7 @@ function hint(){
  clearFindHint(true);
  let target=story.tasks[state.stage];state.hintLevel++;
  if(state.hintLevel===1){
-  storyNote={text:target.tip+' Ask again for a gold ring.',target};
+  storyNote={text:target.tip+once('goal','Ask again for a gold ring.'),target};
   showClue();note(72);return
  }
  storyNote={text:target.tip,ring:RING,target};
@@ -223,20 +232,20 @@ function findClue(item,done){
  state.hint=0;
  focus=-1;
  const closed=item.cover && !journal.data.opened.includes(item.id);
- const plain=item.name+' · '+item.hint+' Tap again to see it.';
+ const plain=item.name+' · '+item.hint;
  const riddled=findNote?.id===item.id && findNote.riddle;
  if(lastClue!==item.id || riddled){
    clearFindHint(true);
    lastClue=item.id;
    // The riddle comes first, once. The next tap always gives the plain clue.
    if(item.riddle && closed && !riddled && !clued.has(item.id)){
-     findNote={id:item.id,riddle:true,target:item,text:item.name+' · '+item.riddle+' Tap again for a clue.'};
+     findNote={id:item.id,riddle:true,target:item,text:item.name+' · '+item.riddle+once('clue','Tap again for a clue.')};
      showClue();
      note(72);
      return;
    }
    clued.add(item.id);
-   findNote={id:item.id,text:closed||!item.cover?plain:OPENED(item),target:item};
+   findNote={id:item.id,text:plain+once('ring','Tap again to see it.'),target:item};
    showClue();
    note(72);
    return;
@@ -244,8 +253,7 @@ function findClue(item,done){
  const [x,y]=world.findCenter(item);
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
- findNote={id:item.id,target:{x,y},ring:closed?'Open the '+item.cover.name+' inside the gold ring.':RING,
-  text:closed||!item.cover?plain:OPENED(item)};
+ findNote={id:item.id,target:{x,y},text:plain,ring:closed?'Open the '+item.cover.name+'.':RING};
  reveal(x,y,Math.max(full,fit*1.65));
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
@@ -261,17 +269,8 @@ function showExchange(item,keepView){
 }
 function collectFind(item,x,y){
  mixer.endInvite();
- if(item.cover && !journal.data.found.includes(item.id) && !journal.data.opened.includes(item.id)){
-   world.openFind(item);
-   justOpened={id:item.id,until:now+.36};
-   journal.update({opened:[...journal.data.opened,item.id]});
-   if(state.findHint?.item===item)state.findHint.start=now;
-   if(findNote?.id===item.id){findNote={...findNote,text:OPENED(item),ring:''};showClue()}
-   else message(OPENED(item),3,item);
-   return;
- }
- // A fast double tap must not collect a prize before the player has seen it.
- if(justOpened?.id===item.id && now<justOpened.until)return;
+ const covered=item.cover && !journal.data.found.includes(item.id);
+ const [px,py]=world.findCenter(item), from=screen(px,py);
  const first=finds.collect(item);
  // Manual movement dismisses the ring but keeps the selected clue.
  const keepView=lastClue===item.id && !state.findHint;
@@ -281,25 +280,44 @@ function collectFind(item,x,y){
  }else if(!paused)world.fire(item.reaction,x,y,now,first);
  if(first){
    const complete=finds.complete;
+   finds.fly(item,from,paused,now);
+   if(covered){
+     // The end of a double tap must not start a chat over the prize.
+     justFound={x,y,until:now+.65};
+     if(!paused)holdUntil=now+.65;
+   }
    if(!item.exchange||!paused)chord(complete?[65,69,72,77]:[72,76]);
    if(item.exchange){
-     const prefix=complete?words.allFound+' ':'';
-     message(prefix+(paused?item.exchange.thanks:item.exchange.launch),3.6);
-     if(!paused)exchangeReply={id:item.id,text:item.exchange.thanks};
+     chats.hush();quietToast();
+     // The last find also says the hunt is done, before the guest's thanks.
+     if(!paused){if(complete)message(words.allFound,2.2);exchangeReply=item}
+     else if(complete)message(words.allFound+' '+item.exchange.thanks,3.6);
+     else thank(item);
    }else message(complete?words.allFound+' '+words.allThanks:item.name+' found!',complete?3.6:2.2,story.tasks[state.stage]);
  }else{
    const guest=stars.find(g=>g[0]===item.reaction);
    talk(guest);
  }
 }
+// The guest who gets the find says thank you, right where it happens.
+function thank(item){
+ tell(item.reaction,item.exchange.thanks,item);
+}
+function tell(id,line,target){
+ exchangeReply=null;
+ if(!story.chats[id] || story.gone(id,delivered) || !chats.tell(id,line,now,wander))message(line,2.8,target);
+}
 function nearest(x,y){
  let score=Infinity,best=null;
- for(const item of stars){const [gx,gy]=world.center(item);let d=Math.hypot(x-gx,y-gy);if(d<item[3]+8&&d<score){score=d;best=item}}
+ for(const item of stars){const [gx,gy]=world.center(item);let d=Math.hypot(x-gx,y-gy);
+  if(story.roomAt && story.roomAt(x,y)!==story.roomAt(gx,gy))continue; // Nobody answers through a floor.
+  if(d<item[3]+8&&d<score){score=d;best=item}}
  return best
 }
 function activate(x,y){
  if(inCard||!world)return;
  if(inEnding())return;
+ if(justFound && now<justFound.until && Math.hypot(x-justFound.x,y-justFound.y)<48)return;
  exchangeView=null;
  if(delivered&&story.opensPostcard(x,y)){postcard();return}
  if(enabled&&!paused)mixer.visit(x,y);
@@ -329,6 +347,12 @@ function activate(x,y){
  if(extra){
   world.openSurprise(extra,now);
   message(extra.line,4.5,extra);
+  return;
+ }
+ const double=story.lookalikes?.find(s=>Math.abs(x-s.x)<=s.width/2 && Math.abs(y-s.y)<=s.height/2);
+ if(double){
+  world.fire(double.guest,x,y,now,false);
+  tell(double.guest,double.line,double);
   return;
  }
  if(item){
@@ -428,8 +452,9 @@ function draw(ms){
  // Moving the view puts the ring away, so go back to the written clue.
  else if(clueShown && clueShown!==clueText())showClue();
  if(inEnding() && playEnding()){finish();return}
- if(exchangeView&&world.exchangeStage(exchangeView.id)==='done')exchangeView=null;
- const view=exchangeView||goal;
+ if(exchangeView&&world.exchangeStage(exchangeView.id)==='done'&&!chats.talking)exchangeView=null;
+ // Hold still while a prize pops out, then follow it.
+ const view=now<holdUntil?{...cam}:exchangeView||goal;
  const k=paused?1:1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
  if(clueTarget && statusNode.classList.contains('on'))placeClue();
  ctx.setTransform(1,0,0,1,0,0);
@@ -438,7 +463,8 @@ function draw(ms){
  world.draw(ctx,now,state);
  drawHintRing();
  chats.update(now);
- if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))message(exchangeReply.text,2.8);
+ if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))thank(exchangeReply);
+ finds.settle(now);
  if(focus!==-1){
   const obj=focusables[focus], [gx,gy]=focusCenter(obj);ctx.strokeStyle='#ffee86';ctx.lineWidth=4/cam.s;ctx.shadowColor='#734b20';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(gx,gy,Math.min(68,obj[3]),0,2*Math.PI);ctx.stroke();ctx.shadowBlur=0
  }

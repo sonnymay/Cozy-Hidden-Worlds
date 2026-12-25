@@ -1,12 +1,12 @@
 // Dimensions describe the painted fronts. Tap tolerance is independent of
 // the illustration, so even a narrow spine can be selected on a phone.
 function breadboxHidingPlaces(){
-  function hide(id,name,reaction,x,y,width,height,kind,cover,hint,launch,thanks,tx,ty){
+  function hide(id,name,reaction,x,y,width,height,kind,cover,hint,thanks,tx,ty){
     return {
       id,name,reaction,addStop:true,sprite:id,x,y,r:31,hint,
       cover:{kind,name:cover,width,height},
       destination:[tx,ty],
-      exchange:{launch,thanks,view:{
+      exchange:{thanks,view:{
         x:(x+tx)/2,y:(y+ty)/2-24,
         width:Math.abs(tx-x)+205,height:Math.abs(ty-y)+236
       }}
@@ -14,29 +14,29 @@ function breadboxHidingPlaces(){
   }
   return [
     hide('letter','Sealed letter','bird',214,285,41,43,'case','trunk',
-      'Try the little suitcase under the pilot.','A letter for the bluebird!','A letter from my summer nest!',66,263),
+      'Open the suitcase under the pilot.','A letter from my summer nest!',66,263),
     hide('yarn','Ball of yarn','kittens',804,283,54,43,'basket','fruit basket',
-      'Look under the fruit between the washing and the little boat.','A loose thread leads to the bed…','We saved the last bit for our mittens!',988,272),
+      'Look under the fruit in the attic.','Mittens for everyone!',988,272),
     hide('star','Night star','kittens',1177,256,37,33,'shelf','bookshelf',
-      'Try the row of books below the attic lantern.','One star is still awake.','Our night-light shines again!',1177,190),
+      'Try the books by the attic lantern.','Our night-light shines again!',1177,190),
     hide('bee','Bumblebee','garden',1408,295,73,33,'planter','window box',
-      'Check the strawberry box the gardener is reaching for.','A sleepy bee follows the blossoms.','The little bee found my strawberry flowers!',1254,247),
+      'Look in the far right berry box.','The bee found my flowers!',1254,247),
     hide('moon','Crescent moon','fox',97,390,34,66,'curtain','curtain',
-      'Peek behind the checked curtain above the sleeping guest.','A little moonbeam slips inside.','Five more minutes under my moon, please.',205,413),
+      'Peek behind the checked curtain.','Five more minutes, please.',205,413),
     hide('shell','Pink seashell','bath',339,546,58,52,'towels','towel basket',
-      'Look inside the basket beside the bathtub.','Can you hear the sea?','My bath smells like the seaside!',427,458),
+      'Look in the basket by the bathtub.','My bath smells like the seaside!',427,458),
     hide('key','Copper key','cathead',628,542,66,35,'drawer','desk drawer',
-      'Slide out the drawer under the guest book.','The last room key!','The little attic room is open again.',649,386),
+      'Open the front desk drawer.','The attic room is open again!',649,386),
     hide('quill','Peacock quill','owl',1426,418,11,27,'book','green book',
-      'Try the slim green spine just above the owl’s head.','A feather takes down a story.','My first story has an ending!',1434,527),
+      'Try the green book above the owl.','My first story has an ending!',1434,527),
     hide('roll','Honey roll','delivery',176,865,42,40,'crate','lower crate',
-      'Check the lower crate in the bread van.','One bun missed the delivery.','A warm roll for the very last stop!',318,857),
+      'Check the low crate in the van.','A warm roll for the very last stop!',318,857),
     hide('butterfly','Flour butterfly','bunnies',474,893,50,62,'tin','flour tin',
-      'Lift the lid beside the rolling pin.','A pair of floury wings!','The flour learned to fly!',558,783),
+      'Lift the lid beside the rolling pin.','The flour learned to fly!',558,783),
     hide('macaron','Mint macaron','panda',933,853,52,26,'pastry','pastry drawer',
-      'Try the drawer under the little cakes.','A finishing touch for the cake.','Mint and berries. Just right!',1018,689),
+      'Open the drawer under the cakes.','Mint and berries. Just right!',1018,689),
     hide('tea','Honey tea','deer',1168,724,35,19,'caddy','tea caddy',
-      'Check the little caddy under the café lamp.','The last bag of honey tea!','One cup for me, one for my neighbour.',1250,731)
+      'Open the tea tin by the café lamp.','One cup each, neighbour!',1250,731)
   ];
 }
 

@@ -12,18 +12,19 @@ test('five finds offer a riddle, then the plain clue, then the ring',async()=>{
   for(const options of [{},{width:390,height:664,reduced:true,offline:true}]){
     const g=await start(options);
     assert.deepEqual(JSON.parse(g.run('JSON.stringify(story.finds.filter(f=>f.riddle).map(f=>f.id))')),TRIAL);
-    for(const id of TRIAL){
+    for(const [i,id] of TRIAL.entries()){
+      const again=i?'':' Tap again for a clue.', show=i?'':' Tap again to see it.';
       const {name,riddle,hint,cover}=item(g,id);
       button(g,id).onclick();
-      assert.equal(text(g),name+' · '+riddle+' Tap again for a clue.');
+      assert.equal(text(g),name+' · '+riddle+again);
       assert.ok(!riddle.includes(cover.name),'a riddle does not name the hiding place');
       assert.equal(g.run('state.findHint'),null);
       g.frames(1500);
-      assert.equal(text(g),name+' · '+riddle+' Tap again for a clue.','it waits like any clue');
+      assert.equal(text(g),name+' · '+riddle+again,'it waits like any clue');
       button(g,id).onclick();
-      assert.equal(text(g),name+' · '+hint+' Tap again to see it.');
+      assert.equal(text(g),name+' · '+hint+show);
       button(g,id).onclick();
-      assert.equal(text(g),'Open the '+cover.name+' inside the gold ring.');
+      assert.equal(text(g),'Open the '+cover.name+'.');
     }
   }
 });
@@ -32,9 +33,9 @@ test('the other ten finds keep the plain clue first',async()=>{
   const g=await start();
   const ids=JSON.parse(g.run('JSON.stringify(story.finds.map(f=>f.id))')).filter(id=>!TRIAL.includes(id));
   assert.equal(ids.length,10);
-  for(const id of ids){
+  for(const [i,id] of ids.entries()){
     button(g,id).onclick();
-    assert.equal(text(g),item(g,id).name+' · '+item(g,id).hint+' Tap again to see it.');
+    assert.equal(text(g),item(g,id).name+' · '+item(g,id).hint+(i?'':' Tap again to see it.'));
   }
 });
 
@@ -43,10 +44,10 @@ test('a riddle is asked once, survives a turned phone and returns on replay',asy
   button(g,'shell').onclick();
   g.handlers.resize();g.frames(2);
   button(g,'shell').onclick();
-  assert.match(text(g),/basket beside the bathtub/,'turning the phone does not cost a tap');
+  assert.match(text(g),/basket by the bathtub/,'turning the phone does not cost a tap');
   button(g,'sock').onclick();
   button(g,'shell').onclick();
-  assert.match(text(g),/basket beside the bathtub/,'a solved riddle is not asked again');
+  assert.match(text(g),/basket by the bathtub/,'a solved riddle is not asked again');
   g.run('story.tasks.forEach(t=>activate(t.x,t.y))');g.frames(100);
   replay(g);
   button(g,'shell').onclick();
@@ -78,15 +79,13 @@ test('guests help with the riddle, then the clue comes back',async()=>{
   assert.doesNotMatch(said(g),/kittens|in the bath/,'other finds bring ordinary talk');
 });
 
-test('help ends when the place is open, and never comes from a guest who left',async()=>{
+test('help ends when the find is home, and never comes from a guest who left',async()=>{
   const g=await start();
   button(g,'shell').onclick();
   const {x,y}=item(g,'shell');
   g.tap(x,y);
-  assert.equal(text(g),'Pink seashell! Select it to collect.');
   ask(g,'penguin');
   assert.doesNotMatch(said(g),/in the bath/);
-  g.frames(150);g.tap(x,y);
   assert.ok(g.run("journal.data.found.includes('shell')"));
   const later=await start();
   deliver(later);later.frames(146);later.ui.explore.onclick();

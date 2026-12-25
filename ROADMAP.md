@@ -31,6 +31,7 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 
 - [x] Dec 24 · Playing again asks first, the bulb always gives hints and clues wait for the player.
 - [x] Dec 25 · Phones open on Pip, buttons are at least 44 px, music starts softer and the postcard counts what is still hiding.
+- [x] Dec 25 · One tap opens and collects, guests say their own thanks, lookalikes get jokes and finds fly to the list.
 - [ ] Add a soft sound when a cover or a joke opens, using the Effects volume.
 - [ ] Run the [five-find fun test](FUN_TEST.md) with riddles and helpful guests, then decide on the other ten.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.

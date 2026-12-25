@@ -35,14 +35,14 @@ Saves stay on this device. Clearing the site's browser data removes the save. Pr
 | --- | --- |
 | Find an object or talk to a guest | Tap or click |
 | Get a breakfast hint | Tap the tag or bulb, or press **H** for a written clue. Ask again to bring the target into view inside a gold ring. With motion off the view changes instantly and the ring stays still. |
-| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Five finds start with a riddle, and the next tap gives the clue. Guests may help while you look for those five. The hint tells you what to open if the prize is still hidden. Finding the item returns you to your previous view unless you moved it yourself. |
+| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Five finds start with a riddle, and the next tap gives the clue. The game explains the second tap only the first time. Guests may help while you look for those five. The hint tells you what to open if the prize is still hidden. Finding the item returns you to your previous view unless you moved it yourself. |
 | Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
 | Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
 | Zoom | Pinch and move both fingers to explore, scroll or use the zoom button or **Z**. |
 | Pause background movement | Use the pause button. The story still works. |
 | Turn sound on or off | Tap the speaker to toggle sound and open settings. **M** toggles sound. **V** opens or closes the settings without changing mute. |
 | Balance the sounds | Adjust Music, Rooms and Effects separately. On an iPhone or iPad, Music and Rooms are on/off switches because the device sets loudness with its own buttons. Tapping a room with sound and motion on plays a brief recording. Try the attic, the clock and the bakery. |
-| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. Press once to open a hiding place, then again to collect. Arrow keys pan. **Esc** puts away a clue or closes the postcard. |
+| Navigate with a keyboard | Focus the picture, use **Tab** or **Shift+Tab** for guests and objects and **Enter** or **Space** to select. One press opens a hiding place and collects the find. Arrow keys pan. **Esc** puts away a clue or closes the postcard. |
 
 <details>
 <summary>Show the breakfast solution</summary>

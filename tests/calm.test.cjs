@@ -8,7 +8,7 @@ const memory=()=>{let value=null;return {getItem:()=>value,setItem:(k,v)=>{value
 const at=(g,x,y)=>{const p=g.run(`screen(${x},${y})`);g.tap(p.x,p.y)};
 async function finished(options){
   const g=await start(options);
-  g.tap(885,514);g.tap(214,285);g.frames(10);g.tap(214,285);g.tap(628,546);
+  g.tap(885,514);g.tap(214,285);g.tap(628,546);
   g.frames(100);deliver(g);g.frames(146);
   assert.equal(g.run('inCard'),true);
   return g;
@@ -19,7 +19,7 @@ test('playing again asks first, names what is cleared and starts on the safe but
   const before=JSON.stringify(storage.read());
   const {again,ask,askText,cardText,keep,restart,keeper}=g.ui;
   again.onclick();
-  assert.equal(askText.textContent,'This clears the story and your 2 of 15 little finds. Your postcard and settings stay.');
+  assert.equal(askText.textContent,'This clears the story and your 3 of 15 little finds. Your postcard and settings stay.');
   assert.equal(ask.hidden,false);assert.equal(cardText.hidden,true);
   assert.equal(keeper['aria-labelledby'],'askTitle');
   assert.equal(g.run('document.activeElement.id'),'keep');
@@ -66,13 +66,13 @@ test('the hint button keeps giving hints after the story and never clears progre
     assert.equal(text(g),'Look inside the gold ring.');
     assert.equal(g.run('state.findHint.item.id'),'sock');
     assert.equal(storage.read().stage,4);
-    assert.equal(storage.read().found.length,2);
+    assert.equal(storage.read().found.length,3);
     g.ui.tag.onclick();
     assert.equal(g.run('inCard'),true,'the tag still opens the postcard');
     g.ui.explore.onclick();
   }
   g.tap(714,166);g.tap(700,529);g.frames(150);
-  g.run("story.finds.filter(f=>f.cover).forEach(f=>{if(!journal.data.found.includes(f.id)){collectFind(f,f.x,f.y);justOpened=null;if(!journal.data.found.includes(f.id))collectFind(f,f.x,f.y)}})");
+  g.run("story.finds.filter(f=>f.cover).forEach(f=>{if(!journal.data.found.includes(f.id))collectFind(f,f.x,f.y)})");
   assert.equal(storage.read().found.length,15);
   g.ui.hint.onclick();
   assert.equal(text(g),'All 15 found! The hotel thanks you.');
@@ -106,7 +106,7 @@ test('a story clue waits for the player and returns after guests, jokes and miss
   }
 });
 
-test('a find clue stays through opening until the prize is collected, then the story clue returns',async()=>{
+test('a find clue stays until the prize is collected, then the story clue returns',async()=>{
   const g=await start({reduced:true});
   g.tap(1311,461);
   const button=g.ui.findItems.children[3];
@@ -119,9 +119,8 @@ test('a find clue stays through opening until the prize is collected, then the s
   assert.match(text(g),/^Sealed letter .*suitcase/);
   g.handlers.resize();g.frames(3);
   assert.match(text(g),/^Sealed letter .*suitcase/,'turning the phone keeps it');
-  at(g,214,285);g.frames(LONG);
-  assert.equal(text(g),'Sealed letter! Select it to collect.');
   at(g,214,285);
+  assert.equal(text(g),'A letter from my summer nest!');
   g.frames(200);
   assert.equal(text(g),'Pip needs jam for a breakfast surprise.');
 });

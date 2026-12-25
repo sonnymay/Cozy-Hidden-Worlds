@@ -82,6 +82,15 @@ function createChats(chats, {screen, size, controls, spoken}) {
       if (neighbour) answer = {id: neighbour, line: reply, shift: () => shiftOf(neighbour)};
       show(id,line,time,() => shiftOf(id));
     },
+    // Say exactly this line and leave the guest's own jokes where they were.
+    // Returns false when the guest is out of view, so nobody misses the words.
+    tell(id, line, time, shiftOf) {
+      const [dx, dy] = shiftOf(id), [x, y] = chats[id].top;
+      if (!visible([x+dx,y+dy])) return false;
+      hush();
+      show(id,line,time,() => shiftOf(id));
+      return true;
+    },
     update(time) {
       if (current && time>=current.until) {
         current = null;

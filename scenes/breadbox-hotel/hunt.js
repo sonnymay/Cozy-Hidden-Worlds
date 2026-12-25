@@ -16,11 +16,17 @@ function breadboxHunt(items,tools){
   function open(item,now,restored){
     opened.set(item.id,restored || still ? -Infinity : now);
   }
+  // One tap opens a cover and collects its prize. The prize shows itself for a
+  // moment before its own little story begins.
+  const POP=.65;
   function collect(id,now,restored){
-    if(gifts.has(id))return;
-    gifts.set(id,{start:restored?-Infinity:now,quiet:still});
+    if(gifts.has(id))return 0;
+    const hidden=items.find(f=>f.id===id).cover && !opened.has(id);
+    const wait=hidden && !restored && !still ? POP : 0;
+    gifts.set(id,{start:restored?-Infinity:now+wait,popped:now,wait,quiet:still});
     opened.delete(id);
     if(!restored && gifts.size===items.length)awaiting=true;
+    return wait;
   }
   function phase(id,now){
     const gift=gifts.get(id);
@@ -59,10 +65,12 @@ function breadboxHunt(items,tools){
   // The original paint stays in place until the room object moves.
   function cover(item,time){
     const gift=gifts.get(item.id);
+    const showing=!!gift && !gift.quiet && time<gift.start;
     const part=opened.has(item.id)?smooth((time-opened.get(item.id))/.36):
+      showing?smooth((time-gift.popped)/.3):
       gift && !gift.quiet?1-smooth((time-gift.start-.18)/.4):0;
-    fronts(c,item,part,!!gift,()=>{
-      if(gift)return;
+    fronts(c,item,part,!!gift && !showing,()=>{
+      if(gift && !showing)return;
       const {x,y}=item;
       shine(x,y,28,.6);
       icon(c,item.sprite,x,y,item.cover.kind==='caddy'?30:37);
@@ -100,7 +108,7 @@ function breadboxHunt(items,tools){
     const gift=gifts.get(item.id);
     if(!gift || item.id==='sock')return;
     const age=time-gift.start;
-    if(age>3.15)return;
+    if(age>3.15 || (age<0 && !gift.quiet))return;
     const u=gift.quiet?1:smooth(age/2.05);
     const {id,x,y}=item;
     const [endX,endY]=item.destination || (id==='camera'?[1091,487]:[776,497]);

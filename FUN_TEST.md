@@ -13,17 +13,24 @@ Five Little finds now give a riddle first: **ball of yarn, crescent moon, pink s
    - Did they smile, laugh or say "oh!"?
    - Did they find it from the riddle, ask a guest, or go to the plain clue?
    - Did they start another find without being asked?
-3. Watch for **too much reading or confusing**. This is a failure sign. The player:
+3. Also watch the hunt itself:
+   - One tap opens a hiding place and collects the find. Do they see what they found, or ask "what did I get?"
+   - Do they notice the find flying to the list? Do they look at the guest who says thank you?
+   - Do they tap a lookalike, such as the kittens' yarn or the keys on the wall? Did the joke make them smile or feel wrong?
+   - After the first clue, "Tap again" is no longer shown. Do they still know how to get the next clue?
+4. Watch for **too much reading or confusing**. This is a failure sign. The player:
    - closes or skips the message without reading it
    - reads it twice or asks what it means
    - goes straight to the plain clue every time
    - stops tapping the pictures
-4. At the end, ask: "Which find was the most fun, and why?" Do not mention riddles first.
+5. At the end, ask: "Which find was the most fun, and why?" Do not mention riddles first.
 
 ## What to do with the answer
 
 - Players solve some riddles and pick those finds as favorites: write riddles for the other ten.
 - Players show the "too much reading or confusing" signs: remove the riddles and keep only the plain clues.
+- Players do not see what they found: keep the prize on show longer before it flies.
+- Players forget the second tap: show "Tap again" a few times instead of once.
 - Nobody notices a difference: remove the riddles and keep the guests' help if people liked it.
 
 The words are in `scenes/breadbox-hotel/riddles.js`.
