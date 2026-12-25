@@ -7,31 +7,24 @@ const phase = (game, id) => game.run('world.exchangeStage('+JSON.stringify(id)+'
 const celebrating = game => game.run('world.celebrating');
 const opened = game => Array.from(game.run('journal.data.opened'));
 
-test('all twelve covers open independently and each prize counts only on its second tap', async () => {
+test('one tap opens each of the twelve covers and collects its prize once', async () => {
   const g = await start();
   const items = g.run('story.finds');
   assert.deepEqual(Array.from(items.slice(0,3), f=>f.id), ['sock','camera','teddy']);
   assert.equal(new Set(items.map(item=>item.id)).size,15);
   const covers = items.filter(item=>item.cover);
   assert.equal(covers.length,12);
-  for(const {id,x,y} of covers){
-    g.tap(x,y);
-    assert.equal(phase(g,id),'waiting');
-    assert.match(g.ui.status.textContent,/Select it to collect/);
-  }
-  assert.equal(count(g),0);
-  assert.deepEqual(opened(g),Array.from(covers,f=>f.id));
-  g.frames(10);
   for(const [i,{id,x,y}] of covers.reverse().entries()){
     g.tap(x,y);
     assert.equal(phase(g,id),'playing');
-    assert.ok(!opened(g).includes(id));
+    assert.doesNotMatch(g.ui.status.textContent,/Select it/);
     g.tap(x,y);
     assert.equal(count(g),i+1,'no duplicate credit for '+id);
   }
+  assert.deepEqual(opened(g),[]);
   assert.equal(g.run('state.stage'),0);
   assert.equal(g.run('finds.complete'),false);
-  g.frames(150);
+  g.frames(170);
   assert.equal(celebrating(g),false);
 });
 
@@ -54,14 +47,10 @@ test('five picture pages wrap and fold, and hints distinguish a cover from its c
   button.onclick();
   assert.match(status.textContent,/suitcase/);
   button.onclick();
-  assert.match(status.textContent,/Open the trunk/);
+  assert.equal(status.textContent,'Open the trunk.');
   assert.deepEqual(opened(g),[]);
-  const {x,y}=g.run('screen(214,285)');
-  g.tap(x,y);
-  button.onclick();
-  assert.match(status.textContent,/Look inside the gold ring/);
   assert.equal(count(g),0);
-  g.frames(10);
+  const {x,y}=g.run('screen(214,285)');
   g.tap(x,y);
   assert.equal(count(g),1);
   assert.ok(button.classList.contains('found'));
@@ -78,12 +67,7 @@ test('Tab reaches every prize, including multiple hiding places for one guest',a
     g.frames(1);
     const item=g.run('story.finds.find(f=>f.id===focusables[focus][0])');
     if(!item)continue;
-    if(item.cover){
-      press('Enter');
-      assert.ok(opened(g).includes(item.id));
-      g.frames(10);
-    }
-    press(' ');
+    press(item.cover?'Enter':' ');
     assert.equal(phase(g,item.id),'done',item.id);
   }
   assert.equal(count(g),15);
@@ -96,15 +80,19 @@ test('every find has a return and a thank-you, then one finale after the last re
   const g=await start();
   for(const [i,item] of g.run('story.finds').entries()){
     const {id,x,y,exchange}=item;
-    assert.ok(exchange.launch && exchange.thanks && exchange.view.width>0,id);
-    if(item.cover){g.tap(x,y);g.frames(10)}
+    assert.ok(exchange.thanks && exchange.view.width>0,id);
+    assert.equal(exchange.launch,undefined);
+    g.ui.status.textContent='';
     g.tap(x,y);
     assert.equal(count(g),i+1);
     assert.equal(phase(g,id),'playing');
-    assert.ok(g.ui.status.textContent.includes(exchange.launch));
-    g.frames(id==='sock'?90:54);
+    assert.equal(g.ui.status.textContent,i===14?'All 15 found!':'','no extra message comes first');
+    g.frames(id==='sock'?90:item.cover?70:54);
     assert.equal(phase(g,id),'thanks',id);
     assert.equal(g.ui.status.textContent,exchange.thanks);
+    assert.equal(g.ui.bubble.hidden,false,'the guest says it');
+    assert.equal(g.ui.bubbleText.textContent,exchange.thanks);
+    assert.equal(g.ui.status.classList.contains('on'),false);
     assert.equal(celebrating(g),false);
     g.frames(40);
     assert.equal(phase(g,id),'done',id);
@@ -139,8 +127,8 @@ test('the finale waits for the longest concurrent return and replay resets it',a
   assert.equal(count(g),0);
   assert.deepEqual(opened(g),[]);
   g.tap(214,285);
-  assert.deepEqual(opened(g),['letter']);
-  assert.equal(count(g),0);
+  assert.equal(phase(g,'letter'),'playing');
+  assert.equal(count(g),1);
 });
 
 test('pausing during the last exchange moves to a quiet finale without restarting it',async () => {
@@ -162,30 +150,33 @@ test('pausing during the last exchange moves to a quiet finale without restartin
   assert.equal(count(g),15);
 });
 
-test('a fast double tap shows the prize before it can be collected',async () => {
+test('a fast double tap collects once and starts no chat over the prize',async () => {
   for(const reduced of [false,true]){
     const g=await start({reduced});
-    const at=()=>{const {x,y}=g.run('screen(214,285)');g.tap(x,y)};
-    at();at();
-    assert.deepEqual(opened(g),['letter']);
-    assert.equal(count(g),0);
-    g.frames(10);
-    at();
+    const {x,y}=g.run('screen(214,285)');
+    g.tap(x,y);
+    const heard=g.ui.status.textContent, bubble=g.ui.bubble.hidden;
+    g.tap(x,y);
+    assert.equal(count(g),1);
+    assert.equal(g.ui.status.textContent,heard);
+    assert.equal(g.ui.bubble.hidden,bubble);
+    g.tap(1235,705);
+    assert.equal(g.ui.bubbleText.textContent,'The tea is just right today.','other taps still work');
     assert.equal(count(g),1);
   }
 });
 
 test('each guest reacts once when the gift arrives, unless motion is paused',async () => {
   const g=await start();
-  g.tap(214,285);g.frames(10);g.tap(214,285);
+  g.tap(214,285);
   g.frames(20);
   assert.ok(!(g.run("world.reactedAt('bird')")>0),'not before the letter lands');
-  g.frames(35);
+  g.frames(50);
   const first=g.run("world.reactedAt('bird')");
   assert.ok(first>0);
   g.frames(60);
   assert.equal(g.run("world.reactedAt('bird')"),first);
-  g.tap(628,546);g.frames(10);g.tap(628,546);
+  g.tap(628,546);
   g.ui.motion.onclick();g.frames(5);g.ui.motion.onclick();g.frames(80);
   assert.ok(!(g.run("world.reactedAt('cathead')")>0));
 });

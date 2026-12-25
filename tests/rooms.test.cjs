@@ -10,19 +10,16 @@ test('old saves still name the same finds and the narrow book keeps a forgiving 
   const book=g.run('story.finds.find(f=>f.id==="quill")');
   assert.ok(book.cover.width<=12 && book.cover.height<=30);
   g.tap(book.x+14,book.y-4);
-  assert.deepEqual(Array.from(g.run('journal.data.opened')),['quill']);
-  g.frames(10);
-  g.tap(book.x-13,book.y);
   assert.deepEqual(Array.from(g.run('journal.data.found')),['quill']);
   assert.equal(g.run('state.stage'),0);
+  const other=await start({reduced:true});
+  other.tap(book.x-13,book.y);
+  assert.deepEqual(Array.from(other.run('journal.data.found')),['quill']);
 });
 
 test('Pip crosses in front of the open towel basket and desk drawer',async()=>{
-  const g=await start();
-  for(const spot of g.run('story.finds.filter(f=>["shell","key"].includes(f.id))')){
-    g.tap(spot.x,spot.y);
-    g.frames(11);
-  }
+  // Saves from before one-tap finds can still hold open places.
+  const g=await start({storage:{getItem:()=>'{"opened":["shell","key"]}',setItem(){}}});
   deliver(g);
   g.run(`var order=[];
     ctx.drawImage=(image,...args)=>{
@@ -110,9 +107,6 @@ test('collecting out of order fills gaps and cycles once through every missing p
   findNext.onclick();
   assert.deepEqual(pictures(g),['yarn','star','bee']);
   g.tap(1177,256);
-  g.frames(10);
-  assert.deepEqual(pictures(g),['yarn','star','bee'],'opening keeps a clue accessible');
-  g.tap(1177,256);
   assert.deepEqual(pictures(g),['yarn','bee','moon']);
   findToggle.onclick();
   g.tap(700,529);
@@ -158,9 +152,6 @@ test('the checked curtain still opens from its tie above the bed after breakfast
   g.ui.explore.onclick();
   g.tap(82,424);
   assert.equal(g.run('inCard'),false);
-  assert.deepEqual(Array.from(g.run('journal.data.opened')),['moon']);
-  g.frames(10);
-  g.tap(73,435);
   assert.deepEqual(Array.from(g.run('journal.data.found')),['moon']);
   g.tap(154,463);
   assert.equal(g.run('inCard'),true);

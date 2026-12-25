@@ -20,26 +20,25 @@ addWorld((() => {
       x: 714, y: 166, r: 27, also: [[524, 157], [598, 159]],
       hint: 'Check the clothesline in the attic.',
       exchange: {
-        launch: 'A runaway sock! Here comes the pilot.',
-        thanks: 'The pilot returned our blue sock. Thank you!',
+        thanks: 'Our sock is back! Thank you!',
         view: {x: 502, y: 206, width: 624, height: 340}
       }
     },
     {
       id: 'camera', name: 'Travel camera', sprite: 'findCamera', reaction: 'camera',
       x: 885, y: 514, r: 26,
-      hint: 'Check the strap around a guest’s neck.',
+      hint: 'Look around a guest’s neck.',
       exchange: {
-        launch: 'Smile, everyone!', thanks: 'A family photo for the journey home.',
+        thanks: 'What a lovely family photo!',
         view: {x:935, y:456, width:450, height:310}
       }
     },
     {
       id: 'teddy', name: 'Teddy bear', sprite: 'findTeddy', reaction: 'junior',
       x: 700, y: 529, r: 34,
-      hint: 'Who’s hugging a bear at the front desk?',
+      hint: 'Someone at the desk is hugging it.',
       exchange: {
-        launch: 'A chilly little bear…', thanks: 'Two friends, one very long scarf!',
+        thanks: 'Two friends, one very long scarf!',
         view: {x:706, y:494, width:305, height:262}
       }
     },
@@ -193,6 +192,7 @@ const after = {
     melody: 'scenes/breadbox-hotel/melody.mp3',
     moreMusic: ['scenes/breadbox-hotel/morning.mp3'],
     roomAt: (x,y) => rooms[y<326 ? 0 : y<595 ? 1 : 2],
+    lookalikes: breadboxLookalikes,
     chats: breadboxChats,
     help: breadboxHelp,
     postcard: {

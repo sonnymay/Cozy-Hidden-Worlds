@@ -12,7 +12,7 @@ test('two hints bring every breakfast target into reach on a phone, even above t
     const before = g.run('JSON.stringify(cam)');
     g.ui.tag.onclick();
     assert.equal(g.run('JSON.stringify(cam)'),before);
-    assert.match(g.ui.status.textContent,/Ask again/);
+    assert.equal(/Ask again/.test(g.ui.status.textContent),step===0,'the second tap is explained once');
     g.ui.hint.onclick();
     assert.equal(g.run('state.stage'),step);
     assert.equal(g.run('JSON.stringify(cam)'),g.run('JSON.stringify(goal)'));

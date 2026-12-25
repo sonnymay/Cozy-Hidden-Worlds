@@ -327,7 +327,7 @@ test('a loose sock meets the pilot, travels on the plane and lands in the laundr
   collectHidden(g);
   assert.equal(flight(g).phase,'line');
   g.tap(...sock);
-  assert.match(g.ui.status.textContent,/All 15 found!.*pilot/);
+  assert.match(g.ui.status.textContent,/^All 15 found!$/);
   g.frames(18);
   assert.equal(flight(g).phase,'drift');
   assert.ok(flight(g).signal>0);
@@ -368,7 +368,7 @@ test('reduced motion gives an instant, silent thank-you with stationary hearts, 
   const initialPilot=pilotPosition(g);
   g.run('let heard=0; chord=note=()=>{heard++}');
   g.tap(598,159);
-  assert.match(g.ui.status.textContent,/pilot returned.*sock.*Thank you/);
+  assert.match(g.ui.status.textContent,/^Our sock is back! Thank you!$/);
   assert.equal(g.run('heard'),0);
   assert.equal(g.ui.findCount.textContent,'1 / 15');
   for(const n of [0,1,45,30]){
@@ -400,7 +400,7 @@ test('pausing during drift, carry, drop or thanks settles the sock without repla
     assert.equal(flight(g).thanks,1);
     const pilot=pilotPosition(g);
     g.frames(10);
-    assert.match(g.ui.status.textContent,/pilot returned.*Thank you/);
+    assert.match(g.ui.status.textContent,/^Our sock is back! Thank you!$/);
     assert.deepEqual(pilotPosition(g),pilot);
     g.ui.motion.onclick();
     g.tap(598,159);
@@ -410,7 +410,7 @@ test('pausing during drift, carry, drop or thanks settles the sock without repla
   }
 });
 
-test('the thank-you replaces only its own launch message, never a newer breakfast clue',async()=>{
+test('the thank-you never replaces a newer breakfast clue',async()=>{
   for(const ask of [false,true]){
     const g=await start();
     g.tap(...sock);
@@ -418,7 +418,7 @@ test('the thank-you replaces only its own launch message, never a newer breakfas
     if(ask)g.ui.hint.onclick();
     g.frames(38);
     assert.equal(flight(g).phase,'thanks');
-    assert.match(g.ui.status.textContent,ask?/middle floor/:/pilot returned.*Thank you/);
+    assert.match(g.ui.status.textContent,ask?/middle floor/:/^Our sock is back! Thank you!$/);
   }
 });
 
@@ -455,7 +455,7 @@ test('portrait framing shows both rooms, restores the previous view and respects
     assert.ok(g.run('screen(795,200).x')<390);
     if(drag)g.drag(177,328,89,345);
     const expected=drag?g.run('cam.x'):before;
-    g.frames(140);
+    g.frames(170); // The view stays until the thank-you has been read.
     assert.ok(Math.abs(g.run('cam.x')-expected)<.01);
     assert.equal(g.ui.findCount.textContent,'1 / 15');
     assert.equal(g.run('state.stage'),0);

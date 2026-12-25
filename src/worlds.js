@@ -11,14 +11,16 @@
 //   melody     Music path.
 //   moreMusic  Optional music paths to play in order before looping.
 //   roomAt(x, y)  Optional function returning a short ambience path or null.
+//              A guest only answers taps in their own room.
 //   postcard   {image, alt, headline, text, download}
 //   words      Lines that mention this world: loading, start, instructions,
 //              wholeView, ending, allFound, allThanks. Optional startWhole
 //              replaces start when the whole picture is already in view.
 //   tasks      Story steps in order: {label, pic, x, y, r, clue, tip, chime}.
 //   finds      Optional objects: {id, name, sprite, reaction, x, y, r, hint}.
-//              Add exchange {launch, thanks, view} when a find plays a scene.
-//              An optional cover {name} takes a separate tap before collection.
+//              Add exchange {thanks, view} when a find plays a scene. The guest
+//              named by reaction says thanks. Keep it to one short line.
+//              An optional cover {name} opens and gives its prize in one tap.
 //              Its shape, opening and contents belong to the scene.
 //              Set addStop to keep the guest's own keyboard stop as well.
 //              An optional riddle is offered before the plain hint.
@@ -26,6 +28,8 @@
 //              Each gets a keyboard stop and calls scene.openSurprise(item, time).
 //              Their temporary state stays in the scene, outside the save.
 //   guests     [id, x, y, radius, spoken name, first line]
+//   lookalikes Optional things that resemble a find: {x, y, width, height,
+//              guest, line}. That guest makes a short joke about it.
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
 //   ending     {duration, quietStart, cues, view(world, elapsed)}. Times are
@@ -46,8 +50,8 @@
 //   center(guest), findCenter(find), icon(ctx, sprite, x, y, size),
 //   startExchange(findId, alreadySeen), and exchangeStage(findId), which is
 //   'waiting', 'playing', 'thanks' or 'done'.
-//   openFind(find, alreadyOpen) is required for covered finds. Both taps use
-//   the scene's findCenter. Saves restore open covers before the first frame.
+//   openFind(find, alreadyOpen) is required for covered finds. One tap opens
+//   and collects. Older saves restore open covers before the first frame.
 //   Optional drawOverlay(ctx, time, width, height) uses screen coordinates
 //   in CSS pixels, independent of the current pan or zoom.
 // state.endingAt is the time the ending began, or -1.

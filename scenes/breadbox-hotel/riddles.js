@@ -63,3 +63,14 @@ function breadboxHelp(guest, find) {
   if (!hunt) return null;
   return hunt.guests[guest] || (quiet.includes(guest) ? null : hunt.others);
 }
+
+// Things that look like a find but are not. Someone nearby jokes about them, so
+// a sensible guess is never met with silence. Rectangles are centred on x, y.
+const breadboxLookalikes = [
+  {x: 1040, y: 250, width: 46, height: 38, guest: 'kittens', line: 'That one’s ours!'},
+  {x: 1063, y: 292, width: 44, height: 46, guest: 'kittens', line: 'That bear is our pillow!'},
+  {x: 656, y: 402, width: 92, height: 84, guest: 'cathead', line: 'Too shiny to be copper!'},
+  {x: 591, y: 395, width: 34, height: 28, guest: 'cathead', line: 'That’s my grocery list!'},
+  {x: 519, y: 545, width: 34, height: 42, guest: 'cathead', line: 'That’s my grocery list!'},
+  {x: 730, y: 448, width: 56, height: 64, guest: 'cathead', line: 'Bills, bills and more bills!'}
+];

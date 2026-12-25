@@ -41,6 +41,7 @@ function openSave(story) {
     paused: saved?.paused === true,
     sound: saved?.sound === true,
     invited: saved?.invited === true,
+    taught: ['clue','ring','goal'].filter(id => Array.isArray(saved?.taught) && saved.taught.includes(id)),
     music: loudness(saved?.music, 80, .42),
     room: loudness(saved?.room, 80, .6),
     effects: level(saved?.effects, 75)

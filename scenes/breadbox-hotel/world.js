@@ -205,10 +205,10 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  let atticFrame=atticPose();
  const hunt=breadboxHunt(finds,{source,icon,heart,shine,twinkle,lens,findCenter,Path2D,newCanvas});
  function startExchange(id,completed=false){
-   hunt.collect(id,now,completed);
+   const wait=hunt.collect(id,now,completed);
    const item=finds.find(f=>f.id===id);
    // The photographer reacts at once. Everyone else waits for the gift to arrive.
-   if(id!=='sock'&&!completed&&!soft)arrivals.push({item,time:now+(id==='camera'?0:1.95)});
+   if(id!=='sock'&&!completed&&!soft)arrivals.push({item,time:now+wait+(id==='camera'?0:1.95)});
    if(id!=='sock'||trip)return;
    trip={start:completed?now-5:now,quiet:soft,pilot:atticFrame.pilot,sock:atticFrame.sock};
    atticFrame=atticPose();

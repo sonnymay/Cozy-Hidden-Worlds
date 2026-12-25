@@ -217,3 +217,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 ## 2026-12-25 · Shorter riddles
 
 - The five trial riddles and the guests' help are now one short sentence each. A test limits them to 36 characters. The [fun test](FUN_TEST.md) lists "too much reading or confusing" as a failure sign.
+
+## 2026-12-25 · A livelier hunt with fewer words
+
+- One tap opens a hiding place and collects the find. The lid opens, the prize shows itself for a moment and then its little scene plays. A fast double tap is harmless. Older saves with an open place still work.
+- The message before each scene is gone. The guest who gets the find says thank you in a bubble. If that guest is out of view, the words appear as a message instead. On phones the view stays until the bubble closes.
+- The kittens' yarn, the teddy on their bed, the key wall and the envelopes at the desk now get a short joke. None of them counts as a find.
+- Guests only answer taps on their own floor. The laundry squirrels used to answer for the keys on the wall below.
+- Each find flies to Little finds, bounces and gets a check mark. Without motion it simply appears there.
+- "Tap again" and "Ask again" are explained once and remembered in the save. Every plain clue and thank-you is at most 36 characters, checked by a test.
+- All 94 tests pass, including seven new ones. Tests of the old second tap, longer clues, launch messages and repeated "Tap again" were changed on purpose. All 15 finds and the finale checked in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones, Safari, Firefox and new players remain untested.
