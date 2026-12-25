@@ -1,20 +1,20 @@
 # The Floating Market
 
-**Scene 2 · Art review · December 25, 2026**
+**Scene 2 · Rough layout · December 25, 2026**
 
-![Rough layout with Pip's arrival at lower left, a parade of market boats, a bathtub below the bridge and a lotus garden at lower right](market-sketch.webp)
+![Pip arrives by water taxi as a bath otter drifts past the bridge to a kite workshop on a canal island](market-sketch.webp)
 
-Pip arrives by water taxi at the lower-left landing. Follow the boats past the noodle thief to the bath otter drifting under the bridge. The arch links the fruit sellers on the left to the garland makers on the right.
+Pip waves to the cat on the lower-right landing. Follow the water taxi's wake past the otter in his bathtub, then cross the bridge with the kite carriers. A red fish kite marks the island so it is easy to spot from either bank.
 
-| Place | Landmark |
+| Place | What to look for |
 | --- | --- |
-| Canal boats | Pip's landing, the noodle skiff and the mango sticky rice boat |
-| Dock stalls | Striped awnings, fruit baskets and a falling mango |
-| Bridge | A parasol, two baskets and a bathtub passing underneath |
-| Upstairs windows | Bears and neighbours sharing the long balcony above the stalls |
-| Lotus garden | A pink lotus cove, a frog paddler and a garland pavilion |
+| Canal boats | Pip's arrival dock, a floating bookshop, pottery and a parcel boat |
+| Dock stalls | The left bank curves from a coconut stand to a bun steamer and flower garlands |
+| Kite bridge | A procession carries a long paper kite up from the lower-left bank |
+| Upstairs windows | Music, sewing and breakfast above a basket being lowered to the right dock |
+| Kite workshop | Two raccoons fly the fish kite while a mouse untangles ribbon under the worktable |
 
-This 1536 × 1024 sketch maps to a 2304 × 1536 world. Multiply sketch coordinates by 1.5 for rough placement. Keep guests near their hotel size and use one zoom system. The plan is about 45 characters and 15 finds, three per place. The drawing only indicates activity and spacing.
+The 1536 × 1024 postcard sets the layout of a 2304 × 1536 world. Multiply sketch coordinates by 1.5 for rough placement. Keep characters near hotel size at the same zoom. The target is about 45 characters and three finds in each place, 15 in all. The sketch shows positions and activity. The guest list and hiding spots can change after the phone test.
 
 ## Noodle boat study
 
