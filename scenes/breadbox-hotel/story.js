@@ -193,6 +193,7 @@ const after = {
     moreMusic: ['scenes/breadbox-hotel/morning.mp3'],
     roomAt: (x,y) => rooms[y<326 ? 0 : y<595 ? 1 : 2],
     lookalikes: breadboxLookalikes,
+    toys: breadboxPlaythings,
     chats: breadboxChats,
     help: breadboxHelp,
     postcard: {
@@ -201,6 +202,13 @@ const after = {
       headline: 'Breakfast for two',
       text: 'Fox saved the other half for Pip.',
       download: 'Pip-and-Fox.webp'
+    },
+    groupPhoto: {
+      image: 'scenes/breadbox-hotel/family.webp',
+      alt: 'Every guest of the Breadbox Hotel behind a table with all 15 finds. The otter is still in the bathtub',
+      headline: 'The whole family',
+      text: 'Everyone came. Even the bathtub.',
+      download: 'Breadbox-family.webp'
     },
     words: {
       loading: 'Warming the oven…',

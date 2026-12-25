@@ -227,3 +227,12 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Each find flies to Little finds, bounces and gets a check mark. Without motion it simply appears there.
 - "Tap again" and "Ask again" are explained once and remembered in the save. Every plain clue and thank-you is at most 36 characters, checked by a test.
 - All 94 tests pass, including seven new ones. Tests of the old second tap, longer clues, launch messages and repeated "Tap again" were changed on purpose. All 15 finds and the finale checked in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones, Safari, Firefox and new players remain untested.
+
+## 2026-12-25 · Fun round 1
+
+- Player #1 reported that the clue bar covered the bottom floor on an upright iPhone. The clue and Little finds now sit on a wooden shelf below the picture there. Nothing with words lies on the guests, clues can wait as long as needed, and more of the hotel fits across the screen. The picture is about 16% smaller at 390 × 664. On other screens the clue lies on the grass along the bottom edge and moves up only when its target is there.
+- Seven painted things do something silly without words: the pans, the van key, the cakes, the hall painting, the mushrooms, the daisies and the bread. They award nothing and save nothing. They are not Tab stops.
+- Hiding places open in four ways. Some rattle first, some peek and change their mind, some fling the prize up and some swing open. Flour, bubbles, leaves or sparkles come out with it.
+- The last find ends in a group photo with every guest and all 15 finds. It is kept like the postcard. The picture is assembled from the hotel's own artwork.
+- Neighbours cheer as Pip hops past with breakfast.
+- All 102 tests pass, including eight new ones. Changed on purpose: two tests of the old clue position, the embedded picture count and the end of the party. Checked in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones, Safari, Firefox and new players remain untested.

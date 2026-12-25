@@ -109,7 +109,7 @@ test('a riddle moves off the part of the picture where its answer hides',async()
     const {x,y}=item(g,id);
     button(g,id).onclick();
     g.run(`goal={x:${x},y:${y},s:full};constrain(goal);cam={...goal}`);g.frames(2);
-    assert.equal(g.ui.status.classList.contains('top'),g.run(`screen(${x},${y}).y`)>664*.55,id);
+    assert.equal(g.ui.status.classList.contains('top'),g.run(`screen(${x},${y}).y`)>664-80,id);
   }
 });
 

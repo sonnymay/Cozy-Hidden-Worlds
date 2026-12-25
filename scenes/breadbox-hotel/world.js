@@ -204,6 +204,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  }
  let atticFrame=atticPose();
  const hunt=breadboxHunt(finds,{source,icon,heart,shine,twinkle,lens,findCenter,Path2D,newCanvas});
+ const toys=breadboxToys({source,clean,heart,twinkle,Path2D});
  function startExchange(id,completed=false){
    const wait=hunt.collect(id,now,completed);
    const item=finds.find(f=>f.id===id);
@@ -360,6 +361,17 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
    if(dd>4.27&&dd<5.72)heart(254,438-(dd-4.27)*21,13*sin((dd-4.27)/1.45*PI))
   }
  }
+ // Neighbours cheer as breakfast hops past them.
+ const audience=[['porter',1103],['camera',885],['junior',725],['cathead',589],['bath',389]];
+ let cheered=0;
+ function cheer(time){
+  if(stage!==4||soft||delivery<0)return;
+  const {x}=hopState(now-delivery);
+  while(cheered<audience.length && now-delivery<5 && x<=audience[cheered][1]+20){
+   const [id,gx]=audience[cheered++];
+   fire(id,gx,id==='bath'?450:480,time);
+  }
+ }
  function bakery(){
   const active=pulse('chef',2.1),oven=.6+.22*sin(t*6)+.11*sin(t*11);
   shine(320,727,81,.26*oven+.33*active,'255,142,22');shine(315,722,28,.32*oven,'255,255,134');
@@ -399,6 +411,8 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
    const {item}=arrivals.splice(i,1)[0];
    fire(item.reaction,...(item.destination||findCenter(item)),time);
   }
+  toys.draw(c,time);
+  cheer(time);
   attic();middle();bakery();
   hunt.draw(c,time);
   for(let [i,x,y] of [[1,691,114],[2,1226,429],[3,263,465],[4,1293,634],[5,515,385],[6,1111,206],[7,66,395]])shine(x,y,44,.12+.05*sin(2.47*t+i));
@@ -429,7 +443,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
   let r=size/max(obj.w,obj.h);ctx.drawImage(obj.img,x-r*obj.w/2,y-r*obj.h/2,r*obj.w,r*obj.h)
  }
  function quiet(q){
-   hunt.quiet(q);
+   hunt.quiet(q);toys.quiet(q);
    if(q)arrivals.length=0;
    if(q&&!soft)pauseAt=now;
    else if(!q&&soft)offset+=now-pauseAt;
@@ -441,7 +455,7 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
    atticFrame=atticPose();
  }
  function reset(){
-   hunt.reset();arrivals.length=0;
+   hunt.reset();toys.reset();arrivals.length=0;cheered=0;
    for(const k in fires)delete fires[k];
    pops.length=0;trip=null;atticFrame=atticPose();
  }
@@ -454,6 +468,8 @@ function Breadbox(art,newCanvas,Path2D,task,finds){
  return {draw,task,center,findCenter,fire,sprites,icon,hopState,quiet,reset,startExchange,exchangeStage,
    openFind:(item,restored)=>hunt.open(item,now,restored),
    openSurprise:hunt.openSurprise,
+   playToy:toys.play,
+   toyActive:toys.active,
    drawOverlay:hunt.finale,
    reactedAt:guest=>fires[guest],
    get celebrating(){return hunt.celebrating},

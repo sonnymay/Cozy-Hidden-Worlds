@@ -18,6 +18,8 @@ Five Little finds now give a riddle first: **ball of yarn, crescent moon, pink s
    - Do they notice the find flying to the list? Do they look at the guest who says thank you?
    - Do they tap a lookalike, such as the kittens' yarn or the keys on the wall? Did the joke make them smile or feel wrong?
    - After the first clue, "Tap again" is no longer shown. Do they still know how to get the next clue?
+   - Do they tap things that are not guests, such as the pans, the van key, the cakes, the painting, the mushrooms, the daisies or the bread? Do they laugh, and then go looking for more?
+   - What do they say when the group photo appears? Do they look for guests and finds in it?
 4. Watch for **too much reading or confusing**. This is a failure sign. The player:
    - closes or skips the message without reading it
    - reads it twice or asks what it means
