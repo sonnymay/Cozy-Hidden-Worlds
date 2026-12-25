@@ -50,6 +50,7 @@ test('repeat taps cycle through new lines and a neighbour answers once',async()=
 test('hints, story progress and other guests cancel a waiting answer',async()=>{
   for(const interrupt of [g=>g.ui.hint.onclick(), g=>g.tap(1311,461), g=>g.tap(...spot(g,'clock'))]){
     const g=await start(), deer=[1235,705];
+    g.ui.status.onclick({detail:0}); // Put the welcome clue away.
     g.tap(...deer);g.tap(...deer);
     interrupt(g);
     const heard=g.ui.status.textContent;

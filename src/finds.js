@@ -83,6 +83,7 @@ function createFinds(items, world, requestClue, save) {
       return true;
     },
     get firstMissing() {return remaining[0];},
+    get missing() {return remaining.length;},
     get complete() {return found.size === items.length;},
     set hidden(value) {panel.hidden = value;},
     reset() {

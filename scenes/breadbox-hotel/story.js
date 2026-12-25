@@ -204,6 +204,7 @@ const after = {
     words: {
       loading: 'Warming the oven…',
       start: 'Drag to explore. Tap Pip to begin.',
+      startWhole: 'Tap Pip, the bunny in the strawberry hood, to begin.',
       instructions: 'Find Pip in the Breadbox Hotel. Drag to explore, pinch or scroll to zoom. H gives a hint. Tab through guests and press Enter to interact.',
       wholeView: 'See the whole hotel',
       ending: 'Breakfast delivery',

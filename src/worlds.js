@@ -13,7 +13,8 @@
 //   roomAt(x, y)  Optional function returning a short ambience path or null.
 //   postcard   {image, alt, headline, text, download}
 //   words      Lines that mention this world: loading, start, instructions,
-//              wholeView, ending, allFound, allThanks.
+//              wholeView, ending, allFound, allThanks. Optional startWhole
+//              replaces start when the whole picture is already in view.
 //   tasks      Story steps in order: {label, pic, x, y, r, clue, tip, chime}.
 //   finds      Optional objects: {id, name, sprite, reaction, x, y, r, hint}.
 //              Add exchange {launch, thanks, view} when a find plays a scene.

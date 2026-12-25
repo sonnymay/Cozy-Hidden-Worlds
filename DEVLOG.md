@@ -203,3 +203,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Written clues and the gold ring stay until the object is found. Guests, jokes and short messages borrow the space, then the clue returns. Tapping the clue or pressing Escape puts it away. Moving the picture hides a find's ring and shows its written clue again.
 - On phones, the end of a tap could close a clue that had just appeared under the finger. Only a tap that starts on the clue closes it now.
 - All 73 tests pass, including eight new ones. Older tests now confirm before replaying, and one chat test expects the waiting clue to return. Checked in Chromium on desktop, emulated phones down to 320 × 568, reduced motion and the offline file. Physical phones, Safari, Firefox and listening remain untested.
+
+## 2026-12-25 · A friendlier first minute on phones
+
+- A tall phone opens with Pip in view instead of off to the side, also after a resize and on replay. Desktop now gets a first message too.
+- The postcard says how many little finds are still hiding.
+- Buttons on phones are at least 44 px. A fifth toolbar button moves to a second row when it cannot fit.
+- A first visit offers music and sounds once, beside the speaker. It leaves after an answer, the first find, the first story step or 20 seconds, and never returns.
+- iPhones and iPads ignore the volume a page asks for, so music played at full level there. The music files are now 7.5 dB quieter and the room sounds 4.5 dB quieter, changed without re-encoding. Desktop starts slightly softer than before. Levels saved earlier are raised to match. On devices with fixed volume, Music and Rooms become on/off switches with a short note. A page cannot offer a smooth music slider there, and cannot detect the Silent switch that mutes tap sounds.
+- Fixed a save warning that could wait forever behind a clue.
+- All 79 tests pass, including six new ones. One chat test now puts the welcome clue away first. Checked in Chromium on desktop and six emulated phone layouts. A real iPhone still has to confirm the volume switches and the loudness.

@@ -26,6 +26,11 @@ function openSave(story) {
     Array.isArray(saved?.found) && saved.found.includes(id));
   const level = (value, fallback) =>
     Number.isInteger(value) && value >= 0 && value <= 100 ? value : fallback;
+  // The recordings became quieter so phones that ignore page volume start softly.
+  // Raise levels saved before that change to keep them as loud as they were.
+  const older = saved && saved.invited === undefined;
+  const loudness = (value, fallback, quieter) => value === undefined || !older ? level(value,fallback)
+    : Math.min(100,Math.round(level(value,fallback*quieter)/quieter));
   const data = {
     stage: Number.isInteger(step) && step >= 0 && step <= last ? step : 0,
     found,
@@ -35,8 +40,9 @@ function openSave(story) {
     folded: saved?.folded === true,
     paused: saved?.paused === true,
     sound: saved?.sound === true,
-    music: level(saved?.music, 42),
-    room: level(saved?.room, 55),
+    invited: saved?.invited === true,
+    music: loudness(saved?.music, 80, .42),
+    room: loudness(saved?.room, 80, .6),
     effects: level(saved?.effects, 75)
   };
 

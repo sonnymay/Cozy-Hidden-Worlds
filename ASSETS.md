@@ -21,7 +21,7 @@ For each new image or sound, log its creation date, tool and prompt or source. P
 
 ## 2026-12-24 · Sound
 
-Sound generated all four originals for this game. FFmpeg encoded the files in `scenes/breadbox-hotel/`. The instrumental has a gentle fade at both ends. Room recordings were levelled and faded. The birds were high-pass filtered and trimmed to 5.6 seconds.
+Sound generated all four originals for this game. FFmpeg encoded the files in `scenes/breadbox-hotel/`. The instrumental has a gentle fade at both ends. Room recordings were levelled and faded. On 2026-12-25 mp3gain lowered `melody.mp3` and `morning.mp3` by 7.5 dB and the three room files by 4.5 dB without re-encoding. The birds were high-pass filtered and trimmed to 5.6 seconds.
 
 | File | Prompt |
 | --- | --- |
