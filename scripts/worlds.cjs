@@ -5,13 +5,6 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 
-function webpSize(file) {
-  const b = fs.readFileSync(file), kind = b.toString('latin1', 12, 16);
-  if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
-  if (kind === 'VP8L') {const n = b.readUInt32LE(21);return [1 + (n & 0x3fff), 1 + (n >>> 14 & 0x3fff)];}
-  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
-}
-
 // The builder's test corner. It is never shipped, and only ever added to a page
 // that asks for it, but it is checked like any scene.
 const corner = ['tests/fixtures/test-corner/layers.js', 'tests/fixtures/test-corner/scene.js'];
@@ -42,6 +35,7 @@ const screens = {'upright phone': [718, 1024], 'tablet': [840, 1024], 'sideways 
 // Memory and download of a world in parts: what is always there, every part, and
 // the worst place to stand on every screen.
 function measure(scene, sets) {
+  const {webpSize} = require('./check.cjs'); // The two files need each other, so ask late.
   const bytes = files => [...new Set(files)].reduce((sum, file) => sum+(fs.existsSync(path.join(root, file)) ? fs.statSync(path.join(root, file)).size : 0), 0);
   const files = set => set ? set.layers.map(layer => layer.file) : [];
   const whole = webpSize(path.join(root, scene.whole)), fixed = scene.pieces.filter(parts.stays);
@@ -68,4 +62,4 @@ function measure(scene, sets) {
   return {always, list, worst, first, download: bytes(all), screen: Math.max(...Object.values(worst).map(w => w.bytes)), opening: Math.max(...Object.values(first))};
 }
 
-module.exports = {webpSize, corner, withCorner, addCorner, worldFolders, measure, life, parts};
+module.exports = {corner, withCorner, addCorner, worldFolders, measure, life, parts};

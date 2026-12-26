@@ -3,8 +3,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {webpSize, addCorner, measure, life, parts} = require('./worlds.cjs');
+const {addCorner, measure, life, parts} = require('./worlds.cjs');
 const root = path.resolve(__dirname, '..');
+
+function webpSize(file) {
+  const b = fs.readFileSync(file), kind = b.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (kind === 'VP8L') {const n = b.readUInt32LE(21);return [1 + (n & 0x3fff), 1 + (n >>> 14 & 0x3fff)];}
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
 
 // Read the scene files the page loads, in the same order.
 function load() {
@@ -148,4 +155,4 @@ if (require.main === module) {
   console.log(problems.length ? problems.length + ' to fix' : 'All scenes pass');
   process.exitCode = problems.length ? 1 : 0;
 }
-module.exports = {check, load};
+module.exports = {check, load, webpSize};
