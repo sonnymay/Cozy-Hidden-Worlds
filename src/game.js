@@ -59,13 +59,16 @@ function once(id,text){
  return ' '+text;
 }
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
-let goal={...middle,s:1},cam={...goal},fit=1,full=1,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
-const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05;
+let goal={...middle,s:1},cam={...goal},fit=1,full=1,normal=1,closest=2,tour=null,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
+const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05 || vast;
+// Guests are the same size on screen in every world. A world wider than this
+// opens close to them and is seen whole only from far away.
+const PAGE={width:1536,height:1024}, vast=WW>PAGE.width*1.05;
 // On a tall phone the first goal may lie outside the middle of the picture.
 const home=()=>{
  const fresh=!state.stage && !delivered && !journal.data.found.length;
- const {x,y}=fresh&&crop()?story.tasks[0]:middle;
- return {x,y,s:full};
+ const {x,y}=vast?(fresh&&story.arrival)||story.tasks[state.stage]||story.tasks[0]:fresh&&crop()?story.tasks[0]:middle;
+ return {x,y,s:normal};
 };
 const inEnding=()=>state.stage===story.tasks.length&&!delivered;
 function play({chord:tones,notes=[]}){if(tones)chord(tones);notes.forEach(n=>note(...n))}
@@ -143,35 +146,40 @@ function controlAreas(){
   left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top}));
 }
 function constrain(v){
- v.s=limit(v.s,fit,Math.max(fit*2.6,full*1.92));
+ v.s=limit(v.s,fit,closest);
  const dx=Math.min(middle.x,W/2/v.s),dy=Math.min(middle.y,H/2/v.s);
  v.x=limit(v.x,dx,WW-dx);v.y=limit(v.y,dy,WH-dy)
 }
+let resized=false;
 function resize(){
- exchangeView=null;
+ exchangeView=null;tour=null;
  // Turning a phone moves the view but must not take the clue away.
  const kept=findNote;
  clearFindHint();
  if(kept)findNote={...kept,ring:''};
+ const before=world && vast && {...goal,near:goal.s/normal};
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height; // An upright phone keeps a shelf below it.
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
- goal=home();constrain(goal);cam={...goal};syncZoom()
+ const page=[W/PAGE.width,H/PAGE.height];
+ normal=Math.max(full,...page);closest=Math.max(Math.min(...page)*2.6,normal*1.92);
+ // In a big world, stay where the player was looking.
+ goal=before && resized?{x:before.x,y:before.y,s:before.near*normal}:home();resized=true;constrain(goal);cam={...goal};syncZoom()
 }
 function syncZoom(){
- const mode=goal.s>=full*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
+ const mode=goal.s>=normal*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
  if(mode!==lastUI){tool('zoom',mode==='fit'?'Minimize2':'ZoomIn',mode==='fit'?words.wholeView:'Zoom in');lastUI=mode}
 }
 function zoomAt(f,x=W/2,y=H/2,immediate=false,point=toWorld(x,y)){
  exchangeView=null;
  state.findHint=null;
- let s=limit(f,fit,Math.max(fit*2.6,full*1.92));
+ let s=limit(f,fit,closest);
  goal={x:point.x-(x-W/2)/s,y:point.y-(y-H/2)/s,s};constrain(goal);
  if(immediate)cam={...goal};syncZoom()
 }
 function zoom(){if(inEnding())return;
- let s=goal.s>=full*1.16?fit:(goal.s<=fit*1.05&&crop()?full:full*1.7);zoomAt(s);if(s>fit*1.12)message('Drag to explore',1.45)}
+ let s=goal.s>=normal*1.16?fit:(goal.s<=fit*1.05&&crop()?normal:normal*1.7);zoomAt(s);if(s>fit*1.12)message('Drag to explore',1.45)}
 function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
@@ -184,6 +192,39 @@ function label(){
  tool('hint','Lightbulb','Hint (H)')
 }
 // Keep the ring above a bottom checklist, even close to the edge of the art.
+// In a big world the written clue also takes the player to the right place. It
+// shows the neighbourhood, never the thing itself.
+function visit(item){
+ const place=vast && story.placeOf?.(item);
+ if(!place)return;
+ const {x,y}=screen(item.x,item.y), edge=40;
+ if(cam.s>=normal*.8 && x>edge && x<W-edge && y>edge && y<H-edge)return;
+ goal={x:place.x,y:place.y,s:normal};constrain(goal);
+ if(paused)cam={...goal};
+ syncZoom();
+}
+// The first visit to a big world. Start beside the new arrival, step back to take
+// in everything, then come home. Any touch or key ends it.
+function startTour(){
+ const {x,y,across}=story.arrival;
+ tour={start:now,stops:[[0,x,y,normal],[.9,x,y,normal],[2.9,x,middle.y,full],[4.7,across,middle.y,full],[6.9,x,y,normal]]};
+}
+function endTour(){
+ if(!tour)return false;
+ tour=null;goal={x:story.arrival.x,y:story.arrival.y,s:normal};constrain(goal);syncZoom();
+ showClue();mixer.invite();
+ return true;
+}
+function tourView(){
+ const {stops}=tour, age=now-tour.start, i=stops.findIndex(stop=>stop[0]>age);
+ if(i<0){endTour();return goal}
+ // Rest within the picture at both ends, so the glide never sticks to an edge.
+ const [a,b]=[stops[i-1],stops[i]].map(([,x,y,s])=>{const v={x,y,s};constrain(v);return v});
+ const u=(age-stops[i-1][0])/(stops[i][0]-stops[i-1][0]), k=u*u*(3-2*u), s=a.s*(b.s/a.s)**k;
+ // Move with the zoom, so both seem to happen around one spot.
+ const m=Math.abs(a.s-b.s)<1e-6?k:(1/a.s-1/s)/(1/a.s-1/b.s);
+ return {x:a.x+(b.x-a.x)*m,y:a.y+(b.y-a.y)*m,s};
+}
 function reveal(x,y,s){
  const panel=controlAreas()[2];
  const roomBelow=WH-y-58; // maximum ring radius including its outline
@@ -207,12 +248,12 @@ function hint(){
  let target=story.tasks[state.stage];state.hintLevel++;
  if(state.hintLevel===1){
   storyNote={text:target.tip+once('goal','Ask again for a gold ring.'),target};
-  showClue();note(72);return
+  visit(target);showClue();note(72);return
  }
  storyNote={text:target.tip,ring:RING,target};
  focus=-1;
  state.hint=Math.max(now,.0001);
- reveal(target.x,target.y,Math.max(full,Math.min(.85,fit*1.65),cam.s*.75));
+ reveal(target.x,target.y,Math.max(normal,Math.min(.85,fit*1.65),vast?0:cam.s*.75));
 }
 // A visual clue borrows the camera until the player finds the object or
 // switches clues. A manual pan or zoom takes ownership of the view instead.
@@ -248,6 +289,7 @@ function findClue(item,done){
    }
    clued.add(item.id);
    findNote={id:item.id,text:plain+once('ring','Tap again to see it.'),target:item};
+   visit(item);
    showClue();
    note(72);
    return;
@@ -256,7 +298,7 @@ function findClue(item,done){
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
  findNote={id:item.id,target:{x,y},text:plain,ring:closed?'Open the '+item.cover.name+'.':RING};
- reveal(x,y,Math.max(full,fit*1.65));
+ reveal(x,y,Math.max(normal,fit*1.65));
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
 // frame all of it without changing the player's chosen camera position.
@@ -320,6 +362,8 @@ function activate(x,y){
  if(inCard||!world)return;
  if(inEnding())return;
  if(justFound && now<justFound.until && Math.hypot(x-justFound.x,y-justFound.y)<48)return;
+ // From far away everyone is too small to touch, so step closer first.
+ if(vast && cam.s<Math.min(.36,normal*.8)){goal={x,y,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
  exchangeView=null;
  if(delivered&&story.opensPostcard(x,y)){postcard();return}
  if(enabled&&!paused)mixer.visit(x,y);
@@ -340,7 +384,7 @@ function activate(x,y){
    if(paused)state.endingAt=now-ending.quietStart;
   }else{
    storyClue();showClue();
-   if(goal.s>full*1.01){goal.s=full;constrain(goal);syncZoom()}
+   if(goal.s>normal*1.01){goal.s=normal;constrain(goal);syncZoom()}
   }
   label();return
  }
@@ -426,7 +470,7 @@ function back(recenter=delivered){
  const returnTo=inCard?opener:null;canvas.inert=false;
  finds.hidden=false;
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;
- if(recenter){goal={...middle,s:full};syncZoom();focus=-1}
+ if(recenter){goal=vast?{...goal}:{...middle,s:full};syncZoom();focus=-1}
  returnTo?.focus({preventScroll:true});
 }
 function reset(){
@@ -473,20 +517,23 @@ function draw(ms){
   statusNode.classList.remove('on');
   if(journal.notice && $('bubble').hidden && !exchangeReply){
    message(journal.notice,5);journal.notice='';
-  }else if(!chats.talking && !exchangeReply && !inEnding())showClue();
+  }else if(!chats.talking && !exchangeReply && !inEnding() && !tour)showClue();
  }
  // Moving the view puts the ring away, so go back to the written clue.
  else if(clueShown && clueShown!==clueText())showClue();
  if(inEnding() && playEnding()){finish();return}
  if(exchangeView&&world.exchangeStage(exchangeView.id)==='done'&&!chats.talking)exchangeView=null;
  // Hold still while a prize pops out, then follow it.
- const view=now<holdUntil?{...cam}:exchangeView||goal;
- const k=paused?1:1-Math.exp(-10*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
+ if(tour)cam=tourView();
+ const view=tour||now<holdUntil?{...cam}:exchangeView||goal;
+ // Glide gently between places. Fingers and small steps stay quick.
+ const far=vast && Math.hypot(view.x-cam.x,view.y-cam.y)*cam.s>W*.5;
+ const k=paused?1:1-Math.exp(-(far?4:10)*dt);for(const p of ['s','x','y'])cam[p]+=(view[p]-cam[p])*k;constrain(cam);
  if(clueTarget && statusNode.classList.contains('on'))placeClue();
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
- world.draw(ctx,now,state);
+ world.draw(ctx,now,state,{left:cam.x-W/2/cam.s,right:cam.x+W/2/cam.s,top:cam.y-H/2/cam.s,bottom:cam.y+H/2/cam.s});
  drawHintRing();
  chats.update(now);
  if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))thank(exchangeReply);
@@ -515,6 +562,7 @@ function listen(){
   for(const event of ['pointerup','keydown'])document.addEventListener(event,resume,{capture:true,once:true});
  }
  $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};
+ for(const id of ['tag','tools','finds'])$(id).addEventListener('pointerdown',endTour);
  $('zoom').onclick=zoom;$('tag').onclick=()=>delivered?postcard():hint();$('hint').onclick=hint;
  // A clue can appear under the finger that just solved the last one. Only a tap
  // that starts on the clue may close it. Assistive clicks have no detail count.
@@ -528,6 +576,7 @@ function listen(){
  $('save').onclick=()=>{const a=document.createElement('a');a.href=photo.image;a.download=photo.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
+  if(endTour()){cam={...cam};return}
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
   if(points.size===1)drag={...p,moved:false};
   if(points.size===2){pinch=two();drag.moved=true}
@@ -555,10 +604,11 @@ function listen(){
   }else if(points.size===1){let a=points.values().next().value;drag={...a,moved:true,cx:cam.x,cy:cam.y}}
  }
  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
- canvas.addEventListener('wheel',e=>{e.preventDefault();let p=local(e);zoomAt(cam.s*Math.exp(-.0018*e.deltaY),p.x,p.y,true)},{passive:false});
+ canvas.addEventListener('wheel',e=>{e.preventDefault();endTour();let p=local(e);zoomAt(cam.s*Math.exp(-.0018*e.deltaY),p.x,p.y,true)},{passive:false});
  window.addEventListener('keydown',e=>{
   if(inCard){if(e.key==='Escape'){if(asking())keepProgress();else back()}else if(e.key==='Tab')trapTab(e);return}
   if(e.ctrlKey || e.metaKey || e.altKey)return;
+  endTour();
   const key=e.key.toLowerCase();
   if(mixer.key(key))return;
   if(key==='escape' && dismissClue())return;
@@ -605,8 +655,9 @@ async function init(){
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}
  else{
-  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0]};showClue();
-  mixer.invite();
+  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0]};
+  if(vast && story.arrival && !paused)startTour();
+  else{showClue();mixer.invite()}
  }
 }
 init().catch(e=>{console.error(e);$('loadingNote').textContent='Open in a browser to play.'});

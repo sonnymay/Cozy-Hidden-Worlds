@@ -10,10 +10,12 @@ function embed(file) {
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
 
-// Each file holds one world, so a world in progress never reaches players.
-function bundle(world = 'breadbox-hotel') {
-  const shell = read('index.html').replace(/<script src="scenes\/([\w-]+)\/[^"]+"><\/script>\n/g,
-    (tag, id) => id === world ? tag : '');
+// Each file holds one world, so a world in progress never reaches players. A
+// world may also borrow a piece from another folder.
+function bundle(...folders) {
+  if (!folders.length) folders = ['breadbox-hotel'];
+  const shell = read('index.html').replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
+    (tag, file) => folders.some(folder => file.startsWith(folder + '/')) ? tag : '');
   const css = read('src/styles.css').replace(/url\(\.\.\/(assets\/[\w/-]+\.woff)\)/g,
     (_, file) => 'url(' + embed(file) + ')');
   const scripts = shell.replace(/<script src="([\w/.-]+)"><\/script>/g, (_, file) => {
@@ -31,8 +33,9 @@ function bundle(world = 'breadbox-hotel') {
 
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-  for (const [name, world] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market']]) {
-    const html = bundle(world);
+  for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market'],
+    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat']]) {
+    const html = bundle(...folders);
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }

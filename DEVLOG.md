@@ -243,3 +243,11 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - One Floating Market corner uses it. The otter cook and the noodle thief play from first clue to photo with no code of their own. It opens with `?world=floating-market`, is not linked from the game and is left out of the player build.
 - Sound, volume, motion and the lessons already seen are now shared by all worlds. An older hotel save supplies them the first time. Hotel progress stays in its own slot.
 - All 109 tests pass, including seven new ones. Older tests now use storage with one slot per key, as in a browser. Their checks are unchanged. Played in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones and Safari remain untested.
+
+## 2026-12-25 · A camera for bigger worlds
+
+- Guests keep the same size on screen in every world. A larger world opens at that normal view, with a close view and a far view of everything. Breadbox Hotel is unchanged.
+- The first visit to a big world steps back to show it all, then returns to the new arrival. One tap skips it. It never plays with reduced motion.
+- Asking for a clue glides to the right place without showing the thing itself. The next tap shows the gold ring. A tap from far away steps closer. Turning a phone keeps the place.
+- `scenes/market-walk` tries this on the rough market drawing with the painted noodle boat in it. It is a stand-in, is not in the player build and will be deleted when the painted market arrives.
+- All 120 tests pass, including eleven new ones. Checked in Chromium on desktop and emulated phones. A real iPhone remains untested.
