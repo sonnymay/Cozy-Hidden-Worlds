@@ -6,7 +6,7 @@
 
 Open [index.html](index.html) locally or run `npm run dev` from the repository root and visit [the full market](http://127.0.0.1:4173/scenes/floating-market/index.html). This silent art preview runs independently of Claude's three-find corner. It uses a separate local save. The hotel, world selector and player build are unchanged.
 
-- Drag to explore. Pinch, scroll or use + and − to zoom. **All** shows the entire canal. Choose a place below the painting to visit it.
+- Drag to explore. Pinch, scroll or use + and − to zoom. **All** shows the entire canal. Choose a place below the painting to bring all three hiding spots into view. If your next clue is offscreen, the hint shows its place before the gold ring points to the exact spot.
 - Tap a find or its hiding place once. The three pictures put missing finds first. Tap one repeatedly for a riddle, a plain clue, then a gold ring. Some guests offer help, others play a trick. The boats sometimes bump.
 - **Still** holds the scene steady. It starts from your device's reduced-motion setting. Arrow keys pan, F shows the whole world, H gives the next hint, and Enter on the canvas collects a circled find. **Replay** appears after all 15.
 - [Full file list](FILES.md) · [Sources](ASSETS.md) · [Market data](market.js) · [Original-size corner stack](corner/layers.json)

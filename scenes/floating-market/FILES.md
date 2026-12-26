@@ -1,36 +1,27 @@
 # Floating Market file list
 
-December 25, 2026 · 139 files added or updated under this folder. [See the assembled painting](market.webp). The existing sketch, three-find test, study layers and postcard are unchanged.
+**148 market art files** include the assembled painting and 147 separate images. The folder contains **165 tracked files** including 17 supporting files. Each path appears once.
 
-## Preview, data, tests and notes · 11
+## Market art · 148
 
-- [ASSETS.md](ASSETS.md)
-- [DEVLOG.md](DEVLOG.md)
-- [FILES.md](FILES.md)
-- [README.md](README.md)
-- [hunt.js](hunt.js)
-- [index.html](index.html)
-- [market.js](market.js)
-- [market.test.cjs](market.test.cjs)
+### Assembled market · 1
+
 - [market.webp](market.webp)
-- [paint.js](paint.js)
-- [play.js](play.js)
 
-## Background sheets · 4
+### Background sheets · 4
 
 - [sheets/01-northwest-stalls.webp](sheets/01-northwest-stalls.webp)
 - [sheets/02-northeast-windows.webp](sheets/02-northeast-windows.webp)
 - [sheets/03-southwest-bridge.webp](sheets/03-southwest-bridge.webp)
 - [sheets/04-southeast-jetty.webp](sheets/04-southeast-jetty.webp)
 
-## Editable buildings and placement · 4
+### Buildings and island · 3
 
 - [scenery/island.webp](scenery/island.webp)
 - [scenery/northeast.webp](scenery/northeast.webp)
 - [scenery/northwest.webp](scenery/northwest.webp)
-- [scenery/placement.json](scenery/placement.json)
 
-## Guests · 47
+### Guests · 47
 
 - [actors/bath-otter.webp](actors/bath-otter.webp)
 - [actors/bobbin-mouse.webp](actors/bobbin-mouse.webp)
@@ -80,7 +71,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [actors/turtle.webp](actors/turtle.webp)
 - [actors/welcome-cat.webp](actors/welcome-cat.webp)
 
-## Boats · 7
+### Boats · 7
 
 - [boats/books.webp](boats/books.webp)
 - [boats/flowers.webp](boats/flowers.webp)
@@ -90,7 +81,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [boats/porcelain.webp](boats/porcelain.webp)
 - [boats/taxi.webp](boats/taxi.webp)
 
-## Foregrounds and bowl states · 13
+### Foregrounds and bowl states · 13
 
 - [foreground/books-front.webp](foreground/books-front.webp)
 - [foreground/bowl-closed.webp](foreground/bowl-closed.webp)
@@ -106,7 +97,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [foreground/porcelain-front.webp](foreground/porcelain-front.webp)
 - [foreground/taxi-front.webp](foreground/taxi-front.webp)
 
-## Hiding places · 20
+### Hiding places · 20
 
 - [covers/basket-closed.webp](covers/basket-closed.webp)
 - [covers/basket-open.webp](covers/basket-open.webp)
@@ -129,7 +120,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [covers/straw-hat-closed.webp](covers/straw-hat-closed.webp)
 - [covers/straw-hat-open.webp](covers/straw-hat-open.webp)
 
-## Collectible art · 15
+### Finds · 15
 
 - [finds/bath-duck.webp](finds/bath-duck.webp)
 - [finds/blue-spool.webp](finds/blue-spool.webp)
@@ -147,7 +138,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [finds/purple-bow.webp](finds/purple-bow.webp)
 - [finds/starfruit.webp](finds/starfruit.webp)
 
-## Market props · 11
+### Props · 11
 
 - [props/arch.webp](props/arch.webp)
 - [props/arrivals.webp](props/arrivals.webp)
@@ -161,7 +152,7 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [props/parcel.webp](props/parcel.webp)
 - [props/straw-hat.webp](props/straw-hat.webp)
 
-## Original-size noodle corner · 7
+### Full-size noodle corner · 6
 
 - [corner/01-background.webp](corner/01-background.webp)
 - [corner/02-otter.webp](corner/02-otter.webp)
@@ -169,4 +160,55 @@ December 25, 2026 · 139 files added or updated under this folder. [See the asse
 - [corner/04-foreground.webp](corner/04-foreground.webp)
 - [corner/05-bowl-closed.webp](corner/05-bowl-closed.webp)
 - [corner/05-bowl-open.webp](corner/05-bowl-open.webp)
+
+### Original noodle-boat layers · 21
+
+- [noodle-boat/deck.webp](noodle-boat/deck.webp)
+- [noodle-boat/goose-body.webp](noodle-boat/goose-body.webp)
+- [noodle-boat/goose-head.webp](noodle-boat/goose-head.webp)
+- [noodle-boat/goose-shadow.webp](noodle-boat/goose-shadow.webp)
+- [noodle-boat/goose-wing.webp](noodle-boat/goose-wing.webp)
+- [noodle-boat/noodle.webp](noodle-boat/noodle.webp)
+- [noodle-boat/otter-blink.webp](noodle-boat/otter-blink.webp)
+- [noodle-boat/otter-body.webp](noodle-boat/otter-body.webp)
+- [noodle-boat/otter-head.webp](noodle-boat/otter-head.webp)
+- [noodle-boat/otter-ladle.webp](noodle-boat/otter-ladle.webp)
+- [noodle-boat/otter-reach.webp](noodle-boat/otter-reach.webp)
+- [noodle-boat/otter-shadow.webp](noodle-boat/otter-shadow.webp)
+- [noodle-boat/pot.webp](noodle-boat/pot.webp)
+- [noodle-boat/props-shadow.webp](noodle-boat/props-shadow.webp)
+- [noodle-boat/rail.webp](noodle-boat/rail.webp)
+- [noodle-boat/snacks.webp](noodle-boat/snacks.webp)
+- [noodle-boat/steam.webp](noodle-boat/steam.webp)
+- [noodle-boat/stem.webp](noodle-boat/stem.webp)
+- [noodle-boat/surprise.webp](noodle-boat/surprise.webp)
+- [noodle-boat/wake.webp](noodle-boat/wake.webp)
+- [noodle-boat/water.webp](noodle-boat/water.webp)
+
+## Supporting files · 17
+
+### Sketch, study and postcard · 3
+
+- [market-sketch.webp](market-sketch.webp)
+- [noodle-boat.webp](noodle-boat.webp)
+- [postcard.webp](postcard.webp)
+
+### Scene data, preview and tests · 10
+
 - [corner/layers.json](corner/layers.json)
+- [hunt.js](hunt.js)
+- [index.html](index.html)
+- [market.js](market.js)
+- [market.test.cjs](market.test.cjs)
+- [noodle-boat/layers.js](noodle-boat/layers.js)
+- [paint.js](paint.js)
+- [play.js](play.js)
+- [scene.js](scene.js)
+- [scenery/placement.json](scenery/placement.json)
+
+### Documentation · 4
+
+- [ASSETS.md](ASSETS.md)
+- [DEVLOG.md](DEVLOG.md)
+- [FILES.md](FILES.md)
+- [README.md](README.md)

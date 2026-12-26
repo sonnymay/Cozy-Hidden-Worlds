@@ -31,6 +31,21 @@ function frame(state={}) {
   return {guests,drawn};
 }
 
+test('the file list covers each market image and supporting file once',()=>{
+  const manifest=load('FILES.md').toString();
+  const files=[...manifest.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)$/gm)].map(([,label,file])=>{
+    assert.equal(label,file);
+    assert.ok(fs.statSync(path.join(__dirname,file)).isFile(),file);
+    return file;
+  });
+  assert.equal(files.length,new Set(files).size);
+  const art=files.filter(file=>file==='market.webp'||(file.includes('/') && file.endsWith('.webp')));
+  assert.ok(manifest.includes('**'+files.length+' tracked files**'));
+  assert.ok(manifest.includes('**'+art.length+' market art files**'));
+  for (const file of fs.readdirSync(__dirname,{recursive:true})) {
+    if (/\.(webp|md|html|json|c?js)$/.test(file)) assert.ok(files.includes(file.split(path.sep).join('/')),file);
+  }
+});
 test('market artboards have four overlapping plates and one aligned six-file corner',()=>{
   assert.deepEqual([d.width,d.height],[2304,1536]);
   assert.deepEqual(size('market'),[2304,1536]);
@@ -60,6 +75,34 @@ test('five places each have three distinct finds with helpers and short clues',(
     assert.equal(result?.message,f.tip,f.helper);
     assert.deepEqual([0,1,2,3].map(i=>h.hint(f,i)),[f.riddle,f.tip,f.name,f.name]);
     for (const text of [f.riddle,f.tip,f.thanks]) assert.ok(text.length<=36,text);
+  }
+});
+test('find labels match the painted landmarks, including both stretches of the canal',()=>{
+  // Independent of camera anchors. Rectangles follow the art, left/top/right/bottom.
+  const areas={
+    'Canal boats': [[280,535,710,795],[1160,1190,2304,1536]],
+    'Dock stalls': [[0,120,540,520],[0,520,235,785]],
+    'Upstairs windows': [[1290,120,2280,445]],
+    'Kite bridge': [[0,1040,790,1480]],
+    'Kite workshop': [[795,470,1510,945]]
+  };
+  for (const {id,x,y,place} of d.finds) {
+    const matches=Object.keys(areas).filter(name=>areas[name].some(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b));
+    assert.deepEqual(matches,[d.places[place][0]],id);
+  }
+  const {width,height,hidingPlace:{center:[u,v]}}=JSON.parse(load('corner/layers.json'));
+  const [cx,cy,w]=d.noodle, duck=d.finds.find(f=>f.id==='bath-duck');
+  assert.ok(Math.hypot(duck.x-(cx+(u-width/2)*w/width),duck.y-(cy+(v-height/2)*w/width))<2);
+});
+test('each place frames all three tappable finds on phones and desktops',()=>{
+  const {guests}=frame({still:true});
+  for (const [w,height] of [[320,466],[390,732],[844,291],[1366,658],[1920,968],[2560,1440]]) {
+    for (const f of d.finds) {
+      const view=h.placeCamera(w,height,f.place);
+      const x=w/2+(f.x-view.x)*view.scale, y=height/2+(f.y-view.y)*view.scale;
+      assert.ok(Math.min(x,y,w-x,height-y)>=24,f.id+' at '+w+' × '+height);
+      assert.equal(h.touch(f.x,f.y,view.scale,new Set(),guests)?.id,f.id);
+    }
   }
 });
 test('all 15 finds collect in one tap and survive reload at portrait, landscape and desktop scales',()=>{

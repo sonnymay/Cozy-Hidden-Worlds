@@ -13,6 +13,7 @@
   let w,h,ratio,view,down,dragged,notice,dirty=true,started,now=0;
   let still=read(':motion')===null ? matchMedia('(prefers-reduced-motion: reduce)').matches : read(':motion')==='still';
   const camera=(x,y,z)=>{view=hunt.camera(w,h,x,y,z);dirty=true};
+  const framePlace=i=>{view={...hunt.placeCamera(w,h,i),place:i};dirty=true};
   const point=(x,y)=>[view.x+(x-w/2)/view.scale,view.y+(y-h/2)/view.scale];
   function message(text,hold=3200) {
     clearTimeout(notice);note.textContent=text;
@@ -22,7 +23,10 @@
     w=Math.max(1,canvas.clientWidth);h=Math.max(1,canvas.clientHeight);
     ratio=Math.min(2,window.devicePixelRatio||1);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    if (!view) camera(1630,1270,w<700 ? .82 : 0);
+    // Keep a selected place framed on rotation until the player pans or zooms.
+    if (view?.place!==undefined) framePlace(view.place);
+    else if (!view && found.size && found.size<d.finds.length) framePlace(Number(place.value));
+    else if (!view) camera(1630,1270,w<700 ? .82 : 0);
     else camera(view.x,view.y,view.scale===view.min?0:view.scale);
   }
   function zoom(by,x=w/2,y=h/2) {
@@ -31,9 +35,8 @@
     camera(wx-(x-w/2)/z,wy-(y-h/2)/z,z);
   }
   function visit(i) {
-    const [,x,y]=d.places[i];
     pick=ring=null;step=0;place.value=i;cards();
-    camera(x,y,Math.max(.76,Math.min(w/920,h/620)));
+    framePlace(i);
     message(d.places[i][0],1300);
   }
   function cards() {
@@ -68,6 +71,9 @@
     pick=f.id;place.value=f.place;
     ring=step>=2?f:null;
     if (ring) camera(f.x,f.y,Math.max(1.22,view.scale));
+    else if (Math.abs(f.x-view.x)*view.scale>w/2-24 || Math.abs(f.y-view.y)*view.scale>h/2-24) {
+      framePlace(f.place);
+    }
     message(hunt.hint(f,step),4500);step=Math.min(step+1,2);
     cards();dirty=true;
   }

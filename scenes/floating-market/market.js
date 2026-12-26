@@ -1,7 +1,8 @@
 // Floating Market artboard. All positions are world pixels unless noted.
 const MARKET = {
   width: 2304, height: 1536,
-  // name, camera x and y
+  // Name and preferred camera centre. Indices group finds by the painted
+  // location, including both the noodle boat and the arrival pier in Canal boats.
   places: [
     ["Canal boats",1662,1267],
     ["Dock stalls",490,394],

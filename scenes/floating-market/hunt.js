@@ -53,5 +53,22 @@ const MarketHunt = (() => {
     }
     return {x:keep(x,d.width,w/scale),y:keep(y,d.height,h/scale),scale,min};
   }
-  return {restore,target,hint,touch,camera};
+  // The place centre is a preference. The canal's three hiding spots span
+  // two stretches of water, so fit the actual targets before clamping to shore.
+  function placeCamera(w,h,place) {
+    const [,cx,cy]=d.places[place];
+    const targets=d.finds.filter(f=>f.place===place);
+    const xs=targets.map(f=>f.x), ys=targets.map(f=>f.y);
+    const desired=Math.max(.76,Math.min(w/920,h/620));
+    const pad=Math.max(32,48*desired);
+    const fit=(pixels,points)=>(pixels-2*pad)/Math.max(1,Math.max(...points)-Math.min(...points));
+    const scale=Math.min(desired,fit(w,xs),fit(h,ys));
+    if (scale<=0) return camera(w,h,cx,cy,0);
+    function centre(preferred,pixels,points) {
+      const half=(pixels/2-pad)/scale;
+      return Math.max(Math.max(...points)-half,Math.min(preferred,Math.min(...points)+half));
+    }
+    return camera(w,h,centre(cx,w,xs),centre(cy,h,ys),scale);
+  }
+  return {restore,target,hint,touch,camera,placeCamera};
 })();

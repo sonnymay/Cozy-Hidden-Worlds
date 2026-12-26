@@ -4,7 +4,7 @@
 
 **`market-sketch.webp`** · OpenAI image generation, text only. The input was an original written composition based on Sonny's brief. No images were supplied to the generator. Sharp encoded the 1536 × 1024 result as lossless WebP at native size.
 
-**Prompt summary** · Sketch a high, three-quarter view of a Thai canal looping around an octagonal kite workshop. Two raccoons fly a paper fish. Children carry a kite up a diagonal bridge. Curve market stalls around the left bank and show the interiors of upstairs rooms on the right. Bring Pip in by water taxi at the lower right and float a bath otter past the bridge. Draw little round animals in brown pencil with warm paper, gingham, mango and jade accents.
+**Prompt summary** · Sketch a high, three-quarter view of a Thai canal looping around an octagonal kite workshop. Two raccoons fly a paper fish. Children carry a kite up a diagonal bridge. Curve market stalls around the left bank and show the interiors through the Upstairs windows on the right. Bring Pip in by water taxi at the lower right and float a bath otter past the bridge. Draw little round animals in brown pencil with warm paper, gingham, mango and jade accents.
 
 ## Noodle boat study · December 25, 2026
 
@@ -32,7 +32,7 @@ The table records the source image and prompt summary for each export. [FILES.md
 | Source painting | Prompt summary and derived layers |
 | --- | --- |
 | Thai Floating Market Dock Stalls | A diagonal wooden promenade under red and golden parasols, palms, coconuts, citrus, a steamer and garlands. Keep the path clear of people. Exported as `scenery/northwest.webp`. |
-| Three Thai Stilt Shophouses | Three open upstairs rooms on stilts, carved roofs, gingham curtains, instruments, a sewing table and a tea service. Leave space for guests behind the rail. Exported as `scenery/northeast.webp` and its foreground rail. |
+| Three Thai Stilt Shophouses | Upstairs windows overlook the canal from three stilt houses with carved roofs, gingham curtains, instruments, a sewing table and a tea service. Leave space for guests behind the rail. Exported as `scenery/northeast.webp` and its foreground rail. |
 | Sunny octagonal kite workshop platform | A sunny, freestanding eight-sided timber pier for making kites. Lay out patterned paper, brushes, paint and rolled paper. Exported as `scenery/island.webp` and a table foreground. |
 | Floating market sprite prop atlas | Diagonal lantern bridge, red flying fish kite, roofed arrival landing with luggage, and flower gate. Exported to `props/` with the bridge railing in `foreground/`. |
 | Six Thai Merchant Boat Sprites | Unoccupied wooden water taxi with canopy, painted ceramics, pineapple skiff, floating bookshop, lotus seller and parcel boat. The six hulls and front planks are in `boats/` and `foreground/`. |
