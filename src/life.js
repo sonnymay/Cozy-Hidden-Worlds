@@ -71,6 +71,17 @@ const sceneLife = (() => {
     return i<0 ? {...path[0], away: true, moving: false} : {...path[i], away: false, moving: false};
   }
 
+  // Something small that hops and rolls along points {at, x, y, hop, size, roll}.
+  // hop is how high it jumps on the way there, roll how far it turns. null once gone.
+  function flight(path, t) {
+    const i = path.findIndex(p => p.at>t);
+    if (i<1) return i<0 ? null : {...path[0], turn: 0, size: path[0].size||1};
+    const a = path[i-1], b = path[i], u = (t-a.at)/(b.at-a.at), v = b.hop || b.roll ? u : ease(u), mix = (p, q) => p+(q-p)*v;
+    const before = path.slice(0,i).reduce((sum, p) => sum+(p.roll||0),0);
+    return {x: mix(a.x,b.x), y: mix(a.y,b.y)-(b.hop||0)*arc(u), size: mix(a.size||1,b.size||1),
+      turn: before+(b.roll||0)*u+(b.wobble||0)*sin(6*PI*u)*(1-u)};
+  }
+
   // -- Soft limbs -------------------------------------------------------------
   // A limb is painted as its own piece, with the whole body behind it. Nothing
   // turns at the joint and everything turns beyond the bend, like a soft toy. The
@@ -148,5 +159,5 @@ const sceneLife = (() => {
     const p = spot(a), q = spot(b), k = a===b ? 1 : ease((t-a.at)/(b.at-a.at));
     return {x: p.x+(q.x-p.x)*k, y: p.y+(q.y-p.y)*k, near: (k>0 ? b : a).near};
   }
-  return {acts, jump, stroll, lid, trip, waits, plan, bender, swing, wisp, look, ease, clamp, arc};
+  return {acts, jump, stroll, lid, trip, waits, flight, plan, bender, swing, wisp, look, ease, clamp, arc};
 })();

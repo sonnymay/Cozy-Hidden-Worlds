@@ -29,7 +29,7 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Character** · centre and tap radius, the `face` for the tag, its `layers`, what it `says`, and the move that a `tap` plays. `above` and `below` are where speech bubbles point.
 - **Find** · `cut` is its box in a layer and `shape` an optional outline. `fill` is a nearby patch that covers the gap once it is taken. `reaction` names who says thanks.
 - **Toy** · an area that plays a move when tapped. No words, no points.
-- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch` or `squash` them around a pivot. `show` reveals a layer for a moment.
+- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch`, `squash`, `raise`, `slide` or `twirl` them around a pivot. `raise` and `slide` go somewhere, wait and come back. `show` reveals a layer for a moment and `hide` puts one away, which swaps two poses.
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
 
 ## Bringing it to life
@@ -47,6 +47,16 @@ The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run 
 | **Party for the last find** | `party: {duration, look}`. The camera follows `look`, everybody jumps and all the finds parade past. A touch gives the camera back. Then `groupPhoto` opens. |
 
 **Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It needs Playwright.
+
+The [luggage room](../scenes/train-station/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that is passed on** | On a toy: `relay: 'yawns'`. On the scene: `relays: {yawns: {every, moves: [[piece, move], …]}}`. A tap starts it there and it goes once round the others. |
+| **A secret treasure** | On a piece: `secrets: [{id, name, x, y, r, rest, blink, taps: [{show, move, shift, dim}, …], after, again, prize}]`. Each tap shows its next picture. The last tap sends out the `prize: {picture, size, at, path}`. It is on no list, has no words and no counter. The save remembers it. |
+| **A guest without words** | `says: []`. A tap only plays the move. |
+| **A special thank you** | On a find: `glad`, a move of the guest who gets it. `spin` turns the prize in their hand. |
+| **A guest who stays somewhere new** | On a character: `later: {at, to: [x, y], layers}`. `at` seconds into the ending, these layers take over there for good. |
 
 ## A world in parts
 

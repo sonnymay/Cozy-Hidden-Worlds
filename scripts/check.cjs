@@ -35,7 +35,7 @@ function check({scenes, sets} = load()) {
     bad(W/H === 1.5, 'size must be 3:2');
     bad(JSON.stringify(scene) && !JSON.stringify(scene, (k, v) => typeof v === 'function' ? '@@' : v).includes('@@'), 'only data, no functions');
     const people = scene.pieces.flatMap(p => p.characters.map(c => c.id));
-    const ids = [...people, ...scene.pieces.flatMap(p => [...p.finds, ...p.toys].map(item => item.id))];
+    const ids = [...people, ...scene.pieces.flatMap(p => [...p.finds, ...p.toys, ...p.secrets||[]].map(item => item.id))];
     bad(new Set(ids).size === ids.length, 'every id must be different');
     const short = (text, max, where) => bad(typeof text === 'string' && text.length <= max, where + ' is missing or longer than ' + max + ' letters');
     for (const task of scene.tasks) {
@@ -66,6 +66,7 @@ function check({scenes, sets} = load()) {
         bad(!c.act || life.acts[c.act], c.id + ' has no everyday movement called ' + c.act);
         bad(!c.stroll || (c.stroll.to?.length === 2 && c.stroll.every > 0), c.id + ' needs a stroll with to and every');
         if (c.shadow) known([c.shadow], c.id);
+        if (c.later) {known(c.later.layers, c.id);bad(c.later.to?.length === 2 && c.later.at >= 0 && c.later.layers.every(id => c.layers.includes(id)), c.id + ' needs a place and layers of its own for later');}
         if (c.act) for (const layer of c.layers) {bad(!twice.has(layer), layer + ' belongs to two guests');twice.add(layer);}
         known(c.layers, c.id);
         bad(!c.tap || piece.moves[c.tap], c.id + ' has no move called ' + c.tap);
@@ -74,6 +75,7 @@ function check({scenes, sets} = load()) {
       for (const f of piece.finds) {
         if (f.layer || !f.cover) known([f.layer], f.id);
         bad(people.includes(f.reaction), f.id + ' is thanked by nobody');
+        bad(!f.glad || scene.pieces.some(p => p.moves[f.glad] && p.characters.some(c => c.id === f.reaction)), f.id + ' starts a move that ' + f.reaction + ' does not have');
         short(f.hint, 32, f.id + ' hint');short(f.thanks, 32, f.id + ' thanks');
         const x = piece.x+f.x*piece.scale, y = piece.y+f.y*piece.scale;
         bad(x > 0 && y > 0 && x < W && y < H, f.id + ' is outside the world');
@@ -92,7 +94,17 @@ function check({scenes, sets} = load()) {
       }
       for (const t of piece.toys) {
         bad(piece.moves[t.move], t.id + ' has no move called ' + t.move);
+        bad(!t.relay || scene.relays?.[t.relay]?.moves.some(([id, move]) => id === piece.id && move === t.move), t.id + ' is not part of ' + t.relay);
         bad(!t.calls || scene.pieces.some(p => p.id === t.calls && p.travels), t.id + ' calls ' + t.calls + ', which does not travel');
+      }
+      // Something that pretends. It is on no list, so only its spoken name is text.
+      for (const s of piece.secrets||[]) {
+        known([s.rest, s.after, ...s.taps.map(tap => tap.show)], s.id);
+        short(s.name, 32, s.id + ' name');
+        for (const move of [s.again, ...s.taps.map(tap => tap.move)]) bad(piece.moves[move], s.id + ' has no move called ' + move);
+        bad(!s.line && !s.hint && !s.riddle, s.id + ' is a secret and says nothing');
+        bad(sets[scene.small]?.layers.some(l => l.id === s.prize.picture), s.id + ' has no small picture of its treasure');
+        bad(s.prize.size > 0 && s.prize.path.every((p, i, all) => !i ? p.at === 0 : p.at > all[i-1].at), s.id + ' needs a path with rising times for its treasure');
       }
       // A soft limb is its own picture. The body behind it is another one, painted whole.
       for (const b of piece.bends||[]) {
@@ -111,7 +123,7 @@ function check({scenes, sets} = load()) {
         known(wheels.map(w => w.layer), piece.id);
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
       }
-      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[]]) {
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[]]) {
         known(step.layers || [step.layer], name);
         bad(step.at+step.for <= move.length, name + ' has a step that outlasts it');
       }
@@ -125,6 +137,7 @@ function check({scenes, sets} = load()) {
     }
     bad(!scene.ending.call || scene.pieces.some(p => p.id === scene.ending.call && p.travels), 'the ending calls something that does not travel');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
+    for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && relay.moves.every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');
     // A world in parts is never in memory all at once, so its total says nothing.
     if (big) {
       const sizes = measure(scene, sets), most = parts.limits;
