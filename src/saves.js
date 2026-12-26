@@ -57,6 +57,9 @@ function openSave(story, others = []) {
     opened: story.finds.filter(item => item.cover && !found.includes(item.id) &&
       Array.isArray(saved?.opened) && saved.opened.includes(item.id)).map(item=>item.id),
     postcard: saved?.postcard === true || step === last,
+    // Treasures on no list. Only worlds that have one save them.
+    ...(story.surprises?.some(item => item.keep) && {secrets: story.surprises.map(item => item.id).filter(id =>
+      Array.isArray(saved?.secrets) && saved.secrets.includes(id))}),
     group: !!story.groupPhoto && (saved?.group === true || found.length === story.finds.length)
   };
   const settings = {

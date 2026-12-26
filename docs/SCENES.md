@@ -29,7 +29,7 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Character** · centre and tap radius, the `face` for the tag, its `layers`, what it `says`, and the move that a `tap` plays. `above` and `below` are where speech bubbles point.
 - **Find** · `cut` is its box in a layer and `shape` an optional outline. `fill` is a nearby patch that covers the gap once it is taken. `reaction` names who says thanks.
 - **Toy** · an area that plays a move when tapped. No words, no points.
-- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch` or `squash` them around a pivot. `show` reveals a layer for a moment.
+- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch`, `squash`, `raise`, `slide` or `twirl` them around a pivot. `raise` and `slide` go somewhere, wait and come back. `show` reveals a layer for a moment and `hide` puts one away, which swaps two poses.
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
 
 ## Bringing it to life
@@ -48,6 +48,17 @@ The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run 
 
 **Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It needs Playwright.
 
+The [luggage room](../scenes/train-station/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that is passed on** | On a toy: `relay: 'yawns'`. On the scene: `relays: {yawns: {every, moves: [[piece, move], …]}}`. A tap starts it there and it goes once round the others. `alone: 11` lets one do it by itself every 11 seconds. `last: [piece, move]` plays when all are done. |
+| **Movement that ends with the story** | On an `idle`: `tillEnding: true`. |
+| **A secret treasure** | On a piece: `secrets: [{id, name, x, y, r, rest, blink, taps: [{show, move, shift, dim}, …], after, again, prize}]`. Each tap shows its next picture. The last tap sends out the `prize: {picture, size, at, path}`. It is on no list, has no words and no counter. The save remembers it. |
+| **A guest without words** | `says: []`. A tap only plays the move. |
+| **A special thank you** | On a find: `glad`, a move of the guest who gets it. `spin` turns the prize in their hand. |
+| **A guest who stays somewhere new** | On a character: `later: {at, to: [x, y], layers}`. `at` seconds into the ending, these layers take over there for good. |
+
 ## A world in parts
 
 A world too big for a phone's memory loads near the player. Set `whole` to one small picture of everything, about 1920 × 1280, with the guests and closed lids in it. It is always in memory, so the screen is never blank.
@@ -57,6 +68,7 @@ A world too big for a phone's memory loads near the player. Set `whole` to one s
 - **Slice wide rooms** with `python3 scripts/slice.py room.png scenes/<world>/<room>`. Keep a guest and everything they own in one part.
 - **`ground: true`** marks the painted floor and walls. All grounds are painted before anything that stands on them. **`detail: .5`** means the file is half as large as its place on the artboard.
 - A wide place may list several `spots: [[x, y], …]`. A clue visits the nearest one.
+- A tap outside every place leads back to the nearest one. So a world can be played while some of it is still a sketch.
 - From far away the small picture is enough, so a guest whose part is not loaded holds still there, and an opened lid looks closed.
 
 `npm run check` walks over the whole world with four kinds of screen and stops anything over a budget.

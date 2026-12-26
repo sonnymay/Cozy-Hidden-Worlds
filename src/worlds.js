@@ -31,7 +31,9 @@
 //              An optional riddle is offered before the plain hint.
 //   surprises  Optional repeatable interactions {id, name, x, y, r, line}.
 //              Each gets a keyboard stop and calls scene.openSurprise(item, time).
-//              Their temporary state stays in the scene, outside the save.
+//              Their temporary state stays in the scene, outside the save. With
+//              keep: true, openSurprise returns true when a treasure comes out.
+//              It is saved, and openSurprise(item, time, true) restores it.
 //   guests     [id, x, y, radius, spoken name, first line]
 //   lookalikes Optional things that resemble a find: {x, y, width, height,
 //              guest, line}. That guest makes a short joke about it.
