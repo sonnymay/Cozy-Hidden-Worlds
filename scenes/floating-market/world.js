@@ -116,6 +116,17 @@ function FloatingMarket(images, createCanvas) {
   glowing.fillStyle = soft;glowing.fillRect(0,0,64,64);
   const glow = (x, y, r, a = 1) => {c.globalAlpha = clamp(a);c.drawImage(light,x-r,y-r,2*r,2*r);c.globalAlpha = 1};
 
+  // Steam: one curling wisp of soft dabs, thick below and thin above, with the
+  // grain of the painted paper showing through. Painted once.
+  const wisp = createCanvas(96,144), breath = wisp.getContext('2d');
+  for (let i=0;i<150;i++) {
+    const u = i/150, n = i*.6180339887%1, m = i*.7548776662%1;
+    const x = 48+17*sin(u*5.4+.5)*(.35+u)+(n-.5)*(11+17*u), y = 128-112*u+(m-.5)*10, r = 5+9*u*(.5+n);
+    const dab = breath.createRadialGradient(x,y,0,x,y,r), a = (.2+.12*m)*sin(PI*min(1,.12+u*.88));
+    dab.addColorStop(0,'rgba(255,252,243,'+a.toFixed(3)+')');dab.addColorStop(.55,'rgba(255,252,243,'+(a*.55).toFixed(3)+')');dab.addColorStop(1,'rgba(255,252,243,0)');
+    breath.fillStyle = dab;breath.fillRect(x-r,y-r,2*r,2*r);
+  }
+
   // -- Bits that fly about ------------------------------------------------
   const colours = ['#f58aa0','#ffd25e','#fff6de','#7fc7e8','#f2714f'];
   const kinds = {
@@ -132,7 +143,7 @@ function FloatingMarket(images, createCanvas) {
     petal(b, u) {c.rotate(b.n+4*u);oval(0,0,b.r,b.r*.55,b.n%2?'#f9a9bd':'#ffd9e2','#c96a83',1.4)},
     drop(b) {oval(0,0,b.r*.6,b.r*.8,'#d9fbffd0','#ffffff',1.5)},
     paint(b) {oval(0,0,b.r,b.r*.9,colours[b.n%5],ink,1.8)},
-    steam(b, u) {oval(0,0,b.r*(.7+u),b.r*(.6+.8*u),'#ffffffa0')},
+    steam(b, u) {const w = b.r*(2.4+2.4*u), h = b.r*(5+2.6*u);c.rotate(.16*sin(3*u+b.n));c.scale(b.n%2 ? 1 : -1,1);c.drawImage(wisp,-w/2,-h*.6,w,h)},
     note(b) {
       c.fillStyle = c.strokeStyle = b.n%2?'#8a3f5c':'#3f6f6b';c.lineWidth = 2.6;c.lineCap = 'round';
       c.beginPath();c.ellipse(-3,6,5,3.8,-.4,0,TAU);c.fill();c.beginPath();c.moveTo(1.5,5);c.lineTo(1.5,-10);c.quadraticCurveTo(7,-8,8,-3);c.stroke();
@@ -217,12 +228,19 @@ function FloatingMarket(images, createCanvas) {
 
   // -- Guests on the page --------------------------------------------------
   function part(g, p, t, lively) {
+    if (p.poses) {
+      // side: this one only swings that way, over the body and never off it.
+      const turn = still ? 0 : p.swing*(sin(t*p.pace*1.25)+(p.side||0))*(lively>1 ? 1.5 : 1);
+      const [first] = p.poses, last = p.poses[p.poses.length-1];
+      const pose = p.poses[clamp(Math.round((turn-first.angle)/(last.angle-first.angle)*(p.poses.length-1)),0,p.poses.length-1)];
+      c.save();c.translate(p.px,p.py);c.rotate(turn-pose.angle);c.translate(-p.px,-p.py);c.drawImage(pose.picture,pose.left,pose.top);c.restore();
+      return;
+    }
     c.save();c.translate(p.px,p.py);
     if (p.toss) {
       const u = (t*p.pace*lively)%1, air = u/.74;
       if (!still && air<1) {c.translate(0,-p.toss*g.H*.3*arc(air));c.rotate(TAU*ease(air))}
     } else if (p.spin) c.rotate(still ? 0 : now*p.spin*(tapAge(g.id)<2 || now-gust<2.5 ? 4 : 1));
-    else c.rotate(still ? 0 : p.swing*sin(t*p.pace*1.25)*(lively>1 ? 1.5 : 1));
     c.translate(-p.px,-p.py);c.drawImage(p.picture,p.left,p.top);c.restore();
   }
   function drawGuest(g) {
@@ -268,7 +286,7 @@ function FloatingMarket(images, createCanvas) {
   // -- The noodle boat -----------------------------------------------------
   // Drawn on its own 3072 x 2048 artboard, back to front.
   const board = {
-    'otter-body': [632,495,1176,844], 'otter-reach': [1381,556,378,254], 'otter-head': [634,150,1117,527], 'otter-blink': [1178,327,283,126],
+    'otter-body': [632,495,1176,844], 'otter-reach': [1241,556,518,300], 'otter-head': [634,150,1117,527], 'otter-blink': [1178,327,283,126],
     'goose-body': [1833,316,848,845], 'goose-head': [1861,308,416,332], 'goose-wing': [2246,614,338,240], 'otter-ladle': [977,680,677,426], surprise: [1675,343,286,276]
   };
   const paint = id => c.drawImage(images['cook/'+id],...board[id]);
@@ -293,8 +311,8 @@ function FloatingMarket(images, createCanvas) {
     const otter = [otterFeet,-.02+.05*wave*(1-min(1,pull))+.13*pull+shake-(slip ? .3*sin(PI*slip) : 0),30*pull,(still ? 0 : -14*abs(wave))-70*happy-150*sin(PI*slip)];
     const goose = [gooseFeet,.03*wave+.21*pull-shake+(slip ? 1.1*sin(PI*slip) : 0)-(shared ? .1 : 0),70*pull+190*sin(PI*slip)-(shared ? 150 : 0),-80*happy-190*sin(PI*slip)];
     around(...otter,() => {
-      paint('otter-body');
       around([1420,740],-.16*wave-.3*pull-.4*happy,0,0,() => paint('otter-reach'));
+      paint('otter-body');
       around([1190,640],.045*(still ? 0 : sin(1.5*now))-.06*pull,0,0,() => {
         paint('otter-head');
         if (happy || slip || (!still && now%4.3<.14)) paint('otter-blink');
@@ -318,7 +336,11 @@ function FloatingMarket(images, createCanvas) {
       trail([[-190,60],[-60,-160],[60,170],[200,-50]],'#8d5427',46);trail([[-190,60],[-60,-160],[60,170],[200,-50]],'#f8dc92',29);c.restore();
     }
     if (!still && ((pull>.55 && e<0) || (slip>0 && slip<.6))) paint('surprise');
-    around([1100,820],still ? 0 : .055*sin(2.6*now),otter[2]*.4,min(0,otter[3]*.5),() => paint('otter-ladle'));
+    // The ladle arm stays joined at the shoulder and reaches for the pot from there.
+    const shoulder = [1065,770], bowl = [1545,1000], [sx, sy] = spun(...otter,shoulder);
+    const tx = bowl[0]+.35*(sx-shoulder[0]), ty = bowl[1]+.7*(sy-shoulder[1]);
+    const reach = hypot(tx-sx,ty-sy)/hypot(480,230), aim = atan2(ty-sy,tx-sx)-atan2(230,480);
+    c.save();c.translate(sx,sy);c.rotate(aim+(still ? 0 : .045*sin(2.6*now)));c.scale(reach,reach);c.translate(-shoulder[0],-shoulder[1]);paint('otter-ladle');c.restore();
     c.drawImage(images['foreground/noodle-rail'],0,0,3072,2048);
     const duck = M.finds[0].id, age = gifts.has(duck) ? now-gifts.get(duck) : 99;
     const [wide, tall, turn] = lid(duck,age);
@@ -427,14 +449,16 @@ function FloatingMarket(images, createCanvas) {
     }
     if (free && !still && seen(584,1040,140)) for (let i=0;i<5;i++) glow(584+74*cos(now*1.7+i*1.26),1024+30*sin(now*1.7+i*1.26),17,.9);
   }
-  const wings = [[70,540,'#fff4c9','#f0a93f'],[330,370,'#bfe4f7','#5a9ccb'],[255,1390,'#ffd3dc','#e97f97'],[930,560,'#fff4c9','#f0a93f'],[1320,770,'#ffd3dc','#e97f97'],[1870,1340,'#bfe4f7','#5a9ccb'],[1330,330,'#fff4c9','#f0a93f']];
+  const wings = [[70,540,'gold'],[330,370,'blue'],[255,1390,'pink'],[930,560,'gold'],[1320,770,'pink'],[1870,1340,'blue'],[1330,330,'gold']];
   function drawButterflies() {
-    wings.forEach(([x, y, pale, deep], i) => {
-      const t = still ? 0 : now*.55+i*2, px = x+56*sin(t)+22*sin(2.3*t), py = y-24+30*sin(1.7*t)+8*sin(5*t), flap = still ? .8 : .25+.75*abs(sin(now*9+i));
+    wings.forEach(([x, y, colour], i) => {
+      const t = still ? 0 : now*.55+i*2, px = x+56*sin(t)+22*sin(2.3*t), py = y-24+30*sin(1.7*t)+8*sin(5*t), flap = still ? .85 : .35+.65*abs(sin(now*9+i));
       if (!seen(px,py,30)) return;
+      const image = images['props/butterfly-'+colour], half = image.width/2, size = 42;
       c.save();c.translate(px,py);c.rotate(.4*cos(t));
-      for (const side of [-1,1]) {c.save();c.scale(side*flap,1);oval(7,-4,8,7,pale,deep,2.4);oval(6,5,5,4.6,pale,deep,2.2);c.restore()}
-      oval(0,0,1.8,7,'#5b3522');c.restore();
+      // The two painted wings close towards the body.
+      for (const side of [0,1]) c.drawImage(image,side*half,0,half,image.height,(side-1)*size/2*flap,-size/2,size/2*flap,size);
+      c.restore();
     });
   }
   // Petals drift from the vines upstairs down to the canal.

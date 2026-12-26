@@ -1,8 +1,8 @@
 # Floating Market file list
 
-**158 market art files** include the assembled painting, the backdrop the game loads and 156 separate images. The folder contains **176 tracked files** including 18 supporting files. Each path appears once.
+**161 market art files** include the assembled painting, the backdrop the game loads and 159 separate images. The folder contains **179 tracked files** including 18 supporting files. Each path appears once.
 
-## Market art · 158
+## Market art · 161
 
 ### Assembled market · 1
 
@@ -154,12 +154,15 @@
 - [finds/purple-bow.webp](finds/purple-bow.webp)
 - [finds/starfruit.webp](finds/starfruit.webp)
 
-### Props · 11
+### Props · 14
 
 - [props/arch.webp](props/arch.webp)
 - [props/arrivals.webp](props/arrivals.webp)
 - [props/basket.webp](props/basket.webp)
 - [props/bridge.webp](props/bridge.webp)
+- [props/butterfly-blue.webp](props/butterfly-blue.webp)
+- [props/butterfly-gold.webp](props/butterfly-gold.webp)
+- [props/butterfly-pink.webp](props/butterfly-pink.webp)
 - [props/fish-kite.webp](props/fish-kite.webp)
 - [props/jar.webp](props/jar.webp)
 - [props/leaf.webp](props/leaf.webp)

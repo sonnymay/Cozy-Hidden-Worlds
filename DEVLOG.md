@@ -260,4 +260,10 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - One tap opens a hiding place. The prize flies to its owner, who keeps it.
 - One camera. The art preview had its own player and camera. Both are gone. A clue now always leaves its target on screen and clear of the buttons, on six screen sizes. Place names were right. The canal needed a second camera spot.
 - The three-find corner is now the worked example for `docs/SCENES.md`, in `tests/fixtures/`.
-- All 133 tests pass. Real taps in Chromium played both worlds to the end, with all 15 finds, on two phone sizes, landscape, desktop, reduced motion and the offline files. A frame takes 9 to 13 ms at 390 × 664 without a graphics chip. The hotel takes 5.5 ms. A real iPhone, Safari and Firefox remain untested.
+- All 133 tests passed at this point. Real taps in Chromium played both worlds to the end, with all 15 finds, on two phone sizes, landscape, desktop, reduced motion and the offline files. A frame takes 9 to 13 ms at 390 × 664 without a graphics chip. The hotel takes 5.5 ms. A real iPhone, Safari and Firefox remain untested.
+
+## 2026-12-26 · No more flat patches in the market
+
+- Player #1 saw a flat teal shape across the otter cook's ladle arm. It was a hole. The arm had been cut out of the painting and nothing was painted behind it, so the canal showed through. The chest, shoulder and apron are painted in, and the arm now stays on the shoulder while the ladle stirs.
+- All 47 guests checked at both ends of every movement. Limbs now bend softly out of the joint instead of turning as one stiff piece. Where a piece uncovers the guest, the gap is mended with that guest's own paint. The scene README lists who was repaired.
+- The butterflies are painted pictures and the steam is a soft curling wisp.

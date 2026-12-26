@@ -50,11 +50,12 @@ The table records the source image and prompt summary for each export. [FILES.md
 
 ## Made for the playable market · December 26, 2026
 
-No new painting. Both were made from the art above with Pillow.
+No new source painting. All were made from the art above with Pillow.
 
 | Asset | Source |
 | --- | --- |
 | `backdrop.webp` | The four sheets in `sheets/` joined at their listed positions, 2304 × 1536, WebP quality 90. The game loads this one file of about 1 MB. |
-| `cook/*.webp` | Nine otter and goose layers from `noodle-boat/`, reduced to a third. |
+| `cook/*.webp` | Nine otter and goose layers from `noodle-boat/`, reduced to a third. What the moving pieces used to hide is painted in, with fur, apron and feather texture taken from the same layers: the otter's shoulder, chest and apron behind the ladle arm, the start of the reaching arm, and the goose's back behind the wing. |
+| `props/butterfly-*.webp` | Three butterflies drawn as shapes, then given the pencil grain of the painted otter and the ink brown of the guests. |
 
-Fireflies, butterflies, jumping fish, petals, bubbles, steam, hearts, stars, confetti, ripples and the long noodle are drawn in code by `world.js`. Moving paws, tails and ears are cut from the painted guests while the world opens. Nothing is saved.
+Fireflies, jumping fish, petals, bubbles, steam, hearts, stars, confetti, ripples and the long noodle are drawn in code by `world.js`. Moving paws, tails and ears are cut from the painted guests while the world opens, and anything they uncover is mended with paint from the same guest. Nothing is saved.

@@ -191,3 +191,91 @@ test('every guest and find can be reached, and padding never steals a neighbour'
     assert.equal(g.run(`story.toys.some(t=>Math.abs(${x}-t.x)<=t.width/2&&Math.abs(${y}-t.y)<=t.height/2)||story.lookalikes.some(t=>Math.abs(${x}-t.x)<=t.width/2&&Math.abs(${y}-t.y)<=t.height/2)`),false,id+' is under something');
   }
 });
+
+// A canvas that really holds pixels, just enough of one for parts.js.
+function sheet(width, height) {
+  const data = new Uint8ClampedArray(4*width*height);
+  let path = [], clip = null;
+  const inside = (points, x, y) => {let hit = false;for (let i=0,j=points.length-1;i<points.length;j=i++) {const [a, b] = points[i], [e, f] = points[j];if (b>y!==f>y && x<(e-a)*(y-b)/(f-b)+a) hit = !hit}return hit};
+  const each = (w, h, f) => {for (let y=0;y<h;y++) for (let x=0;x<w;x++) f(x,y)};
+  const picture = {width, height, data};
+  const c = {canvas: picture, globalCompositeOperation: 'source-over',
+    save() {}, restore() {clip = null;c.globalCompositeOperation = 'source-over'}, closePath() {}, beginPath() {path = []},
+    moveTo(x, y) {path.push([x,y])}, lineTo(x, y) {path.push([x,y])}, quadraticCurveTo() {}, stroke() {}, clip() {clip = path},
+    fill() {each(width,height,(x, y) => {if (inside(path,x+.5,y+.5)) data[4*(y*width+x)+3] = 255})},
+    drawImage(from, dx, dy) {dx = Math.round(dx);dy = Math.round(dy);each(from.width,from.height,(x, y) => {
+      const X = x+dx, Y = y+dy, i = 4*(y*from.width+x), j = 4*(Y*width+X);
+      if (X<0 || Y<0 || X>=width || Y>=height || !from.data[i+3] || (clip && !inside(clip,X+.5,Y+.5))) return;
+      if (c.globalCompositeOperation==='destination-over' && data[j+3]) return;
+      data.set(from.data.subarray(i,i+4),j);
+    })},
+    createImageData: (w, h) => ({width: w, height: h, data: new Uint8ClampedArray(4*w*h)}),
+    getImageData(x, y, w, h) {const out = c.createImageData(w,h);each(w,h,(a, b) => {const i = 4*((b+y)*width+a+x);out.data.set(data.subarray(i,i+4),4*(b*w+a))});return out},
+    putImageData(from, x, y) {each(from.width,from.height,(a, b) => {if (a+x<0 || b+y<0 || a+x>=width || b+y>=height) return;const i = 4*(b*from.width+a);data.set(from.data.subarray(i,i+4),4*((b+y)*width+a+x))})}
+  };
+  picture.getContext = () => c;
+  return picture;
+}
+
+test('a waving arm bends out of its joint without a gap, and lifting a piece leaves paint behind',()=>{
+  const marketParts = Function(load('parts.js')+'\nreturn marketParts')();
+  // A pale block for a body with a pale arm sticking out to the right.
+  const guest = sheet(100,100), on = (x, y) => (x<50 && y>10) || (x<95 && y>=40 && y<60);
+  for (let y=0;y<100;y++) for (let x=0;x<100;x++) if (on(x,y)) guest.data.set([230,200,160,255],4*(y*100+x));
+  const cut = marketParts(guest,[{outline:[[5,3.5],[10,3.5],[10,6.5],[5,6.5]],pin:[5.5,5],joint:1.4,swing:.3}],sheet);
+  const [arm] = cut.front, solid = (pose, x, y) => {
+    x = Math.round(x);y = Math.round(y);
+    const a = x-pose.left, b = y-pose.top;
+    return cut.body.data[4*(y*100+x)+3]>200 || (a>=0 && b>=0 && a<pose.picture.width && b<pose.picture.height && pose.picture.data[4*(b*pose.picture.width+a)+3]>200);
+  };
+  assert.ok(arm.poses.length>4);
+  assert.ok(Math.abs(arm.poses[0].angle+.45)<1e-9 && Math.abs(arm.poses.at(-1).angle-.45)<1e-9);
+  for (const pose of arm.poses) for (let r=0;r<38;r++) {
+    // Follow the middle of the bent arm from shoulder to paw.
+    const still = 14*.8, u = Math.min(1,Math.max(0,(r-still)/(14*1.7))), a = pose.angle*u*u*(3-2*u);
+    assert.ok(solid(pose,55+r*Math.cos(a),50+r*Math.sin(a)),pose.angle+' at '+r);
+  }
+  const patched = marketParts(guest,[{outline:[[1,3],[4,3],[4,7],[1,7]],whole:true,toss:1,mend:[{area:[[.5,2.5],[4.5,2.5],[4.5,7.5],[.5,7.5]],from:[0,2]}]}],sheet);
+  const bare = marketParts(guest,[{outline:[[1,3],[4,3],[4,7],[1,7]],whole:true,toss:1}],sheet);
+  const holes = body => {let n = 0;for (let y=12;y<98;y++) for (let x=0;x<50;x++) if (!body.data[4*(y*100+x)+3]) n++;return n};
+  assert.equal(holes(patched.body),0);
+  assert.ok(holes(bare.body)>100);
+});
+
+test('mends borrow paint from inside the same guest, and ears on a cheek swing one way',()=>{
+  for (const [id, {parts = []}] of Object.entries(people)) for (const part of parts) {
+    if (part.side) assert.equal(Math.abs(part.side),1,id);
+    if (part.wheel) assert.ok(part.stick,id);
+    for (const {area, from} of part.mend||[]) for (const [x, y] of area) for (const n of [x,y,x+from[0],y+from[1]]) assert.ok(n>=0 && n<=10,id+' '+n);
+  }
+  // These hide a cheek or a chin, so they need something painted behind them.
+  for (const id of ['juggler','breezy','tailor','kingfisher']) assert.ok(people[id].parts.some(part => part.mend),id);
+  for (const id of ['musician','tea-pig','florist','clapper']) assert.ok(people[id].parts.some(part => part.side),id);
+});
+
+test('the cook keeps the ladle arm on the shoulder, even in the tug of war',async ()=>{
+  const g = await market(phone);
+  g.frames(60);
+  // Record where the body and the ladle arm put the same shoulder.
+  g.run(`globalThis.shoulders = time => {
+    let m = [1,0,0,1,0,0];const kept = [], seen = {};
+    const times = (a, b) => [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+    const real = {save: () => kept.push(m), restore: () => {m = kept.pop()}, translate: (x, y) => {m = times(m,[1,0,0,1,x,y])}, scale: (x, y) => {m = times(m,[x,0,0,y,0,0])},
+      rotate: a => {m = times(m,[Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0])}, transform: (...a) => {m = times(m,a)},
+      drawImage: (image, x, y, w, h) => {const at = [m[0]*1065+m[2]*770+m[4],m[1]*1065+m[3]*770+m[5]];if (w===1176) seen.body = at;if (w===677) seen.arm = at}};
+    world.draw(new Proxy({},{get: (o, k) => real[k] || (() => ({addColorStop() {}})),set: () => true}),time,state);
+    return seen;
+  }`);
+  const apart = time => {const {body, arm} = json(g,`shoulders(${time})`);return Math.hypot(body[0]-arm[0],body[1]-arm[1])};
+  for (let t=20;t<34;t+=.23) assert.ok(apart(t)<1,'apart at '+t);
+  g.run('state.stage=story.tasks.length;state.endingAt=40');
+  for (let t=40;t<49;t+=.17) assert.ok(apart(t)<1,'ending, apart at '+t);
+});
+
+test('steam and butterflies are painted pictures, not flat shapes',()=>{
+  const code = load('world.js').toString();
+  assert.match(code.match(/ steam\(b, u\) \{.*\}/)[0],/drawImage\(wisp/);
+  const flutter = code.slice(code.indexOf('function drawButterflies'),code.indexOf('// Petals drift'));
+  assert.ok(flutter.includes('drawImage') && !/oval|fill/.test(flutter));
+  for (const [, colour] of code.matchAll(/\[\d+,\d+,'(gold|blue|pink)'\]/g)) assert.ok(art['props/butterfly-'+colour]);
+});

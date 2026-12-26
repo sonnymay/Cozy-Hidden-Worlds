@@ -27,6 +27,8 @@ Run `npm run dev` from the repository root and open [`?world=floating-market`](h
 
 To make a guest livelier, change one line in `people.js`. An outline only has to be roughly right, because the painted ink line decides where a paw ends.
 
+Check a new part against bright magenta at both ends of its swing. A limb bends by itself. If moving it uncovers a cheek or a chest, add a `mend`, or a `side` so it only swings over the body. Repaired this way on December 26: the otter cook, the goose, the juggler, the kingfisher, the pinwheel cub, the tailor, Mali, the bun waiter and the coconut pup. The lute player, tea pig, flower boat rabbit, biggest fan and kite helper swing one way only. The sloth, garland seller and welcome cat were cut again.
+
 ## One camera
 
 The market uses the shared camera in `src/game.js`. The preview's own player and camera are gone. Its good idea stayed: a clue must bring the hiding place into view. The shared camera glides to the named place, then moves over just far enough that the target is on screen and not under a button.
