@@ -1,6 +1,7 @@
 // Package local HTML, CSS, scripts and media for a single offline file.
 const fs = require('node:fs');
 const path = require('node:path');
+const {withCorner} = require('./worlds.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const mime = { '.woff': 'font/woff', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
@@ -14,12 +15,13 @@ function embed(file) {
 // world may also borrow a piece from another folder.
 function bundle(...folders) {
   if (!folders.length) folders = ['breadbox-hotel'];
-  const shell = read('index.html').replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
+  const page = folders.includes('test-corner') ? withCorner(read('index.html')) : read('index.html');
+  const shell = page.replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
     (tag, file) => folders.some(folder => file.startsWith(folder + '/')) ? tag : '');
   const css = read('src/styles.css').replace(/url\(\.\.\/(assets\/[\w/-]+\.woff)\)/g,
     (_, file) => 'url(' + embed(file) + ')');
   const scripts = shell.replace(/<script src="([\w/.-]+)"><\/script>/g, (_, file) => {
-    const js = read(file).replace(/(['"])((?:scenes|assets)\/[\w/.-]+\.(?:mp3|webp))\1/g,
+    const js = read(file).replace(/(['"])((?:scenes|assets|tests\/fixtures)\/[\w/.-]+\.(?:mp3|webp))\1/g,
       (_, quote, file) => quote + embed(file) + quote);
     return '<script>\n' + js + '\n</script>';
   });
@@ -39,5 +41,7 @@ if (require.main === module) {
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }
+  fs.writeFileSync(path.join(root, 'dist', 'Builder-Test-Corner.html'), bundle('test-corner'));
+  console.log('Wrote dist/Builder-Test-Corner.html, a numbered test world that is never shipped');
 }
 module.exports = { bundle };

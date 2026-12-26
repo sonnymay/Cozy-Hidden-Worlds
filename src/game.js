@@ -59,7 +59,7 @@ function once(id,text){
  return ' '+text;
 }
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
-let goal={...middle,s:1},cam={...goal},fit=1,full=1,normal=1,closest=2,tour=null,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
+let goal={...middle,s:1},cam={...goal},fit=1,full=1,normal=1,closest=2,tour=null,partyFree=false,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05 || vast;
 // Guests are the same size on screen in every world. A world wider than this
 // opens close to them and is seen whole only from far away.
@@ -181,6 +181,8 @@ function zoomAt(f,x=W/2,y=H/2,immediate=false,point=toWorld(x,y)){
 function zoom(){if(inEnding())return;
  let s=goal.s>=normal*1.16?fit:(goal.s<=fit*1.05&&crop()?normal:normal*1.7);zoomAt(s);if(s>fit*1.12)message('Drag to explore',1.45)}
 function toWorld(x,y){return {x:cam.x+(x-W/2)/cam.s,y:cam.y+(y-H/2)/cam.s}}
+// The visible part of the world, seen from a camera position.
+const viewOf=v=>({left:v.x-W/2/v.s,right:v.x+W/2/v.s,top:v.y-H/2/v.s,bottom:v.y+H/2/v.s});
 function screen(x,y){return {x:(x-cam.x)*cam.s+W/2,y:(y-cam.y)*cam.s+H/2}}
 function label(){
  mixer.endInvite();
@@ -210,6 +212,7 @@ function startTour(){
  tour={start:now,stops:[[0,x,y,normal],[.9,x,y,normal],[2.9,x,middle.y,full],[4.7,across,middle.y,full],[6.9,x,y,normal]]};
 }
 function endTour(){
+ partyFree=true; // Any touch or key also takes the view back from a party.
  if(!tour)return false;
  tour=null;goal={x:story.arrival.x,y:story.arrival.y,s:normal};constrain(goal);syncZoom();
  showClue();mixer.invite();
@@ -489,7 +492,7 @@ function toggleMotion(){
 // motion it joins near the end, and only cues marked always are heard.
 function playEnding(){
  const elapsed=now-state.endingAt, look=paused?null:ending.view(world,elapsed);
- if(look){goal={...look,s:full};constrain(goal)}
+ if(look){goal={x:look.x,y:look.y,s:look.near?normal*look.near:full};constrain(goal)}
  for(let cue;(cue=ending.cues[nextCue])&&elapsed>=cue.at;nextCue++)if(!paused||cue.always)play(cue);
  return elapsed>=ending.duration;
 }
@@ -522,6 +525,10 @@ function draw(ms){
  // Moving the view puts the ring away, so go back to the written clue.
  else if(clueShown && clueShown!==clueText())showClue();
  if(inEnding() && playEnding()){finish();return}
+ // A party for the last find may lead the view, until the player takes over.
+ const led=paused||inEnding()?null:world.partyView?.(now);
+ if(!led)partyFree=false;
+ else if(!partyFree){goal={x:led.x,y:led.y,s:led.near?normal*led.near:full};constrain(goal);syncZoom()}
  if(exchangeView&&world.exchangeStage(exchangeView.id)==='done'&&!chats.talking)exchangeView=null;
  // Hold still while a prize pops out, then follow it.
  if(tour)cam=tourView();
@@ -533,7 +540,7 @@ function draw(ms){
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
- world.draw(ctx,now,state,{left:cam.x-W/2/cam.s,right:cam.x+W/2/cam.s,top:cam.y-H/2/cam.s,bottom:cam.y+H/2/cam.s});
+ world.draw(ctx,now,state,{...viewOf(cam),near:cam.s/normal,ahead:vast?viewOf(exchangeView||goal):null});
  drawHintRing();
  chats.update(now);
  if(exchangeReply && ['thanks','done'].includes(world.exchangeStage(exchangeReply.id)))thank(exchangeReply);
@@ -632,14 +639,15 @@ function introduce(){
  canvas.setAttribute('aria-label',words.instructions);
  $('sceneName').textContent=$('eyebrow').textContent=scene;$('loadingNote').textContent=words.loading;
 }
+async function loadPicture(src){const img=new Image();img.src=src;await img.decode();return img}
 async function init(){
  introduce();
  tool('save','Download','Save the picture');tool('flip','Image','Other photo');
  updateSound();
- await Promise.all(Object.entries({...story.art,postcard:story.postcard.image}).map(async([k,src])=>{let img=new Image();img.src=src;await img.decode();art[k]=img}));
+ await Promise.all(Object.entries({...story.art,postcard:story.postcard.image}).map(async([k,src])=>{art[k]=await loadPicture(src)}));
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
- world=story.build(art,{createCanvas,Path2D});
+ world=story.build(art,{createCanvas,Path2D,loadPicture});
  const saved=journal.data;
  state.stage=saved.stage;
  delivered=state.stage===story.tasks.length;
@@ -651,6 +659,7 @@ async function init(){
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
  $('mat').style.backgroundImage='url('+story.art.source+')';showPhoto(story.postcard);showSouvenir();
+ if(world.ready)await world.ready(viewOf(cam)); // A world in parts waits for its first view.
  $('loading').hidden=true;requestAnimationFrame(draw);
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}

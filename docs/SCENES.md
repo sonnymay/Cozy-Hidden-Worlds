@@ -32,6 +32,49 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch` or `squash` them around a pivot. `show` reveals a layer for a moment.
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
 
+## Bringing it to life
+
+The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run `npm run corner` to play it. Everything is data. Leave out what a piece does not need.
+
+| Ability | Write this |
+| --- | --- |
+| **Hiding place** | On a find: `cover: {name, closed, open, front}`, naming its layers, plus `riddle`, `hint` and `size`, the width of the prize. `reaction` is the guest who misses it. That guest gives the hint when asked, and gets the prize. One tap opens it. The prize flies home and stays in the paws at `hold: [x, y, width]`. With `stays: true` a hidden guest pops up behind `front` and stays. |
+| **Soft arms, tails and ears** | On a piece: `bends: [{layer, pivot, joint, swing, side, every}]`. `joint` is the radius of the shoulder. `side: 1` or `-1` swings one way only. |
+| **Everyday movement** | On a character: `act: 'walk'`, `'hop'`, `'sway'` or `'doze'`. Add `stroll: {to: [x, y], every}` to go there and back, and `shadow` for the layer that stays on the ground. |
+| **Traveller** | On a piece: `travels: {path: [{at, x, y}, …], every, first, wheels}`. `at` is in seconds. The same place twice in a row is a stop. `wheels: [{layer, pivot, r}]` turn. Characters on board travel too. Finds and story guests may not. A toy can bring it with `calls: 'piece'`, and the ending with `call: 'piece'`. |
+| **Steam** | On a piece: `steam: [{x, y, size, high, count, every, when}]`. `when` is `'moving'` or the name of a move. All steam shares one wisp. A layer called `wisp` in `small` replaces it with a painted one. |
+| **Camera in the ending** | `ending.look: [{at, x, y, near}, {at, follow, near}, …]`. `follow` is a guest or a piece. `near: 1` is normal size. Without `near` the whole world is in view. `ending.call` brings a traveller. |
+| **Party for the last find** | `party: {duration, look}`. The camera follows `look`, everybody jumps and all the finds parade past. A touch gives the camera back. Then `groupPhoto` opens. |
+
+**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It needs Playwright.
+
+## A world in parts
+
+A world too big for a phone's memory loads near the player. Set `whole` to one small picture of everything, about 1920 × 1280, with the guests and closed lids in it. It is always in memory, so the screen is never blank.
+
+- **Every piece is a part.** It loads just before it comes into view and leaves when the player has moved on. Travellers and pieces with `always: true` stay.
+- **`small`** names a layer set with one little picture for each find and each story guest. The list and the flying prizes use it.
+- **Slice wide rooms** with `python3 scripts/slice.py room.png scenes/<world>/<room>`. Keep a guest and everything they own in one part.
+- **`ground: true`** marks the painted floor and walls. All grounds are painted before anything that stands on them. **`detail: .5`** means the file is half as large as its place on the artboard.
+- A wide place may list several `spots: [[x, y], …]`. A clue visits the nearest one.
+- From far away the small picture is enough, so a guest whose part is not loaded holds still there, and an opened lid looks closed.
+
+`npm run check` walks over the whole world with four kinds of screen and stops anything over a budget.
+
+| | Limit |
+| --- | --- |
+| Always in memory | 20 MB |
+| One part | 4 MB |
+| Worst screen, with 150 pixels around it | 60 MB |
+| First pictures to download | 6 MB |
+| Whole download | 16 MB |
+
+A scene that loads all at once keeps its own limits of 60 MB of memory and 8 MB of download.
+
+A folder in `scenes/` counts as a world once a script in it calls `addScene` or `addWorld`. Until then it may hold a sketch and notes.
+
+## Words
+
 Words stay short. The checker allows 32 letters for a clue and 40 for a spoken line.
 
 ## The camera
@@ -42,7 +85,7 @@ Guests are the same size on screen in every world. A world larger than 1536 × 1
 
 1. **One artboard per piece.** Every layer is cropped, with its top-left position in the list, ordered back to front.
 2. **Separate whatever moves.** One layer for each character, plus the parts that move, such as a head, an arm or a wing.
-3. **Paint behind the joins.** Continue the neck under the head and the body under the wing, about a quarter of the moving part's width.
+3. **Paint behind the joins.** Continue the neck under the head. Behind an arm, an ear, a tail or a wing the body is painted whole.
 4. **Separate what can be taken or lifted.** One layer for each find and each bowl or lid, with the picture finished underneath. Hiding places need a closed and an open version.
 5. **Paint solid things fully solid.** Only shadows, steam and water are see-through.
 6. **Paint at two to three times the size shown in the world.** More only makes the download larger.
