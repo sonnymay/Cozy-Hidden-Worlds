@@ -58,3 +58,7 @@ Codex drew the following layers with JavaScript and Canvas 2D. All paths and cut
 | Snail in a post cap | `hunt.js` draws the shell, snail, cap and flap over the envelope cut from (724, 427), 19 × 14. |
 | Flour puff | `hunt.js` draws the visitor and flour specks with a jar lid cut from (530, 705), 28 × 11. |
 | Whole hotel comparison for Sonny | Playwright and Chromium captured the unobstructed game canvas at 1536 × 1024 with reduced motion and the same camera. `Breadbox-Hotel-Before.png` uses `d9be634` and `Breadbox-Hotel-After.png` uses this change. Both are for review only. |
+
+## Bathtub test pictures
+
+`docs/bathtub-test/*.png` are enlarged crops of `scenes/floating-market/market-sketch.webp` and `scenes/breadbox-hotel/source.webp`. They are for an art test only and are not in any build.
