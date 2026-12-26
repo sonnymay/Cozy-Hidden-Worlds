@@ -16,7 +16,7 @@ Draw layers in list order, from the back forward. Each file path starts here. Us
 | 14 · Compass | 980, 1420 | Middle brass lock on the sticker trunk | Big rhino porter |
 | 15 · Heart padlock | 1140, 1190 | Lower middle heart tag over the writing desk | Kangaroo clerk |
 
-Each pair of covers has a common origin and size. Swap the cover, then show the loose find. The blue bowling ball is a lookalike. The shrew’s feet below the sticker trunk are a story clue. Use the complete shrew in front of the trunk for the walk out. The clerk’s paw, both moving tails, the rhino’s arm and the peacock’s fan overlap the bodies. The armadillo has a second whole pose for rolling.
+Each pair of covers has a common origin and size. Swap the cover, then show the loose find. The blue bowling ball is a lookalike. The shrew’s feet below the sticker trunk are a story clue. Use the complete shrew in front of the trunk for the walk out. The clerk’s paw, both moving tails, the rhino’s arm and the peacock’s fan overlap the bodies. A sleeve is drawn over the top of its arm with its cuff facing the way the arm goes. The armadillo has a second whole pose for rolling.
 
 ## Five wordless toys
 

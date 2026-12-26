@@ -46,7 +46,7 @@ The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run 
 | **Camera in the ending** | `ending.look: [{at, x, y, near}, {at, follow, near}, …]`. `follow` is a guest or a piece. `near: 1` is normal size. Without `near` the whole world is in view. `ending.call` brings a traveller. |
 | **Party for the last find** | `party: {duration, look}`. The camera follows `look`, everybody jumps and all the finds parade past. A touch gives the camera back. Then `groupPhoto` opens. |
 
-**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It needs Playwright.
+**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It cannot judge stacking either: a sleeve is drawn over the arm, the arm turns inside it, and the cuff faces the way the arm goes. It needs Playwright.
 
 The [luggage room](../scenes/train-station/scene.js) adds these.
 

@@ -112,9 +112,9 @@ addScene((() => {
         idle: breathing(2),
         bends: [
           {layer: 'gecko-tail', pivot: [1082,126], joint: 12, swing: .13, every: 2.9},
-          {layer: 'kangaroo-arm', pivot: [1040,814], joint: 14, swing: .12, every: 2.9},
+          {layer: 'kangaroo-arm', pivot: [1034,810], joint: 14, swing: .12, every: 2.9},
           {layer: 'kangaroo-tail', pivot: [1038,890], joint: 16, swing: .09, every: 3.8},
-          {layer: 'rhino-arm', pivot: [1284,866], joint: 18, swing: .105, every: 2.5}
+          {layer: 'rhino-arm', pivot: [1281,852], joint: 18, swing: .105, every: 2.5}
         ],
         characters: [
           {id: 'wardrobe-moth', name: 'Moth in the wardrobe trunk', x: 1720, y: 452, r: 86, face: [1650,360,140,140], layers: ['wardrobe-moth'], tap: 'nibble',
@@ -135,7 +135,7 @@ addScene((() => {
           ...yawning(2),
           // A big bite, and it flutters for joy.
           nibble: {length: 1.7, steps: [{layers: ['wardrobe-moth'], do: 'hop', amount: 34, at: 0, for: 1.7, pivot: [1722,542]}, {layers: ['wardrobe-moth'], do: 'shake', amount: .16, at: 0, for: 1.5, pivot: [1722,470]}, {layers: ['spare-sock'], do: 'shake', amount: .1, at: .2, for: 1.2, pivot: [1716,570]}]},
-          rummage: {length: 1.5, steps: [{layers: ['kangaroo-arm','kangaroo-sleeve'], do: 'shake', amount: .13, at: .1, for: 1.4, pivot: [1040,814]}]},
+          rummage: {length: 1.5, steps: [{layers: ['kangaroo-arm','kangaroo-sleeve'], do: 'shake', amount: .13, at: .1, for: 1.4, pivot: [1034,810]}]},
           // One letter. So heavy.
           strain: {length: 1.9, steps: [{layers: ['rhino-porter','rhino-arm','rhino-sleeve'], do: 'stretch', amount: -.1, at: 0, for: 1.9, pivot: [1396,1020]}, {layers: ['rhino-porter','rhino-arm','rhino-sleeve'], do: 'shake', amount: .035, at: .1, for: 1.7, pivot: [1396,1020]}]},
           // Ding! The clerk pops up behind the counter.

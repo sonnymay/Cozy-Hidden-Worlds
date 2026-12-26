@@ -287,3 +287,19 @@ test('the phone file holds everything, and the game itself holds none of it',() 
   assert.ok(html.length<6*1048576);
   assert.doesNotMatch(bundle(),/luggage-1|old-suitcase/);
 });
+
+test('an arm turns inside its sleeve and comes out below it',() => {
+  const {scene} = found(), sets = load().sets;
+  for (const [who, name] of [['rhino-porter','rhino'],['kangaroo-clerk','kangaroo']]) {
+    const piece = scene.pieces.find(p => p.characters.some(c => c.id===who)), list = sets[piece.layers].layers;
+    const at = id => list.findIndex(l => l.id===id), [body, arm, sleeve] = [who,name+'-arm',name+'-sleeve'].map(id => list[at(id)]);
+    assert.deepEqual([at(name+'-arm'),at(name+'-sleeve')],[at(who)+1,at(who)+2],who);
+    const [x, y] = piece.bends.find(b => b.layer===arm.id).pivot;
+    // The shoulder stays well inside the sleeve, so no swing brings its round top out.
+    assert.ok(x>sleeve.x+15 && x<sleeve.x+sleeve.width-15 && y>sleeve.y+15 && y<sleeve.y+sleeve.height-15,who);
+    assert.ok(sleeve.y<arm.y-10 && sleeve.y+sleeve.height<arm.y+arm.height-15,who);
+    // The sleeve is worn: it moves with the body in everything the whole guest does.
+    for (const move of Object.values(piece.moves)) for (const step of move.steps)
+      if (step.layers.includes(body.id)) assert.ok(step.layers.includes(arm.id) && step.layers.includes(sleeve.id),who);
+  }
+});

@@ -17,7 +17,7 @@ The following source sheet names and prompt summaries apply to the [individual e
 | Sleeping Suitcase Family Sprite Sheet.png | Eight sleepy lower cases, each with its own separately painted lid. |
 | Sleepy suitcase sprite atlas.png | Lining, yawn, plum case, quilt, eye, smile and orange egg. Four registered suitcase poses and loose egg. |
 | Dollhouse luggage room prop set.png | Hat stand, two hats, green trunk in pieces, dotted umbrella in two states, rug, flowers and ivy. |
-| Cozy railway accessory sprite sheet.png | Sleeve caps, sock, tasseled key, red case front, claim papers, pencil and soft contact shadow used under guests and furniture. |
+| Cozy railway accessory sprite sheet.png | Sleeve cap for the clerk (cuff closed and turned towards the arm later), sock, tasseled key, red case front, claim papers, pencil and soft contact shadow used under guests and furniture. |
 | Storybook railway luggage room set.png | Writing shelf, ticket, ledger, ink, trolley frame and a separate brass wheel reused twice. |
 
 On the same date the separated paintings were registered, scaled and packed with Sharp/libvips. The two full-room views use the exported layers. The pink inspection sheet uses those same guest layers, Node Canvas and the pose math from [the scene builder](https://github.com/sonnymay/Cozy-Hidden-Worlds/pull/17). No audio or external stock assets were added.

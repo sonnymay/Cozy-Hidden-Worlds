@@ -708,8 +708,8 @@
     {
       "id": "kangaroo-arm",
       "file": "actors/kangaroo-arm.webp",
-      "x": 1020,
-      "y": 792,
+      "x": 1014,
+      "y": 788,
       "width": 102,
       "height": 98,
       "part": 2
@@ -717,10 +717,10 @@
     {
       "id": "kangaroo-sleeve",
       "file": "actors/kangaroo-sleeve.webp",
-      "x": 1012,
-      "y": 780,
-      "width": 66,
-      "height": 58,
+      "x": 1014,
+      "y": 775,
+      "width": 59,
+      "height": 64,
       "part": 2
     },
     {
@@ -814,8 +814,8 @@
     {
       "id": "rhino-arm",
       "file": "actors/rhino-arm.webp",
-      "x": 1240,
-      "y": 834,
+      "x": 1237,
+      "y": 820,
       "width": 222,
       "height": 146,
       "part": 2
@@ -823,10 +823,10 @@
     {
       "id": "rhino-sleeve",
       "file": "actors/rhino-sleeve.webp",
-      "x": 1240,
-      "y": 790,
-      "width": 98,
-      "height": 88,
+      "x": 1249,
+      "y": 800,
+      "width": 89,
+      "height": 85,
       "part": 2
     },
     {
@@ -1341,8 +1341,8 @@
     {
       "layer": "kangaroo-arm",
       "pivot": [
-        1040,
-        814
+        1034,
+        810
       ],
       "joint": 14,
       "swing": 0.12,
@@ -1361,8 +1361,8 @@
     {
       "layer": "rhino-arm",
       "pivot": [
-        1284,
-        866
+        1281,
+        852
       ],
       "joint": 18,
       "swing": 0.105,

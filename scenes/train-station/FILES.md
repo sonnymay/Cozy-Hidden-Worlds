@@ -71,13 +71,13 @@
 | [luggage-room/actors/hermit-crab.webp](luggage-room/actors/hermit-crab.webp) | Hermit crab with a vintage suitcase for a shell. |
 | [luggage-room/actors/kangaroo-arm.webp](luggage-room/actors/kangaroo-arm.webp) | Reaching arm extends under the gingham sleeve. |
 | [luggage-room/actors/kangaroo-clerk.webp](luggage-room/actors/kangaroo-clerk.webp) | Kangaroo clerk with pouch and key painted over a complete belly. |
-| [luggage-room/actors/kangaroo-sleeve.webp](luggage-room/actors/kangaroo-sleeve.webp) | Rolled gingham cuff covering the shoulder. |
+| [luggage-room/actors/kangaroo-sleeve.webp](luggage-room/actors/kangaroo-sleeve.webp) | Gingham sleeve. The closed cuff faces down the arm, which comes out from under it. |
 | [luggage-room/actors/kangaroo-tail.webp](luggage-room/actors/kangaroo-tail.webp) | Tapered tail with a wide root beneath the whole hindquarters. |
 | [luggage-room/actors/ostrich.webp](luggage-room/actors/ostrich.webp) | Whole ostrich bending down to look for a striped sock, head and both feet included. |
 | [luggage-room/actors/peacock-fan.webp](luggage-room/actors/peacock-fan.webp) | Whole green and blue fan behind the peacock. Rock around its root. |
 | [luggage-room/actors/rhino-arm.webp](luggage-room/actors/rhino-arm.webp) | Long grey arm and the one very heavy envelope. |
 | [luggage-room/actors/rhino-porter.webp](luggage-room/actors/rhino-porter.webp) | Whole rhino porter wearing a teal waistcoat. No holes under the shoulder. |
-| [luggage-room/actors/rhino-sleeve.webp](luggage-room/actors/rhino-sleeve.webp) | Ivory cuff sitting over the long shoulder. |
+| [luggage-room/actors/rhino-sleeve.webp](luggage-room/actors/rhino-sleeve.webp) | The rolled sleeve from the porter’s own picture, laid over the top of the moving arm. |
 | [luggage-room/actors/rolling-armadillo.webp](luggage-room/actors/rolling-armadillo.webp) | Uncurled armadillo with striped armour and feet. |
 | [luggage-room/actors/shrew-porter.webp](luggage-room/actors/shrew-porter.webp) | Entire shrew with hands raised above the cap, even behind the trunk. |
 | [luggage-room/actors/sticker-gecko.webp](luggage-room/actors/sticker-gecko.webp) | Upside-down gecko, body and all four feet, stuck by a star. |

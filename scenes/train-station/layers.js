@@ -78,8 +78,8 @@ addLayers('train-station/luggage-2', {width: 2600, height: 1120, layers: [
   {id: 'clerk-shadow', file: 'scenes/train-station/luggage-room/shadows/clerk-shadow.webp', x: 951, y: 959, width: 234, height: 34, detail: 0.5},
   {id: 'kangaroo-tail', file: 'scenes/train-station/luggage-room/actors/kangaroo-tail.webp', x: 862, y: 840, width: 210, height: 116},
   {id: 'kangaroo-clerk', file: 'scenes/train-station/luggage-room/actors/kangaroo-clerk.webp', x: 990, y: 616, width: 210, height: 350},
-  {id: 'kangaroo-arm', file: 'scenes/train-station/luggage-room/actors/kangaroo-arm.webp', x: 1020, y: 792, width: 102, height: 98},
-  {id: 'kangaroo-sleeve', file: 'scenes/train-station/luggage-room/actors/kangaroo-sleeve.webp', x: 1012, y: 780, width: 66, height: 58},
+  {id: 'kangaroo-arm', file: 'scenes/train-station/luggage-room/actors/kangaroo-arm.webp', x: 1014, y: 788, width: 102, height: 98},
+  {id: 'kangaroo-sleeve', file: 'scenes/train-station/luggage-room/actors/kangaroo-sleeve.webp', x: 1014, y: 775, width: 59, height: 64},
   {id: 'desk-shadow', file: 'scenes/train-station/luggage-room/shadows/desk-shadow.webp', x: 864, y: 1019, width: 376, height: 26, detail: 0.5},
   {id: 'desk', file: 'scenes/train-station/luggage-room/scenery/desk.webp', x: 884, y: 904, width: 326, height: 138, detail: 0.5},
   {id: 'ledger', file: 'scenes/train-station/luggage-room/scenery/ledger.webp', x: 928, y: 888, width: 100, height: 58, detail: 0.5},
@@ -89,8 +89,8 @@ addLayers('train-station/luggage-2', {width: 2600, height: 1120, layers: [
   {id: 'hermit-crab', file: 'scenes/train-station/luggage-room/actors/hermit-crab.webp', x: 750, y: 906, width: 206, height: 176},
   {id: 'rhino-shadow', file: 'scenes/train-station/luggage-room/shadows/rhino-shadow.webp', x: 1230, y: 995, width: 324, height: 46, detail: 0.5},
   {id: 'rhino-porter', file: 'scenes/train-station/luggage-room/actors/rhino-porter.webp', x: 1238, y: 622, width: 308, height: 402},
-  {id: 'rhino-arm', file: 'scenes/train-station/luggage-room/actors/rhino-arm.webp', x: 1240, y: 834, width: 222, height: 146},
-  {id: 'rhino-sleeve', file: 'scenes/train-station/luggage-room/actors/rhino-sleeve.webp', x: 1240, y: 790, width: 98, height: 88}
+  {id: 'rhino-arm', file: 'scenes/train-station/luggage-room/actors/rhino-arm.webp', x: 1237, y: 820, width: 222, height: 146},
+  {id: 'rhino-sleeve', file: 'scenes/train-station/luggage-room/actors/rhino-sleeve.webp', x: 1249, y: 800, width: 89, height: 85}
 ]});
 addLayers('train-station/luggage-3', {width: 2600, height: 1120, layers: [
   {id: 'ground-3', file: 'scenes/train-station/luggage-room/scenery/ground-3.webp', x: 1734, y: 0, width: 866, height: 1120, detail: 0.5, ground: true},
