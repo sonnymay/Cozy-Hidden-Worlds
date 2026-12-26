@@ -365,7 +365,9 @@ function activate(x,y){
  // From far away everyone is too small to touch, so step closer first.
  if(vast && cam.s<Math.min(.36,normal*.8)){goal={x,y,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
  exchangeView=null;
- if(delivered&&story.opensPostcard(x,y)){postcard();return}
+ // A guest inside a postcard shortcut can help with a find. Keep the clue
+ // active while the player asks around. The tag still opens the postcard.
+ if(delivered && !findNote && story.opensPostcard(x,y)){postcard();return}
  if(enabled&&!paused)mixer.visit(x,y);
  const match=story.findAt(x,y,cam.s,world);
  if(match){collectFind(match,x,y);return}

@@ -237,6 +237,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Neighbours cheer as Pip hops past with breakfast.
 - All 102 tests pass, including eight new ones. Changed on purpose: two tests of the old clue position, the embedded picture count and the end of the party. Checked in Chromium on desktop, emulated phones, reduced motion and the offline file. Real phones, Safari, Firefox and new players remain untested.
 
+### 2026-12-26 · Asking Fox for help after breakfast
+
+- The moon riddle points to the sleepy guest, but tapping Fox after breakfast opened the postcard and erased the clue. While a Little finds clue is active, guests can now answer first. The luggage tag still opens the postcard. The bed shortcut returns when the player dismisses the clue or collects the item.
+- All 123 tests passed, including three new checks for taps, keyboard help on a restored save and finding the moon last with the gold ring and group photo. Scene checks and the offline build passed. All 15 clues survived a tap on Fox with motion on and reduced.
+- Rendered the hotel art in five simulated desktop and phone layouts, including the offline game. Browser layout and touch on hardware remain unverified. Local Chromium was missing and the cloud browser could not reach the local server.
+- Next, include the hunt after breakfast in the [five-find test](FUN_TEST.md) with 3–5 new players. Real iPhone, Safari and Firefox checks, save migration, accessibility, desktop testing and asset rights review remain before Sonny's Steam decision.
+
 ## 2026-12-25 · First scene built from data
 
 - `src/scenes.js` turns a data file and painted layers into a playable world. `docs/SCENES.md` describes the format and the layer rules. `npm run check` finds missing layers, long lines, overlapping finds and heavy art.

@@ -13,7 +13,7 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 3. Find the bunny in a strawberry hood and tap or click. The luggage tag shows the next clue. Take as long as you like. A clue stays until you find the object or tap the clue away. Tap other guests to hear what they have to say. Tap again for another line, and a neighbour may answer.
 4. Watch the delivery, then save the illustrated postcard, play again or keep exploring. Try the front desk a second time.
 
-**Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more treasures hide on each floor. Try sliding out a drawer, peeking behind a curtain or lifting a lid. Tap once to open, then tap the treasure inside to collect it. A small green check marks a place you've finished.
+**Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more treasures hide on each floor. Tap a drawer, curtain or lid once to open it and collect the treasure inside. A small green check marks a place you've finished.
 
 Three other spots open to a little joke, one on each floor. Visit them as often as you like. Your breakfast and hunt progress stay the same.
 
@@ -29,7 +29,9 @@ Your browser automatically saves breakfast progress, finds, open hiding places, 
 
 Find all 15 and every guest gathers for a group photo. Once you have both photos, the round button on the card turns to the other one.
 
-After breakfast, tap the luggage tag to see the postcard. **Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
+After breakfast, tap the luggage tag to see the postcard. While a Little finds clue is active, you can ask Fox for help without opening the postcard. Find the item or dismiss the clue and the bed opens the postcard again.
+
+**Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
 
 Sound, motion and the lessons you have seen are shared by every world. Each world keeps its own progress. Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
 

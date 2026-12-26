@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {start,deliver,replay}=require('./harness.cjs');
+const {start,deliver,replay,memory}=require('./harness.cjs');
 const TRIAL=['yarn','moon','shell','roll','butterfly'];
 const text=g=>g.ui.status.textContent;
 const button=(g,id)=>g.ui.findItems.children[g.run(`story.finds.findIndex(f=>f.id==='${id}')`)];
@@ -92,6 +92,91 @@ test('help ends when the find is home, and never comes from a guest who left',as
   button(later,'moon').onclick();
   ask(later,'pip');
   assert.match(text(later),/bookmark/);
+});
+
+test('after breakfast Fox helps with the moon instead of opening the postcard',async()=>{
+  const g=await start();
+  deliver(g);g.frames(146);g.ui.explore.onclick();
+  g.ui.findNext.onclick();g.ui.findNext.onclick();
+  const moon=button(g,'moon');
+  assert.equal(moon.hidden,false);
+  moon.onclick();
+  const riddle=text(g);
+  g.tap(390,462);
+  assert.match(said(g),/curtain next door/);
+  g.tap(154,463);
+  assert.equal(g.run('inCard'),false);
+  assert.equal(g.ui.bubble.hidden,false);
+  assert.match(said(g),/behind that curtain/);
+  g.frames(100);
+  assert.equal(text(g),riddle);
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
+  moon.onclick();
+  assert.match(text(g),/checked curtain/);
+  g.tap(82,424);
+  assert.deepEqual(Array.from(g.run('journal.data.found')),['moon']);
+  g.tap(154,463);
+  assert.equal(g.run('inCard'),true,'the shortcut returns after collection');
+});
+
+test('a returning player can ask Fox by keyboard, dismiss the clue or use the tag',async()=>{
+  const storage=memory('{"stage":4}');
+  const g=await start({storage,width:390,height:844,reduced:true,offline:true});
+  const press=key=>g.handlers.keydown({key,preventDefault(){}});
+  g.ui.findNext.onclick();g.ui.findNext.onclick();
+  const moon=button(g,'moon');
+  moon.onclick();moon.onclick();
+  const index=g.run("focusables.findIndex(entry=>entry[0]==='fox')");
+  assert.ok(index>=0);
+  function askFox(){
+    g.ui.game.focus();
+    for(let i=0;i<=index;i++)press('Tab');
+    g.frames(2);
+    press('Enter');
+    assert.equal(g.ui.bubble.hidden,false);
+  }
+  askFox();
+  assert.equal(g.run('inCard'),false);
+  assert.match(said(g),/behind that curtain/);
+  g.frames(100);
+  assert.match(text(g),/checked curtain/);
+  press('Escape');
+  press('Enter');
+  assert.equal(g.run('inCard'),true,'dismissing the clue restores the shortcut');
+  g.ui.explore.onclick();
+  g.ui.hint.onclick();
+  assert.match(text(g),/Blue sock/);
+  askFox();
+  assert.equal(g.run('inCard'),false,'plain clues are protected too');
+  g.frames(100);
+  assert.match(text(g),/Blue sock/);
+  g.ui.tag.onclick();
+  assert.equal(g.run('inCard'),true,'the tag always opens the postcard');
+  assert.deepEqual(storage.read().found,[]);
+});
+
+test('the last gold ring stays put while Fox helps on a small screen',async()=>{
+  const ids=Array.from((await start()).run('story.finds'),f=>f.id);
+  const storage=memory(JSON.stringify({stage:4,found:ids.filter(id=>id!=='moon')}));
+  const g=await start({storage,width:320,height:568,reduced:true});
+  const tapAt=(x,y)=>{
+    const p=g.run(`screen(${x},${y})`);
+    assert.ok(p.x>0 && p.x<320 && p.y>0 && p.y<568);
+    g.tap(p.x,p.y);
+  };
+  for(let i=0;i<3;i++)g.ui.hint.onclick();
+  assert.equal(text(g),'Open the curtain.');
+  tapAt(154,463);
+  assert.equal(g.run('inCard'),false);
+  assert.match(said(g),/behind that curtain/);
+  g.frames(100);
+  assert.equal(g.run('state.findHint.item.id'),'moon');
+  assert.equal(text(g),'Open the curtain.');
+  tapAt(97,390);
+  assert.equal(storage.read().found.length,15);
+  g.frames(135);
+  assert.equal(g.run('inCard'),true);
+  assert.equal(g.ui.headline.textContent,'The whole family');
 });
 
 test('every helpful line has a speaker with a bubble',async()=>{
