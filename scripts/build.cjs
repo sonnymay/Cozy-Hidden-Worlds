@@ -10,16 +10,22 @@ function embed(file) {
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
 
+// The builder's test corner. It is only ever added to a page that asks for it.
+const corner = ['tests/fixtures/test-corner/layers.js', 'tests/fixtures/test-corner/scene.js'];
+const withCorner = html => html.replace('<script src="src/saves.js"></script>',
+  tag => corner.map(file => '<script src="' + file + '"></script>\n').join('') + tag);
+
 // Each file holds one world, so a world in progress never reaches players. A
 // world may also borrow a piece from another folder.
 function bundle(...folders) {
   if (!folders.length) folders = ['breadbox-hotel'];
-  const shell = read('index.html').replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
+  const page = folders.includes('test-corner') ? withCorner(read('index.html')) : read('index.html');
+  const shell = page.replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
     (tag, file) => folders.some(folder => file.startsWith(folder + '/')) ? tag : '');
   const css = read('src/styles.css').replace(/url\(\.\.\/(assets\/[\w/-]+\.woff)\)/g,
     (_, file) => 'url(' + embed(file) + ')');
   const scripts = shell.replace(/<script src="([\w/.-]+)"><\/script>/g, (_, file) => {
-    const js = read(file).replace(/(['"])((?:scenes|assets)\/[\w/.-]+\.(?:mp3|webp))\1/g,
+    const js = read(file).replace(/(['"])((?:scenes|assets|tests\/fixtures)\/[\w/.-]+\.(?:mp3|webp))\1/g,
       (_, quote, file) => quote + embed(file) + quote);
     return '<script>\n' + js + '\n</script>';
   });
@@ -34,10 +40,10 @@ function bundle(...folders) {
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market'],
-    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat']]) {
+    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat'], ['Builder-Test-Corner', 'test-corner']]) {
     const html = bundle(...folders);
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }
 }
-module.exports = { bundle };
+module.exports = { bundle, corner, withCorner };

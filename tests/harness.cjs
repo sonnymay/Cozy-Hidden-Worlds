@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const {bundle} = require('../scripts/build.cjs');
+const {bundle, corner} = require('../scripts/build.cjs');
 const root = path.resolve(__dirname,'..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const html = read('index.html');
@@ -19,7 +19,7 @@ function memory(value){
     read:()=>entries.has(slot)?{...JSON.parse(entries.get(slot)),...JSON.parse(entries.get(shared)||'{}')}:null};
 }
 async function start({width=1536, height=1024, reduced=false, offline=false,
-  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false}={}) {
+  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false, slow=null}={}) {
   const ctx = new Proxy({}, {
     get: (obj,k) => obj[k] || (() => ({addColorStop(){}}))
   });
@@ -56,12 +56,13 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
   const sandbox = vm.createContext({
     window:{localStorage:storage,location:{search:world?'?world='+world:''},devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
     document, URLSearchParams, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
-    Image: class {width=1536; height=1024; async decode(){}},
+    Image: class {width=1536; height=1024; async decode(){await slow?.(this.src);}},
     Audio: class {level=1; get volume(){return fixedVolume?1:this.level;} set volume(v){this.level=v;} play(){return Promise.resolve();} pause(){}},
     Path2D:class {ellipse(){} roundRect(){}}, requestAnimationFrame(fn){handlers.frame=fn;}
   });
   const run = code => vm.runInContext(code, sandbox);
-  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...scripts];
+  const pages = world==='test-corner' ? scripts.toSpliced(-1,0,...corner.map(read)) : scripts;
+  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...pages];
   // The second test world loads exactly like a shipped one, just before the game.
   if (world) js.splice(-1,0,read('tests/fixtures/pond.js'));
   for (const part of js) await run(part);
