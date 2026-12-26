@@ -1,0 +1,172 @@
+# Floating Market file list
+
+December 25, 2026 · 139 files added or updated under this folder. [See the assembled painting](market.webp). The existing sketch, three-find test, study layers and postcard are unchanged.
+
+## Preview, data, tests and notes · 11
+
+- [ASSETS.md](ASSETS.md)
+- [DEVLOG.md](DEVLOG.md)
+- [FILES.md](FILES.md)
+- [README.md](README.md)
+- [hunt.js](hunt.js)
+- [index.html](index.html)
+- [market.js](market.js)
+- [market.test.cjs](market.test.cjs)
+- [market.webp](market.webp)
+- [paint.js](paint.js)
+- [play.js](play.js)
+
+## Background sheets · 4
+
+- [sheets/01-northwest-stalls.webp](sheets/01-northwest-stalls.webp)
+- [sheets/02-northeast-windows.webp](sheets/02-northeast-windows.webp)
+- [sheets/03-southwest-bridge.webp](sheets/03-southwest-bridge.webp)
+- [sheets/04-southeast-jetty.webp](sheets/04-southeast-jetty.webp)
+
+## Editable buildings and placement · 4
+
+- [scenery/island.webp](scenery/island.webp)
+- [scenery/northeast.webp](scenery/northeast.webp)
+- [scenery/northwest.webp](scenery/northwest.webp)
+- [scenery/placement.json](scenery/placement.json)
+
+## Guests · 47
+
+- [actors/bath-otter.webp](actors/bath-otter.webp)
+- [actors/bobbin-mouse.webp](actors/bobbin-mouse.webp)
+- [actors/breezy.webp](actors/breezy.webp)
+- [actors/brush-pup.webp](actors/brush-pup.webp)
+- [actors/bun-panda.webp](actors/bun-panda.webp)
+- [actors/clapper.webp](actors/clapper.webp)
+- [actors/coconut-pup.webp](actors/coconut-pup.webp)
+- [actors/courier-duck.webp](actors/courier-duck.webp)
+- [actors/florist.webp](actors/florist.webp)
+- [actors/flower-bun.webp](actors/flower-bun.webp)
+- [actors/fox.webp](actors/fox.webp)
+- [actors/gingham.webp](actors/gingham.webp)
+- [actors/hedgehog.webp](actors/hedgehog.webp)
+- [actors/hoist-cat.webp](actors/hoist-cat.webp)
+- [actors/juggler.webp](actors/juggler.webp)
+- [actors/kingfisher.webp](actors/kingfisher.webp)
+- [actors/kite-bear.webp](actors/kite-bear.webp)
+- [actors/kite-twins-a.webp](actors/kite-twins-a.webp)
+- [actors/kite-twins-b.webp](actors/kite-twins-b.webp)
+- [actors/kitten-duck.webp](actors/kitten-duck.webp)
+- [actors/leapfrog.webp](actors/leapfrog.webp)
+- [actors/mali.webp](actors/mali.webp)
+- [actors/monkey.webp](actors/monkey.webp)
+- [actors/musician.webp](actors/musician.webp)
+- [actors/napper.webp](actors/napper.webp)
+- [actors/noodle-goose.webp](actors/noodle-goose.webp)
+- [actors/noodle-otter.webp](actors/noodle-otter.webp)
+- [actors/orange-pig.webp](actors/orange-pig.webp)
+- [actors/owl.webp](actors/owl.webp)
+- [actors/paint-bunny.webp](actors/paint-bunny.webp)
+- [actors/paint-cat.webp](actors/paint-cat.webp)
+- [actors/pilot.webp](actors/pilot.webp)
+- [actors/pip.webp](actors/pip.webp)
+- [actors/plane-squirrel.webp](actors/plane-squirrel.webp)
+- [actors/postie.webp](actors/postie.webp)
+- [actors/potter.webp](actors/potter.webp)
+- [actors/ribbon-mouse.webp](actors/ribbon-mouse.webp)
+- [actors/skiff-duck.webp](actors/skiff-duck.webp)
+- [actors/sloth.webp](actors/sloth.webp)
+- [actors/spool-pup.webp](actors/spool-pup.webp)
+- [actors/squirrel.webp](actors/squirrel.webp)
+- [actors/tailor.webp](actors/tailor.webp)
+- [actors/tea-bunny.webp](actors/tea-bunny.webp)
+- [actors/tea-pig.webp](actors/tea-pig.webp)
+- [actors/tiffin.webp](actors/tiffin.webp)
+- [actors/turtle.webp](actors/turtle.webp)
+- [actors/welcome-cat.webp](actors/welcome-cat.webp)
+
+## Boats · 7
+
+- [boats/books.webp](boats/books.webp)
+- [boats/flowers.webp](boats/flowers.webp)
+- [boats/noodle-deck.webp](boats/noodle-deck.webp)
+- [boats/parcels.webp](boats/parcels.webp)
+- [boats/pineapple.webp](boats/pineapple.webp)
+- [boats/porcelain.webp](boats/porcelain.webp)
+- [boats/taxi.webp](boats/taxi.webp)
+
+## Foregrounds and bowl states · 13
+
+- [foreground/books-front.webp](foreground/books-front.webp)
+- [foreground/bowl-closed.webp](foreground/bowl-closed.webp)
+- [foreground/bowl-open.webp](foreground/bowl-open.webp)
+- [foreground/bowl-served.webp](foreground/bowl-served.webp)
+- [foreground/bridge-front.webp](foreground/bridge-front.webp)
+- [foreground/flowers-front.webp](foreground/flowers-front.webp)
+- [foreground/island-front.webp](foreground/island-front.webp)
+- [foreground/noodle-rail.webp](foreground/noodle-rail.webp)
+- [foreground/northeast-front.webp](foreground/northeast-front.webp)
+- [foreground/parcels-front.webp](foreground/parcels-front.webp)
+- [foreground/pineapple-front.webp](foreground/pineapple-front.webp)
+- [foreground/porcelain-front.webp](foreground/porcelain-front.webp)
+- [foreground/taxi-front.webp](foreground/taxi-front.webp)
+
+## Hiding places · 20
+
+- [covers/basket-closed.webp](covers/basket-closed.webp)
+- [covers/basket-open.webp](covers/basket-open.webp)
+- [covers/eaves-rim.webp](covers/eaves-rim.webp)
+- [covers/fabric-rim.webp](covers/fabric-rim.webp)
+- [covers/flowers-rim.webp](covers/flowers-rim.webp)
+- [covers/gate-rim.webp](covers/gate-rim.webp)
+- [covers/jar-closed.webp](covers/jar-closed.webp)
+- [covers/jar-open.webp](covers/jar-open.webp)
+- [covers/lantern-closed.webp](covers/lantern-closed.webp)
+- [covers/lantern-open.webp](covers/lantern-open.webp)
+- [covers/lotus-closed.webp](covers/lotus-closed.webp)
+- [covers/lotus-open.webp](covers/lotus-open.webp)
+- [covers/oranges-rim.webp](covers/oranges-rim.webp)
+- [covers/paper-closed.webp](covers/paper-closed.webp)
+- [covers/paper-open.webp](covers/paper-open.webp)
+- [covers/parasol-rim.webp](covers/parasol-rim.webp)
+- [covers/parcel-closed.webp](covers/parcel-closed.webp)
+- [covers/parcel-open.webp](covers/parcel-open.webp)
+- [covers/straw-hat-closed.webp](covers/straw-hat-closed.webp)
+- [covers/straw-hat-open.webp](covers/straw-hat-open.webp)
+
+## Collectible art · 15
+
+- [finds/bath-duck.webp](finds/bath-duck.webp)
+- [finds/blue-spool.webp](finds/blue-spool.webp)
+- [finds/brass-key.webp](finds/brass-key.webp)
+- [finds/daisy-stamp.webp](finds/daisy-stamp.webp)
+- [finds/firefly.webp](finds/firefly.webp)
+- [finds/gold-bell.webp](finds/gold-bell.webp)
+- [finds/honey-dipper.webp](finds/honey-dipper.webp)
+- [finds/ladybug.webp](finds/ladybug.webp)
+- [finds/moon-charm.webp](finds/moon-charm.webp)
+- [finds/paper-fish.webp](finds/paper-fish.webp)
+- [finds/pearl-button.webp](finds/pearl-button.webp)
+- [finds/pink-shell.webp](finds/pink-shell.webp)
+- [finds/pinwheel.webp](finds/pinwheel.webp)
+- [finds/purple-bow.webp](finds/purple-bow.webp)
+- [finds/starfruit.webp](finds/starfruit.webp)
+
+## Market props · 11
+
+- [props/arch.webp](props/arch.webp)
+- [props/arrivals.webp](props/arrivals.webp)
+- [props/basket.webp](props/basket.webp)
+- [props/bridge.webp](props/bridge.webp)
+- [props/fish-kite.webp](props/fish-kite.webp)
+- [props/jar.webp](props/jar.webp)
+- [props/leaf.webp](props/leaf.webp)
+- [props/lid.webp](props/lid.webp)
+- [props/lotus.webp](props/lotus.webp)
+- [props/parcel.webp](props/parcel.webp)
+- [props/straw-hat.webp](props/straw-hat.webp)
+
+## Original-size noodle corner · 7
+
+- [corner/01-background.webp](corner/01-background.webp)
+- [corner/02-otter.webp](corner/02-otter.webp)
+- [corner/03-goose.webp](corner/03-goose.webp)
+- [corner/04-foreground.webp](corner/04-foreground.webp)
+- [corner/05-bowl-closed.webp](corner/05-bowl-closed.webp)
+- [corner/05-bowl-open.webp](corner/05-bowl-open.webp)
+- [corner/layers.json](corner/layers.json)
