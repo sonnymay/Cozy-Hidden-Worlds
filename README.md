@@ -61,11 +61,11 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
+| `npm run corner` | Serve the scene builder's test corner, a numbered test world that is never shipped. |
+| `npm run pink` | Put every guest of the test corner on bright pink to find holes. Needs Playwright. |
 | `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, missing pictures, opening hiding places, room jokes, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
 | `npm run check` | Check the art, words and layout of every scene made from data. |
-| `npm run corner` | Open the scene builder's test corner, a numbered test world that is never shipped. |
-| `npm run pink` | Put every guest of the test corner on bright pink to find holes. Needs Playwright. |
-| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline, and separate previews of the noodle boat, the market walk and the builder's test corner. |
+| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline, and a separate preview of the noodle boat. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 

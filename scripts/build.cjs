@@ -1,6 +1,7 @@
 // Package local HTML, CSS, scripts and media for a single offline file.
 const fs = require('node:fs');
 const path = require('node:path');
+const {withCorner} = require('./worlds.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const mime = { '.woff': 'font/woff', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
@@ -9,11 +10,6 @@ function embed(file) {
   const data = fs.readFileSync(path.join(root, file)).toString('base64');
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
-
-// The builder's test corner. It is only ever added to a page that asks for it.
-const corner = ['tests/fixtures/test-corner/layers.js', 'tests/fixtures/test-corner/scene.js'];
-const withCorner = html => html.replace('<script src="src/saves.js"></script>',
-  tag => corner.map(file => '<script src="' + file + '"></script>\n').join('') + tag);
 
 // Each file holds one world, so a world in progress never reaches players. A
 // world may also borrow a piece from another folder.
@@ -40,10 +36,12 @@ function bundle(...folders) {
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market'],
-    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat'], ['Builder-Test-Corner', 'test-corner']]) {
+    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat']]) {
     const html = bundle(...folders);
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }
+  fs.writeFileSync(path.join(root, 'dist', 'Builder-Test-Corner.html'), bundle('test-corner'));
+  console.log('Wrote dist/Builder-Test-Corner.html, a numbered test world that is never shipped');
 }
-module.exports = { bundle, corner, withCorner };
+module.exports = { bundle };

@@ -3,10 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {check, load, measure, parts, worldFolders} = require('../scripts/check.cjs');
+const {check, load: loadShipped} = require('../scripts/check.cjs');
+const {addCorner, measure, parts, worldFolders} = require('../scripts/worlds.cjs');
 const {bundle} = require('../scripts/build.cjs');
 const {holes, allowed} = require('../scripts/pink.cjs');
 const {start} = require('./harness.cjs');
+const load = () => addCorner(loadShipped());
 const phone = {width: 390, height: 556}, desk = {width: 1536, height: 1024};
 const corner = options => start({world: 'test-corner', ...options});
 const close = (a, b, slack, text) => assert.ok(Math.abs(a-b)<=slack,`${text||''} ${a} is not near ${b}`);
@@ -54,7 +56,7 @@ test('the test corner has the size of the big world and stays inside every budge
 
 test('the checker stops a big world that is over any budget',() => {
   const {MB, limits} = parts, kept = {...limits};
-  const tight = (key, value) => {try {limits[key] = value;return check().problems.join()} finally {limits[key] = kept[key]}};
+  const tight = (key, value) => {try {limits[key] = value;return check(load()).problems.join()} finally {limits[key] = kept[key]}};
   assert.match(tight('always',12*MB),/always keeps 12\.\d MB/);
   assert.match(tight('part',3*MB),/part-\d+ needs [34]\.\d MB/);
   assert.match(tight('screen',50*MB),/worst computer screen needs 5\d\.\d MB/);

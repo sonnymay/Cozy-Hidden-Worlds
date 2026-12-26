@@ -3,7 +3,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const {withCorner} = require('./build.cjs');
+const {withCorner} = require('./worlds.cjs');
 const testing = process.argv.includes('--corner');
 const root = path.resolve(__dirname, '..');
 const option = (key, fallback) => {

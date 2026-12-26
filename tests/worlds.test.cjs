@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {replay, start, targets} = require('./harness.cjs');
-const {worldFolders} = require('../scripts/check.cjs');
+const {worldFolders} = require('../scripts/worlds.cjs');
 const root = path.resolve(__dirname,'..');
 
 test('the shared game never names a world or its characters',() => {
@@ -20,7 +20,7 @@ test('every shipped world has all the parts the game needs',async () => {
   const g = await start();
   const worlds = g.run('worlds');
   const scene = g.run('world');
-  // A folder with only a sketch is a plan, not a world. See scripts/check.cjs.
+  // A folder with only a sketch is a plan, not a world. See scripts/worlds.cjs.
   assert.deepEqual(Array.from(worlds,w => w.id).sort(),worldFolders().sort());
   for(const w of worlds){
     assert.ok(fs.existsSync(path.join(root,'scenes',w.id)),w.id+' matches its folder');
