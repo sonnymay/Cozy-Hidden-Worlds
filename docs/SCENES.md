@@ -52,7 +52,8 @@ The [luggage room](../scenes/train-station/scene.js) adds these.
 
 | Ability | Write this |
 | --- | --- |
-| **A joke that is passed on** | On a toy: `relay: 'yawns'`. On the scene: `relays: {yawns: {every, moves: [[piece, move], …]}}`. A tap starts it there and it goes once round the others. |
+| **A joke that is passed on** | On a toy: `relay: 'yawns'`. On the scene: `relays: {yawns: {every, moves: [[piece, move], …]}}`. A tap starts it there and it goes once round the others. `alone: 11` lets one do it by itself every 11 seconds. `last: [piece, move]` plays when all are done. |
+| **Movement that ends with the story** | On an `idle`: `tillEnding: true`. |
 | **A secret treasure** | On a piece: `secrets: [{id, name, x, y, r, rest, blink, taps: [{show, move, shift, dim}, …], after, again, prize}]`. Each tap shows its next picture. The last tap sends out the `prize: {picture, size, at, path}`. It is on no list, has no words and no counter. The save remembers it. |
 | **A guest without words** | `says: []`. A tap only plays the move. |
 | **A special thank you** | On a find: `glad`, a move of the guest who gets it. `spin` turns the prize in their hand. |
@@ -67,6 +68,7 @@ A world too big for a phone's memory loads near the player. Set `whole` to one s
 - **Slice wide rooms** with `python3 scripts/slice.py room.png scenes/<world>/<room>`. Keep a guest and everything they own in one part.
 - **`ground: true`** marks the painted floor and walls. All grounds are painted before anything that stands on them. **`detail: .5`** means the file is half as large as its place on the artboard.
 - A wide place may list several `spots: [[x, y], …]`. A clue visits the nearest one.
+- A tap outside every place leads back to the nearest one. So a world can be played while some of it is still a sketch.
 - From far away the small picture is enough, so a guest whose part is not loaded holds still there, and an opened lid looks closed.
 
 `npm run check` walks over the whole world with four kinds of screen and stops anything over a budget.

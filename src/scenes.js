@@ -330,11 +330,26 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     if (!last || now<last || now-last>=piece.moves[name].length) playing.set(id,now);
   }
   // A yawn is catching. The same small joke goes once round the others.
-  function pass({every, moves}, first) {
+  function pass({every, moves, last}, first) {
     const start = moves.findIndex(([, name]) => name===first);
     for (let i=1;i<moves.length;i++) {
       const [id, name] = moves[(start+i)%moves.length], piece = pieces.find(item => item.id===id), last = playing.get(key(piece,name));
       if (last===undefined || now-last>=piece.moves[name].length) playing.set(key(piece,name),now+i*every);
+    }
+    // Somebody may notice too late that they should have joined in.
+    if (last) playing.set(key({id: last[0]},last[1]),now+moves.length*every);
+  }
+  // Now and then one does it alone, so the joke is there to discover.
+  const beats = new Map();
+  function alone() {
+    for (const [name, relay] of Object.entries(data.relays||{})) {
+      const beat = floor(now/relay.alone), at = id => pieces.find(piece => piece.id===id);
+      if (still || !relay.alone || beats.get(name)===beat) continue;
+      const fresh = !beats.has(name);
+      beats.set(name,beat);
+      if (fresh || relay.moves.some(([id, move]) => now-playing.get(id+'/'+move)<at(id).moves[move].length)) continue;
+      const [id, move] = relay.moves[beat*3%relay.moves.length];
+      play(at(id),move);
     }
   }
 
@@ -344,7 +359,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     if (still) return list;
     const secret = secretOf(piece,name);
     if (secret) list.push({pivot: [0,0], ...pretend(secret)});
-    for (const {layers, except = [], sway = 0, rise = 0, every, pivot} of piece.idle||[]) {
+    for (const {layers, except = [], sway = 0, rise = 0, every, pivot, tillEnding} of piece.idle||[]) {
+      if (tillEnding && endedAt<Infinity) continue;
       if (layers ? !layers.includes(name) : except.includes(name)) continue;
       const wave = 2*PI*now/every;
       list.push({pivot, turn: sway*sin(wave), dy: rise*cos(wave)});
@@ -518,6 +534,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
         stream.look(view || {left: 0, top: 0, right: data.size.width, bottom: data.size.height},now,view||{});
         c.drawImage(images.source,0,0,data.size.width,data.size.height);
       }
+      alone();
       for (const ground of [true,false]) for (const piece of pieces) drawPiece(c,piece,view,ground);
       flying(c);rolling(c);
       for (const h of hearts) {
@@ -558,7 +575,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       return true;
     },
     quiet(on) {still = on;if (on) {hearts.length = landing.length = 0;partyAt = -99}},
-    reset() {playing.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
+    reset() {playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
     center: guest => crowd.has(guest[0]) ? standing(guest[0]) : [guest[1],guest[2]],
     findCenter: item => [item.x,item.y],
     startExchange(id, already) {

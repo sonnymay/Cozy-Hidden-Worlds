@@ -137,7 +137,7 @@ function check({scenes, sets} = load()) {
     }
     bad(!scene.ending.call || scene.pieces.some(p => p.id === scene.ending.call && p.travels), 'the ending calls something that does not travel');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
-    for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && relay.moves.every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');
+    for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && [...relay.moves, ...relay.last ? [relay.last] : []].every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');
     // A world in parts is never in memory all at once, so its total says nothing.
     if (big) {
       const sizes = measure(scene, sets), most = parts.limits;

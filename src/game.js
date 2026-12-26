@@ -363,12 +363,23 @@ function nearest(x,y){
   if(d<item[3]+8&&d<score){score=d;best=item}}
  return best
 }
+// Parts of a big world may still be a sketch. A tap out there leads back to the
+// nearest finished place, so nobody gets lost where nothing answers.
+function homeward(x,y){
+ if(!story.whole || story.places.some(p=>Math.abs(x-p.x)<=p.width/2 && Math.abs(y-p.y)<=p.height/2))return null;
+ const far=([a,b])=>Math.hypot(a-x,b-y);
+ const [a,b]=story.places.flatMap(p=>p.spots||[[p.x,p.y]]).reduce((p,q)=>far(q)<far(p)?q:p);
+ return {x:a,y:b};
+}
 function activate(x,y){
  if(inCard||!world)return;
  if(inEnding())return;
  if(justFound && now<justFound.until && Math.hypot(x-justFound.x,y-justFound.y)<48)return;
+ const back=homeward(x,y);
  // From far away everyone is too small to touch, so step closer first.
- if(vast && cam.s<Math.min(.36,normal*.8)){goal={x,y,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
+ if(vast && cam.s<Math.min(.36,normal*.8)){goal={...back||{x,y},s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
+ // The first tap has learned how to play. Now the story may begin.
+ if(story.whole && storyNote?.start)storyClue();
  exchangeView=null;
  if(delivered&&story.opensPostcard(x,y)){postcard();return}
  if(enabled&&!paused)mixer.visit(x,y);
@@ -416,7 +427,10 @@ function activate(x,y){
   if(story.sounds?.[k])play(story.sounds[k]);
   else note(voice(item),.65,.065);
   talk(item)
- }else{world.fire('',x,y,now,false);note(65,.41,.028)}
+ }else{
+  world.fire('',x,y,now,false);note(65,.41,.028);
+  if(back){goal={...back,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom()}
+ }
 }
 // Photos the player has earned, newest story first. The toolbar keeps them close
 // while the tag still has a clue to give.
@@ -586,7 +600,8 @@ function listen(){
  $('save').onclick=()=>{const a=document.createElement('a');a.href=photo.image;a.download=photo.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
-  if(endTour()){cam={...cam};return}
+  // A touch ends the tour. Close to home it already counts as a tap.
+  if(endTour()){cam={...cam};if(!story.whole || cam.s<normal*.95)return;goal={...cam}}
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
   if(points.size===1)drag={...p,moved:false};
   if(points.size===2){pinch=two();drag.moved=true}
@@ -668,7 +683,7 @@ async function init(){
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}
  else{
-  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0]};
+  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0],start:true};
   if(vast && story.arrival && !paused)startTour();
   else{showClue();mixer.invite()}
  }

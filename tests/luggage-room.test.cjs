@@ -206,6 +206,81 @@ test('the checker notices mistakes in what the room taught it',() => {
   assert.match(problems(s => {s.pieces[2].moves.umbrella.hide[0].layer = 'parasol'}),/missing layer: parasol/);
 });
 
+// How far something is moved right now, in parts of its size.
+const stirs = (g, part, name) => g.run(`(()=>{let depth=[],now0=0,out=0;const p=story.pieces.find(p=>p.id==='${part}'),l=layerSets[p.layers].layers.find(l=>l.id==='${name}');
+  const c=new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:k==='save'?()=>{depth.push(now0);now0=0}:k==='restore'?()=>{now0=depth.pop()||0}:k==='rotate'?a=>{now0+=Math.abs(a)}:k==='scale'?(a,b)=>{if(a!==b)now0+=Math.abs(a-b)}:
+    k==='drawImage'?(i,x,y,w,h)=>{if(x===l.x&&y===l.y&&w===l.width&&h===l.height)out=now0}:()=>({addColorStop(){}}),set:()=>true});
+  world.draw(c,now,state,null);return out})()`);
+
+test('the first tap already plays, and then the story asks its question',async () => {
+  const g = await start({world: 'train-station', width: 390, height: 556});
+  g.frames(5);
+  assert.equal(g.run('!!tour'),true);
+  const p = g.run('screen(60+1112/2,980+500/2)');g.tap(p.x,p.y);
+  assert.equal(g.run('!!tour'),false);
+  assert.equal(g.run("world.toyActive('case-blue')"),true,'the first touch is not swallowed');
+  g.frames(4);
+  assert.equal(g.ui.status.textContent,'Whose feet are under that trunk?');
+});
+
+test('everything that looks touchable answers, and the wrong tags only swing',async () => {
+  const g = await room(), toys = json(g,'story.toys.map(({id,x,y})=>({id,x:2*(x-60),y:2*(y-980)}))');
+  assert.equal(toys.filter(t => /^hook/.test(t.id)).length,5);
+  for (const {id, x, y} of toys) {
+    // The middle of the trunk is the compass lock, so tap a sticker.
+    await touch(g,...id==='big-trunk' ? [1690,760] : [x,y]);
+    assert.equal(g.run(`world.toyActive('${id}')`),true,id);
+    g.frames(110);
+  }
+  assert.equal(g.ui.findCount.textContent,'0 / 3');
+  assert.equal(g.run('state.stage'),0);
+});
+
+test('a sleeper yawns alone now and then, and the pretender notices too late',async () => {
+  for (const reduced of [false,true]) {
+    const g = await room({reduced}), sleepers = found().scene.relays.yawns.moves;
+    let alone = 0, most = 0;
+    for (let i=0;i<700;i++) {
+      g.frames(1);
+      if (i%8) continue;
+      const n = [1,2].reduce((sum, k) => sum+drawn(g,'luggage-'+k,sleepers.filter(([part]) => part==='luggage-'+k).map(([, move]) => move)).length,0);
+      alone += n;most = Math.max(most,n);
+    }
+    assert.equal(alone>0,!reduced);
+    assert.ok(most<=1,'only a tap starts them all');
+  }
+  const g = await room();
+  await touch(g,1112,500);
+  g.frames(100);const before = stirs(g,'luggage-1','old-case-peek');
+  g.frames(20);
+  assert.equal(before,0);
+  assert.ok(stirs(g,'luggage-1','old-case-peek')>0);
+});
+
+test('a tap on the sketch leads back to the finished room',async () => {
+  for (const s of ['normal','fit']) {
+    const g = await room();
+    g.run(`goal={x:2600,y:2300,s:${s}};constrain(goal);cam={...goal}`);await settle(g,3);
+    const p = g.run('screen(2600,2300)');g.tap(p.x,p.y);g.frames(80);
+    assert.deepEqual(json(g,'[goal.x,goal.s===normal]'),[1010,true]);
+  }
+});
+
+test('the armadillo rolls a strike, and the trunk rests once nobody carries it',async () => {
+  const g = await room();
+  g.run('goal={x:1000,y:1300,s:normal};constrain(goal);cam={...goal}');await settle(g);
+  assert.ok(stirs(g,'luggage-3','sticker-trunk')>0);
+  assert.equal(stirs(g,'luggage-3','blue-bowling-ball'),0);
+  await touch(g,1520,1004);g.frames(28);
+  assert.ok(stirs(g,'luggage-3','blue-bowling-ball')>0);
+  assert.ok(stirs(g,'luggage-3','ostrich-case-front')>0);
+  g.frames(90);
+  await touch(g,1836,1030);
+  for (let i=0;i<160 && !g.run('inCard');i++) g.frames(1);
+  g.run('back()');await settle(g);g.frames(5);
+  assert.equal(stirs(g,'luggage-3','sticker-trunk'),0);
+});
+
 test('the phone file holds everything, and the game itself holds none of it',() => {
   const html = bundle('train-station');
   assert.doesNotMatch(html,/["']scenes\/[\w/.-]+\.(webp|mp3)["']/);
