@@ -148,6 +148,8 @@ function check({scenes, sets} = load()) {
   return {problems, notes};
 }
 
+module.exports = {check, load, webpSize};
+
 if (require.main === module) {
   const {problems, notes} = check(addCorner(load()));
   for (const note of notes) console.log('note  ' + note);
@@ -155,4 +157,3 @@ if (require.main === module) {
   console.log(problems.length ? problems.length + ' to fix' : 'All scenes pass');
   process.exitCode = problems.length ? 1 : 0;
 }
-module.exports = {check, load, webpSize};

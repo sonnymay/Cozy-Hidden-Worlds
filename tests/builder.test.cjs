@@ -54,6 +54,11 @@ test('the test corner has the size of the big world and stays inside every budge
   assert.ok(sizes.screen<=limits.screen && sizes.screen>45*MB,'a real test of the limit: '+sizes.screen/MB);
 });
 
+test('npm run check covers the test corner',() => {
+  const told = require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'..','scripts','check.cjs')],{encoding: 'utf8'});
+  assert.match(told,/test-corner: worst screen upright phone/);assert.match(told,/All scenes pass/);
+});
+
 test('the checker stops a big world that is over any budget',() => {
   const {MB, limits} = parts, kept = {...limits};
   const tight = (key, value) => {try {limits[key] = value;return check(load()).problems.join()} finally {limits[key] = kept[key]}};
