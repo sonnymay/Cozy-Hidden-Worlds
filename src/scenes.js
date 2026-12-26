@@ -351,7 +351,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   }
   // Part of a layer, copied to a box in artboard coordinates.
   function copy(c, piece, name, [x, y, w, h], [tx, ty, tw, th]) {
-    const layer = piece.layers.find(item => item.id===name), k = layer.picture.width/layer.width;
+    const layer = piece.layers.find(item => item.id===name), k = sceneParts.grain(piece,layer);
     c.drawImage(layer.picture,(x-layer.x)*k,(y-layer.y)*k,w*k,h*k,tx,ty,tw,th);
   }
   // Skip what is out of view, with room for things that swing into it.
