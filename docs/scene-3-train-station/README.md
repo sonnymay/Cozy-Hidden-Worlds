@@ -80,7 +80,7 @@ The download must stay under the checker's 8 MB. The market is 5.2 MB.
 
 **Always moving, by itself**
 - The little train rolls in, waits, puffs and leaves, about once a minute.
-- Nine suitcases sleep around the station. Their lids rise and fall. Tap one and it yawns, then the yawn passes to the next suitcase.
+- Nine suitcases seem to sleep around the station. Their lids rise and fall. Tap one and it yawns, then the yawn passes to the next suitcase.
 - The Late Band plays, one step behind each other. Silent for now, because sound is parked.
 - Every guest breathes, sways, hops or walks. The goodbye hippo waves at every train.
 
@@ -109,6 +109,7 @@ This is why I like it: you tap because you want to know what is next, and it is 
 | 2. Find the ticket seller | Ticket / please | Who stamps everything? | Look behind the little window. | The mole stamps Pip’s ticket, the counter, and its own nose. |
 | 3. Find the tiny porter | Tiny / porter | Whose feet are under that trunk? | Look in the luggage room. | The shrew walks out from under the trunk and takes Pip’s suitcase too. |
 | 4. Find the stationmaster | All / aboard | Who tells the trains to go? | Look for a big moustache. | One enormous breath. One tiny peep. Pip’s train comes in. |
+
 **The ending, about nine seconds**
 1. The little train waits with its door open. Pip hops on. The whole station waves. The hippo sobs with joy.
 2. The skunk's friend gets off. Flowers everywhere.
@@ -124,7 +125,7 @@ After the ending Pip is gone, and everything else still works. Unfound finds sta
 
 1. **Arrival.** The first visit opens close on the little boat from the market, nosing up to the canal steps. Then the view steps back and slides across a station much bigger than the market. The game already has this move. We only need the boat to row in.
 2. **The line map.** On the ticket hall wall, a painted line joins a loaf (the hotel), a boat (the market) and a clock (here). Past that, the line runs on to stops wrapped in brown paper, and off the edge of the map. Tap it and a tiny wooden train runs along the line, off the edge, and peeks back in.
-3. **Old friends.** The taxi bear, the noodle goose and the bathing otter turn up again. One suitcase wears a bread sticker and a boat sticker.
+3. **Old friends.** The taxi bear, the noodle goose and the bathing otter turn up again. Pip's own suitcase wears a bread sticker and a boat sticker.
 4. **Leaving.** As Pip's train goes, the picture board flips every flap to a small strawberry hood. On the line map, the first wrapped stop wiggles.
 
 Nothing new is needed for this. The map is a toy, not a menu. We name no future world, so we promise nothing that isn't built. When Scene 4 exists, its paper comes off. Choosing a world from the map is a later job.
@@ -174,6 +175,7 @@ They work as in the market. Tap a picture for a riddle. Tap again for the plain 
 | 13 | **Compass** | Luggage room | One of the round brass locks on the sticker trunk. | “I always know the way north.” “Check the trunk with stickers.” | Big rhino porter: “This way! No, that way!” | The rhino turns round and round with the needle, then sits down dizzy. |
 | 14 | **Lost slipper** | Sleeper train | A blue slipper folded into a blue striped blanket. | “I have a twin, left or right.” “Lift the folded blanket.” | Cow in curlers: “My toes are cozy again!” | The cow puts it on. Three more bare hooves wiggle out of the blanket. |
 | 15 | **Toothbrush** | Sleeper train | A green stem among the flowers by the sink. | “I tickle your smile.” “Check the flowers by the sink.” | Toothy crocodile: “All 64 teeth say thanks!” | Brush, brush, and one huge sparkle. Foam bubbles drift down the train. |
+
 **When it is found,** the prize flies to its owner, the owner keeps it, and the small scene in the last column plays.
 
 **All 15:** the Late Band finally plays together. Suitcases dance and tickets fall like confetti.
@@ -188,6 +190,7 @@ They work as in the market. Tap a picture for a riddle. Tap again for the plain 
 | Café corner | A round red doorknob | Milkshake anteater: “That cherry opens a door!” |
 | Luggage room | A blue bowling ball | Big rhino porter: “Round, but no oceans.” |
 | Sleeper train | A paintbrush in a cup | Toothy crocodile: “That’s a paintbrush. I checked.” |
+
 ## 6. The crowd
 
 **48 guests, 8 in each place.** That is 45 new ones and 3 old friends. The market has 47, so we know this number can be painted and checked. The hedgehog is extra.
@@ -274,12 +277,13 @@ They work as in the market. Tap a picture for a riddle. Tap again for the plain 
 | Bottom-bunk dormouse | Watches the bunk above. Holds it up with one paw. | *Joke, no words* |
 | Sheep counting sheep | Counts itself and falls asleep. | *Watches* |
 | Bear cub with a torch | Reads under the blanket. The blanket glows. | *Watches* |
+
 ### Who paints what
 
 | ChatGPT: the big pictures that must match | Gemini: one small thing at a time |
 | --- | --- |
 | Layout sketch | Six surprise loads, minus the otter we already have |
-| Soft far background | Nine suitcases, open and closed, with their feet |
+| Soft far background | Ten suitcases (nine sleepers and Pip's), open and closed. Pip's needs feet. |
 | Rooms, platform, two carriages, canal steps | The 15 finds, and their hiding places closed and open |
 | The crowd, one sheet for each place | Six lookalikes, the wooden map train, one soft steam wisp |
 | The little train and the postcard | The hedgehog and the egg are done, apart from the hedgehog's back |
