@@ -61,9 +61,10 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
     Path2D:class {ellipse(){} roundRect(){}}, requestAnimationFrame(fn){handlers.frame=fn;}
   });
   const run = code => vm.runInContext(code, sandbox);
-  const js = offline ? [...bundle().matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...scripts];
+  const js = offline ? [...bundle(...(offline===true?[]:[offline])).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]) : [...scripts];
   // The second test world loads exactly like a shipped one, just before the game.
   if (world) js.splice(-1,0,read('tests/fixtures/pond.js'));
+  if (world==='noodle-corner') js.splice(-1,0,read('scenes/floating-market/noodle-boat/layers.js'),read('tests/fixtures/noodle-corner.js'));
   for (const part of js) await run(part);
   assert.equal(elements.loading.hidden,true,'Startup must finish');
   const frames = n => {for(let i=0;i<n;i++){time+=40;handlers.frame(time);}};

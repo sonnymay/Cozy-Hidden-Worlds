@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const {check, load} = require('../scripts/check.cjs');
 const {bundle} = require('../scripts/build.cjs');
 const {start, replay, memory} = require('./harness.cjs');
-const hotelSlot = 'cozy-hidden-worlds:v1:breadbox-hotel', marketSlot = 'cozy-hidden-worlds:v1:floating-market';
+const hotelSlot = 'cozy-hidden-worlds:v1:breadbox-hotel', cornerSlot = 'cozy-hidden-worlds:v1:noodle-corner';
 const shared = 'cozy-hidden-worlds:settings:v1';
-const boat = options => start({world:'floating-market',...options});
+const boat = options => start({world:'noodle-corner',...options});
 
 test('every data scene passes the checker, and the checker notices mistakes',() => {
   assert.deepEqual(check().problems,[]);
@@ -75,12 +75,15 @@ test('taps play short moves that finish, toys stay silent and still mode holds s
   }
 });
 
-test('an unfinished world stays out of the player build',() => {
-  const game = bundle(), preview = bundle('floating-market');
-  assert.doesNotMatch(game,/addScene\(\{\n|noodle-boat/);
-  assert.doesNotMatch(preview,/function Breadbox\(/);
-  assert.equal(load().scenes[0].preview,true);
-  for(const html of [game,preview]) assert.doesNotMatch(html,/<script src=/);
+test('each build holds exactly one world, with all of its pictures',() => {
+  const game = bundle(), market = bundle('floating-market');
+  assert.doesNotMatch(game,/FloatingMarket|scenes\/floating-market/);
+  assert.doesNotMatch(market,/function Breadbox\(/);
+  for(const html of [game,market]){
+    assert.doesNotMatch(html,/<script src=/);
+    assert.doesNotMatch(html,/addScene\(\{\n/,'the worked example is never shipped');
+    assert.doesNotMatch(html,/['"]scenes\/[\w/.-]+\.(webp|mp3)['"]/,'nothing left to download');
+  }
 });
 
 test('the second world remembers volume, motion and lessons from an old hotel save',async () => {
@@ -106,7 +109,7 @@ test('the second world remembers volume, motion and lessons from an old hotel sa
   g.run("journal.update({})");
   assert.deepEqual(JSON.parse(storage.getItem(hotelSlot)),{stage:3,found:['sock','moon'],opened:['key'],postcard:true,group:false});
   assert.equal(JSON.parse(storage.getItem(shared)).music,20);
-  assert.equal(JSON.parse(storage.getItem(marketSlot)).stage,0);
+  assert.equal(JSON.parse(storage.getItem(cornerSlot)).stage,0);
 });
 
 test('the oldest quiet volumes are raised once, and a broken world save keeps its settings',async () => {

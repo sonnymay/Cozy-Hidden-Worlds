@@ -1,7 +1,8 @@
-// Scene 2, one test corner. Only data belongs here. See docs/SCENES.md.
+// The worked example for docs/SCENES.md: a whole scene from data alone. It is
+// checked and played by the tests, and never shipped.
 addScene({
-  id: 'floating-market',
-  preview: true, // Never linked from the game. Open it with ?world=floating-market
+  id: 'noodle-corner',
+  preview: true,
   scene: 2,
   title: 'Floating Market',
   size: {width: 1536, height: 1024},

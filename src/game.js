@@ -193,13 +193,16 @@ function label(){
 }
 // Keep the ring above a bottom checklist, even close to the edge of the art.
 // In a big world the written clue also takes the player to the right place. It
-// shows the neighbourhood, never the thing itself.
+// shows the neighbourhood, and only moves over far enough to have the thing in it.
 function visit(item){
  const place=vast && story.placeOf?.(item);
  if(!place)return;
- const {x,y}=screen(item.x,item.y), edge=40;
- if(cam.s>=normal*.8 && x>edge && x<W-edge && y>edge && y<H-edge)return;
- goal={x:place.x,y:place.y,s:normal};constrain(goal);
+ const {x,y}=item, edge=40, p=screen(x,y);
+ const hidden=q=>controlAreas().some(r=>q.x>r.left-14&&q.x<r.right+14&&q.y>r.top-14&&q.y<r.bottom+14);
+ if(cam.s>=normal*.8 && p.x>edge && p.x<W-edge && p.y>edge && p.y<H-edge && !hidden(p))return;
+ // Leave the corners to the buttons and the clue.
+ const side=(W/2-Math.min(110,W*.2))/normal, rise=(H/2-Math.min(120,H*.25))/normal;
+ goal={x:limit(place.x,x-side,x+side),y:limit(place.y,y-rise,y+rise),s:normal};constrain(goal);
  if(paused)cam={...goal};
  syncZoom();
 }
@@ -491,7 +494,7 @@ function toggleMotion(){
 // motion it joins near the end, and only cues marked always are heard.
 function playEnding(){
  const elapsed=now-state.endingAt, look=paused?null:ending.view(world,elapsed);
- if(look){goal={...look,s:full};constrain(goal)}
+ if(look){goal={x:look.x,y:look.y,s:look.near?normal*look.near:full};constrain(goal)}
  for(let cue;(cue=ending.cues[nextCue])&&elapsed>=cue.at;nextCue++)if(!paused||cue.always)play(cue);
  return elapsed>=ending.duration;
 }

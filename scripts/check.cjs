@@ -12,19 +12,33 @@ function webpSize(file) {
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
-// Read the scene files the page loads, in the same order.
+// Read the scene files the page loads, in the same order, then the worked
+// example, so the format always has something to check.
+const example = ['scenes/floating-market/noodle-boat/layers.js', 'tests/fixtures/noodle-corner.js'];
 function load() {
-  const scenes = [], sets = {};
-  const box = vm.createContext({addWorld() {}, addScene: data => scenes.push(data), addLayers: (id, set) => {sets[id] = set}});
-  for (const [, file] of fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="(scenes\/[^"]+)"/g)) {
-    const code = fs.readFileSync(path.join(root, file), 'utf8');
-    if (/^add(Scene|Layers)\(/m.test(code)) vm.runInContext(code, box);
-  }
-  return {scenes, sets};
+  const scenes = [], sets = {}, worlds = [];
+  const box = vm.createContext({addWorld: world => worlds.push(world), addScene: data => scenes.push(data), addLayers: (id, set) => {sets[id] = set}});
+  const listed = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="(scenes\/[^"]+)"/g)].map(m => m[1]);
+  for (const file of new Set([...listed, ...example])) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), box);
+  return {scenes, sets, worlds};
 }
 
-function check({scenes, sets} = load()) {
+function check({scenes, sets, worlds} = load()) {
   const problems = [], notes = [];
+  // Worlds with their own drawing code: every picture must exist and fit a phone.
+  for (const world of worlds) {
+    let bytes = 0, pixels = 0;
+    for (const file of Object.values(world.art)) {
+      const full = path.join(root, file);
+      if (!fs.existsSync(full)) {problems.push(world.id + ': missing ' + file);continue;}
+      const [w, h] = webpSize(full);
+      bytes += fs.statSync(full).size;pixels += w*h;
+    }
+    const mb = n => (n/1048576).toFixed(1) + ' MB';
+    if (pixels*4 > 100*1048576) problems.push(world.id + ': pictures need ' + mb(pixels*4) + ' of memory');
+    if (bytes > 12*1048576) problems.push(world.id + ': pictures are ' + mb(bytes) + ' to download');
+    notes.push(world.id + ': ' + Object.keys(world.art).length + ' pictures use ' + mb(pixels*4) + ' of memory and ' + mb(bytes) + ' of download');
+  }
   for (const scene of scenes) {
     const bad = (ok, text) => ok || problems.push(scene.id + ': ' + text);
     const {width: W, height: H} = scene.size;

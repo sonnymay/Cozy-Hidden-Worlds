@@ -15,6 +15,7 @@
 //   moreMusic  Optional music paths to play in order before looping.
 //   arrival    Optional {x, y, across} for a world larger than one screen.
 //   placeOf(item)  Optional. The part of a big world, {x, y}, that a clue visits.
+//              The camera moves over as far as needed to have the item in view.
 //   roomAt(x, y)  Optional function returning a short ambience path or null.
 //              A guest only answers taps in their own room.
 //   postcard   {image, alt, headline, text, download}
@@ -42,7 +43,8 @@
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
 //   ending     {duration, quietStart, cues, view(world, elapsed)}. Times are
-//              seconds. quietStart is where a player without motion joins.
+//              seconds. quietStart is where a player without motion joins. The
+//              view is {x, y}, and near: 1 brings it to normal walking size.
 //   build(art, tools)              Returns the animated scene described below.
 //   drawTag(ctx, scene, step)      Paints the 318 x 154 clue tag. The two steps
 //                                  after the last task are the ending and photo.
