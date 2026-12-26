@@ -141,17 +141,17 @@ Neither is on the list, in a clue, in a riddle or on the 15 of 15 screen. No gue
 - He can be tapped again and again.
 
 **Dragon Egg 2 · Luggage room, top shelf, far left, half in shadow (E on the map)**
-- Eight suitcases really sleep. This one is pretending. One eye is open a crack, and a bit of plum wool sticks out of the lid.
+- Eight suitcases really sleep. This one is pretending. One eye is open a crack, and a glint of orange shell shows at the edge of the lid.
 - First tap: it shuts the eye and snores, badly. Most players will move on.
 - Second tap: it shuffles back into the shadow.
-- Third tap: it giggles and opens. The egg is tucked up inside in its knitted hat, with a big 2. The hat lifts, two sleepy eyes blink, and the egg rolls off to its nest.
+- Third tap: it giggles and opens. The egg is tucked up inside, glossy orange with a dark red-brown number 2. It wobbles and rolls off to its nest.
 - There is no time limit between taps. Yawns from the other suitcases skip this one, which is a second quiet hint.
 
 **For keyboard players** both can be reached, named only "Brushes" and "Old suitcase".
 
 **Three things to know**
 - I have not seen Gemini's hedgehog or egg files. Ren holds them. Before they go in I check them against our rules. The hedgehog must have **no blue jacket and no red bow tie**, because with the glasses that becomes a famous boy detective. He also needs a view from behind, one small extra picture if there is none.
-- This plan uses the egg from our hunt design: cream shell, plum knitted hat, number 2 painted by us. Not an orange ball.
+- The egg is Sonny's own design, his final call on December 25: a glossy orange egg with a dark red-brown number 2. It is egg-shaped, not a ball. This replaces the cream egg in our hunt design.
 - The nest is on a world map that doesn't exist yet. Until then the game quietly remembers the egg, so nobody has to find it twice.
 
 ## 5. The 15 finds
