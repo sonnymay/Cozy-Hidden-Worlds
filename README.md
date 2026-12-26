@@ -2,7 +2,9 @@
 
 Explore a busy illustrated world at your own pace. Each small find helps a character, changes something nearby or uncovers a tiny story.
 
-**Scene 1 · Breadbox Hotel** is playable now. A rabbit in a strawberry hood has a breakfast surprise for a sleepy fox. The floating market, festival village, train and café are planned worlds. This first build opens directly in the hotel.
+**Scene 1 · Breadbox Hotel** is playable now. A rabbit in a strawberry hood has a breakfast surprise for a sleepy fox.
+
+**Scene 2 · [Floating Market](scenes/floating-market/README.md)** can be played on its own at `?world=floating-market`. The hotel does not lead there yet. The festival village, train and café are planned worlds. The game opens in the hotel.
 
 ![Pip in the three-storey Breadbox Hotel](scenes/breadbox-hotel/source.webp)
 
@@ -63,7 +65,7 @@ Use Node.js 20 or newer. The repository includes the media, fonts and icons. The
 | `npm run dev` | Serve the game at the address printed in the terminal. Stop with Ctrl+C. |
 | `npm test` | Run the Node tests for breakfast, guest conversations, Little finds, missing pictures, opening hiding places, room jokes, returns, the finale, controls, motion, hints, saves, sound, replay and packaging. |
 | `npm run check` | Check the art, words and layout of every scene made from data. |
-| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline, and a separate preview of the noodle boat. |
+| `npm run build` | Create `dist/Cozy-Hidden-Worlds.html`, a single-file copy that plays offline, and `dist/Floating-Market.html` for Scene 2. |
 
 The tests simulate browser input and the frame clock. Check the real art, motion, sound and downloads in a browser as well. The generated single-file copy is intentionally excluded from version control. The root page uses the source files directly.
 

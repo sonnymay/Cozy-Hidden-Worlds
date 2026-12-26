@@ -251,3 +251,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Asking for a clue glides to the right place without showing the thing itself. The next tap shows the gold ring. A tap from far away steps closer. Turning a phone keeps the place.
 - `scenes/market-walk` tries this on the rough market drawing with the painted noodle boat in it. It is a stand-in, is not in the player build and will be deleted when the painted market arrives.
 - All 120 tests pass, including eleven new ones. Checked in Chromium on desktop and emulated phones. A real iPhone remains untested.
+
+## 2026-12-26 · The Floating Market is playable
+
+- The painted market is a real world in the shared game, at `?world=floating-market` and as `dist/Floating-Market.html`. It replaces the `market-walk` stand-in, which is deleted. The hotel does not link to it yet.
+- Everybody moves. 45 guests walk, hop, sway, pull or doze, each in their own time, with paws, tails and ears cut from the paintings. The otter cook and the goose use the parts of the boat study and fight over one noodle. Boats bob and two of them bump. The bathtub drifts. Fish jump, a kingfisher flies out and back, fireflies glow and the big kite swims in the wind.
+- Pip rows in on the first visit while the camera steps back. Four short story steps end in a tug of war, a snap and a cheer across the market.
+- One tap opens a hiding place. The prize flies to its owner, who keeps it.
+- One camera. The art preview had its own player and camera. Both are gone. A clue now always leaves its target on screen and clear of the buttons, on six screen sizes. Place names were right. The canal needed a second camera spot.
+- The three-find corner is now the worked example for `docs/SCENES.md`, in `tests/fixtures/`.
+- All 133 tests pass. Real taps in Chromium played both worlds to the end, with all 15 finds, on two phone sizes, landscape, desktop, reduced motion and the offline files. A frame takes 9 to 13 ms at 390 × 664 without a graphics chip. The hotel takes 5.5 ms. A real iPhone, Safari and Firefox remain untested.

@@ -29,3 +29,7 @@ Checked each target against the approved painting. Coordinates below are world p
 | Kite workshop | Blue spool (1377, 687) · Daisy stamp (1021, 710) · Paper fish (925, 541) |
 
 All 120 tests passed, including three new checks for the file list, landmarks and camera. The scene checker and offline build passed. The Node input simulation exercised all 15 finds at six viewport sizes with motion on and off. The connected browser was unavailable and the remote browser could not reach the local server. A physical iPhone check remains open.
+
+## December 26, 2026 · Into the game
+
+The market now runs in the shared game. The preview files `index.html`, `play.js`, `hunt.js` and `paint.js` are removed and their work lives in the files listed in [README.md](README.md). Older entries above describe the preview as it was. Two lookalike areas moved a little so they no longer cover the guest beside them.

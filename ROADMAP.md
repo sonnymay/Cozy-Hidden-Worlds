@@ -1,6 +1,6 @@
 # Cozy Hidden Worlds roadmap
 
-Updated December 24, 2026. The project owner alone decides whether to offer the game for sale on Steam.
+Updated December 26, 2026. The project owner alone decides whether to offer the game for sale on Steam.
 
 ## Direction
 
@@ -23,6 +23,7 @@ Build a collection of original, lively hidden-object scenes. A player should be 
 - [x] Dec 24 · All twelve hiding places follow the original painting. The green book fits its shelf. The shared gold catches and glints are gone. Pip crosses in front of open furniture.
 - [x] Dec 24 · Three repeatable jokes, one on each floor, leave the hunt and breakfast unchanged.
 - [x] Dec 24 · The picture list fills gaps with missing finds after each pickup and on reload. The arrow disappears when all remaining pictures fit.
+- [x] Dec 26 · Scene 2, Floating Market. A canal market larger than the screen with 47 moving guests, four story steps and 15 finds. Opens at `?world=floating-market`, not from the hotel yet.
 - [x] Local browser build, standalone offline packaging and automated regression checks.
 
 ## Next up · Finish the hotel

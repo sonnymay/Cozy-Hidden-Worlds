@@ -1,12 +1,28 @@
 # Floating Market file list
 
-**148 market art files** include the assembled painting and 147 separate images. The folder contains **165 tracked files** including 17 supporting files. Each path appears once.
+**158 market art files** include the assembled painting, the backdrop the game loads and 156 separate images. The folder contains **176 tracked files** including 18 supporting files. Each path appears once.
 
-## Market art · 148
+## Market art · 158
 
 ### Assembled market · 1
 
 - [market.webp](market.webp)
+
+### Backdrop the game loads · 1
+
+- [backdrop.webp](backdrop.webp)
+
+### Cook and thief, small moving parts · 9
+
+- [cook/goose-body.webp](cook/goose-body.webp)
+- [cook/goose-head.webp](cook/goose-head.webp)
+- [cook/goose-wing.webp](cook/goose-wing.webp)
+- [cook/otter-blink.webp](cook/otter-blink.webp)
+- [cook/otter-body.webp](cook/otter-body.webp)
+- [cook/otter-head.webp](cook/otter-head.webp)
+- [cook/otter-ladle.webp](cook/otter-ladle.webp)
+- [cook/otter-reach.webp](cook/otter-reach.webp)
+- [cook/surprise.webp](cook/surprise.webp)
 
 ### Background sheets · 4
 
@@ -185,7 +201,7 @@
 - [noodle-boat/wake.webp](noodle-boat/wake.webp)
 - [noodle-boat/water.webp](noodle-boat/water.webp)
 
-## Supporting files · 17
+## Supporting files · 18
 
 ### Sketch, study and postcard · 3
 
@@ -193,17 +209,18 @@
 - [noodle-boat.webp](noodle-boat.webp)
 - [postcard.webp](postcard.webp)
 
-### Scene data, preview and tests · 10
+### Scene and tests · 11
 
 - [corner/layers.json](corner/layers.json)
-- [hunt.js](hunt.js)
-- [index.html](index.html)
 - [market.js](market.js)
+- [art.js](art.js)
+- [life.js](life.js)
+- [parts.js](parts.js)
+- [people.js](people.js)
+- [story.js](story.js)
+- [world.js](world.js)
 - [market.test.cjs](market.test.cjs)
 - [noodle-boat/layers.js](noodle-boat/layers.js)
-- [paint.js](paint.js)
-- [play.js](play.js)
-- [scene.js](scene.js)
 - [scenery/placement.json](scenery/placement.json)
 
 ### Documentation · 4

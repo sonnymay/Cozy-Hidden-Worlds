@@ -1,15 +1,37 @@
 # The Floating Market
 
-**Scene 2 · Full art preview · December 25, 2026**
+**Scene 2 · Playable · December 26, 2026**
 
 ![The Floating Market with a kite workshop surrounded by busy canal boats](market.webp)
 
-Open [index.html](index.html) locally or run `npm run dev` from the repository root and visit [the full market](http://127.0.0.1:4173/scenes/floating-market/index.html). This silent art preview runs independently of Claude's three-find corner. It uses a separate local save. The hotel, world selector and player build are unchanged.
+Run `npm run dev` from the repository root and open [`?world=floating-market`](http://127.0.0.1:4173/?world=floating-market), or run `npm run build` and open `dist/Floating-Market.html`, one file that plays offline. The hotel does not link here yet. That needs its own painting of the way out.
 
-- Drag to explore. Pinch, scroll or use + and − to zoom. **All** shows the entire canal. Choose a place below the painting to bring all three hiding spots into view. If your next clue is offscreen, the hint shows its place before the gold ring points to the exact spot.
-- Tap a find or its hiding place once. The three pictures put missing finds first. Tap one repeatedly for a riddle, a plain clue, then a gold ring. Some guests offer help, others play a trick. The boats sometimes bump.
-- **Still** holds the scene steady. It starts from your device's reduced-motion setting. Arrow keys pan, F shows the whole world, H gives the next hint, and Enter on the canvas collects a circled find. **Replay** appears after all 15.
-- [Full file list](FILES.md) · [Sources](ASSETS.md) · [Market data](market.js) · [Original-size corner stack](corner/layers.json)
+- **The story** · Find Pip, the bather, the kite flyer and the noodle thief. It ends with one very long noodle and the whole market cheering.
+- **15 finds** · One tap opens the hiding place, the prize flies home to its owner, and the owner keeps it. All 15 start a party.
+- Lanterns, flower pots, the big kite, the buns and the water answer a tap without words. The flower and parcel boats bump by themselves, or when tapped.
+- With reduced motion, or the pause button, everything holds still and stays playable.
+
+[Full file list](FILES.md) · [Sources](ASSETS.md) · [Original-size corner stack](corner/layers.json)
+
+## How it is put together
+
+| File | Holds |
+| --- | --- |
+| [market.js](market.js) | Where everything stands: guests, boats, finds and camera spots |
+| [people.js](people.js) | Who each guest is: how they move, which paw waves, what they say |
+| [life.js](life.js) | The movements themselves: walk, hop, sway, pull, doze, bump |
+| [parts.js](parts.js) | Cuts paws, tails and ears out of the painted guests when the world opens |
+| [world.js](world.js) | Draws it all |
+| [story.js](story.js) | Hands it to the shared game |
+| [art.js](art.js) | Every picture the game loads |
+
+To make a guest livelier, change one line in `people.js`. An outline only has to be roughly right, because the painted ink line decides where a paw ends.
+
+## One camera
+
+The market uses the shared camera in `src/game.js`. The preview's own player and camera are gone. Its good idea stayed: a clue must bring the hiding place into view. The shared camera glides to the named place, then moves over just far enough that the target is on screen and not under a button.
+
+**Do the place names fit?** Yes. All 15 finds sit in the painted area they are named after. The Bath duck is a canal find because its bowl is on a boat on the canal. What was wrong was the camera: Canal boats had one camera spot, at the taxi pier, far from the noodle boat. It now has two, and a clue visits the nearer one. `tests/camera.test.cjs` checks every find and story step from three starting points on six screen sizes, with and without motion.
 
 ## Five places
 
@@ -40,9 +62,7 @@ The boat has its own 3072 × 2048 artboard. Use [layers.js](noodle-boat/layers.j
 
 ## Original playable test corner
 
-`?world=floating-market` opens the boat as a small world with two clues, three finds and two toys. It is built from [scene.js](scene.js) alone, following [the scene guide](../../docs/SCENES.md). Players cannot reach it from the game and it is left out of the player build. `npm run build` writes it to `dist/Noodle-Boat-Preview.html`.
-
-The boat is shown close up here, at half its artboard. In the market it should be about a tenth, so the otter stands as tall as a hotel guest.
+The first three-find corner is now the worked example for [the scene guide](../../docs/SCENES.md). It lives in `tests/fixtures/noodle-corner.js`, is played by the tests and is never shipped.
 
 **Historical layer check for the original test corner, December 25, 2026**
 

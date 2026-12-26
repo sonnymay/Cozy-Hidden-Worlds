@@ -47,3 +47,14 @@ The table records the source image and prompt summary for each export. [FILES.md
 - `corner/` groups the existing artboard at 3072 × 2048. The water, cook, thief, foreground and two bowl states share one origin. The small deck, cook, thief, rail and three bowl states are exports for the large map.
 - `covers/` uses the six prop paintings, the workshop paper and a bridge lantern for its movable covers. Rim masks come from the original painted fruit, parasol, cloth, eaves, gate and flowers. The firefly glow, open interiors, small wakes, shadows, kite string, bubbles and paper plane use original Canvas shapes.
 - Scene placement is recorded in `scenery/placement.json` and `market.js`. The test corner in `scene.js` and the historical layers in `noodle-boat/` are unchanged.
+
+## Made for the playable market · December 26, 2026
+
+No new painting. Both were made from the art above with Pillow.
+
+| Asset | Source |
+| --- | --- |
+| `backdrop.webp` | The four sheets in `sheets/` joined at their listed positions, 2304 × 1536, WebP quality 90. The game loads this one file of about 1 MB. |
+| `cook/*.webp` | Nine otter and goose layers from `noodle-boat/`, reduced to a third. |
+
+Fireflies, butterflies, jumping fish, petals, bubbles, steam, hearts, stars, confetti, ripples and the long noodle are drawn in code by `world.js`. Moving paws, tails and ears are cut from the painted guests while the world opens. Nothing is saved.

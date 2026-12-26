@@ -1,10 +1,10 @@
 // Floating Market artboard. All positions are world pixels unless noted.
 const MARKET = {
   width: 2304, height: 1536,
-  // Name and preferred camera centre. Indices group finds by the painted
-  // location, including both the noodle boat and the arrival pier in Canal boats.
+  // Name, then a camera spot. The canal runs through the whole market, so it has
+  // two: the taxi pier and the noodle boat. A clue visits the nearer one.
   places: [
-    ["Canal boats",1662,1267],
+    ["Canal boats",1662,1267,502,663],
     ["Dock stalls",490,394],
     ["Upstairs windows",1785,321],
     ["Kite bridge",437,1165],
@@ -136,8 +136,8 @@ const MARKET = {
     [739,909,37,"This kite wants a tail!"],
     [1894,534,36,"Just a very bright lantern."],
     [350,322,22,"Too round for a star."],
-    [1761,530,44,"This one is still spinning!"],
-    [1345,845,47,"I tangled the red one!"]
+    [1778,510,24,"This one is still spinning!"],
+    [1312,858,24,"I tangled the red one!"]
   ],
   // id, centre x and y, radius. No words.
   toys: [
