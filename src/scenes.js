@@ -372,29 +372,6 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     }
   }
 
-  // The small things a guest does again and again without being asked. They make
-  // room while something they were tapped for is playing.
-  function habits(piece, name) {
-    const list = [];
-    for (const {habit, layers} of piece.characters) {
-      if (!habit?.steps.some(step => step.layers.includes(name))) continue;
-      let calm = 1;
-      for (const [move, {length, steps}] of Object.entries(piece.moves)) {
-        const age = now-playing.get(key(piece,move));
-        if (!(age<length+.5) || !steps.some(step => step.layers.some(id => layers.includes(id)))) continue;
-        calm = min(calm,max(1-age/.2,(age-length)/.5,0));
-      }
-      const at = (now+habit.every-(habit.first||0))%habit.every;
-      for (const step of habit.steps) {
-        const u = (at-step.at)/step.for;
-        if (!(calm>0 && u>0 && u<1 && step.layers.includes(name))) continue;
-        const {dx = 0, dy = 0, turn = 0, lean = 0, wide = 1, tall = 1} = sceneMoves[step.do](u,step.amount);
-        list.push({pivot: step.pivot, dx: dx*calm, dy: dy*calm, turn: turn*calm, lean: lean*calm, wide: 1+(wide-1)*calm, tall: 1+(tall-1)*calm});
-      }
-    }
-    return list;
-  }
-
   // Everything that is moving one layer right now, outermost first.
   function motions(piece, name) {
     const list = [];
@@ -409,11 +386,11 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     }
     const who = ownerOf(piece,name), shade = who ? null : piece.characters.find(item => item.shadow===name);
     if (who) list.push(...living(who));
-    list.push(...habits(piece,name));
     if (settled(crowd.get(shade?.id))) list.push({pivot: [0,0], dx: shade.later.to[0], dy: shade.later.to[1]});
     if (shade?.stroll) {const s = strolled(crowd.get(shade.id));list.push({pivot: [0,0], dx: s.dx, dy: s.dy})}
     const wheel = piece.travels?.wheels?.find(item => item.layer===name);
     if (wheel) list.push({pivot: wheel.pivot, turn: ((whereabouts(piece).x-piece.x)/(wheel.r*piece.scale))%(2*PI)});
+    list.push(...habits(piece,name));
     for (const [move, {length, steps}] of Object.entries(piece.moves)) {
       const age = now-playing.get(key(piece,move));
       if (!(age<length)) continue;
@@ -467,6 +444,28 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       if (show.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return true;
     }
     return layer.visible!==false && !(piece.hidden||[]).includes(layer.id);
+  }
+  // The small things a guest does again and again without being asked. They make
+  // room while something they were tapped for is playing.
+  function habits(piece, name) {
+    const list = [];
+    for (const {habit, layers} of piece.characters) {
+      if (!habit?.steps.some(step => step.layers.includes(name))) continue;
+      let calm = 1;
+      for (const [move, {length, steps}] of Object.entries(piece.moves)) {
+        const age = now-playing.get(key(piece,move));
+        if (!(age<length+.5) || !steps.some(step => step.layers.some(id => layers.includes(id)))) continue;
+        calm = min(calm,max(1-age/.2,(age-length)/.5,0));
+      }
+      const at = (now+habit.every-(habit.first||0))%habit.every;
+      for (const step of habit.steps) {
+        const u = (at-step.at)/step.for;
+        if (!(calm>0 && u>0 && u<1 && step.layers.includes(name))) continue;
+        const {dx = 0, dy = 0, turn = 0, lean = 0, wide = 1, tall = 1} = sceneMoves[step.do](u,step.amount);
+        list.push({pivot: step.pivot, dx: dx*calm, dy: dy*calm, turn: turn*calm, lean: lean*calm, wide: 1+(wide-1)*calm, tall: 1+(tall-1)*calm});
+      }
+    }
+    return list;
   }
   function outline(c, item) {
     c.beginPath();
