@@ -1,0 +1,1622 @@
+{
+  "place": "waiting-room",
+  "world": {
+    "width": 4608,
+    "height": 3072
+  },
+  "bounds": {
+    "x": 2980,
+    "y": 420,
+    "width": 1530,
+    "height": 520
+  },
+  "width": 3060,
+  "height": 1040,
+  "scale": 0.5,
+  "sharp": 1.5,
+  "pieces": [
+    {
+      "part": 1,
+      "ground": "ground-1",
+      "decodedBytesWithPoses": 3882800,
+      "fileBytes": 371908
+    },
+    {
+      "part": 3,
+      "ground": "ground-3",
+      "decodedBytesWithPoses": 3419668,
+      "fileBytes": 302204
+    },
+    {
+      "part": 2,
+      "ground": "ground-2",
+      "decodedBytesWithPoses": 3476360,
+      "fileBytes": 314718
+    },
+    {
+      "part": 4,
+      "ground": "ground-4",
+      "decodedBytesWithPoses": 1827020,
+      "fileBytes": 163186
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground-1",
+      "file": "scenery/ground-1.webp",
+      "x": 0,
+      "y": 0,
+      "width": 984,
+      "height": 1040,
+      "detail": 0.5,
+      "ground": true,
+      "part": 1
+    },
+    {
+      "id": "ground-3",
+      "file": "scenery/ground-3.webp",
+      "x": 1948,
+      "y": 0,
+      "width": 566,
+      "height": 1040,
+      "detail": 0.5,
+      "ground": true,
+      "part": 3
+    },
+    {
+      "id": "ground-2",
+      "file": "scenery/ground-2.webp",
+      "x": 974,
+      "y": 0,
+      "width": 984,
+      "height": 1040,
+      "detail": 0.5,
+      "ground": true,
+      "part": 2
+    },
+    {
+      "id": "ground-4",
+      "file": "scenery/ground-4.webp",
+      "x": 2504,
+      "y": 0,
+      "width": 556,
+      "height": 1040,
+      "detail": 0.5,
+      "ground": true,
+      "part": 4
+    },
+    {
+      "id": "acorn-pendulum",
+      "file": "toys/acorn-pendulum.webp",
+      "x": 381,
+      "y": 204,
+      "width": 50,
+      "height": 124,
+      "part": 1
+    },
+    {
+      "id": "cuckoo-house",
+      "file": "toys/cuckoo-house.webp",
+      "x": 302,
+      "y": 42,
+      "width": 208,
+      "height": 184,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "forgetful-cuckoo",
+      "file": "toys/forgetful-cuckoo.webp",
+      "x": 358,
+      "y": 81,
+      "width": 96,
+      "height": 82,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "west-lamp",
+      "file": "scenery/west-lamp.webp",
+      "x": 161,
+      "y": 47,
+      "width": 116,
+      "height": 132,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "horse-painting",
+      "file": "scenery/horse-painting.webp",
+      "x": 660,
+      "y": 46,
+      "width": 196,
+      "height": 192,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "west-bench-shadow",
+      "file": "shadows/west-bench-shadow.webp",
+      "x": 40,
+      "y": 898,
+      "width": 862,
+      "height": 110,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "west-bench",
+      "file": "scenery/west-bench.webp",
+      "x": 62,
+      "y": 652,
+      "width": 820,
+      "height": 324,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "scarf-west",
+      "file": "toys/scarf-west.webp",
+      "x": 294,
+      "y": 587,
+      "width": 1004,
+      "height": 94,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "scarf-turn",
+      "file": "toys/scarf-turn.webp",
+      "x": 62,
+      "y": 588,
+      "width": 340,
+      "height": 392,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "scarf-low-west",
+      "file": "toys/scarf-low-west.webp",
+      "x": 355,
+      "y": 899,
+      "width": 724,
+      "height": 86,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "moose-shadow",
+      "file": "shadows/moose-shadow.webp",
+      "x": 167,
+      "y": 785,
+      "width": 516,
+      "height": 98,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "moose-antlers",
+      "file": "actors/moose-antlers.webp",
+      "x": 94,
+      "y": 292,
+      "width": 678,
+      "height": 240,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "sleeping-moose",
+      "file": "actors/sleeping-moose.webp",
+      "x": 196,
+      "y": 410,
+      "width": 446,
+      "height": 442,
+      "part": 1
+    },
+    {
+      "id": "moose-ear",
+      "file": "actors/moose-ear.webp",
+      "x": 244,
+      "y": 452,
+      "width": 148,
+      "height": 98,
+      "part": 1
+    },
+    {
+      "id": "lemon-bird",
+      "file": "actors/lemon-bird.webp",
+      "x": 107,
+      "y": 222,
+      "width": 108,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "sky-bird",
+      "file": "actors/sky-bird.webp",
+      "x": 226,
+      "y": 249,
+      "width": 100,
+      "height": 90,
+      "part": 1
+    },
+    {
+      "id": "peach-bird",
+      "file": "actors/peach-bird.webp",
+      "x": 530,
+      "y": 226,
+      "width": 102,
+      "height": 92,
+      "part": 1
+    },
+    {
+      "id": "twig-nest",
+      "file": "scenery/twig-nest.webp",
+      "x": 480,
+      "y": 308,
+      "width": 310,
+      "height": 148,
+      "part": 1
+    },
+    {
+      "id": "speckled-egg-left",
+      "file": "scenery/speckled-egg.webp",
+      "x": 538,
+      "y": 324,
+      "width": 74,
+      "height": 90,
+      "part": 1
+    },
+    {
+      "id": "speckled-egg-right",
+      "file": "scenery/speckled-egg.webp",
+      "x": 678,
+      "y": 322,
+      "width": 74,
+      "height": 90,
+      "part": 1
+    },
+    {
+      "id": "nest-egg-closed",
+      "file": "covers/nest-egg-closed.webp",
+      "x": 592,
+      "y": 285,
+      "width": 158,
+      "height": 138,
+      "part": 1
+    },
+    {
+      "id": "nest-egg-open",
+      "file": "covers/nest-egg-open.webp",
+      "x": 592,
+      "y": 285,
+      "width": 158,
+      "height": 138,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "chess-horse",
+      "file": "finds/chess-horse.webp",
+      "x": 608,
+      "y": 309,
+      "width": 64,
+      "height": 102,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "cushion-shadow",
+      "file": "shadows/cushion-shadow.webp",
+      "x": 240,
+      "y": 928,
+      "width": 352,
+      "height": 76,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "gingham-cushion",
+      "file": "toys/gingham-cushion.webp",
+      "x": 286,
+      "y": 852,
+      "width": 272,
+      "height": 132,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "feather-1",
+      "file": "toys/down-feather.webp",
+      "x": 400,
+      "y": 866,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "feather-2",
+      "file": "toys/down-feather.webp",
+      "x": 400,
+      "y": 866,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "feather-3",
+      "file": "toys/down-feather.webp",
+      "x": 400,
+      "y": 866,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "tortoise-shadow",
+      "file": "shadows/tortoise-shadow.webp",
+      "x": 618,
+      "y": 888,
+      "width": 392,
+      "height": 112,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "thinking-tortoise",
+      "file": "actors/thinking-tortoise.webp",
+      "x": 664,
+      "y": 592,
+      "width": 328,
+      "height": 366,
+      "part": 1
+    },
+    {
+      "id": "playing-flipper",
+      "file": "actors/playing-flipper.webp",
+      "x": 794,
+      "y": 732,
+      "width": 176,
+      "height": 132,
+      "part": 1
+    },
+    {
+      "id": "high-seat-east",
+      "file": "scenery/high-seat-east.webp",
+      "x": 1708,
+      "y": 382,
+      "width": 738,
+      "height": 116,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "east-lamp",
+      "file": "scenery/east-lamp.webp",
+      "x": 2372,
+      "y": 38,
+      "width": 132,
+      "height": 152,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "east-bench-shadow",
+      "file": "shadows/east-bench-shadow.webp",
+      "x": 1842,
+      "y": 910,
+      "width": 804,
+      "height": 98,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "east-bench",
+      "file": "scenery/east-bench.webp",
+      "x": 1820,
+      "y": 682,
+      "width": 832,
+      "height": 286,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "scarf-east",
+      "file": "toys/scarf-east.webp",
+      "x": 1738,
+      "y": 587,
+      "width": 286,
+      "height": 96,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "scarf-low-east",
+      "file": "toys/scarf-low-east.webp",
+      "x": 1730,
+      "y": 904,
+      "width": 758,
+      "height": 92,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "scarf-tassels",
+      "file": "toys/scarf-tassels.webp",
+      "x": 2424,
+      "y": 858,
+      "width": 130,
+      "height": 160,
+      "part": 3
+    },
+    {
+      "id": "knitting-yak",
+      "file": "actors/knitting-yak.webp",
+      "x": 1988,
+      "y": 42,
+      "width": 384,
+      "height": 368,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "scarf-from-yak",
+      "file": "toys/scarf-from-yak.webp",
+      "x": 1966,
+      "y": 315,
+      "width": 276,
+      "height": 367,
+      "part": 3
+    },
+    {
+      "id": "knitting-left",
+      "file": "actors/knitting-left.webp",
+      "x": 1995,
+      "y": 260,
+      "width": 184,
+      "height": 136,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "knitting-right",
+      "file": "actors/knitting-right.webp",
+      "x": 2172,
+      "y": 258,
+      "width": 184,
+      "height": 136,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "yarn-ball",
+      "file": "scenery/yarn-ball.webp",
+      "x": 1958,
+      "y": 336,
+      "width": 140,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "skunk-shadow",
+      "file": "shadows/skunk-shadow.webp",
+      "x": 1844,
+      "y": 812,
+      "width": 344,
+      "height": 90,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "skunk-plume",
+      "file": "actors/skunk-plume.webp",
+      "x": 1810,
+      "y": 549,
+      "width": 234,
+      "height": 276,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "skunk-with-flowers",
+      "file": "actors/skunk-with-flowers.webp",
+      "x": 1912,
+      "y": 568,
+      "width": 228,
+      "height": 306,
+      "part": 3
+    },
+    {
+      "id": "bouquet",
+      "file": "actors/bouquet.webp",
+      "x": 1846,
+      "y": 685,
+      "width": 192,
+      "height": 186,
+      "part": 3
+    },
+    {
+      "id": "farewell-flowers-1",
+      "file": "story/farewell-flowers.webp",
+      "x": 1880,
+      "y": 672,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "farewell-flowers-2",
+      "file": "story/farewell-flowers.webp",
+      "x": 1880,
+      "y": 672,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "farewell-flowers-3",
+      "file": "story/farewell-flowers.webp",
+      "x": 1880,
+      "y": 672,
+      "width": 76,
+      "height": 68,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "lemur-shadow",
+      "file": "shadows/lemur-shadow.webp",
+      "x": 2160,
+      "y": 823,
+      "width": 342,
+      "height": 84,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "lemur-tail",
+      "file": "actors/lemur-tail.webp",
+      "x": 2318,
+      "y": 502,
+      "width": 226,
+      "height": 338,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "yo-yo-lemur",
+      "file": "actors/yo-yo-lemur.webp",
+      "x": 2162,
+      "y": 538,
+      "width": 280,
+      "height": 348,
+      "part": 3
+    },
+    {
+      "id": "spinning-yo-yo",
+      "file": "actors/spinning-yo-yo.webp",
+      "x": 2377,
+      "y": 720,
+      "width": 118,
+      "height": 244,
+      "part": 3
+    },
+    {
+      "id": "high-seat-west",
+      "file": "scenery/high-seat-west.webp",
+      "x": 882,
+      "y": 382,
+      "width": 842,
+      "height": 116,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "reading-lamp",
+      "file": "scenery/reading-lamp.webp",
+      "x": 1344,
+      "y": 38,
+      "width": 120,
+      "height": 144,
+      "detail": 0.75,
+      "part": 2
+    },
+    {
+      "id": "chess-chair",
+      "file": "scenery/chess-chair.webp",
+      "x": 1210,
+      "y": 623,
+      "width": 274,
+      "height": 346,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "scarf-middle",
+      "file": "toys/scarf-middle.webp",
+      "x": 1220,
+      "y": 590,
+      "width": 578,
+      "height": 96,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "scarf-low-middle",
+      "file": "toys/scarf-low-middle.webp",
+      "x": 1015,
+      "y": 902,
+      "width": 816,
+      "height": 90,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "chess-table-shadow",
+      "file": "shadows/chess-table-shadow.webp",
+      "x": 922,
+      "y": 914,
+      "width": 362,
+      "height": 106,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "restless-hare",
+      "file": "actors/restless-hare.webp",
+      "x": 1192,
+      "y": 438,
+      "width": 296,
+      "height": 410,
+      "part": 2
+    },
+    {
+      "id": "hare-far-foot",
+      "file": "actors/hare-far-foot.webp",
+      "x": 1210,
+      "y": 790,
+      "width": 90,
+      "height": 120,
+      "part": 2
+    },
+    {
+      "id": "hare-near-foot",
+      "file": "actors/hare-near-foot.webp",
+      "x": 1295,
+      "y": 800,
+      "width": 106,
+      "height": 126,
+      "part": 2
+    },
+    {
+      "id": "chess-table",
+      "file": "scenery/chess-table.webp",
+      "x": 938,
+      "y": 725,
+      "width": 334,
+      "height": 260,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "ivory-pawn-a",
+      "file": "scenery/ivory-pawn.webp",
+      "x": 976,
+      "y": 705,
+      "width": 38,
+      "height": 62,
+      "part": 2
+    },
+    {
+      "id": "ivory-pawn-b",
+      "file": "scenery/ivory-pawn.webp",
+      "x": 1030,
+      "y": 720,
+      "width": 38,
+      "height": 62,
+      "part": 2
+    },
+    {
+      "id": "walnut-king",
+      "file": "scenery/walnut-king.webp",
+      "x": 1146,
+      "y": 663,
+      "width": 54,
+      "height": 108,
+      "part": 2
+    },
+    {
+      "id": "walnut-piece",
+      "file": "scenery/walnut-piece.webp",
+      "x": 1200,
+      "y": 716,
+      "width": 36,
+      "height": 68,
+      "part": 2
+    },
+    {
+      "id": "lion-mane",
+      "file": "actors/lion-mane.webp",
+      "x": 916,
+      "y": 42,
+      "width": 384,
+      "height": 352,
+      "detail": 0.75,
+      "part": 2
+    },
+    {
+      "id": "shy-lion",
+      "file": "actors/shy-lion.webp",
+      "x": 978,
+      "y": 91,
+      "width": 272,
+      "height": 316,
+      "detail": 0.75,
+      "part": 2
+    },
+    {
+      "id": "station-paper",
+      "file": "actors/station-paper.webp",
+      "x": 913,
+      "y": 212,
+      "width": 382,
+      "height": 208,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "lookout-tail",
+      "file": "actors/lookout-tail.webp",
+      "x": 1562,
+      "y": 311,
+      "width": 148,
+      "height": 94,
+      "part": 2
+    },
+    {
+      "id": "lookout-meerkat",
+      "file": "actors/lookout-meerkat.webp",
+      "x": 1482,
+      "y": 205,
+      "width": 123,
+      "height": 200,
+      "part": 2
+    },
+    {
+      "id": "fishbowl",
+      "file": "toys/fishbowl.webp",
+      "x": 1724,
+      "y": 210,
+      "width": 226,
+      "height": 192,
+      "part": 2
+    },
+    {
+      "id": "waving-fish",
+      "file": "toys/waving-fish.webp",
+      "x": 1766,
+      "y": 256,
+      "width": 140,
+      "height": 100,
+      "part": 2
+    },
+    {
+      "id": "waving-fin",
+      "file": "toys/waving-fin.webp",
+      "x": 1823,
+      "y": 283,
+      "width": 48,
+      "height": 52,
+      "part": 2
+    },
+    {
+      "id": "heater-shadow",
+      "file": "shadows/heater-shadow.webp",
+      "x": 1438,
+      "y": 914,
+      "width": 400,
+      "height": 106,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "heater-back",
+      "file": "toys/heater-back.webp",
+      "x": 1464,
+      "y": 695,
+      "width": 352,
+      "height": 290,
+      "part": 2
+    },
+    {
+      "id": "rib-1",
+      "file": "toys/heater-rib.webp",
+      "x": 1481,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "rib-2",
+      "file": "toys/heater-rib.webp",
+      "x": 1526,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "rib-3",
+      "file": "toys/heater-rib.webp",
+      "x": 1571,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "rib-5",
+      "file": "toys/heater-rib.webp",
+      "x": 1661,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "rib-6",
+      "file": "toys/heater-rib.webp",
+      "x": 1706,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "rib-7",
+      "file": "toys/heater-rib.webp",
+      "x": 1751,
+      "y": 722,
+      "width": 48,
+      "height": 222,
+      "part": 2
+    },
+    {
+      "id": "valve",
+      "file": "toys/valve.webp",
+      "x": 1784,
+      "y": 733,
+      "width": 74,
+      "height": 70,
+      "part": 2
+    },
+    {
+      "id": "heater-fin-closed",
+      "file": "covers/heater-fin-closed.webp",
+      "x": 1554,
+      "y": 720,
+      "width": 118,
+      "height": 238,
+      "part": 2
+    },
+    {
+      "id": "heater-fin-open",
+      "file": "covers/heater-fin-open.webp",
+      "x": 1554,
+      "y": 720,
+      "width": 118,
+      "height": 238,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "pink-comb",
+      "file": "finds/pink-comb.webp",
+      "x": 1609,
+      "y": 763,
+      "width": 62,
+      "height": 154,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "coat-pegs",
+      "file": "scenery/coat-pegs.webp",
+      "x": 2518,
+      "y": 34,
+      "width": 456,
+      "height": 104,
+      "detail": 0.75,
+      "part": 4
+    },
+    {
+      "id": "raincoat",
+      "file": "scenery/raincoat.webp",
+      "x": 2500,
+      "y": 79,
+      "width": 164,
+      "height": 232,
+      "detail": 0.75,
+      "part": 4
+    },
+    {
+      "id": "railway-coat",
+      "file": "scenery/railway-coat.webp",
+      "x": 2786,
+      "y": 79,
+      "width": 184,
+      "height": 232,
+      "detail": 0.75,
+      "part": 4
+    },
+    {
+      "id": "opossum-tail",
+      "file": "actors/opossum-tail.webp",
+      "x": 2672,
+      "y": 83,
+      "width": 92,
+      "height": 160,
+      "part": 4
+    },
+    {
+      "id": "coat-rack-opossum",
+      "file": "actors/coat-rack-opossum.webp",
+      "x": 2628,
+      "y": 165,
+      "width": 164,
+      "height": 234,
+      "part": 4
+    },
+    {
+      "id": "umbrella-stand-shadow",
+      "file": "shadows/umbrella-stand-shadow.webp",
+      "x": 2540,
+      "y": 910,
+      "width": 476,
+      "height": 110,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "umbrella-blue",
+      "file": "scenery/umbrella-blue.webp",
+      "x": 2556,
+      "y": 406,
+      "width": 182,
+      "height": 490,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "umbrella-mint",
+      "file": "scenery/umbrella-mint.webp",
+      "x": 2815,
+      "y": 415,
+      "width": 196,
+      "height": 498,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "spare-hook",
+      "file": "scenery/spare-hook.webp",
+      "x": 2787,
+      "y": 365,
+      "width": 84,
+      "height": 314,
+      "part": 4
+    },
+    {
+      "id": "umbrella-hook-closed",
+      "file": "covers/umbrella-hook-closed.webp",
+      "x": 2580,
+      "y": 406,
+      "width": 220,
+      "height": 236,
+      "part": 4
+    },
+    {
+      "id": "umbrella-hook-open",
+      "file": "covers/umbrella-hook-open.webp",
+      "x": 2580,
+      "y": 406,
+      "width": 220,
+      "height": 236,
+      "visible": false,
+      "part": 4
+    },
+    {
+      "id": "candy-cane",
+      "file": "finds/candy-cane.webp",
+      "x": 2688,
+      "y": 410,
+      "width": 104,
+      "height": 220,
+      "visible": false,
+      "part": 4
+    },
+    {
+      "id": "basket-front",
+      "file": "scenery/basket-front.webp",
+      "x": 2612,
+      "y": 626,
+      "width": 332,
+      "height": 344,
+      "detail": 0.75,
+      "part": 4
+    }
+  ],
+  "characters": [
+    {
+      "id": "sleeping-moose",
+      "name": "Sleeping moose",
+      "body": "sleeping-moose",
+      "layers": [
+        "moose-antlers",
+        "sleeping-moose",
+        "moose-ear",
+        "lemon-bird",
+        "sky-bird",
+        "peach-bird"
+      ],
+      "part": 1,
+      "x": 438,
+      "y": 586,
+      "r": 154,
+      "feet": [
+        397,
+        850
+      ],
+      "notes": "Twitch the near ear. Let the three birds breathe slowly. Keep both antlers still under the nest, even when the hare tumbles.",
+      "says": []
+    },
+    {
+      "id": "thinking-tortoise",
+      "name": "Thinking tortoise",
+      "body": "thinking-tortoise",
+      "layers": [
+        "thinking-tortoise",
+        "playing-flipper"
+      ],
+      "part": 1,
+      "x": 832,
+      "y": 780,
+      "r": 138,
+      "feet": [
+        828,
+        948
+      ],
+      "hold": [
+        1092,
+        753,
+        48
+      ],
+      "notes": "Since Tuesday, one foreleg has hovered over the next move. Reach towards the board when the knight returns.",
+      "says": [
+        "Hmm. Hmm. Hmm."
+      ]
+    },
+    {
+      "id": "restless-hare",
+      "name": "Restless hare",
+      "body": "restless-hare",
+      "layers": [
+        "restless-hare",
+        "hare-far-foot",
+        "hare-near-foot"
+      ],
+      "part": 2,
+      "x": 1337,
+      "y": 681,
+      "r": 130,
+      "feet": [
+        1336,
+        829
+      ],
+      "notes": "Tap the near foot, then both. Let the hare tumble off the stationary green chair when the tortoise plays.",
+      "says": []
+    },
+    {
+      "id": "shy-lion",
+      "name": "Shy lion",
+      "body": "shy-lion",
+      "layers": [
+        "lion-mane",
+        "shy-lion",
+        "station-paper"
+      ],
+      "part": 2,
+      "x": 1103,
+      "y": 221,
+      "r": 146,
+      "feet": [
+        1113,
+        401
+      ],
+      "hold": [
+        1192,
+        282,
+        42
+      ],
+      "notes": "Peek over the paper. Compress the mane behind the complete head on the comb stroke, then puff it up again.",
+      "says": [
+        "Nobody look at my hair."
+      ]
+    },
+    {
+      "id": "lookout-meerkat",
+      "name": "Lookout meerkat",
+      "body": "lookout-meerkat",
+      "layers": [
+        "lookout-tail",
+        "lookout-meerkat"
+      ],
+      "part": 2,
+      "x": 1544,
+      "y": 288,
+      "r": 96,
+      "feet": [
+        1544,
+        405
+      ],
+      "hold": [
+        1560,
+        331,
+        38
+      ],
+      "notes": "Flick the tail and pop up to look for trains. At twice its usual height the crown clears the top edge by five art pixels.",
+      "says": [
+        "Train? Train? No. Train?"
+      ]
+    },
+    {
+      "id": "knitting-yak",
+      "name": "Knitting yak",
+      "body": "knitting-yak",
+      "layers": [
+        "knitting-yak",
+        "knitting-left",
+        "knitting-right"
+      ],
+      "part": 3,
+      "x": 2184,
+      "y": 200,
+      "r": 148,
+      "feet": [
+        2182,
+        405
+      ],
+      "notes": "Alternate the needle tips over the top stitches. Keep the scarf between the whole lap and the forelegs.",
+      "says": []
+    },
+    {
+      "id": "skunk-with-flowers",
+      "name": "Skunk with flowers",
+      "body": "skunk-with-flowers",
+      "layers": [
+        "skunk-plume",
+        "skunk-with-flowers",
+        "bouquet"
+      ],
+      "part": 3,
+      "x": 2027,
+      "y": 701,
+      "r": 128,
+      "feet": [
+        2018,
+        872
+      ],
+      "notes": "Sway the plume behind the body. Lift the flowers towards the door when the friend arrives.",
+      "says": [
+        "My friend is coming today!"
+      ]
+    },
+    {
+      "id": "yo-yo-lemur",
+      "name": "Yo-yo lemur",
+      "body": "yo-yo-lemur",
+      "layers": [
+        "lemur-tail",
+        "yo-yo-lemur",
+        "spinning-yo-yo"
+      ],
+      "part": 3,
+      "x": 2290,
+      "y": 676,
+      "r": 126,
+      "feet": [
+        2294,
+        876
+      ],
+      "notes": "Flick the ringed tail. Shorten the free string from the top and leave the tangle around the belly.",
+      "says": []
+    },
+    {
+      "id": "coat-rack-opossum",
+      "name": "Coat-rack opossum",
+      "body": "coat-rack-opossum",
+      "layers": [
+        "opossum-tail",
+        "coat-rack-opossum"
+      ],
+      "part": 4,
+      "x": 2712,
+      "y": 289,
+      "r": 90,
+      "feet": [
+        2711,
+        182
+      ],
+      "notes": "Keep the curl on the peg. Rock the sleeper gently about its ankles under the tail.",
+      "says": []
+    }
+  ],
+  "bends": [
+    {
+      "layer": "moose-ear",
+      "pivot": [
+        368,
+        531
+      ],
+      "joint": 18,
+      "swing": 0.12,
+      "every": 3.7
+    },
+    {
+      "layer": "playing-flipper",
+      "pivot": [
+        838,
+        766
+      ],
+      "joint": 19,
+      "swing": 0.11,
+      "every": 4.5
+    },
+    {
+      "layer": "hare-far-foot",
+      "pivot": [
+        1274,
+        815
+      ],
+      "joint": 14,
+      "swing": 0.13,
+      "every": 1.45
+    },
+    {
+      "layer": "hare-near-foot",
+      "pivot": [
+        1373,
+        819
+      ],
+      "joint": 16,
+      "swing": 0.16,
+      "every": 0.82
+    },
+    {
+      "layer": "lookout-tail",
+      "pivot": [
+        1584,
+        390
+      ],
+      "joint": 14,
+      "swing": 0.16,
+      "every": 2.6
+    },
+    {
+      "layer": "knitting-left",
+      "pivot": [
+        2040,
+        304
+      ],
+      "joint": 18,
+      "swing": 0.085,
+      "every": 1.7
+    },
+    {
+      "layer": "knitting-right",
+      "pivot": [
+        2316,
+        299
+      ],
+      "joint": 18,
+      "swing": 0.09,
+      "every": 1.8
+    },
+    {
+      "layer": "skunk-plume",
+      "pivot": [
+        1946,
+        796
+      ],
+      "joint": 16,
+      "swing": 0.12,
+      "every": 3.1
+    },
+    {
+      "layer": "lemur-tail",
+      "pivot": [
+        2374,
+        805
+      ],
+      "joint": 15,
+      "swing": 0.12,
+      "every": 2.2
+    }
+  ],
+  "pivots": [
+    {
+      "layer": "station-paper",
+      "pivot": [
+        1104,
+        317
+      ],
+      "notes": "Nod by 0.05 radians. Lower the paper by up to 34 art pixels for a peek."
+    },
+    {
+      "layer": "coat-rack-opossum",
+      "pivot": [
+        2711,
+        182
+      ],
+      "notes": "Rock the body by 0.07 radians each way with the curled tail still."
+    },
+    {
+      "layer": "spinning-yo-yo",
+      "pivot": [
+        2436,
+        726
+      ],
+      "notes": "Swing by 0.17 radians out from the right paw."
+    },
+    {
+      "layer": "lion-mane",
+      "pivot": [
+        1116,
+        235
+      ],
+      "notes": "Squash the copper mane behind the head. The unobstructed face stays still."
+    }
+  ],
+  "finds": [
+    {
+      "id": "chess-horse",
+      "number": 7,
+      "name": "Chess horse",
+      "part": 1,
+      "x": 640,
+      "y": 360,
+      "r": 100,
+      "size": 64,
+      "layer": "chess-horse",
+      "world": [
+        3300,
+        600
+      ],
+      "reaction": "thinking-tortoise",
+      "cover": {
+        "name": "Speckled nest egg",
+        "closed": "nest-egg-closed",
+        "open": "nest-egg-open"
+      },
+      "riddle": "I’m a horse. I jump in an L.",
+      "hint": "Peek in the nest up high.",
+      "thanks": "Your move. Take your time.",
+      "beat": "The tortoise makes one move. The hare falls off the chair. The moose sleeps on."
+    },
+    {
+      "id": "pink-comb",
+      "number": 8,
+      "name": "Pink comb",
+      "part": 2,
+      "x": 1640,
+      "y": 840,
+      "r": 96,
+      "size": 62,
+      "layer": "pink-comb",
+      "world": [
+        3800,
+        840
+      ],
+      "reaction": "shy-lion",
+      "cover": {
+        "name": "Pink radiator rib",
+        "closed": "heater-fin-closed",
+        "open": "heater-fin-open"
+      },
+      "riddle": "All teeth, no mouth.",
+      "hint": "Look on the ribbed heater.",
+      "thanks": "My hair is a hit!",
+      "beat": "One stroke and the lion’s mane goes perfectly flat. Then, poof."
+    },
+    {
+      "id": "candy-cane",
+      "number": 9,
+      "name": "Candy cane",
+      "part": 4,
+      "x": 2740,
+      "y": 520,
+      "r": 104,
+      "size": 104,
+      "layer": "candy-cane",
+      "world": [
+        4350,
+        680
+      ],
+      "reaction": "lookout-meerkat",
+      "cover": {
+        "name": "Curved umbrella handle",
+        "closed": "umbrella-hook-closed",
+        "open": "umbrella-hook-open"
+      },
+      "riddle": "I’m a hook you can eat.",
+      "hint": "Check the umbrella stand.",
+      "thanks": "Minty! I can see farther!",
+      "beat": "The meerkat stretches up twice as tall, looks round, and shrinks back."
+    }
+  ],
+  "lookalike": {
+    "name": "A horse in a painting",
+    "layer": "horse-painting",
+    "x": 758,
+    "y": 142,
+    "r": 92,
+    "guest": "thinking-tortoise",
+    "line": "That horse never moves."
+  },
+  "toys": [
+    {
+      "id": "heater",
+      "part": 2,
+      "name": "Rattling heater",
+      "x": 1516,
+      "y": 846,
+      "r": 75,
+      "layers": [
+        "heater-back",
+        "rib-1",
+        "rib-2",
+        "rib-3",
+        "heater-fin-closed",
+        "heater-fin-open",
+        "rib-5",
+        "rib-6",
+        "rib-7",
+        "valve"
+      ],
+      "registration": "Rattle the ribs in sequence. Move only the active centre rib. The brass valve turns around its hub.",
+      "pivot": [
+        1821,
+        768
+      ]
+    },
+    {
+      "id": "cuckoo",
+      "part": 1,
+      "name": "Forgetful cuckoo",
+      "x": 406,
+      "y": 134,
+      "r": 90,
+      "layers": [
+        "cuckoo-house",
+        "acorn-pendulum",
+        "forgetful-cuckoo"
+      ],
+      "registration": "Swing the acorn on its pin. Bring the bird through the door, pause for a puzzled tilt, then draw it back in.",
+      "pivot": [
+        406,
+        204
+      ]
+    },
+    {
+      "id": "long-scarf",
+      "part": 2,
+      "name": "One long rippling scarf",
+      "x": 1064,
+      "y": 633,
+      "r": 78,
+      "layers": [
+        "scarf-middle",
+        "scarf-west",
+        "scarf-turn",
+        "scarf-low-west",
+        "scarf-from-yak",
+        "scarf-east",
+        "scarf-low-east",
+        "scarf-tassels",
+        "scarf-low-middle",
+        "yarn-ball"
+      ],
+      "registration": "Send a shallow ripple from the yak around the seats to the tassels. Keep both ends of each run overlapped. The relay crosses the three sections.",
+      "sequence": [
+        "scarf-from-yak",
+        "scarf-east",
+        "scarf-middle",
+        "scarf-west",
+        "scarf-turn",
+        "scarf-low-west",
+        "scarf-low-middle",
+        "scarf-low-east",
+        "scarf-tassels"
+      ],
+      "spots": [
+        [
+          1064,
+          633
+        ],
+        [
+          2100,
+          482
+        ],
+        [
+          149,
+          887
+        ],
+        [
+          2112,
+          956
+        ]
+      ]
+    },
+    {
+      "id": "feathers",
+      "part": 1,
+      "name": "Cushion burps feathers",
+      "x": 423,
+      "y": 919,
+      "r": 90,
+      "layers": [
+        "gingham-cushion",
+        "feather-1",
+        "feather-2",
+        "feather-3"
+      ],
+      "registration": "Squash the cushion. Fan the three loose feathers from the centre tuft and let them float down.",
+      "origin": [
+        438,
+        900
+      ]
+    },
+    {
+      "id": "wave",
+      "part": 2,
+      "name": "Goldfish waves",
+      "x": 1836,
+      "y": 307,
+      "r": 95,
+      "layers": [
+        "fishbowl",
+        "waving-fish",
+        "waving-fin"
+      ],
+      "registration": "Wave only the small fin against the unbroken side of the fish.",
+      "pivot": [
+        1827,
+        310
+      ]
+    }
+  ],
+  "story": {
+    "ending": "The skunk’s friend gets off. Flowers everywhere.",
+    "guest": "skunk-with-flowers",
+    "part": 3,
+    "bouquet": "bouquet",
+    "flowers": [
+      "farewell-flowers-1",
+      "farewell-flowers-2",
+      "farewell-flowers-3"
+    ],
+    "origin": [
+      1942,
+      750
+    ],
+    "notes": "Lift the bouquet, then scatter the loose flowers at the reunion. The arriving friend belongs to the train ending."
+  },
+  "filesRelativeTo": "scenes/train-station/waiting-room/",
+  "coordinates": "The room uses 3060 × 1040 art pixels. Halve local coordinates and add station origin (2980, 420). Bounds and fields named world use station coordinates. Rectangles are [left, top, width, height]. Draw all grounds first, then the other layers in the listed order. Show a layer unless visible is false."
+}
