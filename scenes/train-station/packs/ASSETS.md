@@ -4,6 +4,7 @@ Painted on December 27, 2026 with ChatGPT Images. The brief and four visual refe
 
 - `surprise-train-penguins-gemini-dec27.webp` guided the warm ink outlines and soft, finished colour.
 - `scene3-station-sketch-big(1).webp` supplied the station palette.
+- `3-surprise-train-engine.webp` and `1-duckling-wind-up-train-fix.webp` guided the side view and proportions of the trains.
 
 ## Painting directions
 
@@ -20,7 +21,12 @@ Use warm brown contours, gentle pencil grain under blended colour and a flat bri
 | B3 | Little orange tent with soft folds and a blue bedroll. A plump white pillow with blue piping. Warm light inside a brass and teal carriage lamp. Vegetable soup in a scalloped blue bowl with two curls of steam. |
 | B4 | Blue and cream bunk curtains drawn together on a brass rod. Matching curtains tied back on the same rod line. The loose hems hang lower. Yellow blind half rolled up with a crooked striped hem and pull ring. |
 | B5 | Red and green socks and a striped towel pegged up between two posts. Red and white crossing arm bowing from a pivot on the left. |
+| M1 | Green engine with two wagons of silver churns and milk bottles. |
+| M2 | Blue engine and two open wagons of sleeping sheep, one in a nightcap. |
+| M3 | Red engine with a single flatbed for one enormous proud snail in a cap. |
+| M4 | Closed caramel case, still and asleep. Bread and boat stickers on the front. Case lid cracked open, one eye peeking. Both stickers visible. One open eye under the tilted lid, both stickers and four little boots in mid-stride. |
+| M5 | Clock pigeon stepping left, wings folded. Same blue-gray pigeon with both wings spread wide and feet tucked. Same pigeon braking with raised wings and both feet extended down. |
 
 ## Export
 
-The master paintings were exported to individual PNG files with Node.js and Sharp. Empty space was centred and the background standardised to pure magenta, including holes inside the outlines. The source sheets and temporary export tools are outside the game.
+The master paintings were exported to individual PNG files with Node.js and Sharp. Empty space was centred and the background standardised to pure magenta, including holes inside the outlines. Each train was cropped at its wheel line and scaled as a whole to the same engine height before padding. The source sheets and temporary export tools are outside the game.

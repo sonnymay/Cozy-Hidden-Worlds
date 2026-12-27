@@ -1,6 +1,6 @@
 # Train Station · small pieces
 
-**32 individual PNGs** (15 in `toys-a/`, 17 in `toys-b/`). This inventory and [ASSETS.md](ASSETS.md) are the two accompanying documents.
+**41 individual PNGs** (15 in `toys-a/`, 17 in `toys-b/`, 9 in `moving/`). This inventory and [ASSETS.md](ASSETS.md) are the two accompanying documents.
 
 Each opaque RGB image holds one complete painting. The removable bright pink background is `#FF00FF`. Sizes are in pixels. The art rectangle gives left, top, width and height from the upper-left corner of the PNG. Keep loose pieces such as droplets and butterflies when removing the pink.
 
@@ -47,3 +47,19 @@ The tulip and bunk curtain each have a closed and an open picture. The other 13 
 | [13-carriage-lamp.png](toys-b/13-carriage-lamp.png) | Warm light inside a brass and teal carriage lamp. | 704 × 704 | 178, 64, 349, 577 | B3 |
 | [14-soup-bowl.png](toys-b/14-soup-bowl.png) | Vegetable soup in a scalloped blue bowl with two curls of steam. | 704 × 704 | 99, 67, 506, 571 | B3 |
 | [15-window-blind.png](toys-b/15-window-blind.png) | Yellow blind half rolled up with a crooked striped hem and pull ring. | 1072 × 544 | 111, 62, 850, 420 | B4 |
+
+## Moving pieces · 9
+
+Each passing train includes the engine and all wagons in one left-facing side view. The three engines are 600 pixels tall, matching the supplied engine. At native PNG size all 19 wheel bottoms are on row 719 (counting from zero). Align the trains by their left edges and this row. The two still suitcase poses share a base on row 545. For the pigeon, retain the native scale and align by body centre as the wings spread.
+
+| File | Subject | PNG size | Art rectangle | Source |
+| --- | --- | --- | --- | --- |
+| [01-milk-train.png](moving/01-milk-train.png) | Green engine with two wagons of silver churns and milk bottles. | 2784 × 832 | 140, 120, 2505, 600 | M1 |
+| [02-sleeping-sheep-train.png](moving/02-sleeping-sheep-train.png) | Blue engine and two open wagons of sleeping sheep, one in a nightcap. | 2608 × 832 | 136, 120, 2337, 600 | M2 |
+| [03-snail-express.png](moving/03-snail-express.png) | Red engine with a single flatbed for one enormous proud snail in a cap. | 2048 × 832 | 120, 93, 1808, 627 | M3 |
+| [04-suitcase-asleep.png](moving/04-suitcase-asleep.png) | Closed caramel case, still and asleep. Bread and boat stickers on the front. | 784 × 656 | 97, 110, 591, 436 | M4 |
+| [05-suitcase-peeking.png](moving/05-suitcase-peeking.png) | Case lid cracked open, one eye peeking. Both stickers visible. | 784 × 656 | 95, 104, 594, 442 | M4 |
+| [06-suitcase-running.png](moving/06-suitcase-running.png) | One open eye under the tilted lid, both stickers and four little boots in mid-stride. | 784 × 656 | 67, 63, 650, 530 | M4 |
+| [07-pigeon-walking.png](moving/07-pigeon-walking.png) | Clock pigeon stepping left, wings folded. | 608 × 640 | 66, 86, 477, 469 | M5 |
+| [08-pigeon-flying.png](moving/08-pigeon-flying.png) | Same blue-gray pigeon with both wings spread wide and feet tucked. | 976 × 640 | 69, 108, 839, 424 | M5 |
+| [09-pigeon-landing.png](moving/09-pigeon-landing.png) | Same pigeon braking with raised wings and both feet extended down. | 768 × 640 | 68, 48, 632, 545 | M5 |
