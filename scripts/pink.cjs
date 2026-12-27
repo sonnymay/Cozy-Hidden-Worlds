@@ -39,7 +39,8 @@ async function inspect(id, allowed) {
   const left = Math.min(...layers.map(l => l.x))-pad, top = Math.min(...layers.map(l => l.y))-pad;
   const w = Math.ceil(Math.max(...layers.map(l => l.x+l.width))+pad-left), h = Math.ceil(Math.max(...layers.map(l => l.y+l.height))+pad-top);
   const bends = (data.bends||[]).filter(bend => who.layers.includes(bend.layer)), poses = [{name: 'rest'}];
-  if (bends.length) for (const swing of [-1,1]) poses.push({name: 'limbs '+(swing < 0 ? 'back' : 'forward'), swing});
+  const rocks = (data.idle||[]).some(idle => idle.sway && layers.some(layer => idle.layers ? idle.layers.includes(layer.id) : !(idle.except||[]).includes(layer.id)));
+  if (bends.length || rocks) for (const swing of [-1,1]) poses.push({name: 'limbs '+(swing < 0 ? 'back' : 'forward'), swing});
   for (const [move, {length, steps}] of Object.entries(data.moves)) if (steps.some(step => step.layers.some(layer => who.layers.includes(layer))))
     for (let k = 1; k < 10; k++) poses.push({name: move+' '+k*10+'%', move, at: length*k/10});
   const paint = pose => {
@@ -47,10 +48,14 @@ async function inspect(id, allowed) {
     c.translate(-left,-top);world.portrait(c,id,pose);
     return {picture, pixels: c.getImageData(0,0,w,h).data};
   };
-  const rest = paint({}), result = [];
+  // A guest who leans takes the air between their legs along. So every pose is held
+  // against the whole guest at rest, moved the way the body moves.
+  const body = layers.filter(l => l.visible!==false && !bends.some(b => b.layer===l.id)).sort((a, b) => b.width*b.height-a.width*a.height)
+    .find(l => !(data.idle||[]).some(idle => idle.sway && idle.layers?.includes(l.id))) || layers[0];
+  const result = [];
   for (const pose of poses) {
     const {picture, pixels} = paint(pose);
-    const count = holes(rest.pixels,pixels,w,h,pose.swing ? bends.map(b => [b.pivot[0]-left,b.pivot[1]-top,b.joint]) : []);
+    const count = holes(paint({...pose, whole: body.id}).pixels,pixels,w,h,pose.swing ? bends.map(b => [b.pivot[0]-left,b.pivot[1]-top,b.joint]) : []);
     const pink = createCanvas(w,h), c = pink.getContext('2d');
     c.fillStyle = '#ff2fc4';c.fillRect(0,0,w,h);c.drawImage(picture,0,0);
     result.push({name: pose.name, count, ok: count <= allowed, pink});

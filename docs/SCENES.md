@@ -81,6 +81,24 @@ Words stay short. The checker allows 32 letters for a clue and 40 for a spoken l
 
 Guests are the same size on screen in every world. A world larger than 1536 × 1024 opens at that **normal** view. The player can lean in **close** or see it all from **far** away, where a tap steps closer. Nothing needs to be set for this.
 
+## Bigger jokes
+
+The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
+
+| Ability | Write this |
+| --- | --- |
+| **A way to follow** | A step with `do: 'ride'` and `amount: [{at, x, y, turn, size, face}, …]`, with `at` from 0 to 1. `face: -1` looks the other way. |
+| **Clock hands and split flaps** | `do: 'spin'` makes whole turns. `do: 'flip'` lets a flap fall over so many times. Swap its picture halfway with `show` and `hide`. |
+| **Behind a frame** | On a piece: `frames: [{layers, x, y, width, height}]`. Those layers are never seen outside the box. |
+| **Something new every tap** | On a toy: `turns: [move, …]`, starting with its `move`. |
+| **A lid that closes again** | In a `cover`: `shuts`, in seconds. |
+| **Marks that stay** | On a piece: `lasting: {layer: seconds}`, counted from the start of the ending. `ending.then: [{at, piece, move}]` goes on somewhere else. |
+| **A thank you with the prize in it** | On the `glad` move: `pocket: {at, for}` puts the prize away for a moment. |
+| **Hearts for something else** | On a character: `loves: [x, y]`. |
+| **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |
+
+A picture that a part lists several times, like the flaps of the board, is loaded and kept once.
+
 ## Layer rules for the art
 
 1. **One artboard per piece.** Every layer is cropped, with its top-left position in the list, ordered back to front.

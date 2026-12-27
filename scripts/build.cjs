@@ -43,5 +43,9 @@ if (require.main === module) {
   }
   fs.writeFileSync(path.join(root, 'dist', 'Builder-Test-Corner.html'), bundle('test-corner'));
   console.log('Wrote dist/Builder-Test-Corner.html, a numbered test world that is never shipped');
+  // For Sonny's phone. One file with the ticket hall of the third scene.
+  const hall = bundle('ticket-hall');
+  fs.writeFileSync(path.join(root, 'dist', 'Ticket-Hall-Test.html'), hall);
+  console.log('Wrote dist/Ticket-Hall-Test.html (' + Buffer.byteLength(hall) + ' bytes)');
 }
 module.exports = { bundle };
