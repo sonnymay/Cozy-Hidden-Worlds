@@ -1,6 +1,6 @@
 # Train Station · small pieces
 
-**15 individual PNGs** (15 in `toys-a/`). This inventory and [ASSETS.md](ASSETS.md) are the two accompanying documents.
+**32 individual PNGs** (15 in `toys-a/`, 17 in `toys-b/`). This inventory and [ASSETS.md](ASSETS.md) are the two accompanying documents.
 
 Each opaque RGB image holds one complete painting. The removable bright pink background is `#FF00FF`. Sizes are in pixels. The art rectangle gives left, top, width and height from the upper-left corner of the PNG. Keep loose pieces such as droplets and butterflies when removing the pink.
 
@@ -23,3 +23,27 @@ Each opaque RGB image holds one complete painting. The removable bright pink bac
 | [13-row-of-flags.png](toys-a/13-row-of-flags.png) | One pole with ten coloured pennants and a hanging loop. | 1344 × 512 | 103, 91, 1139, 330 | A4 |
 | [14-drinking-fountain.png](toys-a/14-drinking-fountain.png) | Green cast-iron drinking fountain with a little arc of water. | 704 × 704 | 130, 73, 445, 559 | A3 |
 | [15-flower-tub.png](toys-a/15-flower-tub.png) | Low wooden tub full of red, yellow and coral tulips. | 704 × 704 | 52, 105, 601, 494 | A3 |
+
+## Tap toys B · 17
+
+The tulip and bunk curtain each have a closed and an open picture. The other 13 toys have one picture each.
+
+| File | Subject | PNG size | Art rectangle | Source |
+| --- | --- | --- | --- | --- |
+| [01a-tulip-closed.png](toys-b/01a-tulip-closed.png) | Red tulip in bud with two leaves. The stem ends at (352, 627). | 704 × 704 | 181, 81, 342, 547 | B1 |
+| [01b-tulip-open.png](toys-b/01b-tulip-open.png) | Matching open tulip with golden stamens. The stem ends at (352, 627). | 704 × 704 | 169, 68, 362, 560 | B1 |
+| [02-bicycle-bell.png](toys-b/02-bicycle-bell.png) | Ringing brass bicycle bell with exactly three butterflies above it. | 704 × 704 | 103, 81, 499, 543 | B1 |
+| [03-watering-can.png](toys-b/03-watering-can.png) | Unattended green watering can tipped forward, pouring blue droplets. | 704 × 704 | 69, 72, 567, 560 | B2 |
+| [04-blushing-cactus.png](toys-b/04-blushing-cactus.png) | Round potted cactus with a peach blossom and two pink cheeks. | 704 × 704 | 158, 73, 388, 558 | B1 |
+| [05-petal-basket.png](toys-b/05-petal-basket.png) | Pink petals spilling from a tipped wicker basket. | 704 × 704 | 70, 68, 564, 568 | B2 |
+| [06-bouncing-kettle.png](toys-b/06-bouncing-kettle.png) | The kettle lid bounces on a curl of steam inside the handle. | 704 × 704 | 127, 66, 451, 572 | B2 |
+| [07-washing-line.png](toys-b/07-washing-line.png) | Red and green socks and a striped towel pegged up between two posts. | 1280 × 624 | 90, 83, 1100, 458 | B5 |
+| [08-little-tent.png](toys-b/08-little-tent.png) | Little orange tent with soft folds and a blue bedroll. | 704 × 704 | 67, 92, 570, 520 | B3 |
+| [09-star-campfire.png](toys-b/09-star-campfire.png) | Small log fire with one separate star-shaped spark. | 704 × 704 | 174, 67, 357, 571 | B2 |
+| [10-crossing-gate.png](toys-b/10-crossing-gate.png) | Red and white crossing arm bowing from a pivot on the left. | 1280 × 624 | 104, 60, 1073, 505 | B5 |
+| [11a-bunk-curtain-closed.png](toys-b/11a-bunk-curtain-closed.png) | Blue and cream bunk curtains drawn together on a brass rod. | 1072 × 544 | 74, 62, 923, 402 | B4 |
+| [11b-bunk-curtain-open.png](toys-b/11b-bunk-curtain-open.png) | Matching curtains tied back on the same rod line. The loose hems hang lower. | 1072 × 544 | 74, 62, 924, 438 | B4 |
+| [12-plump-pillow.png](toys-b/12-plump-pillow.png) | A plump white pillow with blue piping. | 704 × 704 | 79, 124, 547, 456 | B3 |
+| [13-carriage-lamp.png](toys-b/13-carriage-lamp.png) | Warm light inside a brass and teal carriage lamp. | 704 × 704 | 178, 64, 349, 577 | B3 |
+| [14-soup-bowl.png](toys-b/14-soup-bowl.png) | Vegetable soup in a scalloped blue bowl with two curls of steam. | 704 × 704 | 99, 67, 506, 571 | B3 |
+| [15-window-blind.png](toys-b/15-window-blind.png) | Yellow blind half rolled up with a crooked striped hem and pull ring. | 1072 × 544 | 111, 62, 850, 420 | B4 |
