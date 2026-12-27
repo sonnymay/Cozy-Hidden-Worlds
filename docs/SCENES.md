@@ -1,6 +1,6 @@
 # Making a scene
 
-A new scene is painted layers plus one data file. It needs no drawing code. The [noodle boat](../scenes/floating-market/scene.js) is the working example.
+A new scene is painted layers plus one data file. It needs no drawing code. The [noodle boat corner](../tests/fixtures/noodle-corner.js) is the working example. Breadbox Hotel and the Floating Market have their own drawing code instead.
 
 ```
 scenes/<world>/scene.js            places, characters, finds and words
@@ -8,7 +8,7 @@ scenes/<world>/<piece>/layers.js   the layer list, exported with the art
 scenes/<world>/<piece>/*.webp      the layers
 ```
 
-Add both scripts to `index.html`, layers first, then run `npm run check`. Try it with `npm run dev` at `?world=<world>`. Breadbox Hotel keeps its own code and does not use this format.
+Add both scripts to `index.html`, layers first, then run `npm run check`. Try it with `npm run dev` at `?world=<world>`.
 
 ## The data
 

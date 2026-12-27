@@ -1,0 +1,50 @@
+{
+  "width": 2304,
+  "height": 1536,
+  "water": "../noodle-boat/water.webp",
+  "wash": "#6adac340",
+  "layers": [
+    {
+      "image": "northwest.webp",
+      "x": -12,
+      "y": -11,
+      "width": 1152,
+      "height": 861
+    },
+    {
+      "image": "northeast.webp",
+      "x": 1265,
+      "y": -7,
+      "width": 1082,
+      "height": 788
+    },
+    {
+      "image": "island.webp",
+      "x": 646,
+      "y": 375,
+      "width": 977,
+      "height": 696
+    },
+    {
+      "image": "../props/arch.webp",
+      "x": -230,
+      "y": 1028,
+      "width": 638,
+      "height": 553
+    },
+    {
+      "image": "../props/bridge.webp",
+      "x": 215,
+      "y": 895,
+      "width": 656,
+      "height": 525
+    },
+    {
+      "image": "../props/arrivals.webp",
+      "x": 1757,
+      "y": 1016,
+      "width": 718,
+      "height": 565
+    }
+  ]
+}

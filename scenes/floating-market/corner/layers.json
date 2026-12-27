@@ -1,0 +1,22 @@
+{
+  "width": 3072,
+  "height": 2048,
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01-background.webp",
+    "02-otter.webp",
+    "03-goose.webp",
+    "04-foreground.webp"
+  ],
+  "hidingPlace": {
+    "center": [
+      1083,
+      1270
+    ],
+    "closed": "05-bowl-closed.webp",
+    "open": "05-bowl-open.webp"
+  }
+}

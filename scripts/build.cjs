@@ -11,8 +11,7 @@ function embed(file) {
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
 
-// Each file holds one world, so a world in progress never reaches players. A
-// world may also borrow a piece from another folder.
+// Each file holds one world, so a world in progress never reaches players.
 function bundle(...folders) {
   if (!folders.length) folders = ['breadbox-hotel'];
   const page = folders.includes('test-corner') ? withCorner(read('index.html')) : read('index.html');
@@ -35,8 +34,7 @@ function bundle(...folders) {
 
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-  for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market'],
-    ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat']]) {
+  for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Floating-Market', 'floating-market']]) {
     const html = bundle(...folders);
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
