@@ -15,9 +15,16 @@ const sceneParts = (() => {
   const size = (piece, layer) => [layer.width,layer.height].map(n => Math.ceil(n*grain(piece,layer)));
 
   // Bytes of memory for one piece, with every bent pose of its soft limbs.
-  function weight(piece, set) {
+  // In a part, the same picture in several places is kept once.
+  const twin = (piece, set, i) => {
+    const same = other => other.file && other.file===set.layers[i].file && size(piece,other).join()===size(piece,set.layers[i]).join() &&
+      ![other,set.layers[i]].some(layer => (piece.bends||[]).some(bend => bend.layer===layer.id));
+    return set.layers.slice(0,i).findIndex(same);
+  };
+  function weight(piece, set, shared = false) {
     let pixels = 0;
-    for (const layer of set.layers) {
+    for (const [i, layer] of set.layers.entries()) {
+      if (shared && twin(piece,set,i)>=0) continue;
       const k = grain(piece,layer), [w, h] = size(piece,layer);
       pixels += w*h;
       for (const bend of piece.bends||[]) if (bend.layer===layer.id) for (const pose of sceneLife.plan(w,h,
@@ -114,5 +121,5 @@ const sceneParts = (() => {
       get memory() {return {used, peak, room}}
     };
   }
-  return {MB, limits, margin, stays, grain, size, weight, box, meets, stream};
+  return {MB, limits, margin, stays, grain, size, twin, weight, box, meets, stream};
 })();

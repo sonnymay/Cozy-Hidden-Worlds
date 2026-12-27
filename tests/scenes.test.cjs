@@ -9,7 +9,7 @@ const boat = options => start({world:'floating-market',...options});
 
 test('every data scene passes the checker, and the checker notices mistakes',() => {
   assert.deepEqual(check().problems,[]);
-  const spoil = change => {const all = load();change(all.scenes[0],all.sets['floating-market/noodle-boat']);return check(all).problems.join()};
+  const spoil = change => {const all = load();change(all.scenes.find(s => s.pieces.some(p => p.layers==='floating-market/noodle-boat')),all.sets['floating-market/noodle-boat']);return check(all).problems.join()};
   assert.match(spoil(s => {s.pieces[0].finds[0].thanks = 'x'.repeat(60)}),/longer than/);
   assert.match(spoil(s => {s.pieces[0].moves.tug.steps[0].layers = ['gosling']}),/missing layer: gosling/);
   assert.match(spoil((s,set) => {set.layers[3].width++}),/not the listed size/);
