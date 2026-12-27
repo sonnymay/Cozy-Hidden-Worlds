@@ -1,0 +1,1824 @@
+{
+  "place": "cafe-corner",
+  "world": {
+    "width": 4608,
+    "height": 3072
+  },
+  "bounds": {
+    "x": 2980,
+    "y": 980,
+    "width": 1530,
+    "height": 560
+  },
+  "width": 3060,
+  "height": 1120,
+  "scale": 0.5,
+  "sharp": 1.5,
+  "pieces": [
+    {
+      "part": 1,
+      "ground": "ground-1",
+      "decodedBytesWithPoses": 2245516,
+      "fileBytes": 218278
+    },
+    {
+      "part": 2,
+      "ground": "ground-2",
+      "decodedBytesWithPoses": 1847700,
+      "fileBytes": 198668
+    },
+    {
+      "part": 3,
+      "ground": "ground-3",
+      "decodedBytesWithPoses": 3175384,
+      "fileBytes": 284534
+    },
+    {
+      "part": 4,
+      "ground": "ground-4",
+      "decodedBytesWithPoses": 2192704,
+      "fileBytes": 223656
+    },
+    {
+      "part": 5,
+      "ground": "ground-5",
+      "decodedBytesWithPoses": 1761820,
+      "fileBytes": 189012
+    },
+    {
+      "part": 6,
+      "ground": "ground-6",
+      "decodedBytesWithPoses": 2243764,
+      "fileBytes": 248968
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground-1",
+      "file": "scenery/ground-1.webp",
+      "x": 0,
+      "y": 0,
+      "width": 516,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 1
+    },
+    {
+      "id": "ground-2",
+      "file": "scenery/ground-2.webp",
+      "x": 504,
+      "y": 0,
+      "width": 522,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 2
+    },
+    {
+      "id": "ground-3",
+      "file": "scenery/ground-3.webp",
+      "x": 1014,
+      "y": 0,
+      "width": 522,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 3
+    },
+    {
+      "id": "ground-4",
+      "file": "scenery/ground-4.webp",
+      "x": 1524,
+      "y": 0,
+      "width": 522,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 4
+    },
+    {
+      "id": "ground-5",
+      "file": "scenery/ground-5.webp",
+      "x": 2034,
+      "y": 0,
+      "width": 522,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 5
+    },
+    {
+      "id": "ground-6",
+      "file": "scenery/ground-6.webp",
+      "x": 2544,
+      "y": 0,
+      "width": 516,
+      "height": 1120,
+      "detail": 0.5,
+      "ground": true,
+      "part": 6
+    },
+    {
+      "id": "canopy-1",
+      "file": "scenery/awning-west.webp",
+      "x": 0,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 1
+    },
+    {
+      "id": "counter-1",
+      "file": "scenery/counter-west.webp",
+      "x": 0,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "tassel-1",
+      "file": "scenery/red-pom.webp",
+      "x": 64,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "tassel-2",
+      "file": "scenery/red-pom.webp",
+      "x": 166,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "tassel-3",
+      "file": "scenery/red-pom.webp",
+      "x": 268,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "tassel-4",
+      "file": "scenery/red-pom.webp",
+      "x": 370,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "tassel-5",
+      "file": "scenery/red-pom.webp",
+      "x": 472,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "barista-shadow",
+      "file": "shadows/barista-shadow.webp",
+      "x": 37,
+      "y": 540,
+      "width": 416,
+      "height": 78,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "coffee-wombat",
+      "file": "actors/coffee-wombat.webp",
+      "x": 77,
+      "y": 233,
+      "width": 348,
+      "height": 362,
+      "part": 1
+    },
+    {
+      "id": "support-paw",
+      "file": "actors/support-paw.webp",
+      "x": 312,
+      "y": 435,
+      "width": 117,
+      "height": 94,
+      "part": 1
+    },
+    {
+      "id": "latte-cup",
+      "file": "scenery/latte-cup.webp",
+      "x": 291,
+      "y": 466,
+      "width": 190,
+      "height": 135,
+      "part": 1
+    },
+    {
+      "id": "foam-face",
+      "file": "reactions/foam-face.webp",
+      "x": 327,
+      "y": 475,
+      "width": 93,
+      "height": 51,
+      "part": 1
+    },
+    {
+      "id": "foam-wink",
+      "file": "reactions/foam-wink.webp",
+      "x": 327,
+      "y": 475,
+      "width": 93,
+      "height": 51,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "stirring-paw",
+      "file": "actors/stirring-paw.webp",
+      "x": 89,
+      "y": 439,
+      "width": 262,
+      "height": 94,
+      "part": 1
+    },
+    {
+      "id": "bear-shadow",
+      "file": "shadows/bear-shadow.webp",
+      "x": 56,
+      "y": 980,
+      "width": 436,
+      "height": 116,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "hot-polar-bear",
+      "file": "actors/hot-polar-bear.webp",
+      "x": 50,
+      "y": 687,
+      "width": 398,
+      "height": 398,
+      "part": 1
+    },
+    {
+      "id": "far-paw",
+      "file": "actors/far-paw.webp",
+      "x": 292,
+      "y": 886,
+      "width": 150,
+      "height": 109,
+      "part": 1
+    },
+    {
+      "id": "cocoa-paw",
+      "file": "actors/cocoa-paw.webp",
+      "x": 168,
+      "y": 859,
+      "width": 241,
+      "height": 166,
+      "part": 1
+    },
+    {
+      "id": "second-drop",
+      "file": "reactions/second-drop.webp",
+      "x": 380,
+      "y": 728,
+      "width": 32,
+      "height": 50,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "canopy-2",
+      "file": "scenery/awning-east.webp",
+      "x": 510,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 2
+    },
+    {
+      "id": "counter-2",
+      "file": "scenery/counter-east.webp",
+      "x": 510,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "tassel-6",
+      "file": "scenery/red-pom.webp",
+      "x": 574,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 2
+    },
+    {
+      "id": "tassel-7",
+      "file": "scenery/red-pom.webp",
+      "x": 676,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 2
+    },
+    {
+      "id": "tassel-8",
+      "file": "scenery/red-pom.webp",
+      "x": 778,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 2
+    },
+    {
+      "id": "tassel-9",
+      "file": "scenery/red-pom.webp",
+      "x": 880,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 2
+    },
+    {
+      "id": "tassel-10",
+      "file": "scenery/red-pom.webp",
+      "x": 982,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 2
+    },
+    {
+      "id": "lamp-west",
+      "file": "scenery/lamp-west.webp",
+      "x": 484,
+      "y": 190,
+      "width": 150,
+      "height": 178,
+      "part": 2
+    },
+    {
+      "id": "espresso-machine",
+      "file": "toys/espresso-machine.webp",
+      "x": 504,
+      "y": 368,
+      "width": 268,
+      "height": 227,
+      "part": 2
+    },
+    {
+      "id": "wisp",
+      "file": "toys/wisp.webp",
+      "x": 458,
+      "y": 256,
+      "width": 123,
+      "height": 204,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "menu-board",
+      "file": "toys/menu-board.webp",
+      "x": 765,
+      "y": 257,
+      "width": 211,
+      "height": 139,
+      "part": 2
+    },
+    {
+      "id": "sugar-lookalike",
+      "file": "scenery/sugar-lookalike.webp",
+      "x": 778,
+      "y": 472,
+      "width": 130,
+      "height": 119,
+      "part": 2
+    },
+    {
+      "id": "sugar-table-shadow",
+      "file": "shadows/sugar-table-shadow.webp",
+      "x": 453,
+      "y": 1018,
+      "width": 542,
+      "height": 98,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "sugar-table",
+      "file": "scenery/sugar-table.webp",
+      "x": 496,
+      "y": 933,
+      "width": 458,
+      "height": 162,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "red-sugar-bowl",
+      "file": "scenery/red-sugar-bowl.webp",
+      "x": 534,
+      "y": 745,
+      "width": 401,
+      "height": 244,
+      "part": 2
+    },
+    {
+      "id": "top-cubes-closed",
+      "file": "covers/top-cubes-closed.webp",
+      "x": 549,
+      "y": 670,
+      "width": 295,
+      "height": 189,
+      "part": 2
+    },
+    {
+      "id": "top-cubes-open",
+      "file": "covers/top-cubes-open.webp",
+      "x": 549,
+      "y": 670,
+      "width": 295,
+      "height": 189,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "marshmallow",
+      "file": "finds/marshmallow.webp",
+      "x": 692,
+      "y": 752,
+      "width": 96,
+      "height": 96,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "canopy-3",
+      "file": "scenery/awning-west.webp",
+      "x": 1020,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 3
+    },
+    {
+      "id": "counter-3",
+      "file": "scenery/counter-west.webp",
+      "x": 1020,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "tassel-11",
+      "file": "scenery/red-pom.webp",
+      "x": 1084,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "tassel-12",
+      "file": "scenery/red-pom.webp",
+      "x": 1186,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "tassel-13",
+      "file": "scenery/red-pom.webp",
+      "x": 1288,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "tassel-14",
+      "file": "scenery/red-pom.webp",
+      "x": 1390,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "tassel-15",
+      "file": "scenery/red-pom.webp",
+      "x": 1492,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 3
+    },
+    {
+      "id": "bucket-shadow",
+      "file": "shadows/bucket-shadow.webp",
+      "x": 1075,
+      "y": 543,
+      "width": 372,
+      "height": 78,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "cup-l-sky",
+      "file": "actors/cup-l-sky.webp",
+      "x": 1004,
+      "y": 257,
+      "width": 180,
+      "height": 230,
+      "part": 3
+    },
+    {
+      "id": "cup-l-rose",
+      "file": "actors/cup-l-rose.webp",
+      "x": 911,
+      "y": 404,
+      "width": 274,
+      "height": 156,
+      "part": 3
+    },
+    {
+      "id": "cup-l-lemon",
+      "file": "actors/cup-l-lemon.webp",
+      "x": 976,
+      "y": 492,
+      "width": 214,
+      "height": 130,
+      "part": 3
+    },
+    {
+      "id": "cup-l-leaf",
+      "file": "actors/cup-l-leaf.webp",
+      "x": 1079,
+      "y": 426,
+      "width": 148,
+      "height": 127,
+      "part": 3
+    },
+    {
+      "id": "cup-r-sky",
+      "file": "actors/cup-r-sky.webp",
+      "x": 1324,
+      "y": 257,
+      "width": 180,
+      "height": 230,
+      "part": 3
+    },
+    {
+      "id": "cup-r-rose",
+      "file": "actors/cup-r-rose.webp",
+      "x": 1323,
+      "y": 404,
+      "width": 274,
+      "height": 156,
+      "part": 3
+    },
+    {
+      "id": "cup-r-lemon",
+      "file": "actors/cup-r-lemon.webp",
+      "x": 1318,
+      "y": 492,
+      "width": 214,
+      "height": 130,
+      "part": 3
+    },
+    {
+      "id": "cup-r-leaf",
+      "file": "actors/cup-r-leaf.webp",
+      "x": 1281,
+      "y": 426,
+      "width": 148,
+      "height": 127,
+      "part": 3
+    },
+    {
+      "id": "octopus-waiter",
+      "file": "actors/octopus-waiter.webp",
+      "x": 1134,
+      "y": 212,
+      "width": 240,
+      "height": 305,
+      "part": 3
+    },
+    {
+      "id": "rolling-bucket",
+      "file": "actors/rolling-bucket.webp",
+      "x": 1141,
+      "y": 482,
+      "width": 226,
+      "height": 130,
+      "part": 3
+    },
+    {
+      "id": "anteater-shadow",
+      "file": "shadows/anteater-shadow.webp",
+      "x": 1034,
+      "y": 1005,
+      "width": 500,
+      "height": 104,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "anteater-tail",
+      "file": "actors/anteater-tail.webp",
+      "x": 1340,
+      "y": 869,
+      "width": 272,
+      "height": 180,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "shake-shadow",
+      "file": "shadows/shake-shadow.webp",
+      "x": 913,
+      "y": 1029,
+      "width": 238,
+      "height": 70,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "strawberry-shake",
+      "file": "scenery/strawberry-shake.webp",
+      "x": 982,
+      "y": 905,
+      "width": 136,
+      "height": 169,
+      "part": 3
+    },
+    {
+      "id": "milkshake-anteater",
+      "file": "actors/milkshake-anteater.webp",
+      "x": 1040,
+      "y": 693,
+      "width": 410,
+      "height": 379,
+      "part": 3
+    },
+    {
+      "id": "canopy-4",
+      "file": "scenery/awning-east.webp",
+      "x": 1530,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 4
+    },
+    {
+      "id": "counter-4",
+      "file": "scenery/counter-east.webp",
+      "x": 1530,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "tassel-16",
+      "file": "scenery/red-pom.webp",
+      "x": 1594,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 4
+    },
+    {
+      "id": "tassel-17",
+      "file": "scenery/red-pom.webp",
+      "x": 1696,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 4
+    },
+    {
+      "id": "tassel-18",
+      "file": "scenery/red-pom.webp",
+      "x": 1798,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 4
+    },
+    {
+      "id": "tassel-19",
+      "file": "scenery/red-pom.webp",
+      "x": 1900,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 4
+    },
+    {
+      "id": "bird-perch",
+      "file": "scenery/bird-perch.webp",
+      "x": 1625,
+      "y": 533,
+      "width": 470,
+      "height": 94,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "shared-straw",
+      "file": "actors/shared-straw.webp",
+      "x": 1800,
+      "y": 359,
+      "width": 159,
+      "height": 21,
+      "part": 4
+    },
+    {
+      "id": "blue-budgie",
+      "file": "actors/blue-budgie.webp",
+      "x": 1570,
+      "y": 314,
+      "width": 260,
+      "height": 236,
+      "part": 4
+    },
+    {
+      "id": "green-budgie",
+      "file": "actors/green-budgie.webp",
+      "x": 1925,
+      "y": 308,
+      "width": 249,
+      "height": 242,
+      "part": 4
+    },
+    {
+      "id": "blue-wing",
+      "file": "actors/blue-wing.webp",
+      "x": 1627,
+      "y": 422,
+      "width": 127,
+      "height": 94,
+      "part": 4
+    },
+    {
+      "id": "green-wing",
+      "file": "actors/green-wing.webp",
+      "x": 1980,
+      "y": 423,
+      "width": 126,
+      "height": 92,
+      "part": 4
+    },
+    {
+      "id": "picnic-table-shadow",
+      "file": "shadows/picnic-table-shadow.webp",
+      "x": 1520,
+      "y": 1029,
+      "width": 596,
+      "height": 88,
+      "detail": 0.5,
+      "part": 4
+    },
+    {
+      "id": "checkered-chameleon",
+      "file": "actors/checkered-chameleon.webp",
+      "x": 1734,
+      "y": 839,
+      "width": 227,
+      "height": 124,
+      "part": 4
+    },
+    {
+      "id": "curl",
+      "file": "actors/curl.webp",
+      "x": 1743,
+      "y": 861,
+      "width": 112,
+      "height": 94,
+      "part": 4
+    },
+    {
+      "id": "picnic-table",
+      "file": "scenery/picnic-table.webp",
+      "x": 1574,
+      "y": 818,
+      "width": 509,
+      "height": 275,
+      "part": 4
+    },
+    {
+      "id": "searching-eyes",
+      "file": "actors/searching-eyes.webp",
+      "x": 1800,
+      "y": 905,
+      "width": 114,
+      "height": 62,
+      "part": 4
+    },
+    {
+      "id": "pepper-pot",
+      "file": "toys/pepper-pot.webp",
+      "x": 1610,
+      "y": 717,
+      "width": 111,
+      "height": 145,
+      "part": 4
+    },
+    {
+      "id": "sneeze-drop-1",
+      "file": "toys/sneeze-drop.webp",
+      "x": 1652,
+      "y": 770,
+      "width": 21,
+      "height": 34,
+      "visible": false,
+      "part": 4
+    },
+    {
+      "id": "sneeze-drop-2",
+      "file": "toys/sneeze-drop.webp",
+      "x": 1652,
+      "y": 770,
+      "width": 21,
+      "height": 34,
+      "visible": false,
+      "part": 4
+    },
+    {
+      "id": "sneeze-drop-3",
+      "file": "toys/sneeze-drop.webp",
+      "x": 1652,
+      "y": 770,
+      "width": 21,
+      "height": 34,
+      "visible": false,
+      "part": 4
+    },
+    {
+      "id": "counter-snail",
+      "file": "actors/counter-snail.webp",
+      "x": 1774,
+      "y": 722,
+      "width": 240,
+      "height": 137,
+      "part": 4
+    },
+    {
+      "id": "feelers",
+      "file": "actors/feelers.webp",
+      "x": 1939,
+      "y": 702,
+      "width": 71,
+      "height": 63,
+      "part": 4
+    },
+    {
+      "id": "canopy-5",
+      "file": "scenery/awning-west.webp",
+      "x": 2040,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 5
+    },
+    {
+      "id": "counter-5",
+      "file": "scenery/counter-west.webp",
+      "x": 2040,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 5
+    },
+    {
+      "id": "awning-ball-closed",
+      "file": "covers/awning-ball-closed.webp",
+      "x": 2002,
+      "y": 62,
+      "width": 168,
+      "height": 186,
+      "part": 5
+    },
+    {
+      "id": "awning-ball-open",
+      "file": "covers/awning-ball-open.webp",
+      "x": 2002,
+      "y": 62,
+      "width": 168,
+      "height": 186,
+      "visible": false,
+      "part": 5
+    },
+    {
+      "id": "cherry",
+      "file": "finds/cherry.webp",
+      "x": 1998,
+      "y": 148,
+      "width": 84,
+      "height": 104,
+      "visible": false,
+      "part": 5
+    },
+    {
+      "id": "tassel-21",
+      "file": "scenery/red-pom.webp",
+      "x": 2104,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 5
+    },
+    {
+      "id": "tassel-22",
+      "file": "scenery/red-pom.webp",
+      "x": 2206,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 5
+    },
+    {
+      "id": "tassel-23",
+      "file": "scenery/red-pom.webp",
+      "x": 2308,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 5
+    },
+    {
+      "id": "tassel-24",
+      "file": "scenery/red-pom.webp",
+      "x": 2410,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 5
+    },
+    {
+      "id": "tassel-25",
+      "file": "scenery/red-pom.webp",
+      "x": 2512,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 5
+    },
+    {
+      "id": "lamp-east",
+      "file": "scenery/lamp-east.webp",
+      "x": 2247,
+      "y": 190,
+      "width": 150,
+      "height": 178,
+      "part": 5
+    },
+    {
+      "id": "cake-stand",
+      "file": "toys/cake-stand.webp",
+      "x": 2147,
+      "y": 491,
+      "width": 234,
+      "height": 113,
+      "part": 5
+    },
+    {
+      "id": "wobbly-cake",
+      "file": "toys/wobbly-cake.webp",
+      "x": 2174,
+      "y": 368,
+      "width": 181,
+      "height": 157,
+      "part": 5
+    },
+    {
+      "id": "gerbil-shadow",
+      "file": "shadows/gerbil-shadow.webp",
+      "x": 2088,
+      "y": 1000,
+      "width": 434,
+      "height": 104,
+      "detail": 0.5,
+      "part": 5
+    },
+    {
+      "id": "gerbil-tail",
+      "file": "actors/gerbil-tail.webp",
+      "x": 2310,
+      "y": 891,
+      "width": 198,
+      "height": 146,
+      "detail": 0.5,
+      "part": 5
+    },
+    {
+      "id": "full-cheeked-gerbil",
+      "file": "actors/full-cheeked-gerbil.webp",
+      "x": 2132,
+      "y": 697,
+      "width": 299,
+      "height": 369,
+      "part": 5
+    },
+    {
+      "id": "other-cheek",
+      "file": "reactions/other-cheek.webp",
+      "x": 2117,
+      "y": 795,
+      "width": 139,
+      "height": 121,
+      "visible": false,
+      "part": 5
+    },
+    {
+      "id": "pastry-basket",
+      "file": "scenery/pastry-basket.webp",
+      "x": 2020,
+      "y": 934,
+      "width": 179,
+      "height": 149,
+      "part": 5
+    },
+    {
+      "id": "canopy-6",
+      "file": "scenery/awning-east.webp",
+      "x": 2550,
+      "y": 0,
+      "width": 510,
+      "height": 182,
+      "part": 6
+    },
+    {
+      "id": "counter-6",
+      "file": "scenery/counter-east.webp",
+      "x": 2550,
+      "y": 565,
+      "width": 510,
+      "height": 116,
+      "detail": 0.5,
+      "part": 6
+    },
+    {
+      "id": "tassel-26",
+      "file": "scenery/red-pom.webp",
+      "x": 2614,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 6
+    },
+    {
+      "id": "tassel-27",
+      "file": "scenery/red-pom.webp",
+      "x": 2716,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 6
+    },
+    {
+      "id": "tassel-28",
+      "file": "scenery/red-pom.webp",
+      "x": 2818,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 6
+    },
+    {
+      "id": "tassel-29",
+      "file": "scenery/red-pom.webp",
+      "x": 2920,
+      "y": 152,
+      "width": 76,
+      "height": 96,
+      "part": 6
+    },
+    {
+      "id": "puffin-shadow",
+      "file": "shadows/puffin-shadow.webp",
+      "x": 2473,
+      "y": 554,
+      "width": 366,
+      "height": 70,
+      "detail": 0.5,
+      "part": 6
+    },
+    {
+      "id": "pancake-puffin",
+      "file": "actors/pancake-puffin.webp",
+      "x": 2486,
+      "y": 249,
+      "width": 242,
+      "height": 345,
+      "part": 6
+    },
+    {
+      "id": "pan-wing",
+      "file": "actors/pan-wing.webp",
+      "x": 2348,
+      "y": 421,
+      "width": 323,
+      "height": 143,
+      "part": 6
+    },
+    {
+      "id": "flying-pancake",
+      "file": "actors/flying-pancake.webp",
+      "x": 2353,
+      "y": 459,
+      "width": 125,
+      "height": 77,
+      "part": 6
+    },
+    {
+      "id": "cup-shelf",
+      "file": "scenery/cup-shelf.webp",
+      "x": 2740,
+      "y": 403,
+      "width": 292,
+      "height": 70,
+      "part": 6
+    },
+    {
+      "id": "teacup-1",
+      "file": "toys/pink-cup.webp",
+      "x": 2752,
+      "y": 350,
+      "width": 86,
+      "height": 60,
+      "part": 6
+    },
+    {
+      "id": "teacup-2",
+      "file": "toys/lemon-cup.webp",
+      "x": 2842,
+      "y": 350,
+      "width": 86,
+      "height": 60,
+      "part": 6
+    },
+    {
+      "id": "teacup-3",
+      "file": "toys/pink-cup.webp",
+      "x": 2932,
+      "y": 350,
+      "width": 86,
+      "height": 60,
+      "part": 6
+    },
+    {
+      "id": "pastries",
+      "file": "scenery/pastries.webp",
+      "x": 2801,
+      "y": 464,
+      "width": 153,
+      "height": 122,
+      "part": 6
+    },
+    {
+      "id": "kitchen-door",
+      "file": "scenery/kitchen-door.webp",
+      "x": 2788,
+      "y": 702,
+      "width": 242,
+      "height": 332,
+      "part": 6
+    },
+    {
+      "id": "red-knob",
+      "file": "scenery/red-knob.webp",
+      "x": 2923,
+      "y": 896,
+      "width": 83,
+      "height": 72,
+      "part": 6
+    },
+    {
+      "id": "coasters-shadow",
+      "file": "shadows/coasters-shadow.webp",
+      "x": 2450,
+      "y": 1010,
+      "width": 366,
+      "height": 86,
+      "detail": 0.5,
+      "part": 6
+    },
+    {
+      "id": "cork-base",
+      "file": "scenery/cork-base.webp",
+      "x": 2496,
+      "y": 845,
+      "width": 286,
+      "height": 206,
+      "part": 6
+    },
+    {
+      "id": "top-coaster-closed",
+      "file": "covers/top-coaster-closed.webp",
+      "x": 2508,
+      "y": 694,
+      "width": 266,
+      "height": 215,
+      "part": 6
+    },
+    {
+      "id": "top-coaster-open",
+      "file": "covers/top-coaster-open.webp",
+      "x": 2508,
+      "y": 694,
+      "width": 266,
+      "height": 215,
+      "visible": false,
+      "part": 6
+    },
+    {
+      "id": "cookie",
+      "file": "finds/cookie.webp",
+      "x": 2564,
+      "y": 782,
+      "width": 152,
+      "height": 116,
+      "visible": false,
+      "part": 6
+    }
+  ],
+  "characters": [
+    {
+      "id": "coffee-wombat",
+      "name": "Wombat at the coffee",
+      "body": "coffee-wombat",
+      "layers": [
+        "coffee-wombat",
+        "support-paw",
+        "stirring-paw"
+      ],
+      "part": 1,
+      "x": 252,
+      "y": 382,
+      "r": 147,
+      "feet": [
+        237,
+        585
+      ],
+      "notes": "The spoon and paw stir together. Leave the cup on the counter. Swap the foam face for its wink and back.",
+      "says": [
+        "Coffee? Cocoa? Hug?"
+      ]
+    },
+    {
+      "id": "hot-polar-bear",
+      "name": "Hot polar bear",
+      "body": "hot-polar-bear",
+      "layers": [
+        "hot-polar-bear",
+        "far-paw",
+        "cocoa-paw",
+        "second-drop"
+      ],
+      "part": 1,
+      "x": 247,
+      "y": 850,
+      "r": 160,
+      "feet": [
+        244,
+        1068
+      ],
+      "hold": [
+        355,
+        921,
+        31
+      ],
+      "notes": "Sit down into both scarves as the marshmallow drops into the cocoa. The mug and fingers always move together.",
+      "says": [
+        "I dressed for the wrong train."
+      ]
+    },
+    {
+      "id": "milkshake-anteater",
+      "name": "Milkshake anteater",
+      "body": "milkshake-anteater",
+      "layers": [
+        "anteater-tail",
+        "milkshake-anteater"
+      ],
+      "part": 3,
+      "x": 1286,
+      "y": 858,
+      "r": 158,
+      "feet": [
+        1280,
+        1060
+      ],
+      "hold": [
+        1037,
+        913,
+        55
+      ],
+      "notes": "The snout dips into the whipped cream. Slurp the cherry up the nose and pop it back out. Leave the glass on the floor.",
+      "says": [
+        "Sluuurp. Built-in straw."
+      ]
+    },
+    {
+      "id": "full-cheeked-gerbil",
+      "name": "Full-cheeked gerbil",
+      "body": "full-cheeked-gerbil",
+      "layers": [
+        "gerbil-tail",
+        "full-cheeked-gerbil",
+        "other-cheek"
+      ],
+      "part": 5,
+      "x": 2289,
+      "y": 851,
+      "r": 142,
+      "feet": [
+        2284,
+        1048
+      ],
+      "hold": [
+        2280,
+        938,
+        60
+      ],
+      "notes": "The paws meet over the belly. Bring the cookie to the paws, then tuck it into the other cheek.",
+      "says": [
+        "Mmf mmf, pweese."
+      ]
+    },
+    {
+      "id": "octopus-waiter",
+      "name": "Octopus waiter",
+      "body": "octopus-waiter",
+      "layers": [
+        "cup-l-sky",
+        "cup-l-rose",
+        "cup-l-lemon",
+        "cup-l-leaf",
+        "cup-r-sky",
+        "cup-r-rose",
+        "cup-r-lemon",
+        "cup-r-leaf",
+        "octopus-waiter",
+        "rolling-bucket"
+      ],
+      "part": 3,
+      "x": 1256,
+      "y": 392,
+      "r": 141,
+      "feet": [
+        1254,
+        607
+      ],
+      "notes": "All eight tentacles come with a cup in the grip. Rock the high pair gently and roll the whole bucket and waiter together.",
+      "says": []
+    },
+    {
+      "id": "two-parakeets",
+      "name": "Two parakeets",
+      "body": "blue-budgie",
+      "layers": [
+        "shared-straw",
+        "blue-budgie",
+        "green-budgie",
+        "blue-wing",
+        "green-wing"
+      ],
+      "part": 4,
+      "x": 1870,
+      "y": 415,
+      "r": 161,
+      "feet": [
+        1868,
+        541
+      ],
+      "notes": "Flap the two wings separately. Keep both bills and the straw together for the tug of war.",
+      "says": []
+    },
+    {
+      "id": "counter-snail",
+      "name": "Snail at the counter",
+      "body": "counter-snail",
+      "layers": [
+        "counter-snail",
+        "feelers"
+      ],
+      "part": 4,
+      "x": 1892,
+      "y": 788,
+      "r": 91,
+      "feet": [
+        1896,
+        850
+      ],
+      "notes": "Waggle both tips. Creep along the rear edge of the table in tiny increments.",
+      "says": []
+    },
+    {
+      "id": "checkered-chameleon",
+      "name": "Checkered chameleon",
+      "body": "checkered-chameleon",
+      "layers": [
+        "checkered-chameleon",
+        "curl",
+        "searching-eyes"
+      ],
+      "part": 4,
+      "x": 1857,
+      "y": 935,
+      "r": 85,
+      "feet": [
+        1873,
+        959
+      ],
+      "notes": "Body and tail behind the cloth. Only the roving eyes show. Hide the loose eyes for a full-body peek.",
+      "says": []
+    },
+    {
+      "id": "pancake-puffin",
+      "name": "Pancake puffin",
+      "body": "pancake-puffin",
+      "layers": [
+        "pancake-puffin",
+        "pan-wing",
+        "flying-pancake"
+      ],
+      "part": 6,
+      "x": 2606,
+      "y": 413,
+      "r": 144,
+      "feet": [
+        2600,
+        586
+      ],
+      "notes": "The wing grips the skillet. Flip the pancake separately, then land it on the head at 2522, 208.",
+      "says": []
+    }
+  ],
+  "bends": [
+    {
+      "layer": "stirring-paw",
+      "pivot": [
+        147,
+        475
+      ],
+      "joint": 18,
+      "swing": 0.059,
+      "every": 3.3
+    },
+    {
+      "layer": "cocoa-paw",
+      "pivot": [
+        226,
+        930
+      ],
+      "joint": 18,
+      "swing": 0.048,
+      "every": 4.6
+    },
+    {
+      "layer": "anteater-tail",
+      "pivot": [
+        1404,
+        975
+      ],
+      "joint": 20,
+      "swing": 0.13,
+      "every": 4.2
+    },
+    {
+      "layer": "gerbil-tail",
+      "pivot": [
+        2370,
+        996
+      ],
+      "joint": 15,
+      "swing": 0.18,
+      "every": 2.7
+    },
+    {
+      "layer": "cup-l-sky",
+      "pivot": [
+        1160,
+        430
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.5
+    },
+    {
+      "layer": "cup-r-sky",
+      "pivot": [
+        1348,
+        430
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.9
+    },
+    {
+      "layer": "blue-wing",
+      "pivot": [
+        1718,
+        455
+      ],
+      "joint": 14,
+      "swing": 0.19,
+      "every": 2.6
+    },
+    {
+      "layer": "green-wing",
+      "pivot": [
+        2017,
+        453
+      ],
+      "joint": 14,
+      "swing": 0.175,
+      "every": 2.9
+    },
+    {
+      "layer": "feelers",
+      "pivot": [
+        1975,
+        746
+      ],
+      "joint": 10,
+      "swing": 0.22,
+      "every": 3.7
+    },
+    {
+      "layer": "curl",
+      "pivot": [
+        1830,
+        903
+      ],
+      "joint": 10,
+      "swing": 0.12,
+      "every": 3.8
+    },
+    {
+      "layer": "pan-wing",
+      "pivot": [
+        2630,
+        465
+      ],
+      "joint": 17,
+      "swing": 0.06,
+      "every": 4
+    }
+  ],
+  "pivots": [
+    {
+      "layer": "searching-eyes",
+      "pivot": [
+        1857,
+        936
+      ],
+      "notes": "Glance 36 pixels either way across the cloth. A blink can squash just this pair."
+    },
+    {
+      "layer": "shared-straw",
+      "pivot": [
+        1876,
+        369
+      ],
+      "notes": "Translate the birds with the straw. Its ends are behind both beaks."
+    },
+    {
+      "layer": "flying-pancake",
+      "pivot": [
+        2416,
+        498
+      ],
+      "notes": "Keep it on the pan through the wind-up, then flip onto the puffin."
+    },
+    {
+      "layer": "foam-face",
+      "pivot": [
+        373,
+        500
+      ],
+      "notes": "The foam face and wink share the same rectangle on the coffee."
+    },
+    {
+      "layer": "rolling-bucket",
+      "pivot": [
+        1254,
+        601
+      ],
+      "notes": "Move the bucket with the waiter and all eight of its cups."
+    }
+  ],
+  "finds": [
+    {
+      "id": "marshmallow",
+      "number": 10,
+      "name": "Marshmallow",
+      "part": 2,
+      "x": 740,
+      "y": 800,
+      "r": 100,
+      "size": 77,
+      "layer": "marshmallow",
+      "world": [
+        3350,
+        1380
+      ],
+      "reaction": "hot-polar-bear",
+      "cover": {
+        "name": "Red sugar bowl",
+        "closed": "top-cubes-closed",
+        "open": "top-cubes-open"
+      },
+      "riddle": "I’m a pillow for cocoa.",
+      "hint": "Open the sugar bowl.",
+      "thanks": "A tiny snowball! Thanks!",
+      "beat": "Into the cocoa it goes, and the bear sinks happily into its scarf."
+    },
+    {
+      "id": "cherry",
+      "number": 11,
+      "name": "Cherry",
+      "part": 5,
+      "x": 2040,
+      "y": 200,
+      "r": 100,
+      "size": 65,
+      "layer": "cherry",
+      "world": [
+        4000,
+        1080
+      ],
+      "reaction": "milkshake-anteater",
+      "cover": {
+        "name": "Awning pom-pom",
+        "closed": "awning-ball-closed",
+        "open": "awning-ball-open"
+      },
+      "riddle": "I always get to sit on top.",
+      "hint": "Check the awning’s red balls.",
+      "thanks": "My shake was lonely!",
+      "beat": "It lands on the shake. The anteater slurps it up its long nose, and it pops back out."
+    },
+    {
+      "id": "cookie",
+      "number": 12,
+      "name": "Cookie",
+      "part": 6,
+      "x": 2640,
+      "y": 840,
+      "r": 100,
+      "size": 94,
+      "layer": "cookie",
+      "world": [
+        4300,
+        1400
+      ],
+      "reaction": "full-cheeked-gerbil",
+      "cover": {
+        "name": "Round coasters",
+        "closed": "top-coaster-closed",
+        "open": "top-coaster-open"
+      },
+      "riddle": "I crumble when you hug me.",
+      "hint": "Lift the round coasters.",
+      "thanks": "There’s always room!",
+      "beat": "One cheek is full. The gerbil thinks, then uses the other cheek."
+    }
+  ],
+  "lookalikes": [
+    {
+      "name": "A second sugar bowl",
+      "part": 2,
+      "layer": "sugar-lookalike",
+      "x": 843,
+      "y": 532,
+      "r": 72,
+      "guest": "hot-polar-bear",
+      "line": "Just sugar. Very square."
+    },
+    {
+      "name": "A round red doorknob",
+      "part": 6,
+      "layer": "red-knob",
+      "x": 2964,
+      "y": 932,
+      "r": 76,
+      "guest": "milkshake-anteater",
+      "line": "That cherry opens a door!"
+    }
+  ],
+  "toys": [
+    {
+      "id": "coffee-puff",
+      "part": 2,
+      "name": "Coffee machine",
+      "x": 640,
+      "y": 480,
+      "r": 112,
+      "layers": [
+        "espresso-machine",
+        "wisp"
+      ],
+      "registration": "Puff a soft translucent wisp from the brass wand, then let it fade.",
+      "pivot": [
+        518,
+        463
+      ]
+    },
+    {
+      "id": "cake-wobble",
+      "part": 5,
+      "name": "Wobbling cake",
+      "x": 2264,
+      "y": 449,
+      "r": 86,
+      "layers": [
+        "cake-stand",
+        "wobbly-cake"
+      ],
+      "registration": "Leave the stand still and wobble the sponge about its base.",
+      "pivot": [
+        2264,
+        518
+      ]
+    },
+    {
+      "id": "cup-clink",
+      "part": 6,
+      "name": "Clinking cups",
+      "x": 2883,
+      "y": 380,
+      "r": 113,
+      "layers": [
+        "teacup-1",
+        "teacup-2",
+        "teacup-3"
+      ],
+      "registration": "Tip pink, yellow, pink, then back again along the shelf.",
+      "pivot": [
+        2883,
+        380
+      ]
+    },
+    {
+      "id": "pepper-sneeze",
+      "part": 4,
+      "name": "Sneezing pepper pot",
+      "x": 1666,
+      "y": 792,
+      "r": 80,
+      "layers": [
+        "pepper-pot",
+        "sneeze-drop-1",
+        "sneeze-drop-2",
+        "sneeze-drop-3"
+      ],
+      "registration": "Lean back, sneeze to the left and scatter the three little drops.",
+      "pivot": [
+        1666,
+        852
+      ]
+    },
+    {
+      "id": "menu-spin",
+      "part": 2,
+      "name": "Spinning menu board",
+      "x": 870,
+      "y": 327,
+      "r": 95,
+      "layers": [
+        "menu-board"
+      ],
+      "registration": "Spin the picture board around its centre.",
+      "pivot": [
+        870,
+        327
+      ]
+    }
+  ],
+  "story": {
+    "roomClear": "One happy jump from everyone after the third find. No message.",
+    "departure": "Wave with the rest of the station when Pip boards."
+  },
+  "filesRelativeTo": "scenes/train-station/cafe-corner/",
+  "coordinates": "Local art pixels. Multiply by 0.5 and add (2980, 980). Bounds and world fields are in station units. Draw all grounds first and remaining layers in list order, skipping visible false. Keep a common origin across sections."
+}
