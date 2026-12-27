@@ -1,0 +1,1664 @@
+{
+  "place": "ticket-hall",
+  "world": {
+    "width": 4608,
+    "height": 3072
+  },
+  "bounds": {
+    "x": 1420,
+    "y": 680,
+    "width": 1500,
+    "height": 860
+  },
+  "width": 3000,
+  "height": 1720,
+  "scale": 0.5,
+  "sharp": 1.5,
+  "pieces": [
+    {
+      "part": 1,
+      "ground": "ground-1",
+      "decodedBytesWithPoses": 3815980,
+      "fileBytes": 372870
+    },
+    {
+      "part": 2,
+      "ground": "ground-2",
+      "decodedBytesWithPoses": 4136424,
+      "fileBytes": 393428
+    },
+    {
+      "part": 3,
+      "ground": "ground-3",
+      "decodedBytesWithPoses": 3999880,
+      "fileBytes": 344112
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground-1",
+      "file": "scenery/ground-1.webp",
+      "x": 0,
+      "y": 0,
+      "width": 1110,
+      "height": 1720,
+      "detail": 0.4,
+      "ground": true,
+      "part": 1
+    },
+    {
+      "id": "ground-2",
+      "file": "scenery/ground-2.webp",
+      "x": 1100,
+      "y": 0,
+      "width": 920,
+      "height": 1720,
+      "detail": 0.4,
+      "ground": true,
+      "part": 2
+    },
+    {
+      "id": "ground-3",
+      "file": "scenery/ground-3.webp",
+      "x": 2010,
+      "y": 0,
+      "width": 990,
+      "height": 1720,
+      "detail": 0.4,
+      "ground": true,
+      "part": 3
+    },
+    {
+      "id": "west-garland",
+      "file": "scenery/west-garland.webp",
+      "x": 182,
+      "y": 80,
+      "width": 328,
+      "height": 112,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "west-flowers",
+      "file": "scenery/west-flowers.webp",
+      "x": 164,
+      "y": 352,
+      "width": 160,
+      "height": 176,
+      "detail": 0.75,
+      "part": 1
+    },
+    {
+      "id": "line-map",
+      "file": "scenery/line-map.webp",
+      "x": 120,
+      "y": 560,
+      "width": 660,
+      "height": 380,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "loaf-stop",
+      "file": "scenery/loaf-stop.webp",
+      "x": 148,
+      "y": 670,
+      "width": 126,
+      "height": 82,
+      "part": 1
+    },
+    {
+      "id": "boat-stop",
+      "file": "scenery/boat-stop.webp",
+      "x": 239,
+      "y": 788,
+      "width": 142,
+      "height": 96,
+      "part": 1
+    },
+    {
+      "id": "clock-stop",
+      "file": "scenery/clock-stop.webp",
+      "x": 386,
+      "y": 614,
+      "width": 112,
+      "height": 126,
+      "part": 1
+    },
+    {
+      "id": "next-stop",
+      "file": "toys/wrapped-stop.webp",
+      "x": 512,
+      "y": 785,
+      "width": 112,
+      "height": 92,
+      "part": 1
+    },
+    {
+      "id": "future-stop",
+      "file": "toys/wrapped-stop.webp",
+      "x": 635,
+      "y": 662,
+      "width": 112,
+      "height": 92,
+      "part": 1
+    },
+    {
+      "id": "map-train",
+      "file": "toys/map-train.webp",
+      "x": 315,
+      "y": 701,
+      "width": 94,
+      "height": 78,
+      "part": 1
+    },
+    {
+      "id": "poster-rest",
+      "file": "scenery/poster-rest.webp",
+      "x": 388,
+      "y": 960,
+      "width": 208,
+      "height": 222,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "poster-wink",
+      "file": "toys/poster-wink.webp",
+      "x": 388,
+      "y": 960,
+      "width": 208,
+      "height": 222,
+      "detail": 0.5,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "shoe-sign",
+      "file": "scenery/shoe-sign.webp",
+      "x": 116,
+      "y": 1000,
+      "width": 164,
+      "height": 176,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "stand-back",
+      "file": "scenery/stand-back.webp",
+      "x": 50,
+      "y": 1350,
+      "width": 390,
+      "height": 96,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "brush-shelf",
+      "file": "scenery/brush-shelf.webp",
+      "x": 48,
+      "y": 1324,
+      "width": 396,
+      "height": 60,
+      "part": 1
+    },
+    {
+      "id": "brush-1",
+      "file": "scenery/brush.webp",
+      "x": 54,
+      "y": 1282,
+      "width": 42,
+      "height": 46,
+      "part": 1
+    },
+    {
+      "id": "brush-2",
+      "file": "scenery/brush.webp",
+      "x": 96,
+      "y": 1282,
+      "width": 42,
+      "height": 46,
+      "part": 1
+    },
+    {
+      "id": "brush-3",
+      "file": "scenery/brush.webp",
+      "x": 138,
+      "y": 1282,
+      "width": 42,
+      "height": 46,
+      "part": 1
+    },
+    {
+      "id": "brush-4",
+      "file": "scenery/brush.webp",
+      "x": 180,
+      "y": 1282,
+      "width": 42,
+      "height": 46,
+      "part": 1
+    },
+    {
+      "id": "shine-stand-shadow",
+      "file": "shadows/shine-stand-shadow.webp",
+      "x": 8,
+      "y": 1510,
+      "width": 462,
+      "height": 94,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "shine-stand",
+      "file": "scenery/shine-stand.webp",
+      "x": 60,
+      "y": 1386,
+      "width": 392,
+      "height": 176,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "polish-tin",
+      "file": "scenery/polish-tin.webp",
+      "x": 338,
+      "y": 1354,
+      "width": 86,
+      "height": 64,
+      "part": 1
+    },
+    {
+      "id": "stool-shadow",
+      "file": "shadows/stool-shadow.webp",
+      "x": 396,
+      "y": 1596,
+      "width": 200,
+      "height": 70,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "stool-foot",
+      "file": "toys/stool-foot.webp",
+      "x": 416,
+      "y": 1480,
+      "width": 146,
+      "height": 170,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "stool-seat",
+      "file": "toys/stool-seat.webp",
+      "x": 402,
+      "y": 1452,
+      "width": 176,
+      "height": 82,
+      "part": 1
+    },
+    {
+      "id": "magpie-shadow",
+      "file": "shadows/magpie-shadow.webp",
+      "x": 8,
+      "y": 1576,
+      "width": 356,
+      "height": 98,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "shoe-shine-magpie",
+      "file": "actors/shoe-shine-magpie.webp",
+      "x": 22,
+      "y": 1364,
+      "width": 268,
+      "height": 288,
+      "part": 1
+    },
+    {
+      "id": "brogue",
+      "file": "scenery/brogue.webp",
+      "x": 246,
+      "y": 1556,
+      "width": 166,
+      "height": 88,
+      "part": 1
+    },
+    {
+      "id": "polishing-wing",
+      "file": "actors/polishing-wing.webp",
+      "x": 128,
+      "y": 1484,
+      "width": 208,
+      "height": 160,
+      "part": 1
+    },
+    {
+      "id": "llama-shadow",
+      "file": "shadows/llama-shadow.webp",
+      "x": 606,
+      "y": 1592,
+      "width": 428,
+      "height": 92,
+      "detail": 0.5,
+      "part": 1
+    },
+    {
+      "id": "lost-llama",
+      "file": "actors/lost-llama.webp",
+      "x": 702,
+      "y": 1122,
+      "width": 250,
+      "height": 530,
+      "detail": 0.8,
+      "part": 1
+    },
+    {
+      "id": "giant-map",
+      "file": "scenery/giant-map.webp",
+      "x": 576,
+      "y": 1320,
+      "width": 510,
+      "height": 290,
+      "detail": 0.8,
+      "part": 1
+    },
+    {
+      "id": "sea-fold-closed",
+      "file": "covers/sea-fold-closed.webp",
+      "x": 760,
+      "y": 1334,
+      "width": 200,
+      "height": 270,
+      "part": 1
+    },
+    {
+      "id": "sea-fold-open",
+      "file": "covers/sea-fold-open.webp",
+      "x": 760,
+      "y": 1334,
+      "width": 200,
+      "height": 270,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "blue-ticket",
+      "file": "finds/blue-ticket.webp",
+      "x": 809,
+      "y": 1411,
+      "width": 102,
+      "height": 58,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "map-snapped",
+      "file": "scenery/map-snapped.webp",
+      "x": 686,
+      "y": 1102,
+      "width": 290,
+      "height": 504,
+      "detail": 0.5,
+      "visible": false,
+      "part": 1
+    },
+    {
+      "id": "clock-east-vine",
+      "file": "scenery/clock-east-vine.webp",
+      "x": 1678,
+      "y": 262,
+      "width": 246,
+      "height": 410,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "clock-west-vine",
+      "file": "scenery/clock-west-vine.webp",
+      "x": 1076,
+      "y": 262,
+      "width": 246,
+      "height": 410,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "clock-dial",
+      "file": "scenery/clock-dial.webp",
+      "x": 1196,
+      "y": 56,
+      "width": 608,
+      "height": 608,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "hour-hand",
+      "file": "scenery/hour-hand.webp",
+      "x": 1352,
+      "y": 260,
+      "width": 170,
+      "height": 122,
+      "part": 2
+    },
+    {
+      "id": "minute-hand",
+      "file": "scenery/minute-hand.webp",
+      "x": 1470,
+      "y": 230,
+      "width": 208,
+      "height": 152,
+      "part": 2
+    },
+    {
+      "id": "side-flower-1",
+      "file": "scenery/brass-flower.webp",
+      "x": 1198,
+      "y": 152,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "side-flower-2",
+      "file": "scenery/brass-flower.webp",
+      "x": 1136,
+      "y": 284,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "side-flower-3",
+      "file": "scenery/brass-flower.webp",
+      "x": 1100,
+      "y": 424,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "side-flower-4",
+      "file": "scenery/brass-flower.webp",
+      "x": 1742,
+      "y": 152,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "side-flower-5",
+      "file": "scenery/brass-flower.webp",
+      "x": 1804,
+      "y": 284,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "side-flower-6",
+      "file": "scenery/brass-flower.webp",
+      "x": 1840,
+      "y": 424,
+      "width": 60,
+      "height": 60,
+      "part": 2
+    },
+    {
+      "id": "hub-flower-closed",
+      "file": "covers/hub-flower-closed.webp",
+      "x": 1440,
+      "y": 298,
+      "width": 222,
+      "height": 124,
+      "part": 2
+    },
+    {
+      "id": "hub-flower-open",
+      "file": "covers/hub-flower-open.webp",
+      "x": 1440,
+      "y": 298,
+      "width": 222,
+      "height": 124,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "little-gear",
+      "file": "finds/little-gear.webp",
+      "x": 1457,
+      "y": 317,
+      "width": 86,
+      "height": 86,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "clock-bat",
+      "file": "actors/clock-bat.webp",
+      "x": 1848,
+      "y": 38,
+      "width": 220,
+      "height": 218,
+      "part": 2
+    },
+    {
+      "id": "west-lamp",
+      "file": "scenery/west-lamp.webp",
+      "x": 980,
+      "y": 28,
+      "width": 152,
+      "height": 350,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "board-frame",
+      "file": "board/board-frame.webp",
+      "x": 980,
+      "y": 700,
+      "width": 1040,
+      "height": 340,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "flap-1",
+      "file": "board/split-flap.webp",
+      "x": 1018,
+      "y": 758,
+      "width": 220,
+      "height": 220,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "flap-2",
+      "file": "board/split-flap.webp",
+      "x": 1266,
+      "y": 758,
+      "width": 220,
+      "height": 220,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "flap-3",
+      "file": "board/split-flap.webp",
+      "x": 1514,
+      "y": 758,
+      "width": 220,
+      "height": 220,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "flap-4",
+      "file": "board/split-flap.webp",
+      "x": 1762,
+      "y": 758,
+      "width": 220,
+      "height": 220,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "picture-engine",
+      "file": "board/picture-engine.webp",
+      "x": 1034,
+      "y": 789,
+      "width": 188,
+      "height": 158,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "picture-bun",
+      "file": "board/picture-bun.webp",
+      "x": 1280,
+      "y": 794,
+      "width": 192,
+      "height": 148,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "picture-hat",
+      "file": "board/picture-hat.webp",
+      "x": 1528,
+      "y": 798,
+      "width": 192,
+      "height": 140,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "picture-strawberry",
+      "file": "board/picture-strawberry.webp",
+      "x": 1802,
+      "y": 783,
+      "width": 140,
+      "height": 170,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "picture-dachshund",
+      "file": "board/picture-dachshund.webp",
+      "x": 1034,
+      "y": 808,
+      "width": 188,
+      "height": 120,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "picture-otter",
+      "file": "board/picture-otter.webp",
+      "x": 1042,
+      "y": 780,
+      "width": 172,
+      "height": 176,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "picture-penguin",
+      "file": "board/picture-penguin.webp",
+      "x": 1042,
+      "y": 782,
+      "width": 172,
+      "height": 172,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "picture-hats",
+      "file": "board/picture-hats.webp",
+      "x": 1044,
+      "y": 784,
+      "width": 168,
+      "height": 168,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "picture-duckling",
+      "file": "board/picture-duckling.webp",
+      "x": 1044,
+      "y": 784,
+      "width": 168,
+      "height": 168,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "picture-hood",
+      "file": "board/picture-hood.webp",
+      "x": 1054,
+      "y": 780,
+      "width": 148,
+      "height": 176,
+      "detail": 0.5,
+      "visible": false,
+      "part": 2
+    },
+    {
+      "id": "basset-shadow",
+      "file": "shadows/basset-shadow.webp",
+      "x": 1260,
+      "y": 1314,
+      "width": 620,
+      "height": 82,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "guard-blanket",
+      "file": "scenery/guard-blanket.webp",
+      "x": 1380,
+      "y": 1270,
+      "width": 350,
+      "height": 112,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "guard-ear-left",
+      "file": "actors/guard-ear-left.webp",
+      "x": 1194,
+      "y": 1166,
+      "width": 292,
+      "height": 204,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "guard-ear-right",
+      "file": "actors/guard-ear-right.webp",
+      "x": 1622,
+      "y": 1166,
+      "width": 292,
+      "height": 204,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "sleepy-basset",
+      "file": "actors/sleepy-basset.webp",
+      "x": 1400,
+      "y": 1068,
+      "width": 308,
+      "height": 280,
+      "part": 2
+    },
+    {
+      "id": "ducklings-shadow",
+      "file": "shadows/ducklings-shadow.webp",
+      "x": 1020,
+      "y": 1614,
+      "width": 380,
+      "height": 68,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "ducklings-in-a-coat",
+      "file": "actors/ducklings-in-a-coat.webp",
+      "x": 1054,
+      "y": 1194,
+      "width": 310,
+      "height": 462,
+      "part": 2
+    },
+    {
+      "id": "photo-crab-shadow",
+      "file": "shadows/photo-crab-shadow.webp",
+      "x": 1454,
+      "y": 1612,
+      "width": 310,
+      "height": 64,
+      "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "photo-crab",
+      "file": "actors/photo-crab.webp",
+      "x": 1460,
+      "y": 1416,
+      "width": 304,
+      "height": 244,
+      "part": 2
+    },
+    {
+      "id": "crab-camera",
+      "file": "actors/crab-camera.webp",
+      "x": 1546,
+      "y": 1468,
+      "width": 132,
+      "height": 130,
+      "part": 2
+    },
+    {
+      "id": "east-garland",
+      "file": "scenery/east-garland.webp",
+      "x": 2538,
+      "y": 78,
+      "width": 334,
+      "height": 124,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "east-pot",
+      "file": "scenery/east-pot.webp",
+      "x": 2750,
+      "y": 360,
+      "width": 146,
+      "height": 168,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "booth-arch",
+      "file": "scenery/booth-arch.webp",
+      "x": 2190,
+      "y": 412,
+      "width": 700,
+      "height": 600,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "window-awning",
+      "file": "scenery/window-awning.webp",
+      "x": 2184,
+      "y": 586,
+      "width": 712,
+      "height": 120,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "mole-ticket-seller",
+      "file": "actors/mole-ticket-seller.webp",
+      "x": 2450,
+      "y": 670,
+      "width": 252,
+      "height": 304,
+      "part": 3
+    },
+    {
+      "id": "counter",
+      "file": "scenery/counter.webp",
+      "x": 2170,
+      "y": 882,
+      "width": 748,
+      "height": 174,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "counter-bell",
+      "file": "scenery/counter-bell.webp",
+      "x": 2212,
+      "y": 802,
+      "width": 108,
+      "height": 108,
+      "part": 3
+    },
+    {
+      "id": "ticket-book",
+      "file": "scenery/ticket-book.webp",
+      "x": 2744,
+      "y": 826,
+      "width": 114,
+      "height": 88,
+      "part": 3
+    },
+    {
+      "id": "pip-ticket",
+      "file": "story/pip-ticket.webp",
+      "x": 2352,
+      "y": 860,
+      "width": 100,
+      "height": 64,
+      "part": 3
+    },
+    {
+      "id": "ticket-imprint",
+      "file": "story/ticket-imprint.webp",
+      "x": 2384,
+      "y": 884,
+      "width": 34,
+      "height": 30,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "counter-imprint",
+      "file": "story/counter-imprint.webp",
+      "x": 2514,
+      "y": 900,
+      "width": 42,
+      "height": 34,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "nose-imprint",
+      "file": "story/nose-imprint.webp",
+      "x": 2496,
+      "y": 716,
+      "width": 28,
+      "height": 26,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "stamp-arm",
+      "file": "actors/stamp-arm.webp",
+      "x": 2368,
+      "y": 764,
+      "width": 300,
+      "height": 140,
+      "detail": 0.75,
+      "part": 3
+    },
+    {
+      "id": "stamp-sleeve",
+      "file": "actors/stamp-sleeve.webp",
+      "x": 2600,
+      "y": 764,
+      "width": 116,
+      "height": 106,
+      "part": 3
+    },
+    {
+      "id": "dispenser",
+      "file": "toys/dispenser.webp",
+      "x": 2662,
+      "y": 938,
+      "width": 168,
+      "height": 86,
+      "part": 3
+    },
+    {
+      "id": "flying-ticket-1",
+      "file": "toys/flying-ticket.webp",
+      "x": 2692,
+      "y": 970,
+      "width": 108,
+      "height": 58,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "flying-ticket-2",
+      "file": "toys/flying-ticket.webp",
+      "x": 2692,
+      "y": 970,
+      "width": 108,
+      "height": 58,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "flying-ticket-3",
+      "file": "toys/flying-ticket.webp",
+      "x": 2692,
+      "y": 970,
+      "width": 108,
+      "height": 58,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "lamp-hook",
+      "file": "scenery/lamp-hook.webp",
+      "x": 2072,
+      "y": 594,
+      "width": 64,
+      "height": 64,
+      "part": 3
+    },
+    {
+      "id": "lamp",
+      "file": "toys/lamp.webp",
+      "x": 2036,
+      "y": 608,
+      "width": 136,
+      "height": 348,
+      "part": 3
+    },
+    {
+      "id": "giraffe-shadow",
+      "file": "shadows/giraffe-shadow.webp",
+      "x": 1956,
+      "y": 1582,
+      "width": 406,
+      "height": 90,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "giraffe-tail",
+      "file": "actors/giraffe-tail.webp",
+      "x": 2200,
+      "y": 1320,
+      "width": 176,
+      "height": 154,
+      "part": 3
+    },
+    {
+      "id": "tall-giraffe",
+      "file": "actors/tall-giraffe.webp",
+      "x": 1828,
+      "y": 994,
+      "width": 436,
+      "height": 644,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "news-stand-shadow",
+      "file": "shadows/news-stand-shadow.webp",
+      "x": 2300,
+      "y": 1582,
+      "width": 664,
+      "height": 94,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "news-pelican",
+      "file": "actors/news-pelican.webp",
+      "x": 2516,
+      "y": 1058,
+      "width": 406,
+      "height": 424,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "news-stand",
+      "file": "scenery/news-stand.webp",
+      "x": 2344,
+      "y": 1380,
+      "width": 560,
+      "height": 264,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "news-badge",
+      "file": "scenery/news-badge.webp",
+      "x": 2554,
+      "y": 1444,
+      "width": 106,
+      "height": 134,
+      "detail": 0.5,
+      "part": 3
+    },
+    {
+      "id": "paper-spare",
+      "file": "scenery/paper-spare.webp",
+      "x": 2670,
+      "y": 1330,
+      "width": 176,
+      "height": 92,
+      "part": 3
+    },
+    {
+      "id": "newspapers-closed",
+      "file": "covers/newspapers-closed.webp",
+      "x": 2380,
+      "y": 1152,
+      "width": 300,
+      "height": 280,
+      "detail": 0.6,
+      "part": 3
+    },
+    {
+      "id": "newspapers-open",
+      "file": "covers/newspapers-open.webp",
+      "x": 2380,
+      "y": 1152,
+      "width": 300,
+      "height": 280,
+      "detail": 0.6,
+      "visible": false,
+      "part": 3
+    },
+    {
+      "id": "pencil-stub",
+      "file": "finds/pencil-stub.webp",
+      "x": 2506,
+      "y": 1381,
+      "width": 108,
+      "height": 38,
+      "visible": false,
+      "part": 3
+    }
+  ],
+  "characters": [
+    {
+      "id": "shoe-shine-magpie",
+      "name": "Shoe-shine magpie",
+      "body": "shoe-shine-magpie",
+      "layers": [
+        "shoe-shine-magpie",
+        "polishing-wing"
+      ],
+      "part": 1,
+      "x": 194,
+      "y": 1510,
+      "r": 132,
+      "feet": [
+        188,
+        1652
+      ],
+      "notes": "Buff the shoe with the cloth and lean towards the reflection.",
+      "says": []
+    },
+    {
+      "id": "lost-llama",
+      "name": "Lost llama",
+      "body": "lost-llama",
+      "layers": [
+        "lost-llama"
+      ],
+      "part": 1,
+      "x": 826,
+      "y": 1254,
+      "r": 126,
+      "feet": [
+        828,
+        1650
+      ],
+      "hold": [
+        844,
+        1430,
+        96
+      ],
+      "notes": "For the thank-you, hide the wide map, fold and prize. Show the narrow map over the whole guest and step forward on the exposed hooves.",
+      "says": [
+        "We are here. Or here."
+      ]
+    },
+    {
+      "id": "clock-bat",
+      "name": "Clock bat",
+      "body": "clock-bat",
+      "layers": [
+        "clock-bat"
+      ],
+      "part": 2,
+      "x": 1956,
+      "y": 156,
+      "r": 110,
+      "feet": [
+        1958,
+        42
+      ],
+      "hold": [
+        1938,
+        164,
+        74
+      ],
+      "notes": "Hang by the toes. Spin with the clock for the gear reveal.",
+      "says": [
+        "It’s half past upside down."
+      ]
+    },
+    {
+      "id": "sleepy-basset",
+      "name": "Sleepy basset",
+      "body": "sleepy-basset",
+      "layers": [
+        "guard-ear-left",
+        "guard-ear-right",
+        "sleepy-basset"
+      ],
+      "part": 2,
+      "x": 1554,
+      "y": 1226,
+      "r": 138,
+      "feet": [
+        1554,
+        1338
+      ],
+      "notes": "The long ears rest on the floor behind the whole face.",
+      "says": []
+    },
+    {
+      "id": "ducklings-in-a-coat",
+      "name": "Ducklings in a coat",
+      "body": "ducklings-in-a-coat",
+      "layers": [
+        "ducklings-in-a-coat"
+      ],
+      "part": 2,
+      "x": 1208,
+      "y": 1432,
+      "r": 144,
+      "feet": [
+        1210,
+        1656
+      ],
+      "notes": "The coat hops as one guest. All three faces ride together.",
+      "says": []
+    },
+    {
+      "id": "photo-crab",
+      "name": "Photo crab",
+      "body": "photo-crab",
+      "layers": [
+        "photo-crab",
+        "crab-camera"
+      ],
+      "part": 2,
+      "x": 1612,
+      "y": 1546,
+      "r": 130,
+      "feet": [
+        1610,
+        1660
+      ],
+      "notes": "Lift the camera and slide the crab sideways for each photo.",
+      "says": []
+    },
+    {
+      "id": "mole-ticket-seller",
+      "name": "Mole ticket seller",
+      "body": "mole-ticket-seller",
+      "layers": [
+        "mole-ticket-seller",
+        "stamp-arm",
+        "stamp-sleeve"
+      ],
+      "part": 3,
+      "x": 2564,
+      "y": 786,
+      "r": 150,
+      "feet": [
+        2572,
+        974
+      ],
+      "notes": "Stamp the ticket, the counter and the nose in order. Keep the counter between the torso and the stamping paw.",
+      "says": [
+        "One ticket. Stamp! Stamp! Stamp!"
+      ]
+    },
+    {
+      "id": "tall-giraffe",
+      "name": "Tall giraffe",
+      "body": "tall-giraffe",
+      "layers": [
+        "giraffe-tail",
+        "tall-giraffe"
+      ],
+      "part": 3,
+      "x": 2082,
+      "y": 1254,
+      "r": 172,
+      "feet": [
+        2118,
+        1638
+      ],
+      "notes": "Raise the head to nudge the lamp while reading the wrong side of the board.",
+      "says": []
+    },
+    {
+      "id": "news-pelican",
+      "name": "News pelican",
+      "body": "news-pelican",
+      "layers": [
+        "news-pelican"
+      ],
+      "part": 3,
+      "x": 2714,
+      "y": 1192,
+      "r": 138,
+      "feet": [
+        2736,
+        1472
+      ],
+      "hold": [
+        2634,
+        1206,
+        102
+      ],
+      "notes": "The stub misses the nonexistent ear and ends up inside the bill.",
+      "says": [
+        "Hot news! Slightly damp."
+      ]
+    }
+  ],
+  "bends": [
+    {
+      "layer": "polishing-wing",
+      "pivot": [
+        176,
+        1512
+      ],
+      "joint": 16,
+      "swing": 0.09,
+      "every": 2.7
+    },
+    {
+      "layer": "guard-ear-left",
+      "pivot": [
+        1450,
+        1222
+      ],
+      "joint": 16,
+      "swing": 0.044,
+      "every": 4.2
+    },
+    {
+      "layer": "guard-ear-right",
+      "pivot": [
+        1654,
+        1222
+      ],
+      "joint": 16,
+      "swing": 0.044,
+      "every": 4.2
+    },
+    {
+      "layer": "stamp-arm",
+      "pivot": [
+        2634,
+        838
+      ],
+      "joint": 20,
+      "swing": 0.09,
+      "every": 2.8
+    },
+    {
+      "layer": "giraffe-tail",
+      "pivot": [
+        2222,
+        1380
+      ],
+      "joint": 16,
+      "swing": 0.1,
+      "every": 2.4
+    }
+  ],
+  "finds": [
+    {
+      "id": "blue-ticket",
+      "number": 4,
+      "name": "Blue ticket",
+      "part": 1,
+      "x": 860,
+      "y": 1440,
+      "r": 96,
+      "size": 102,
+      "layer": "blue-ticket",
+      "world": [
+        1850,
+        1400
+      ],
+      "reaction": "lost-llama",
+      "cover": {
+        "name": "Blue sea fold",
+        "closed": "sea-fold-closed",
+        "open": "sea-fold-open"
+      },
+      "riddle": "I take you far. Keep me safe.",
+      "hint": "Look in the llama’s big map.",
+      "thanks": "So that’s where I’m going!"
+    },
+    {
+      "id": "little-gear",
+      "number": 5,
+      "name": "Little gear",
+      "part": 2,
+      "x": 1500,
+      "y": 360,
+      "r": 92,
+      "size": 86,
+      "layer": "little-gear",
+      "world": [
+        2170,
+        860
+      ],
+      "reaction": "clock-bat",
+      "cover": {
+        "name": "Brass clock flower",
+        "closed": "hub-flower-closed",
+        "open": "hub-flower-open"
+      },
+      "riddle": "I turn my friends around.",
+      "hint": "Look in the big clock.",
+      "thanks": "Tick tock! It’s fixed!"
+    },
+    {
+      "id": "pencil-stub",
+      "number": 6,
+      "name": "Pencil stub",
+      "part": 3,
+      "x": 2560,
+      "y": 1400,
+      "r": 96,
+      "size": 108,
+      "layer": "pencil-stub",
+      "world": [
+        2700,
+        1380
+      ],
+      "reaction": "news-pelican",
+      "cover": {
+        "name": "Striped newspapers",
+        "closed": "newspapers-closed",
+        "open": "newspapers-open"
+      },
+      "riddle": "I get shorter when I work.",
+      "hint": "Lift the newspapers.",
+      "thanks": "Now, seven across!"
+    }
+  ],
+  "lookalike": {
+    "name": "Brass gear in the daisy poster",
+    "layer": "poster-rest",
+    "x": 492,
+    "y": 1086,
+    "r": 98,
+    "guest": "clock-bat"
+  },
+  "toys": [
+    {
+      "id": "line-ride",
+      "part": 1,
+      "name": "Little map train",
+      "x": 450,
+      "y": 750,
+      "r": 178,
+      "layers": [
+        "map-train",
+        "next-stop",
+        "future-stop"
+      ],
+      "registration": "Follow the centre marks to the right, hide past the edge, then peek back. Wiggle the first parcel when Pip leaves.",
+      "route": [
+        [
+          192,
+          792
+        ],
+        [
+          306,
+          710
+        ],
+        [
+          438,
+          796
+        ],
+        [
+          568,
+          706
+        ],
+        [
+          700,
+          792
+        ],
+        [
+          828,
+          792
+        ],
+        [
+          764,
+          792
+        ]
+      ]
+    },
+    {
+      "id": "wink",
+      "part": 1,
+      "name": "Winking poster",
+      "x": 492,
+      "y": 1086,
+      "r": 98,
+      "layers": [
+        "poster-rest",
+        "poster-wink"
+      ],
+      "registration": "Swap briefly at the same wall pin."
+    },
+    {
+      "id": "spin",
+      "part": 1,
+      "name": "Spinning shoe-shine stool",
+      "x": 486,
+      "y": 1518,
+      "r": 92,
+      "layers": [
+        "stool-seat",
+        "stool-foot"
+      ],
+      "registration": "Keep the brass pedestal still and spin the velvet seat around its centre.",
+      "pivot": [
+        490,
+        1493
+      ]
+    },
+    {
+      "id": "ticket-burst",
+      "part": 3,
+      "name": "Tickets shoot from the slot",
+      "x": 2746,
+      "y": 978,
+      "r": 86,
+      "layers": [
+        "dispenser",
+        "flying-ticket-1",
+        "flying-ticket-2",
+        "flying-ticket-3"
+      ],
+      "registration": "Fan the three loose tickets from the slot, then let them settle.",
+      "origin": [
+        2746,
+        978
+      ]
+    },
+    {
+      "id": "swing",
+      "part": 3,
+      "name": "Swinging lamp",
+      "x": 2102,
+      "y": 828,
+      "r": 86,
+      "layers": [
+        "lamp"
+      ],
+      "registration": "Swing from the loop when tapped or bumped by the giraffe.",
+      "pivot": [
+        2104,
+        632
+      ]
+    }
+  ],
+  "secret": {
+    "name": "Brushes",
+    "world": [
+      1560,
+      1330
+    ],
+    "part": 1,
+    "x": 280,
+    "y": 1300,
+    "r": 52,
+    "brushes": [
+      "brush-1",
+      "brush-2",
+      "brush-3",
+      "brush-4"
+    ],
+    "guestRect": [
+      230,
+      1248,
+      100,
+      104
+    ],
+    "glassRect": [
+      331,
+      1224,
+      105,
+      128
+    ],
+    "baseline": 1324,
+    "shelf": "brush-shelf",
+    "registration": "Reserved fifth place for the separate hedgehog. Set feet on the shelf and put the large magnifier to the right. Both spaces are intentionally unoccupied."
+  },
+  "story": {
+    "step": 2,
+    "find": "mole-ticket-seller",
+    "label": "Find the ticket seller",
+    "tag": [
+      "Ticket",
+      "please"
+    ],
+    "clue": "Who stamps everything?",
+    "tip": "Look behind the little window.",
+    "marks": [
+      "ticket-imprint",
+      "counter-imprint",
+      "nose-imprint"
+    ],
+    "ticket": "pip-ticket",
+    "arm": "stamp-arm",
+    "sleeve": "stamp-sleeve"
+  },
+  "clock": {
+    "hands": [
+      "hour-hand",
+      "minute-hand"
+    ],
+    "pivot": [
+      1500,
+      360
+    ],
+    "registration": "Reverse the tick now and then. Spin both hands through a full turn once the gear is found."
+  },
+  "departureBoard": {
+    "name": "Picture departure board",
+    "part": 2,
+    "x": 1500,
+    "y": 868,
+    "r": 135,
+    "flaps": [
+      {
+        "layer": "flap-1",
+        "pivot": [
+          1128,
+          868
+        ],
+        "rest": "picture-engine"
+      },
+      {
+        "layer": "flap-2",
+        "pivot": [
+          1376,
+          868
+        ],
+        "rest": "picture-bun"
+      },
+      {
+        "layer": "flap-3",
+        "pivot": [
+          1624,
+          868
+        ],
+        "rest": "picture-hat"
+      },
+      {
+        "layer": "flap-4",
+        "pivot": [
+          1872,
+          868
+        ],
+        "rest": "picture-strawberry"
+      }
+    ],
+    "arrivals": [
+      "picture-dachshund",
+      "picture-otter",
+      "picture-bun",
+      "picture-penguin",
+      "picture-hats",
+      "picture-duckling"
+    ],
+    "farewell": "picture-hood",
+    "registration": "Use a picture centred over any flap pivot. Repeat the hood on all four at departure. These are board pictograms only."
+  },
+  "filesRelativeTo": "scenes/train-station/ticket-hall/",
+  "coordinates": "The room uses 3000 × 1720 art pixels. Scale by 0.5 and add station origin (1420, 680). Bounds and fields named world are in station coordinates already. Rectangles are [left, top, width, height]. Layer order is back to front. Visible unless marked false."
+}
