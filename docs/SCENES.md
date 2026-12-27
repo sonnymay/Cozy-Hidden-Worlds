@@ -99,15 +99,6 @@ The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
 | **Hearts for something else** | On a character: `loves: [x, y]`. |
 | **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |
 
-The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
-
-| Ability | Write this |
-| --- | --- |
-| **A joke that goes on elsewhere** | On a move: `then: [{at, piece, move}]`. |
-| **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
-| **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
-| **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |
-
 A picture that a part lists several times, like the flaps of the board, is loaded and kept once.
 
 ## Layer rules for the art
@@ -121,3 +112,14 @@ A picture that a part lists several times, like the flaps of the board, is loade
 7. **Characters are the hotel's size in the world.** Small guests are about 100 to 130 world pixels tall and a big baker about 200.
 8. **Keep one pencil.** The same brown outline, paper grain and light from the upper left as the hotel.
 9. **Export WebP** and record the tool and source in the scene's `ASSETS.md`.
+
+## Jokes across parts
+
+The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that goes on elsewhere** | On a move: `then: [{at, piece, move}]`. |
+| **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
+| **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
+| **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |

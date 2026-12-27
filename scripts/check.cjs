@@ -140,9 +140,9 @@ function check({scenes, sets} = load()) {
       }
       for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
         bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
+      if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
       for (const [name, move] of Object.entries(piece.moves)) for (const next of move.then||[])
         bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), name + ' goes on with a move that does not exist');
-      if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';
     const known = [...people, ...scene.pieces.map(p => p.id)];

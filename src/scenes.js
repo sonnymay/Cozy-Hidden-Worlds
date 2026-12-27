@@ -438,11 +438,11 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     // What the ending leaves behind.
     if (now-endedAt>=piece.lasting?.[layer.id]) return true;
     // Some hiding places close again behind their find.
-    const placed = finds.find(item => item.set===layer.id); // A prize that is put down where it belongs.
-    if (placed) return openedFor(placed.id)<Infinity && openedFor(placed.id)>=FLY;
     const spent = coverOf(piece,layer.id), age = spent?.cover.shuts && openedFor(spent.id);
     if (age>=spent?.cover.shuts && age<Infinity) return layer.id===spent.cover.closed;
     const lid = coverOf(piece,layer.id);
+    const placed = finds.find(item => item.set===layer.id); // A prize that is put down where it belongs.
+    if (placed) return openedFor(placed.id)<Infinity && openedFor(placed.id)>=FLY;
     if (lid) return (layer.id===lid.cover.open)===(openedFor(lid.id)<Infinity && openedFor(lid.id)>=.2);
     // The picture of a hidden find is only shown by its hiding place.
     if (piece.finds.some(item => item.cover && item.layer===layer.id)) return false;
