@@ -43,6 +43,11 @@ async function inspect(id, allowed) {
   if (bends.length || rocks) for (const swing of [-1,1]) poses.push({name: 'limbs '+(swing < 0 ? 'back' : 'forward'), swing});
   for (const [move, {length, steps}] of Object.entries(data.moves)) if (steps.some(step => step.layers.some(layer => who.layers.includes(layer))))
     for (let k = 1; k < 10; k++) poses.push({name: move+' '+k*10+'%', move, at: length*k/10});
+  // What they do again and again, together with both ends of their soft limbs.
+  if (who.habit) for (let k = 1; k < 40; k++) for (const swing of bends.length ? [-1,0,1] : [0]) {
+    const at = who.habit.every*k/40;
+    if (who.habit.steps.some(step => at > step.at && at < step.at+step.for)) poses.push({name: 'habit '+at.toFixed(1)+' s', move: 'habit', at, swing});
+  }
   const paint = pose => {
     const picture = createCanvas(w,h), c = picture.getContext('2d',{willReadFrequently: true});
     c.translate(-left,-top);world.portrait(c,id,pose);

@@ -130,6 +130,11 @@ function check({scenes, sets} = load()) {
       for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
       for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
       known(Object.keys(piece.lasting||{}), 'what the ending leaves');
+      bad(!piece.moves.habit, piece.id + ' has a move called habit, which is a word of its own');
+      for (const {id, habit} of piece.characters) if (habit) {
+        bad(habit.every > 0 && habit.steps.every(step => step.at >= 0 && step.at+step.for <= habit.every), id + ' has a habit that outlasts itself');
+        known(habit.steps.flatMap(step => step.layers), id);
+      }
       for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
         bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');

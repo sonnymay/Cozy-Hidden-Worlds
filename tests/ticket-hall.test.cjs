@@ -208,6 +208,47 @@ test('all three found: everybody is happy once, and it ends',async () => {
   g.frames(200);assert.equal(g.run('world.celebrating'),false);
 });
 
+// The corners of every picture of one guest, in station pixels, at one moment.
+const corners = (g, id) => json(g,`(()=>{const p=story.pieces.find(p=>p.characters.some(c=>c.id==='${id}')),who=p.characters.find(c=>c.id==='${id}'),out=[];
+  const own=layerSets[p.layers].layers.filter(l=>who.layers.includes(l.id)),stack=[];let m=[1,0,0,1,0,0];
+  const by=(a,b,c,d,e,f)=>{const [A,B,C,D,E,F]=m;m=[A*a+C*b,B*a+D*b,A*c+C*d,B*c+D*d,A*e+C*f+E,B*e+D*f+F]};
+  const act={save:()=>{stack.push(m)},restore:()=>{m=stack.pop()},translate:(x,y)=>by(1,0,0,1,x,y),scale:(x,y)=>by(x,0,0,y,0,0),rotate:a=>by(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0),transform:by,
+    drawImage:(i,x,y,w,h)=>{if(own.some(l=>l.x===x&&l.y===y&&l.width===w))for(const [u,v] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]])out.push(m[0]*u+m[2]*v+m[4],m[1]*u+m[3]*v+m[5])}};
+  world.draw(new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:act[k]||(()=>({addColorStop(){}})),set:()=>true}),now,state,null);return out})()`);
+
+test('all nine guests visibly move with nobody tapped, and hold still when asked to',async () => {
+  for (const reduced of [false,true]) {
+    const g = await hall({reduced}), ids = json(g,'story.pieces.flatMap(p=>p.characters.map(c=>c.id))'), seen = new Map(ids.map(id => [id,[]]));
+    assert.equal(ids.length,9);
+    for (let i=0;i<50;i++) {g.frames(5);for (const id of ids) seen.get(id).push(corners(g,id))}
+    for (const [id, list] of seen) {
+      const size = Math.min(...list.map(l => l.length)), far = Array.from({length: size}, (_, i) => Math.max(...list.map(l => l[i]))-Math.min(...list.map(l => l[i])));
+      if (reduced) assert.ok(Math.max(...far)<.01,id+' moves although motion is off');
+      else assert.ok(Math.max(...far)>14,id+' only moves '+Math.max(...far).toFixed(1));
+    }
+  }
+});
+
+test('everybody keeps their own time',() => {
+  const {scene} = found(), guests = scene.pieces.flatMap(p => p.characters), different = list => new Set(list).size===list.length;
+  assert.ok(different(guests.map(c => c.act+c.pace)));
+  const habits = guests.filter(c => c.habit).map(c => c.habit.every);
+  assert.equal(habits.length,7,'the ducklings and the crab go for walks');
+  assert.ok(different(habits));
+});
+
+test('a habit makes room while a tap plays',async () => {
+  // Side by side: one magpie with a habit, one without.
+  const both = [await hall(),await hall()];
+  both[1].run("story.pieces[0].characters[0].habit.steps.length=0");
+  const apart = () => {const [a, b] = both.map(g => corners(g,'shoe-shine-magpie'));return Math.max(...a.map((n, i) => Math.abs(n-b[i])))};
+  let far = 0;
+  for (let i=0;i<30;i++) {for (const g of both) g.frames(5);far = Math.max(far,apart())}
+  assert.ok(far>3,'the habit is there');
+  for (const g of both) {await touch(g,194,1440);g.frames(10)}
+  for (let i=0;i<8;i++) {assert.ok(apart()<.01,'the tap plays alone');for (const g of both) g.frames(4)}
+});
+
 test('the checker notices mistakes in what the hall taught it',() => {
   const problems = change => {const {all, scene} = found();change(scene);return check(all).problems.join('\n')};
   assert.match(problems(s => {s.pieces[1].toys[0].turns[2] = 'show-whale'}),/takes turns with a move that does not exist/);
@@ -215,6 +256,7 @@ test('the checker notices mistakes in what the hall taught it',() => {
   assert.match(problems(s => {s.pieces[2].lasting = {'ear-imprint': 1}}),/missing layer: ear-imprint/);
   assert.match(problems(s => {s.pieces[0].moves['line-ride'].steps[0].amount[3].at = 0}),/times rising from 0 to 1/);
   assert.match(problems(s => {s.ending.then[0].move = 'fly'}),/goes on with a move that does not exist/);
+  assert.match(problems(s => {s.pieces[2].characters[0].habit.every = 2}),/habit that outlasts itself/);
   assert.match(problems(s => {s.lookalikes[0].toy = 'painting'}),/plays a toy that does not exist/);
 });
 

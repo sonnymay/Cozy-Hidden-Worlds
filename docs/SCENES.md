@@ -94,6 +94,7 @@ The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
 | **A lid that closes again** | In a `cover`: `shuts`, in seconds. |
 | **Marks that stay** | On a piece: `lasting: {layer: seconds}`, counted from the start of the ending. `ending.then: [{at, piece, move}]` goes on somewhere else. |
 | **A thank you with the prize in it** | On the `glad` move: `pocket: {at, for}` puts the prize away for a moment. |
+| **A habit** | On a character: `habit: {every, first, steps}`. A small thing they do again and again without a tap, written like a move. It makes room while a tap plays. Give everybody a different `every`. `do: 'drift'` is a `ride` that slows down at every stop. |
 | **Small jumps** | On a character: `spring`, for somebody behind a counter or under a roof. The usual is their height in hundreds. |
 | **Hearts for something else** | On a character: `loves: [x, y]`. |
 | **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |

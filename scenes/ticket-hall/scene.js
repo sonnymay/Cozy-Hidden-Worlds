@@ -69,9 +69,18 @@ addScene((() => {
         frames: [{layers: ['map-train'], x: 150, y: 606, width: 600, height: 282}],
         characters: [
           {id: 'shoe-shine-magpie', name: 'Shoe-shine magpie', x: 194, y: 1510, r: 132, face: [120,1364,140,140], layers: ['shoe-shine-magpie','polishing-wing'], shadow: 'magpie-shadow', tap: 'admire',
-            act: 'sway', pace: .7, feet: [188,1652], above: [200,1360], below: [200,1668], loves: [330,1560], says: []},
+            act: 'sway', pace: 1.35, feet: [188,1652],
+            // Rub, rub, rub, and a proud look at the shoe.
+            habit: {every: 5.6, steps: [{layers: ['polishing-wing'], do: 'drift', at: 0, for: 2.8, pivot: [176,1512], amount: [{at: 0}, ...[1,2,3,4,5,6,7].map(i => ({at: i/8, x: i%2 ? 6 : -2, turn: i%2 ? -.08 : .03})), {at: 1}]},
+              {layers: ['shoe-shine-magpie','polishing-wing'], do: 'drift', at: 0, for: 2.8, pivot: [188,1652], amount: [{at: 0}, ...[1,2,3,4,5,6,7].map(i => ({at: i/8, x: i%2 ? 9 : -7, turn: i%2 ? .06 : -.03})), {at: 1}]},
+              {layers: ['brogue'], do: 'squash', amount: .05, at: .4, for: 2, pivot: [329,1644]}, {layers: ['shoe-shine-magpie','polishing-wing'], do: 'lean', amount: .15, at: 3.1, for: 2.2, pivot: [188,1652]}]},
+            above: [200,1360], below: [200,1668], loves: [330,1560], says: []},
           {id: 'lost-llama', name: 'Lost llama', x: 826, y: 1254, r: 126, face: [730,1122,200,200], layers: llama, shadow: 'llama-shadow', tap: 'which-way',
-            act: 'sway', pace: .5, feet: [828,1650], hold: [844,1430,96], above: [828,1118], below: [828,1664], says: ['We are here. Or here.']}
+            act: 'sway', pace: 1.05, feet: [828,1650],
+            // Which way? A look over the map, and the map goes round the other way.
+            habit: {every: 7.4, first: 1.7, steps: [{layers: llama, do: 'drift', at: 0, for: 4.4, pivot: [828,1650], amount: [{at: 0}, {at: .2, x: -16, turn: -.07}, {at: .45, x: -16, turn: -.07}, {at: .65, x: 16, turn: .07}, {at: .85, x: 16, turn: .07}, {at: 1}]},
+              {layers: ['lost-llama'], do: 'stretch', amount: .11, at: 4.7, for: 2.2, pivot: [828,1650]}]},
+            hold: [844,1430,96], above: [828,1118], below: [828,1664], says: ['We are here. Or here.']}
         ],
         finds: [
           {id: 'blue-ticket', name: 'Blue ticket', x: 860, y: 1440, r: 96, size: 102, reaction: 'lost-llama', glad: 'snap',
@@ -116,14 +125,24 @@ addScene((() => {
         ...part(2),
         idle: [{layers: ['west-lamp'], sway: .018, every: 4.7, pivot: [1056,40]}, {layers: ['hour-hand'], sway: .02, every: 2, pivot: [1500,360]}, {layers: ['minute-hand'], sway: .035, every: 2, pivot: [1500,360]}],
         bends: [
-          {layer: 'guard-ear-left', pivot: [1450,1222], joint: 16, swing: .044, every: 4.2},
-          {layer: 'guard-ear-right', pivot: [1654,1222], joint: 16, swing: .044, every: 4.2}
+          {layer: 'guard-ear-left', pivot: [1450,1222], joint: 16, swing: .075, every: 3.1},
+          {layer: 'guard-ear-right', pivot: [1654,1222], joint: 16, swing: .075, every: 3.7}
         ],
         characters: [
           {id: 'clock-bat', name: 'Clock bat', x: 1956, y: 156, r: 110, face: [1890,120,140,140], layers: ['clock-bat'], tap: 'dangle',
-            act: 'sway', pace: .8, feet: [1958,42], hold: [1938,164,74], above: [1958,40], below: [1958,262], says: ['It’s half past upside down.']},
+            act: 'sway', pace: 1.45, feet: [1958,42],
+            // Hangs, swings, and gives the wings a shake.
+            habit: {every: 4.7, first: .6, steps: [{layers: ['clock-bat'], do: 'drift', at: .4, for: 1.5, pivot: [1958,42], amount: [{at: 0}, ...[1,2,3,4,5].map(i => ({at: i/6, y: i%2 ? 4 : 0, face: i%2 ? .74 : 1.06})), {at: 1}]},
+              {layers: ['clock-bat'], do: 'shake', amount: .24, at: 2.3, for: 2.2, pivot: [1958,42]}]},
+            hold: [1938,164,74], above: [1958,40], below: [1958,262], says: ['It’s half past upside down.']},
           {id: 'sleepy-basset', name: 'Sleepy basset', x: 1554, y: 1226, r: 138, face: [1440,1080,230,230], layers: ['guard-ear-left','guard-ear-right','sleepy-basset'], shadow: 'basset-shadow', tap: 'flop',
-            act: 'doze', pace: .7, feet: [1554,1338], above: [1554,1064], below: [1554,1380], says: []},
+            act: 'doze', pace: 1.8, feet: [1554,1338],
+            // Sinks lower and lower, wakes with a start, flicks one ear and then the other.
+            habit: {every: 8.8, first: 2.9, steps: [{layers: ['guard-ear-left','guard-ear-right','sleepy-basset'], do: 'drift', at: 0, for: 3.8, pivot: [1554,1338], amount: [{at: 0}, {at: .3, turn: -.05, size: .94, face: 1.09}, {at: .6, turn: .05, size: .89, face: 1.17}, {at: .85, turn: .07, size: .84, face: 1.25}, {at: 1}]},
+              {layers: ['guard-ear-left','guard-ear-right','sleepy-basset'], do: 'hop', amount: 26, at: 3.7, for: 1, pivot: [1554,1338]},
+              {layers: ['guard-ear-left'], do: 'lean', amount: .16, at: 3.8, for: .9, pivot: ears[0]}, {layers: ['guard-ear-right'], do: 'lean', amount: -.16, at: 3.8, for: .9, pivot: ears[1]},
+              ...[5.2,6].map(at => ({layers: ['guard-ear-left'], do: 'lean', amount: .16, at, for: .7, pivot: ears[0]})), ...[7,7.8].map(at => ({layers: ['guard-ear-right'], do: 'lean', amount: -.16, at, for: .7, pivot: ears[1]}))]},
+            above: [1554,1064], below: [1554,1380], says: []},
           {id: 'ducklings-in-a-coat', name: 'Ducklings in a coat', x: 1208, y: 1432, r: 144, face: [1120,1194,180,180], layers: ['ducklings-in-a-coat'], shadow: 'ducklings-shadow', tap: 'totter',
             act: 'walk', pace: .8, stroll: {to: [66,4], every: 17}, feet: [1210,1656], above: [1210,1190], below: [1210,1672], says: []},
           {id: 'photo-crab', name: 'Photo crab', x: 1612, y: 1546, r: 130, face: [1500,1416,230,230], layers: ['photo-crab','crab-camera'], shadow: 'photo-crab-shadow', tap: 'photo',
@@ -172,11 +191,23 @@ addScene((() => {
         lasting: {'ticket-imprint': .95, 'counter-imprint': 2.15, 'nose-imprint': 3.45},
         characters: [
           {id: 'mole-ticket-seller', name: 'Mole ticket seller', x: 2564, y: 786, r: 150, face: [2480,670,190,190], layers: mole, tap: 'stamp',
-            act: 'sway', pace: .55, spring: 1.2, feet: [2572,974], above: [2572,664], below: [2572,1060], says: ['One ticket. Stamp! Stamp! Stamp!']},
+            act: 'sway', pace: 1.55, spring: 1.2,
+            // Two stamps, a look at the ticket, and the next one.
+            habit: {every: 5, first: .9, steps: [{layers: mole, do: 'drift', at: 0, for: 2.4, pivot: [2572,974], amount: [{at: 0}, {at: .25, y: -26, turn: .03}, {at: .42, y: 5}, {at: .5}, {at: .74, y: -26, turn: .03}, {at: .92, y: 5}, {at: 1}]},
+              {layers: ['stamp-arm'], do: 'drift', at: 0, for: 2.4, pivot: shoulder, amount: [{at: 0}, {at: .25, turn: .13}, {at: .42}, {at: .5}, {at: .74, turn: .13}, {at: .92}, {at: 1}]},
+              ...[1,2.2].map(at => ({layers: ['pip-ticket','ticket-imprint'], do: 'hop', amount: 9, at, for: .2, pivot: [2430,920]})), {layers: mole, do: 'lean', amount: -.09, at: 2.6, for: 2.2, pivot: [2572,974]}]},
+            feet: [2572,974], above: [2572,664], below: [2572,1060], says: ['One ticket. Stamp! Stamp! Stamp!']},
           {id: 'tall-giraffe', name: 'Tall giraffe', x: 2082, y: 1254, r: 172, face: [1828,994,260,260], layers: giraffe, shadow: 'giraffe-shadow', tap: 'bump',
-            act: 'sway', pace: .35, feet: [2118,1638], above: [1960,990], below: [2118,1656], says: []},
+            act: 'sway', pace: 1.1, feet: [2118,1638],
+            // Reaches for a better look at the board.
+            habit: {every: 8.1, first: 3.8, steps: [{layers: giraffe, do: 'stretch', amount: .05, at: 0, for: 3, pivot: [2118,1638]}, {layers: giraffe, do: 'lean', amount: -.07, at: 0, for: 3, pivot: [2118,1638]}, {layers: giraffe, do: 'nod', amount: 14, at: 3.8, for: 1.6, pivot: [2118,1638]}]},
+            above: [1960,990], below: [2118,1656], says: []},
           {id: 'news-pelican', name: 'News pelican', x: 2714, y: 1192, r: 138, face: [2690,1058,180,180], layers: ['pencil-tuck','news-pelican'], tap: 'gulp',
-            act: 'sway', pace: .5, feet: [2736,1472], hold: [2634,1206,102], above: [2760,1054], below: [2720,1650], says: ['Hot news! Slightly damp.']}
+            act: 'sway', pace: 1.25, feet: [2736,1472],
+            // Reads the paper on the desk, line by line.
+            habit: {every: 6.3, first: 2.2, steps: [{layers: ['news-pelican','pencil-tuck'], do: 'drift', at: 0, for: 3.6, pivot: [2736,1472], amount: [{at: 0}, {at: .15, y: 20, turn: -.07}, {at: .4, y: 20, turn: .03}, {at: .5, y: 24, turn: -.07}, {at: .8, y: 24, turn: .03}, {at: 1}]},
+              {layers: ['news-pelican','pencil-tuck'], do: 'hop', amount: 24, at: 4.1, for: 1.1, pivot: [2736,1472]}, {layers: ['paper-spare'], do: 'hop', amount: 14, at: 4.3, for: .8, pivot: [2758,1420]}]},
+            hold: [2634,1206,102], above: [2760,1054], below: [2720,1650], says: ['Hot news! Slightly damp.']}
         ],
         finds: [
           {id: 'pencil-stub', name: 'Pencil stub', x: 2560, y: 1400, r: 96, size: 108, reaction: 'news-pelican', glad: 'tuck',

@@ -9,13 +9,15 @@ const sceneMoves = (() => {
   const ease = u => {const v = Math.min(1,Math.max(0,u));return v*v*(3-2*v)};
   const hold = u => ease(u/.22)*(1-ease((u-.74)/.26));
   // Along a list of moments {at, x, y, turn, size, face}, at running from 0 to 1.
-  function ride(u, path) {
-    const i = Math.max(1,path.findIndex(p => p.at>u)), a = path[i-1], b = path[i], v = (u-a.at)/(b.at-a.at);
+  function ride(u, path, soft) {
+    const i = Math.max(1,path.findIndex(p => p.at>u)), a = path[i-1], b = path[i], w = (u-a.at)/(b.at-a.at), v = soft ? w*w*(3-2*w) : w;
     const mix = (key, rest) => (a[key] ?? rest)+((b[key] ?? rest)-(a[key] ?? rest))*v, size = mix('size',1);
     return {dx: mix('x',0), dy: mix('y',0), turn: mix('turn',0), tall: size, wide: size*mix('face',1)};
   }
   return {
     ride,
+    // The same, slowing down at every stop.
+    drift: (u, path) => ride(u,path,true),
     // Whole turns, and a flap that falls over so many times. Both end where they began.
     spin: (u, n) => ({turn: 2*PI*n*ease(u)}),
     flip: (u, n) => ({tall: Math.max(.02,abs(Math.cos(PI*n*u)))}),
@@ -370,6 +372,29 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     }
   }
 
+  // The small things a guest does again and again without being asked. They make
+  // room while something they were tapped for is playing.
+  function habits(piece, name) {
+    const list = [];
+    for (const {habit, layers} of piece.characters) {
+      if (!habit?.steps.some(step => step.layers.includes(name))) continue;
+      let calm = 1;
+      for (const [move, {length, steps}] of Object.entries(piece.moves)) {
+        const age = now-playing.get(key(piece,move));
+        if (!(age<length+.5) || !steps.some(step => step.layers.some(id => layers.includes(id)))) continue;
+        calm = min(calm,max(1-age/.2,(age-length)/.5,0));
+      }
+      const at = (now+habit.every-(habit.first||0))%habit.every;
+      for (const step of habit.steps) {
+        const u = (at-step.at)/step.for;
+        if (!(calm>0 && u>0 && u<1 && step.layers.includes(name))) continue;
+        const {dx = 0, dy = 0, turn = 0, lean = 0, wide = 1, tall = 1} = sceneMoves[step.do](u,step.amount);
+        list.push({pivot: step.pivot, dx: dx*calm, dy: dy*calm, turn: turn*calm, lean: lean*calm, wide: 1+(wide-1)*calm, tall: 1+(tall-1)*calm});
+      }
+    }
+    return list;
+  }
+
   // Everything that is moving one layer right now, outermost first.
   function motions(piece, name) {
     const list = [];
@@ -384,6 +409,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     }
     const who = ownerOf(piece,name), shade = who ? null : piece.characters.find(item => item.shadow===name);
     if (who) list.push(...living(who));
+    list.push(...habits(piece,name));
     if (settled(crowd.get(shade?.id))) list.push({pivot: [0,0], dx: shade.later.to[0], dy: shade.later.to[1]});
     if (shade?.stroll) {const s = strolled(crowd.get(shade.id));list.push({pivot: [0,0], dx: s.dx, dy: s.dy})}
     const wheel = piece.travels?.wheels?.find(item => item.layer===name);
@@ -672,9 +698,9 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       const who = crowd.get(id), piece = pieces.find(item => item.id===who.piece.id), kept = [now,still,new Map(playing)];
       still = false;playing.clear();
       if (move) {now = 0;playing.set(key(piece,move),-at)}
-      const only = move ? piece.moves[move].steps : [];
+      const only = move==='habit' ? who.habit.steps : move ? piece.moves[move].steps : []; // A habit is checked like a move.
       for (const layer of piece.layers) {
-        if (move && (piece.moves[move].hide||[]).some(item => item.layer===layer.id && during(piece,move,item))) continue;
+        if (move && (piece.moves[move]?.hide||[]).some(item => item.layer===layer.id && during(piece,move,item))) continue;
         if (!who.layers.includes(layer.id) || !(shown(piece,layer) || only.some(step => step.layers.includes(layer.id) && layer.visible!==false))) continue;
         const like = whole || layer.id;
         c.save();
