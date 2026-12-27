@@ -18,8 +18,8 @@
     {
       "part": 1,
       "ground": "ground-1",
-      "decodedBytesWithPoses": 2245516,
-      "fileBytes": 218278
+      "decodedBytesWithPoses": 2302452,
+      "fileBytes": 235462
     },
     {
       "part": 2,
@@ -30,8 +30,8 @@
     {
       "part": 3,
       "ground": "ground-3",
-      "decodedBytesWithPoses": 3175384,
-      "fileBytes": 284534
+      "decodedBytesWithPoses": 3281848,
+      "fileBytes": 277234
     },
     {
       "part": 4,
@@ -48,8 +48,8 @@
     {
       "part": 6,
       "ground": "ground-6",
-      "decodedBytesWithPoses": 2243764,
-      "fileBytes": 248968
+      "decodedBytesWithPoses": 2286472,
+      "fileBytes": 253322
     }
   ],
   "layers": [
@@ -205,10 +205,10 @@
     {
       "id": "support-paw",
       "file": "actors/support-paw.webp",
-      "x": 312,
-      "y": 435,
-      "width": 117,
-      "height": 94,
+      "x": 316,
+      "y": 417,
+      "width": 109,
+      "height": 112,
       "part": 1
     },
     {
@@ -240,12 +240,39 @@
       "part": 1
     },
     {
+      "id": "gold-spoon",
+      "file": "actors/gold-spoon.webp",
+      "x": 220,
+      "y": 483,
+      "width": 127,
+      "height": 26,
+      "part": 1
+    },
+    {
       "id": "stirring-paw",
       "file": "actors/stirring-paw.webp",
-      "x": 89,
-      "y": 439,
-      "width": 262,
-      "height": 94,
+      "x": 87,
+      "y": 417,
+      "width": 184,
+      "height": 121,
+      "part": 1
+    },
+    {
+      "id": "barista-sleeve-l",
+      "file": "actors/barista-sleeve-l.webp",
+      "x": 96,
+      "y": 382,
+      "width": 75,
+      "height": 86,
+      "part": 1
+    },
+    {
+      "id": "barista-sleeve-r",
+      "file": "actors/barista-sleeve-r.webp",
+      "x": 348,
+      "y": 383,
+      "width": 64,
+      "height": 80,
       "part": 1
     },
     {
@@ -277,12 +304,21 @@
       "part": 1
     },
     {
+      "id": "cocoa-mug",
+      "file": "actors/cocoa-mug.webp",
+      "x": 268,
+      "y": 894,
+      "width": 143,
+      "height": 124,
+      "part": 1
+    },
+    {
       "id": "cocoa-paw",
       "file": "actors/cocoa-paw.webp",
-      "x": 168,
+      "x": 163,
       "y": 859,
-      "width": 241,
-      "height": 166,
+      "width": 157,
+      "height": 148,
       "part": 1
     },
     {
@@ -540,74 +576,162 @@
     {
       "id": "cup-l-sky",
       "file": "actors/cup-l-sky.webp",
-      "x": 1004,
-      "y": 257,
+      "x": 1007,
+      "y": 256,
+      "width": 116,
+      "height": 92,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-l-sky",
+      "file": "actors/arm-l-sky.webp",
+      "x": 1008,
+      "y": 296,
       "width": 180,
-      "height": 230,
-      "part": 3
+      "height": 184,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-l-rose",
       "file": "actors/cup-l-rose.webp",
-      "x": 911,
-      "y": 404,
-      "width": 274,
-      "height": 156,
-      "part": 3
+      "x": 909,
+      "y": 398,
+      "width": 112,
+      "height": 88,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-l-rose",
+      "file": "actors/arm-l-rose.webp",
+      "x": 976,
+      "y": 430,
+      "width": 208,
+      "height": 120,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-l-lemon",
       "file": "actors/cup-l-lemon.webp",
-      "x": 976,
-      "y": 492,
-      "width": 214,
-      "height": 130,
-      "part": 3
+      "x": 975,
+      "y": 490,
+      "width": 108,
+      "height": 84,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-l-lemon",
+      "file": "actors/arm-l-lemon.webp",
+      "x": 968,
+      "y": 464,
+      "width": 256,
+      "height": 156,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-l-leaf",
       "file": "actors/cup-l-leaf.webp",
-      "x": 1079,
-      "y": 426,
-      "width": 148,
-      "height": 127,
-      "part": 3
+      "x": 1072,
+      "y": 422,
+      "width": 84,
+      "height": 68,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-l-leaf",
+      "file": "actors/arm-l-leaf.webp",
+      "x": 1072,
+      "y": 446,
+      "width": 136,
+      "height": 104,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-r-sky",
       "file": "actors/cup-r-sky.webp",
-      "x": 1324,
-      "y": 257,
+      "x": 1385,
+      "y": 256,
+      "width": 116,
+      "height": 92,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-r-sky",
+      "file": "actors/arm-r-sky.webp",
+      "x": 1320,
+      "y": 296,
       "width": 180,
-      "height": 230,
-      "part": 3
+      "height": 184,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-r-rose",
       "file": "actors/cup-r-rose.webp",
-      "x": 1323,
-      "y": 404,
-      "width": 274,
-      "height": 156,
-      "part": 3
+      "x": 1487,
+      "y": 398,
+      "width": 112,
+      "height": 88,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-r-rose",
+      "file": "actors/arm-r-rose.webp",
+      "x": 1324,
+      "y": 430,
+      "width": 208,
+      "height": 120,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-r-lemon",
       "file": "actors/cup-r-lemon.webp",
-      "x": 1318,
-      "y": 492,
-      "width": 214,
-      "height": 130,
-      "part": 3
+      "x": 1425,
+      "y": 490,
+      "width": 108,
+      "height": 84,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-r-lemon",
+      "file": "actors/arm-r-lemon.webp",
+      "x": 1284,
+      "y": 464,
+      "width": 256,
+      "height": 156,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "cup-r-leaf",
       "file": "actors/cup-r-leaf.webp",
-      "x": 1281,
-      "y": 426,
-      "width": 148,
-      "height": 127,
-      "part": 3
+      "x": 1352,
+      "y": 422,
+      "width": 84,
+      "height": 68,
+      "part": 3,
+      "detail": 0.75
+    },
+    {
+      "id": "arm-r-leaf",
+      "file": "actors/arm-r-leaf.webp",
+      "x": 1300,
+      "y": 446,
+      "width": 136,
+      "height": 104,
+      "part": 3,
+      "detail": 0.75
     },
     {
       "id": "octopus-waiter",
@@ -993,7 +1117,7 @@
     {
       "id": "cake-stand",
       "file": "toys/cake-stand.webp",
-      "x": 2147,
+      "x": 2125,
       "y": 491,
       "width": 234,
       "height": 113,
@@ -1002,7 +1126,7 @@
     {
       "id": "wobbly-cake",
       "file": "toys/wobbly-cake.webp",
-      "x": 2174,
+      "x": 2152,
       "y": 368,
       "width": 181,
       "height": 157,
@@ -1131,21 +1255,30 @@
       "part": 6
     },
     {
-      "id": "pan-wing",
-      "file": "actors/pan-wing.webp",
-      "x": 2348,
-      "y": 421,
-      "width": 323,
-      "height": 143,
+      "id": "skillet",
+      "file": "actors/skillet.webp",
+      "x": 2361,
+      "y": 469,
+      "width": 235,
+      "height": 92,
       "part": 6
     },
     {
       "id": "flying-pancake",
       "file": "actors/flying-pancake.webp",
-      "x": 2353,
-      "y": 459,
+      "x": 2362,
+      "y": 453,
       "width": 125,
       "height": 77,
+      "part": 6
+    },
+    {
+      "id": "pan-wing",
+      "file": "actors/pan-wing.webp",
+      "x": 2516,
+      "y": 421,
+      "width": 151,
+      "height": 143,
       "part": 6
     },
     {
@@ -1268,7 +1401,10 @@
       "layers": [
         "coffee-wombat",
         "support-paw",
-        "stirring-paw"
+        "gold-spoon",
+        "stirring-paw",
+        "barista-sleeve-l",
+        "barista-sleeve-r"
       ],
       "part": 1,
       "x": 252,
@@ -1278,7 +1414,7 @@
         237,
         585
       ],
-      "notes": "The spoon and paw stir together. Leave the cup on the counter. Swap the foam face for its wink and back.",
+      "notes": "The cuffs stay on the shirt. Swing the spoon with the stirring paw over the stationary cup. Wink the foam face.",
       "says": [
         "Coffee? Cocoa? Hug?"
       ]
@@ -1290,6 +1426,7 @@
       "layers": [
         "hot-polar-bear",
         "far-paw",
+        "cocoa-mug",
         "cocoa-paw",
         "second-drop"
       ],
@@ -1302,11 +1439,11 @@
         1068
       ],
       "hold": [
-        355,
-        921,
+        359,
+        916,
         31
       ],
-      "notes": "Sit down into both scarves as the marshmallow drops into the cocoa. The mug and fingers always move together.",
+      "notes": "Tilt the blue mug with the front paw. Sit down into both scarves when the marshmallow lands.",
       "says": [
         "I dressed for the wrong train."
       ]
@@ -1370,13 +1507,21 @@
       "body": "octopus-waiter",
       "layers": [
         "cup-l-sky",
+        "arm-l-sky",
         "cup-l-rose",
+        "arm-l-rose",
         "cup-l-lemon",
+        "arm-l-lemon",
         "cup-l-leaf",
+        "arm-l-leaf",
         "cup-r-sky",
+        "arm-r-sky",
         "cup-r-rose",
+        "arm-r-rose",
         "cup-r-lemon",
+        "arm-r-lemon",
         "cup-r-leaf",
+        "arm-r-leaf",
         "octopus-waiter",
         "rolling-bucket"
       ],
@@ -1388,7 +1533,7 @@
         1254,
         607
       ],
-      "notes": "All eight tentacles come with a cup in the grip. Rock the high pair gently and roll the whole bucket and waiter together.",
+      "notes": "Eight loose cups sit behind eight curling tips. Rock the high pairs at their own tempos. Roll the entire group with the bucket.",
       "says": []
     },
     {
@@ -1458,8 +1603,9 @@
       "body": "pancake-puffin",
       "layers": [
         "pancake-puffin",
-        "pan-wing",
-        "flying-pancake"
+        "skillet",
+        "flying-pancake",
+        "pan-wing"
       ],
       "part": 6,
       "x": 2606,
@@ -1469,31 +1615,11 @@
         2600,
         586
       ],
-      "notes": "The wing grips the skillet. Flip the pancake separately, then land it on the head at 2522, 208.",
+      "notes": "Tilt the pan and pancake with the wing. For the flip, release only the pancake and land it on the head at 2522, 208.",
       "says": []
     }
   ],
   "bends": [
-    {
-      "layer": "stirring-paw",
-      "pivot": [
-        147,
-        475
-      ],
-      "joint": 18,
-      "swing": 0.059,
-      "every": 3.3
-    },
-    {
-      "layer": "cocoa-paw",
-      "pivot": [
-        226,
-        930
-      ],
-      "joint": 18,
-      "swing": 0.048,
-      "every": 4.6
-    },
     {
       "layer": "anteater-tail",
       "pivot": [
@@ -1513,26 +1639,6 @@
       "joint": 15,
       "swing": 0.18,
       "every": 2.7
-    },
-    {
-      "layer": "cup-l-sky",
-      "pivot": [
-        1160,
-        430
-      ],
-      "joint": 14,
-      "swing": 0.042,
-      "every": 3.5
-    },
-    {
-      "layer": "cup-r-sky",
-      "pivot": [
-        1348,
-        430
-      ],
-      "joint": 14,
-      "swing": 0.042,
-      "every": 3.9
     },
     {
       "layer": "blue-wing",
@@ -1575,13 +1681,113 @@
       "every": 3.8
     },
     {
-      "layer": "pan-wing",
+      "layer": "stirring-paw",
       "pivot": [
-        2630,
-        465
+        125,
+        443
       ],
       "joint": 17,
-      "swing": 0.06,
+      "swing": 0.063,
+      "every": 3.3
+    },
+    {
+      "layer": "gold-spoon",
+      "pivot": [
+        125,
+        443
+      ],
+      "joint": 17,
+      "swing": 0.063,
+      "every": 3.3
+    },
+    {
+      "layer": "cocoa-paw",
+      "pivot": [
+        221,
+        895
+      ],
+      "joint": 17,
+      "swing": 0.056,
+      "every": 4.6
+    },
+    {
+      "layer": "cocoa-mug",
+      "pivot": [
+        221,
+        895
+      ],
+      "joint": 17,
+      "swing": 0.056,
+      "every": 4.6
+    },
+    {
+      "layer": "arm-l-sky",
+      "pivot": [
+        1156,
+        433
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.5
+    },
+    {
+      "layer": "cup-l-sky",
+      "pivot": [
+        1156,
+        433
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.5
+    },
+    {
+      "layer": "arm-r-sky",
+      "pivot": [
+        1352,
+        433
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.9
+    },
+    {
+      "layer": "cup-r-sky",
+      "pivot": [
+        1352,
+        433
+      ],
+      "joint": 14,
+      "swing": 0.042,
+      "every": 3.9
+    },
+    {
+      "layer": "pan-wing",
+      "pivot": [
+        2635,
+        467
+      ],
+      "joint": 17,
+      "swing": 0.059,
+      "every": 4
+    },
+    {
+      "layer": "skillet",
+      "pivot": [
+        2635,
+        467
+      ],
+      "joint": 17,
+      "swing": 0.059,
+      "every": 4
+    },
+    {
+      "layer": "flying-pancake",
+      "pivot": [
+        2635,
+        467
+      ],
+      "joint": 17,
+      "swing": 0.059,
       "every": 4
     }
   ],
@@ -1605,8 +1811,8 @@
     {
       "layer": "flying-pancake",
       "pivot": [
-        2416,
-        498
+        2425,
+        492
       ],
       "notes": "Keep it on the pan through the wind-up, then flip onto the puffin."
     },
@@ -1748,7 +1954,7 @@
       "id": "cake-wobble",
       "part": 5,
       "name": "Wobbling cake",
-      "x": 2264,
+      "x": 2242,
       "y": 449,
       "r": 86,
       "layers": [
@@ -1757,7 +1963,7 @@
       ],
       "registration": "Leave the stand still and wobble the sponge about its base.",
       "pivot": [
-        2264,
+        2242,
         518
       ]
     },
@@ -1820,5 +2026,71 @@
     "departure": "Wave with the rest of the station when Pip boards."
   },
   "filesRelativeTo": "scenes/train-station/cafe-corner/",
-  "coordinates": "Local art pixels. Multiply by 0.5 and add (2980, 980). Bounds and world fields are in station units. Draw all grounds first and remaining layers in list order, skipping visible false. Keep a common origin across sections."
+  "coordinates": "Local art pixels. Multiply by 0.5 and add (2980, 980). Bounds and world fields are in station units. Draw all grounds first and remaining layers in list order, skipping visible false. Keep a common origin across sections.",
+  "grips": [
+    {
+      "arm": "stirring-paw",
+      "prop": [
+        "gold-spoon"
+      ],
+      "pivot": [
+        125,
+        443
+      ]
+    },
+    {
+      "arm": "cocoa-paw",
+      "prop": [
+        "cocoa-mug"
+      ],
+      "pivot": [
+        221,
+        895
+      ]
+    },
+    {
+      "arm": "arm-l-sky",
+      "prop": [
+        "cup-l-sky"
+      ],
+      "pivot": [
+        1156,
+        433
+      ]
+    },
+    {
+      "arm": "arm-r-sky",
+      "prop": [
+        "cup-r-sky"
+      ],
+      "pivot": [
+        1352,
+        433
+      ]
+    },
+    {
+      "arm": "pan-wing",
+      "prop": [
+        "skillet",
+        "flying-pancake"
+      ],
+      "pivot": [
+        2635,
+        467
+      ]
+    }
+  ],
+  "idle": [
+    {
+      "layers": [
+        "searching-eyes"
+      ],
+      "pivot": [
+        1857,
+        536
+      ],
+      "sway": 0.09,
+      "every": 4.3
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # Café corner file inventory
 
-**98 files** for Scene 3. The 91 individual WebPs have 129 placements. Each reused picture counts once. The three review images sit one level up. Source names refer to [ASSETS.md](ASSETS.md).
+**116 files** including the station index, 111 café files and four rider files. The café has 104 distinct WebPs in 142 placements. Each reused picture counts once. See [ASSETS.md](ASSETS.md) for the painting sheets.
 
 ## Guides, placement and proofs · 7
 
@@ -45,43 +45,56 @@
 | [scenery/sugar-lookalike.webp](scenery/sugar-lookalike.webp) | Second sugar bowl of plain cubes, green with a white daisy. A lookalike. | gingham |
 | [scenery/sugar-table.webp](scenery/sugar-table.webp) | Low honey oak table beneath the red sugar bowl. | gingham |
 
-## Guests and moving parts · 33
+## Guests and moving parts · 46
 
 | File | Purpose | Source |
 | --- | --- | --- |
 | [actors/anteater-tail.webp](actors/anteater-tail.webp) | Thick brown brush tail with a long base behind the anteater. | diner |
+| [actors/arm-l-leaf.webp](actors/arm-l-leaf.webp) | Coral tentacle on the left with a curled tip for the green cup. | service |
+| [actors/arm-l-lemon.webp](actors/arm-l-lemon.webp) | Coral tentacle on the left with a curled tip for the yellow cup. | service |
+| [actors/arm-l-rose.webp](actors/arm-l-rose.webp) | Coral tentacle on the left with a curled tip for the pink cup. | service |
+| [actors/arm-l-sky.webp](actors/arm-l-sky.webp) | Coral tentacle on the left with a curled tip for the blue cup. | service |
+| [actors/arm-r-leaf.webp](actors/arm-r-leaf.webp) | Coral tentacle on the right with a curled tip for the green cup. | service |
+| [actors/arm-r-lemon.webp](actors/arm-r-lemon.webp) | Coral tentacle on the right with a curled tip for the yellow cup. | service |
+| [actors/arm-r-rose.webp](actors/arm-r-rose.webp) | Coral tentacle on the right with a curled tip for the pink cup. | service |
+| [actors/arm-r-sky.webp](actors/arm-r-sky.webp) | Coral tentacle on the right with a curled tip for the blue cup. | service |
+| [actors/barista-sleeve-l.webp](actors/barista-sleeve-l.webp) | Ivory sleeve with a green hem over the stirring arm. | hands |
+| [actors/barista-sleeve-r.webp](actors/barista-sleeve-r.webp) | Matching sleeve over the supporting arm. | hands |
 | [actors/blue-budgie.webp](actors/blue-budgie.webp) | Whole sky-blue parakeet facing right, with feet and tail. | birds |
 | [actors/blue-wing.webp](actors/blue-wing.webp) | Blue scalloped wing with a rounded shoulder and tapered tip. | birds |
 | [actors/checkered-chameleon.webp](actors/checkered-chameleon.webp) | Whole gingham chameleon behind the hanging cloth, available for a peek. | gingham |
-| [actors/cocoa-paw.webp](actors/cocoa-paw.webp) | White foreleg curled tightly around the blue cocoa mug. Lift as one piece. | bear |
+| [actors/cocoa-mug.webp](actors/cocoa-mug.webp) | Separate blue daisy mug of hot cocoa with a gold rim. | hands |
+| [actors/cocoa-paw.webp](actors/cocoa-paw.webp) | White foreleg with fingers curled over the blue mug handle. | hands |
 | [actors/coffee-wombat.webp](actors/coffee-wombat.webp) | Whole seated wombat barista in a green apron. Both shirt sleeves are part of the shirt. | bear |
 | [actors/counter-snail.webp](actors/counter-snail.webp) | Whole little apricot snail with a cinnamon spiral shell. | birds |
-| [actors/cup-l-leaf.webp](actors/cup-l-leaf.webp) | Loose left tentacle curled through the handle of the leaf cup. | waiter |
-| [actors/cup-l-lemon.webp](actors/cup-l-lemon.webp) | Loose left tentacle curled through the handle of the lemon cup. | waiter |
-| [actors/cup-l-rose.webp](actors/cup-l-rose.webp) | Loose left tentacle curled through the handle of the rose cup. | waiter |
-| [actors/cup-l-sky.webp](actors/cup-l-sky.webp) | Loose left tentacle curled through the handle of the sky cup. | waiter |
-| [actors/cup-r-leaf.webp](actors/cup-r-leaf.webp) | Loose right tentacle curled through the handle of the leaf cup. | waiter |
-| [actors/cup-r-lemon.webp](actors/cup-r-lemon.webp) | Loose right tentacle curled through the handle of the lemon cup. | waiter |
-| [actors/cup-r-rose.webp](actors/cup-r-rose.webp) | Loose right tentacle curled through the handle of the rose cup. | waiter |
-| [actors/cup-r-sky.webp](actors/cup-r-sky.webp) | Loose right tentacle curled through the handle of the sky cup. | waiter |
+| [actors/cup-l-leaf.webp](actors/cup-l-leaf.webp) | Loose green-rimmed cocoa cup on the left of the waiter. | service |
+| [actors/cup-l-lemon.webp](actors/cup-l-lemon.webp) | Loose yellow-rimmed cocoa cup on the left of the waiter. | service |
+| [actors/cup-l-rose.webp](actors/cup-l-rose.webp) | Loose pink-rimmed cocoa cup on the left of the waiter. | service |
+| [actors/cup-l-sky.webp](actors/cup-l-sky.webp) | Loose blue-rimmed cocoa cup on the left of the waiter. | service |
+| [actors/cup-r-leaf.webp](actors/cup-r-leaf.webp) | Loose green-rimmed cocoa cup on the right of the waiter. | service |
+| [actors/cup-r-lemon.webp](actors/cup-r-lemon.webp) | Loose yellow-rimmed cocoa cup on the right of the waiter. | service |
+| [actors/cup-r-rose.webp](actors/cup-r-rose.webp) | Loose pink-rimmed cocoa cup on the right of the waiter. | service |
+| [actors/cup-r-sky.webp](actors/cup-r-sky.webp) | Loose blue-rimmed cocoa cup on the right of the waiter. | service |
 | [actors/curl.webp](actors/curl.webp) | Checked spiral tail tucked behind the cloth. | gingham |
 | [actors/far-paw.webp](actors/far-paw.webp) | Loose white far foreleg supporting the right side of the cocoa. | bear |
 | [actors/feelers.webp](actors/feelers.webp) | Pair of rounded feelers with a broad joined base on the snail’s brow. | birds |
 | [actors/flying-pancake.webp](actors/flying-pancake.webp) | One buttered pancake sized for the skillet or the puffin’s head. | gingham |
 | [actors/full-cheeked-gerbil.webp](actors/full-cheeked-gerbil.webp) | Seated honey gerbil, one cheek already full and both paws clasped at the belly. | diner |
 | [actors/gerbil-tail.webp](actors/gerbil-tail.webp) | Loose curled gerbil tail with a furry base. | diner |
+| [actors/gold-spoon.webp](actors/gold-spoon.webp) | Small golden teaspoon. Its handle sits behind the barista’s fingers. | hands |
 | [actors/green-budgie.webp](actors/green-budgie.webp) | Whole green parakeet facing left, with feet and tail. | birds |
 | [actors/green-wing.webp](actors/green-wing.webp) | Green wing showing a scalloped row of lemon feathers. | birds |
 | [actors/hot-polar-bear.webp](actors/hot-polar-bear.webp) | Whole white bear with teal and cream stripes over a second red scarf. | bear |
 | [actors/milkshake-anteater.webp](actors/milkshake-anteater.webp) | Complete, seated, long-nosed anteater facing the milkshake. | diner |
 | [actors/octopus-waiter.webp](actors/octopus-waiter.webp) | Whole cheerful coral waiter in a chef hat and green bow tie. Eight arms tuck behind the body. | waiter |
-| [actors/pan-wing.webp](actors/pan-wing.webp) | Separate charcoal wing visibly curled around the skillet handle. | diner |
+| [actors/pan-wing.webp](actors/pan-wing.webp) | Charcoal puffin wing curled over the pan handle. | hands |
 | [actors/pancake-puffin.webp](actors/pancake-puffin.webp) | Puffin cook with an unbroken cream chest, orange bill and webbed feet. | diner |
 | [actors/rolling-bucket.webp](actors/rolling-bucket.webp) | Teal bucket with two wooden wheels below the bow tie. | waiter |
 | [actors/searching-eyes.webp](actors/searching-eyes.webp) | Two watchful eyes above the checks. The visible part at rest. | gingham |
 | [actors/shared-straw.webp](actors/shared-straw.webp) | One continuous striped straw with both ends tucked into the beaks. | birds |
-| [actors/stirring-paw.webp](actors/stirring-paw.webp) | Wombat’s loose brown arm with the little spoon clasped between its fingers. | bear |
-| [actors/support-paw.webp](actors/support-paw.webp) | Bare steadying foreleg with rounded fingers at the side of the cup. | bear |
+| [actors/skillet.webp](actors/skillet.webp) | Separate dark skillet with a wooden handle. Stays in the wing when the pancake flies. | hands |
+| [actors/stirring-paw.webp](actors/stirring-paw.webp) | Long brown forearm. Its fingers close over the spoon handle and its shoulder sits behind the left sleeve. | hands |
+| [actors/support-paw.webp](actors/support-paw.webp) | The far brown paw steadies the coffee cup beneath the other sleeve. | hands |
 
 ## Closed and open hiding places · 6
 
@@ -139,3 +152,18 @@
 | [shadows/puffin-shadow.webp](shadows/puffin-shadow.webp) | Soft painted contact shadow beneath the puffin. | foam |
 | [shadows/shake-shadow.webp](shadows/shake-shadow.webp) | Soft painted contact shadow beneath the shake. | foam |
 | [shadows/sugar-table-shadow.webp](shadows/sugar-table-shadow.webp) | Soft painted contact shadow beneath the sugar table. | foam |
+
+## Waiting-room rider · 4
+
+| File | Purpose | Source |
+| --- | --- | --- |
+| [../cafe-corner-grips.webp](../cafe-corner-grips.webp) | Lion and skunk holding their props at the recommended positions. | Composite |
+| [rider/actors/lion-paws.webp](rider/actors/lion-paws.webp) | Two golden paws gripping the sides of the newspaper. | Waiting-room rider |
+| [rider/actors/skunk-paws.webp](rider/actors/skunk-paws.webp) | Two charcoal paws cupped around the bouquet. | Waiting-room rider |
+| [rider/grips.json](rider/grips.json) | Waiting-room coordinates and shared pivots for each pair of paws and its prop. | Waiting-room rider |
+
+## Station index · 1
+
+| File | Purpose | Source |
+| --- | --- | --- |
+| [../FILES.md](../FILES.md) | Total delivery count, integration notes and links to the four proofs. | Index |
