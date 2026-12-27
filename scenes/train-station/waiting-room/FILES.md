@@ -1,6 +1,6 @@
 # Waiting room file inventory
 
-**102 files** for Scene 3. The 95 individual WebPs have 106 placements. The three review images sit one level up. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
+**104 files** for Scene 3. The 97 individual WebPs have 108 placements. The three review images sit one level up. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
 
 ## Guides, placement and proofs · 7
 
@@ -47,10 +47,12 @@
 | [scenery/west-lamp.webp](scenery/west-lamp.webp) | Honey glass pendant beside the cuckoo clock. | clockfish |
 | [scenery/yarn-ball.webp](scenery/yarn-ball.webp) | Scarlet ball of wool with a curled loose strand. | knits |
 
-## Guests and moving pieces · 27
+## Guests and moving pieces · 29
 
 | File | Purpose | Source |
 | --- | --- | --- |
+| [actors/lion-paws.webp](actors/lion-paws.webp) | Golden paws that hold both edges of the newspaper. | grips |
+| [actors/skunk-paws.webp](actors/skunk-paws.webp) | Two charcoal paws curled around the bouquet wrapper. | grips |
 | [actors/bouquet.webp](actors/bouquet.webp) | Paper-wrapped tulips, daisies and roses resting in the skunk’s paws. | knits |
 | [actors/coat-rack-opossum.webp](actors/coat-rack-opossum.webp) | Whole sleeping opossum hanging by the tail between two coats. | travelers |
 | [actors/hare-far-foot.webp](actors/hare-far-foot.webp) | Far hind foot with a rosy sole, tilted to the left. | chess |

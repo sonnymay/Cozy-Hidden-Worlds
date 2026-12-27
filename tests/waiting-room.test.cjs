@@ -208,6 +208,22 @@ test('all nine guests visibly move with nobody tapped, and hold still when asked
   }
 });
 
+test('paws hold the newspaper and the flowers in every pose',() => {
+  const {all, scene} = found();
+  for (const [room, id, prop, paws] of [['room-2','shy-lion','station-paper','lion-paws'],['room-3','skunk-with-flowers','bouquet','skunk-paws']]) {
+    const part = scene.pieces.find(p => p.id===room), who = part.characters.find(c => c.id===id), layers = all.sets[part.layers].layers, at = name => layers.findIndex(l => l.id===name);
+    assert.equal(at(paws),at(prop)+1,'the paws lie right in front of what they hold');
+    assert.ok(who.layers.includes(prop) && who.layers.includes(paws));
+    let moves = 0;
+    for (const {steps} of [who.habit,...Object.values(part.moves)]) for (const step of steps) {
+      assert.equal(step.layers.includes(prop),step.layers.includes(paws));
+      moves += step.layers.includes(prop);
+    }
+    assert.ok(moves>2);
+    for (const list of [part.bends||[],part.idle||[]]) assert.ok(!list.some(item => [prop,paws].some(name => item.layer===name || item.layers?.includes(name))));
+  }
+});
+
 test('everybody keeps their own time',() => {
   const {scene} = found(), guests = scene.pieces.flatMap(p => p.characters), habits = guests.map(c => c.habit.every);
   assert.equal(new Set(habits).size,9);

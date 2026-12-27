@@ -12,8 +12,10 @@ addScene((() => {
   const birds = ['lemon-bird','sky-bird','peach-bird'], perch = {'lemon-bird': [161,316], 'sky-bird': [276,338], 'peach-bird': [581,316]};
   const moose = ['moose-antlers','sleeping-moose','moose-ear',...birds,'twig-nest','speckled-egg-left','speckled-egg-right','nest-egg-closed','nest-egg-open'];
   const tortoise = ['thinking-tortoise','playing-flipper'], hare = ['restless-hare','hare-far-foot','hare-near-foot'];
-  const lion = ['lion-mane','comb-stroke','station-paper','shy-lion'], meerkat = ['lookout-tail','lookout-meerkat'], yak = ['knitting-yak','knitting-left','knitting-right'];
-  const skunk = ['skunk-plume','skunk-with-flowers','bouquet'], lemur = ['lemur-tail','yo-yo-lemur','spinning-yo-yo'];
+  // Paws go wherever the thing they hold goes.
+  const paper = ['station-paper','lion-paws'], posy = ['bouquet','skunk-paws'];
+  const lion = ['lion-mane','comb-stroke',...paper,'shy-lion'], meerkat = ['lookout-tail','lookout-meerkat'], yak = ['knitting-yak','knitting-left','knitting-right'];
+  const skunk = ['skunk-plume','skunk-with-flowers',...posy], lemur = ['lemur-tail','yo-yo-lemur','spinning-yo-yo'];
   const near = {layers: ['hare-near-foot'], do: 'lean', amount: -.24, for: .42, pivot: [1373,819]}, far = {layers: ['hare-far-foot'], do: 'lean', amount: -.24, for: .42, pivot: [1274,815]};
   const left = {layers: ['knitting-left'], pivot: [2040,304]}, right = {layers: ['knitting-right'], pivot: [2316,299]};
 
@@ -146,9 +148,9 @@ addScene((() => {
           {id: 'skunk-with-flowers', name: 'Skunk with flowers', x: 2027, y: 701, r: 128, face: [1935,570,210,210], layers: skunk, shadow: 'skunk-shadow', tap: 'smell',
             act: 'sway', pace: 1.3, feet: [2018,872],
             // Is that my friend? Up go the flowers.
-            habit: {every: 6.9, first: 1.5, steps: [{layers: ['bouquet'], do: 'drift', at: 0, for: 3, pivot: [1960,790], amount: [{at: 0}, {at: .25, y: -26, turn: -.1}, {at: .45, y: -20, turn: .08}, {at: .65, y: -26, turn: -.1}, {at: 1}]},
+            habit: {every: 6.9, first: 1.5, steps: [{layers: posy, do: 'drift', at: 0, for: 3, pivot: [1960,790], amount: [{at: 0}, {at: .25, y: -26, turn: -.1}, {at: .45, y: -20, turn: .08}, {at: .65, y: -26, turn: -.1}, {at: 1}]},
               {layers: skunk, do: 'stretch', amount: .07, at: 0, for: 2.8, pivot: [2018,872]}, {layers: skunk, do: 'lean', amount: -.07, at: 3.4, for: 2.2, pivot: [2018,872]}]},
-            loves: [1940,690], above: [2030,560], below: [2018,884], says: ['My friend is coming today!']},
+            loves: [2002,703], above: [2030,560], below: [2018,884], says: ['My friend is coming today!']},
           {id: 'yo-yo-lemur', name: 'Yo-yo lemur', x: 2290, y: 676, r: 126, face: [2170,540,240,220], layers: lemur, hangs: ['spinning-yo-yo'], shadow: 'lemur-shadow', tap: 'trick',
             act: 'sway', pace: 1.7, spring: .9, feet: [2294,876],
             // Swing, swing, wheee. The rest of the string is another story.
@@ -166,15 +168,15 @@ addScene((() => {
           // Faster, faster! Everybody in the room can feel it.
           knit: {length: 2.6, steps: [...again([0,.5,1,1.5], {...left, do: 'lean', amount: -.13, for: .5}), ...again([.25,.75,1.25,1.75], {...right, do: 'lean', amount: .13, for: .5}), {layers: yak, do: 'shake', amount: .035, at: 0, for: 2.4, pivot: [2182,405]}],
             then: along.map(([piece, move], i) => ({at: .5+i*.13, piece, move}))},
-          smell: {length: 2.4, steps: [{layers: ['bouquet'], do: 'drift', at: 0, for: 2.4, pivot: [1960,790], amount: [{at: 0}, {at: .25, x: 16, y: -44, turn: .1}, {at: .6, x: 16, y: -44, turn: .1}, {at: 1}]}, {layers: ['skunk-plume'], do: 'shake', amount: .1, at: .4, for: 1.6, pivot: [1946,796]}]},
+          smell: {length: 2.4, steps: [{layers: posy, do: 'drift', at: 0, for: 2.4, pivot: [1960,790], amount: [{at: 0}, {at: .25, x: 16, y: -44, turn: .1}, {at: .6, x: 16, y: -44, turn: .1}, {at: 1}]}, {layers: ['skunk-plume'], do: 'shake', amount: .1, at: .4, for: 1.6, pivot: [1946,796]}]},
           // Twice round the world, and even more knots.
           trick: {length: 3.5, steps: [{layers: ['spinning-yo-yo'], do: 'spin', amount: -2, at: 0, for: 1.8, pivot: [2436,726]}, {layers: ['spinning-yo-yo'], do: 'shake', amount: .5, at: 1.8, for: 1.6, pivot: [2436,726]},
             {layers: lemur, do: 'shake', amount: .12, at: 1.8, for: 1.6, pivot: [2294,876]}]},
           flowers: {length: 8, steps: [{layers: skunk, do: 'stretch', amount: .1, at: 0, for: 2.6, pivot: [2018,872]}, {layers: skunk, do: 'hop', amount: 46, at: 1.1, for: 1.6, pivot: [2018,872]}, {layers: skunk, do: 'hop', amount: 34, at: 3.2, for: 1.6, pivot: [2018,872]},
-            {layers: ['bouquet'], do: 'drift', at: 0, for: 7.6, pivot: [1960,790], amount: [{at: 0}, {at: .06, y: 10}, {at: .15, y: -46, turn: -.12}, {at: .3, y: -40, turn: .1}, {at: .5, y: -46, turn: -.1}, {at: .8, y: -40, turn: .06}, {at: 1}]},
+            {layers: posy, do: 'drift', at: 0, for: 7.6, pivot: [1960,790], amount: [{at: 0}, {at: .06, y: 10}, {at: .15, y: -46, turn: -.12}, {at: .3, y: -40, turn: .1}, {at: .5, y: -46, turn: -.1}, {at: .8, y: -40, turn: .06}, {at: 1}]},
             {layers: lemur, do: 'hop', amount: 44, at: 1.7, for: 1.6, pivot: [2294,876]}, {layers: yak, do: 'nod', amount: 14, at: 1.9, for: 1.8, pivot: [2182,405]},
             ...petals.map(([x, y, turn], i) => ({layers: ['farewell-flowers-'+(i+1)], do: 'drift', at: 1+i*.07, for: 6.2, pivot: [1918,706], amount: [
-              {at: 0, x: 24, y: -20, size: .3}, {at: .14, x: x*.9, y: y-40, turn: turn*2, size: 1.25}, {at: .3, x: x*1.05, y, turn: turn*2.6, size: 1.15}, {at: .5, x: x*.92, y: y*.55, turn: turn*2}, {at: .7, x: x*1.06, y: y*.1+20, turn: turn*2.7}, {at: .88, x, y: 190, turn: turn*2.2}, {at: 1, x, y: 200, turn: turn*2.2, size: .1}]}))],
+              {at: 0, x: 86, y: -7, size: .3}, {at: .14, x: x*.9, y: y-40, turn: turn*2, size: 1.25}, {at: .3, x: x*1.05, y, turn: turn*2.6, size: 1.15}, {at: .5, x: x*.92, y: y*.55, turn: turn*2}, {at: .7, x: x*1.06, y: y*.1+20, turn: turn*2.7}, {at: .88, x, y: 190, turn: turn*2.2}, {at: 1, x, y: 200, turn: turn*2.2, size: .1}]}))],
             show: petals.map((_, i) => ({layer: 'farewell-flowers-'+(i+1), at: 1+i*.07, for: 6.2}))},
           yarn: {length: 2.2, steps: [{layers: ['yarn-ball'], do: 'hop', amount: 34, at: 0, for: 1.2, pivot: [2012,428]}, {layers: ['yarn-ball'], do: 'shake', amount: .2, at: .6, for: 1.6, pivot: [2012,428]}]},
           'east-lamp': once(['east-lamp'], 'shake', .35, 2.2, [2438,42])
@@ -192,7 +194,7 @@ addScene((() => {
           {id: 'shy-lion', name: 'Shy lion', x: 1103, y: 221, r: 146, face: [990,80,250,250], layers: lion, tap: 'hide',
             act: 'sway', pace: .95, spring: .5, feet: [1113,401],
             // Nobody there? The paper comes down. Oh! Somebody. Up it goes.
-            habit: {every: 7.8, first: 4.4, steps: [{layers: ['station-paper'], do: 'drift', at: 0, for: 5, pivot: [1104,400], amount: [{at: 0}, {at: .16, y: -70}, {at: .34, y: -70}, {at: .5, y: 26, turn: .03}, {at: .74, y: 26, turn: -.03}, {at: .84, y: -40}, {at: 1}]},
+            habit: {every: 7.8, first: 4.4, steps: [{layers: paper, do: 'drift', at: 0, for: 5, pivot: [1104,400], amount: [{at: 0}, {at: .16, y: -70}, {at: .34, y: -70}, {at: .5, y: 26, turn: .03}, {at: .74, y: 26, turn: -.03}, {at: .84, y: -40}, {at: 1}]},
               {layers: ['shy-lion','lion-mane'], do: 'drift', at: 0, for: 5, pivot: [1113,401], amount: [{at: 0}, {at: .16, y: 12, turn: -.03}, {at: .34, y: 12, turn: -.03}, {at: .5, turn: -.06}, {at: .62, turn: .06}, {at: .74, turn: .06}, {at: 1}]},
               {layers: lion, do: 'nod', amount: 8, at: 5.3, for: 1.6, pivot: [1113,401]}]},
             hold: [1214,96,36], above: [1110,40], below: [1110,430], says: ['Nobody look at my hair.']},
@@ -223,11 +225,11 @@ addScene((() => {
         moves: {
           ...waves['room-2'],
           // Behind the paper, quick!
-          hide: {length: 3.2, steps: [{layers: ['station-paper'], do: 'drift', at: 0, for: 3.2, pivot: [1104,400], amount: [{at: 0}, {at: .1, y: -128}, {at: .3, y: -128, turn: .03}, {at: .5, y: -128, turn: -.03}, {at: .62, y: -128}, {at: .78, y: -40}, {at: .88, y: -40}, {at: 1}]},
+          hide: {length: 3.2, steps: [{layers: paper, do: 'drift', at: 0, for: 3.2, pivot: [1104,400], amount: [{at: 0}, {at: .1, y: -128}, {at: .3, y: -128, turn: .03}, {at: .5, y: -128, turn: -.03}, {at: .62, y: -128}, {at: .78, y: -40}, {at: .88, y: -40}, {at: 1}]},
             {layers: ['shy-lion','lion-mane'], do: 'squash', amount: .08, at: .1, for: 1.2, pivot: [1113,401]}]},
           // One stroke, and it is perfectly flat. Then, poof.
           comb: {length: 4.6, pocket: {at: 0, for: 2.1}, steps: [
-            {layers: ['station-paper'], do: 'drift', at: 0, for: 4.6, pivot: [1104,400], amount: [{at: 0}, {at: .15, y: 40}, {at: .85, y: 40}, {at: 1}]},
+            {layers: paper, do: 'drift', at: 0, for: 4.6, pivot: [1104,400], amount: [{at: 0}, {at: .15, y: 40}, {at: .85, y: 40}, {at: 1}]},
             {layers: ['comb-stroke'], do: 'drift', at: 0, for: 2.1, pivot: [1116,220], amount: [{at: 0, x: 98, y: -108, turn: -.5, size: .6}, {at: .08, x: 60, y: -190, turn: -1.4}, {at: .2, x: -136, y: -100, turn: -2.5}, {at: .35, x: -136, y: -100, turn: -2.5}, {at: .5, x: -66, y: -152, turn: -1.98}, {at: .65, x: 40, y: -162, turn: -1.33}, {at: .8, x: 136, y: -100, turn: -.64}, {at: 1, x: 98, y: -124, turn: -.5, size: .6}]},
             {layers: ['lion-mane'], do: 'drift', at: .7, for: 3.9, pivot: [1116,235], amount: [{at: 0}, {at: .22, size: .68}, {at: .5, size: .68}, {at: .56, size: 1.3}, {at: .64, size: 1.1}, {at: .72, size: 1.2}, {at: .84, size: 1.04}, {at: 1}]},
             {layers: ['shy-lion'], do: 'squash', amount: .07, at: 2.85, for: 1.2, pivot: [1113,401]}],

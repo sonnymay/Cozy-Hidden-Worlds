@@ -54,6 +54,7 @@ All of them reuse the same paintings.
 - The scarf showed cut ends where its runs meet. The runs now line up and overlap softly, and the lower one climbs into the roll.
 - The coral hook and the candy cane floated behind the stand. The stand is now two pieces, front and back, and both sit 44 local pixels lower, inside it.
 - A pale sliver in the lion's mane is filled.
+- Two pairs of paws hold the newspaper and the flowers, painted on 2026-12-27. They lie right in front of the thing they hold and share its every move. The bouquet sits 62 pixels right and 13 down from its first place, between the paws.
 
 ## Art checks
 

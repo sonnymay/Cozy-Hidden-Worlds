@@ -532,10 +532,19 @@
     {
       "id": "bouquet",
       "file": "actors/bouquet.webp",
-      "x": 1846,
-      "y": 685,
+      "x": 1908,
+      "y": 698,
       "width": 192,
       "height": 186,
+      "part": 3
+    },
+    {
+      "id": "skunk-paws",
+      "file": "actors/skunk-paws.webp",
+      "x": 1932,
+      "y": 789,
+      "width": 121,
+      "height": 44,
       "part": 3
     },
     {
@@ -767,6 +776,15 @@
       "width": 382,
       "height": 208,
       "detail": 0.5,
+      "part": 2
+    },
+    {
+      "id": "lion-paws",
+      "file": "actors/lion-paws.webp",
+      "x": 900,
+      "y": 298,
+      "width": 408,
+      "height": 61,
       "part": 2
     },
     {
@@ -1139,7 +1157,8 @@
       "layers": [
         "lion-mane",
         "shy-lion",
-        "station-paper"
+        "station-paper",
+        "lion-paws"
       ],
       "part": 2,
       "x": 1103,
@@ -1212,7 +1231,8 @@
       "layers": [
         "skunk-plume",
         "skunk-with-flowers",
-        "bouquet"
+        "bouquet",
+        "skunk-paws"
       ],
       "part": 3,
       "x": 2027,
@@ -1366,7 +1386,7 @@
         1104,
         317
       ],
-      "notes": "Nod by 0.05 radians. Lower the paper by up to 34 art pixels for a peek."
+      "notes": "The paws hold both edges. Give lion-paws every move of the paper, about the same pivot."
     },
     {
       "layer": "coat-rack-opossum",
@@ -1622,8 +1642,8 @@
       "farewell-flowers-3"
     ],
     "origin": [
-      1942,
-      750
+      2004,
+      763
     ],
     "notes": "Lift the bouquet, then scatter the loose flowers at the reunion. The arriving friend belongs to the train ending."
   },

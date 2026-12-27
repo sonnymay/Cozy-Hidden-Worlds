@@ -28,6 +28,7 @@ Use a warm, front-facing picture-book railway room, lit from the upper left. Ble
 | hidden | Paint a pink enamel radiator and individual matching rib, brass valve and rose comb. Match the candy cane to the red umbrella crooks. Keep both folded umbrellas and the wicker stand separate. |
 | knits | Paint cherry wool with paired cream stripes, long rippling runs, a rolled tassel end and a ball of yarn. Include an illustrated paper, flower yo-yo with string, wrapped bouquet and soft painted shadow. |
 | folds | Match the knits sheet. Paint a continuous left bend and the loose winding length below the yak’s paws, both without extra needles. Add one separate pink cosmos blossom for the reunion. |
+| grips | 2026-12-27. Paint two inward-facing honey-gold cub paws and two charcoal skunk paws curled around invisible vertical edges. Three soft rounded fingers, cinnamon contours, gentle highlights. |
 
 ## Assembly
 
