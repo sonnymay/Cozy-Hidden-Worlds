@@ -35,7 +35,7 @@ function check({scenes, sets} = load()) {
     bad(W/H === 1.5, 'size must be 3:2');
     bad(JSON.stringify(scene) && !JSON.stringify(scene, (k, v) => typeof v === 'function' ? '@@' : v).includes('@@'), 'only data, no functions');
     const people = scene.pieces.flatMap(p => p.characters.map(c => c.id));
-    const ids = [...people, ...scene.pieces.flatMap(p => [...p.finds, ...p.toys].map(item => item.id))];
+    const ids = [...people, ...scene.pieces.flatMap(p => [...p.finds, ...p.toys, ...p.secrets||[]].map(item => item.id))];
     bad(new Set(ids).size === ids.length, 'every id must be different');
     const short = (text, max, where) => bad(typeof text === 'string' && text.length <= max, where + ' is missing or longer than ' + max + ' letters');
     for (const task of scene.tasks) {
@@ -65,7 +65,9 @@ function check({scenes, sets} = load()) {
       for (const c of piece.characters) {
         bad(!c.act || life.acts[c.act], c.id + ' has no everyday movement called ' + c.act);
         bad(!c.stroll || (c.stroll.to?.length === 2 && c.stroll.every > 0), c.id + ' needs a stroll with to and every');
+        bad(!c.hangs || c.hangs.every(id => c.layers.includes(id)), c.id + ' has something on a string that is not a layer of theirs');
         if (c.shadow) known([c.shadow], c.id);
+        if (c.later) {known(c.later.layers, c.id);bad(c.later.to?.length === 2 && c.later.at >= 0 && c.later.layers.every(id => c.layers.includes(id)), c.id + ' needs a place and layers of its own for later');}
         if (c.act) for (const layer of c.layers) {bad(!twice.has(layer), layer + ' belongs to two guests');twice.add(layer);}
         known(c.layers, c.id);
         bad(!c.tap || piece.moves[c.tap], c.id + ' has no move called ' + c.tap);
@@ -73,7 +75,10 @@ function check({scenes, sets} = load()) {
       }
       for (const f of piece.finds) {
         if (f.layer || !f.cover) known([f.layer], f.id);
+        for (const id of f.watch||[]) bad(people.includes(id), f.id + ' watches nobody called ' + id);
+        bad(!f.set || scene.pieces.some(p => sets[p.layers].layers.some(l => l.id === f.set)), f.id + ' is put down on a layer that does not exist');
         bad(people.includes(f.reaction), f.id + ' is thanked by nobody');
+        bad(!f.glad || scene.pieces.some(p => p.moves[f.glad] && p.characters.some(c => c.id === f.reaction)), f.id + ' starts a move that ' + f.reaction + ' does not have');
         short(f.hint, 32, f.id + ' hint');short(f.thanks, 32, f.id + ' thanks');
         const x = piece.x+f.x*piece.scale, y = piece.y+f.y*piece.scale;
         bad(x > 0 && y > 0 && x < W && y < H, f.id + ' is outside the world');
@@ -92,7 +97,17 @@ function check({scenes, sets} = load()) {
       }
       for (const t of piece.toys) {
         bad(piece.moves[t.move], t.id + ' has no move called ' + t.move);
+        bad(!t.relay || scene.relays?.[t.relay]?.moves.some(([id, move]) => id === piece.id && move === t.move), t.id + ' is not part of ' + t.relay);
         bad(!t.calls || scene.pieces.some(p => p.id === t.calls && p.travels), t.id + ' calls ' + t.calls + ', which does not travel');
+      }
+      // Something that pretends. It is on no list, so only its spoken name is text.
+      for (const s of piece.secrets||[]) {
+        known([s.rest, s.after, ...s.taps.map(tap => tap.show)], s.id);
+        short(s.name, 32, s.id + ' name');
+        for (const move of [s.again, ...s.taps.map(tap => tap.move)]) bad(piece.moves[move], s.id + ' has no move called ' + move);
+        bad(!s.line && !s.hint && !s.riddle, s.id + ' is a secret and says nothing');
+        bad(sets[scene.small]?.layers.some(l => l.id === s.prize.picture), s.id + ' has no small picture of its treasure');
+        bad(s.prize.size > 0 && s.prize.path.every((p, i, all) => !i ? p.at === 0 : p.at > all[i-1].at), s.id + ' needs a path with rising times for its treasure');
       }
       // A soft limb is its own picture. The body behind it is another one, painted whole.
       for (const b of piece.bends||[]) {
@@ -111,11 +126,23 @@ function check({scenes, sets} = load()) {
         known(wheels.map(w => w.layer), piece.id);
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
       }
-      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[]]) {
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[]]) {
         known(step.layers || [step.layer], name);
         bad(step.at+step.for <= move.length, name + ' has a step that outlasts it');
       }
+      for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
+      for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
+      known(Object.keys(piece.lasting||{}), 'what the ending leaves');
+      bad(!piece.moves.habit, piece.id + ' has a move called habit, which is a word of its own');
+      for (const {id, habit} of piece.characters) if (habit) {
+        bad(habit.every > 0 && habit.steps.every(step => step.at >= 0 && step.at+step.for <= habit.every), id + ' has a habit that outlasts itself');
+        known(habit.steps.flatMap(step => step.layers), id);
+      }
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
+        bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
+      for (const [name, move] of Object.entries(piece.moves)) for (const next of move.then||[])
+        bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), name + ' goes on with a move that does not exist');
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';
     const known = [...people, ...scene.pieces.map(p => p.id)];
@@ -124,7 +151,10 @@ function check({scenes, sets} = load()) {
       bad(stop.follow ? known.includes(stop.follow) : stop.x >= 0 && stop.x <= W && stop.y >= 0 && stop.y <= H, 'the ' + name + ' camera looks at nothing');
     }
     bad(!scene.ending.call || scene.pieces.some(p => p.id === scene.ending.call && p.travels), 'the ending calls something that does not travel');
+    for (const next of scene.ending.then||[]) bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), 'the ending goes on with a move that does not exist');
+    for (const l of scene.lookalikes||[]) bad(!l.toy || scene.pieces.some(p => p.toys.some(t => t.id === l.toy)), 'a lookalike plays a toy that does not exist');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
+    for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && [...relay.moves, ...relay.last ? [relay.last] : []].every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');
     // A world in parts is never in memory all at once, so its total says nothing.
     if (big) {
       const sizes = measure(scene, sets), most = parts.limits;

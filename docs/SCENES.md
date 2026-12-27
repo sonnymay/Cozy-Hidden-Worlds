@@ -81,6 +81,26 @@ Words stay short. The checker allows 32 letters for a clue and 40 for a spoken l
 
 Guests are the same size on screen in every world. A world larger than 1536 × 1024 opens at that **normal** view. The player can lean in **close** or see it all from **far** away, where a tap steps closer. Nothing needs to be set for this.
 
+## Bigger jokes
+
+The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
+
+| Ability | Write this |
+| --- | --- |
+| **A way to follow** | A step with `do: 'ride'` and `amount: [{at, x, y, turn, size, face}, …]`, with `at` from 0 to 1. `face: -1` looks the other way. |
+| **Clock hands and split flaps** | `do: 'spin'` makes whole turns. `do: 'flip'` lets a flap fall over so many times. Swap its picture halfway with `show` and `hide`. |
+| **Behind a frame** | On a piece: `frames: [{layers, x, y, width, height}]`. Those layers are never seen outside the box. |
+| **Something new every tap** | On a toy: `turns: [move, …]`, starting with its `move`. |
+| **A lid that closes again** | In a `cover`: `shuts`, in seconds. |
+| **Marks that stay** | On a piece: `lasting: {layer: seconds}`, counted from the start of the ending. `ending.then: [{at, piece, move}]` goes on somewhere else. |
+| **A thank you with the prize in it** | On the `glad` move: `pocket: {at, for}` puts the prize away for a moment. |
+| **A habit** | On a character: `habit: {every, first, steps}`. A small thing they do again and again without a tap, written like a move. It makes room while a tap plays. Give everybody a different `every`. `do: 'drift'` is a `ride` that slows down at every stop. |
+| **Small jumps** | On a character: `spring`, for somebody behind a counter or under a roof. The usual is their height in hundreds. |
+| **Hearts for something else** | On a character: `loves: [x, y]`. |
+| **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |
+
+A picture that a part lists several times, like the flaps of the board, is loaded and kept once.
+
 ## Layer rules for the art
 
 1. **One artboard per piece.** Every layer is cropped, with its top-left position in the list, ordered back to front.
@@ -92,3 +112,14 @@ Guests are the same size on screen in every world. A world larger than 1536 × 1
 7. **Characters are the hotel's size in the world.** Small guests are about 100 to 130 world pixels tall and a big baker about 200.
 8. **Keep one pencil.** The same brown outline, paper grain and light from the upper left as the hotel.
 9. **Export WebP** and record the tool and source in the scene's `ASSETS.md`.
+
+## Jokes across parts
+
+The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that goes on elsewhere** | On a move: `then: [{at, piece, move}]`. |
+| **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
+| **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
+| **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |

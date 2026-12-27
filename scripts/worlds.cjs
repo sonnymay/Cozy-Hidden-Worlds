@@ -42,7 +42,7 @@ function measure(scene, sets) {
   const always = 4*whole[0]*whole[1]+(sets[scene.small] ? parts.weight({scale: 1}, sets[scene.small]) : 0)+
     fixed.reduce((sum, piece) => sum+parts.weight(piece, sets[piece.layers]), 0);
   const opening = [scene.whole, scene.postcard.image, ...files(sets[scene.small]), ...fixed.flatMap(piece => files(sets[piece.layers]))];
-  const list = scene.pieces.filter(piece => !parts.stays(piece)).map(piece => ({id: piece.id, piece, box: parts.box(piece, sets[piece.layers]), bytes: parts.weight(piece, sets[piece.layers])}));
+  const list = scene.pieces.filter(piece => !parts.stays(piece)).map(piece => ({id: piece.id, piece, box: parts.box(piece, sets[piece.layers]), bytes: parts.weight(piece, sets[piece.layers], true)}));
   const here = (x, y, w, h) => {const view = {left: x, top: y, right: x+w, bottom: y+h};return list.filter(part => parts.meets(part.box, view, parts.margin))};
   const {width: W, height: H} = scene.size, start = scene.arrival || {x: W/2, y: H/2}, worst = {}, first = {}, step = 32;
   for (const [name, [w, h]] of Object.entries(screens)) {

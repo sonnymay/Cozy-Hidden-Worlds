@@ -35,22 +35,34 @@ async function inspect(id, allowed) {
   const data = story.pieces.find(piece => piece.characters.some(item => item.id === id)), who = data.characters.find(item => item.id === id);
   const [x, y] = world.center([id]);
   if (world.ready) await world.ready({left: x-20, right: x+20, top: y-20, bottom: y+20});
+  // Something on a string is no part of the body. Without it, nothing can hide behind it.
+  for (const id of who.hangs||[]) who.layers.splice(who.layers.indexOf(id),1);
   const layers = layerSets[data.layers].layers.filter(layer => who.layers.includes(layer.id)), pad = 70;
   const left = Math.min(...layers.map(l => l.x))-pad, top = Math.min(...layers.map(l => l.y))-pad;
   const w = Math.ceil(Math.max(...layers.map(l => l.x+l.width))+pad-left), h = Math.ceil(Math.max(...layers.map(l => l.y+l.height))+pad-top);
   const bends = (data.bends||[]).filter(bend => who.layers.includes(bend.layer)), poses = [{name: 'rest'}];
-  if (bends.length) for (const swing of [-1,1]) poses.push({name: 'limbs '+(swing < 0 ? 'back' : 'forward'), swing});
+  const rocks = (data.idle||[]).some(idle => idle.sway && layers.some(layer => idle.layers ? idle.layers.includes(layer.id) : !(idle.except||[]).includes(layer.id)));
+  if (bends.length || rocks) for (const swing of [-1,1]) poses.push({name: 'limbs '+(swing < 0 ? 'back' : 'forward'), swing});
   for (const [move, {length, steps}] of Object.entries(data.moves)) if (steps.some(step => step.layers.some(layer => who.layers.includes(layer))))
     for (let k = 1; k < 10; k++) poses.push({name: move+' '+k*10+'%', move, at: length*k/10});
+  // What they do again and again, together with both ends of their soft limbs.
+  if (who.habit) for (let k = 1; k < 40; k++) for (const swing of bends.length ? [-1,0,1] : [0]) {
+    const at = who.habit.every*k/40;
+    if (who.habit.steps.some(step => at > step.at && at < step.at+step.for)) poses.push({name: 'habit '+at.toFixed(1)+' s', move: 'habit', at, swing});
+  }
   const paint = pose => {
     const picture = createCanvas(w,h), c = picture.getContext('2d',{willReadFrequently: true});
     c.translate(-left,-top);world.portrait(c,id,pose);
     return {picture, pixels: c.getImageData(0,0,w,h).data};
   };
-  const rest = paint({}), result = [];
+  // A guest who leans takes the air between their legs along. So every pose is held
+  // against the whole guest at rest, moved the way the body moves.
+  const body = layers.filter(l => l.visible!==false && !bends.some(b => b.layer===l.id)).sort((a, b) => b.width*b.height-a.width*a.height)
+    .find(l => !(data.idle||[]).some(idle => idle.sway && idle.layers?.includes(l.id))) || layers[0];
+  const result = [];
   for (const pose of poses) {
     const {picture, pixels} = paint(pose);
-    const count = holes(rest.pixels,pixels,w,h,pose.swing ? bends.map(b => [b.pivot[0]-left,b.pivot[1]-top,b.joint]) : []);
+    const count = holes(paint({...pose, whole: body.id}).pixels,pixels,w,h,pose.swing ? bends.map(b => [b.pivot[0]-left,b.pivot[1]-top,b.joint]) : []);
     const pink = createCanvas(w,h), c = pink.getContext('2d');
     c.fillStyle = '#ff2fc4';c.fillRect(0,0,w,h);c.drawImage(picture,0,0);
     result.push({name: pose.name, count, ok: count <= allowed, pink});
