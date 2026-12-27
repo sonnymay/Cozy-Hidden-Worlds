@@ -121,6 +121,7 @@ function helpLine(id){
 // Guests speak from where they stand. Hints and story clues keep the toast.
 function talk(guest){
  const [id]=guest, line=helpLine(id) || story.reply(guest,delivered,world);
+ if(!line)return; // Some guests are funny without a word.
  if(!story.chats[id] || story.gone(id,delivered)){message(line);return}
  exchangeReply=null;
  chats.say(id,line,delivered,now,wander);
@@ -307,7 +308,8 @@ function findClue(item,done){
 // frame all of it without changing the player's chosen camera position.
 function showExchange(item,keepView){
  world.startExchange(item.id);
- if(paused || keepView)return;
+ // A clue leaves the view alone, except in a world in parts: the guest may be far off.
+ if(paused || keepView && !story.whole)return;
  const {x,y,width,height}=item.exchange.view;
  if(Math.abs(goal.x-x)+width/2<=W/(2*goal.s) &&
     Math.abs(goal.y-y)+height/2<=H/(2*goal.s))return;
@@ -361,12 +363,23 @@ function nearest(x,y){
   if(d<item[3]+8&&d<score){score=d;best=item}}
  return best
 }
+// Parts of a big world may still be a sketch. A tap out there leads back to the
+// nearest finished place, so nobody gets lost where nothing answers.
+function homeward(x,y){
+ if(!story.whole || story.places.some(p=>Math.abs(x-p.x)<=p.width/2 && Math.abs(y-p.y)<=p.height/2))return null;
+ const far=([a,b])=>Math.hypot(a-x,b-y);
+ const [a,b]=story.places.flatMap(p=>p.spots||[[p.x,p.y]]).reduce((p,q)=>far(q)<far(p)?q:p);
+ return {x:a,y:b};
+}
 function activate(x,y){
  if(inCard||!world)return;
  if(inEnding())return;
  if(justFound && now<justFound.until && Math.hypot(x-justFound.x,y-justFound.y)<48)return;
+ const back=homeward(x,y);
  // From far away everyone is too small to touch, so step closer first.
- if(vast && cam.s<Math.min(.36,normal*.8)){goal={x,y,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
+ if(vast && cam.s<Math.min(.36,normal*.8)){goal={...back||{x,y},s:normal};constrain(goal);if(paused)cam={...goal};syncZoom();note(65,.3,.028);return}
+ // The first tap has learned how to play. Now the story may begin.
+ if(story.whole && storyNote?.start)storyClue();
  exchangeView=null;
  if(delivered&&story.opensPostcard(x,y)){postcard();return}
  if(enabled&&!paused)mixer.visit(x,y);
@@ -394,8 +407,9 @@ function activate(x,y){
  // A room surprise is independent of both the story and the checklist.
  const extra=surprises.find(s=>Math.hypot(x-s.x,y-s.y)<=Math.max(s.r,Math.min(40,19/cam.s)));
  if(extra){
-  world.openSurprise(extra,now);
-  message(extra.line,4.5,extra);
+  // Some keep a treasure. Nothing counts it, but it is remembered.
+  if(world.openSurprise(extra,now) && !journal.data.secrets.includes(extra.id))journal.update({secrets:[...journal.data.secrets,extra.id]});
+  if(extra.line)message(extra.line,4.5,extra);
   return;
  }
  const under=s=>Math.abs(x-s.x)<=s.width/2 && Math.abs(y-s.y)<=s.height/2;
@@ -407,13 +421,16 @@ function activate(x,y){
  }
  // Toys are silly for a moment and say nothing, so a waiting clue stays put.
  const toy=story.toys?.find(under);
- if(toy){world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)]),.5,.05);return}
+ if(toy){world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)%stars.length]),.5,.05);return}
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
   if(story.sounds?.[k])play(story.sounds[k]);
   else note(voice(item),.65,.065);
   talk(item)
- }else{world.fire('',x,y,now,false);note(65,.41,.028)}
+ }else{
+  world.fire('',x,y,now,false);note(65,.41,.028);
+  if(back){goal={...back,s:normal};constrain(goal);if(paused)cam={...goal};syncZoom()}
+ }
 }
 // Photos the player has earned, newest story first. The toolbar keeps them close
 // while the tag still has a clue to give.
@@ -583,7 +600,8 @@ function listen(){
  $('save').onclick=()=>{const a=document.createElement('a');a.href=photo.image;a.download=photo.download;a.click()};
  canvas.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
-  if(endTour()){cam={...cam};return}
+  // A touch ends the tour. Close to home it already counts as a tap.
+  if(endTour()){cam={...cam};if(!story.whole || cam.s<normal*.95)return;goal={...cam}}
   focus=-1;canvas.setPointerCapture(e.pointerId);let p=local(e);points.set(e.pointerId,p);
   if(points.size===1)drag={...p,moved:false};
   if(points.size===2){pinch=two();drag.moved=true}
@@ -655,6 +673,7 @@ async function init(){
  paused=paused || saved.paused;
  for(const id of saved.found)world.startExchange(id,true);
  for(const id of saved.opened)world.openFind(story.finds.find(f=>f.id===id),true);
+ for(const id of journal.data.secrets||[])world.openSurprise(surprises.find(s=>s.id===id),now,true);
  finds=createFinds(story.finds,world,findClue,journal);
  chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
  resize();toggleMotion();label();listen();
@@ -664,7 +683,7 @@ async function init(){
  if(delivered)message('Welcome back! Tap the tag for your postcard.',4);
  else if(state.stage || saved.found.length){storyClue();message('Welcome back! '+story.tasks[state.stage].clue,4,story.tasks[state.stage])}
  else{
-  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0]};
+  storyNote={text:crop()?words.start:words.startWhole||words.start,target:story.tasks[0],start:true};
   if(vast && story.arrival && !paused)startTour();
   else{showClue();mixer.invite()}
  }

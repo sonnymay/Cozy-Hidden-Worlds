@@ -41,6 +41,10 @@ if (require.main === module) {
     fs.writeFileSync(path.join(root, 'dist', name + '.html'), html);
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }
+  // For Sonny's phone. One file with the finished room of the third scene.
+  const room = bundle('train-station');
+  fs.writeFileSync(path.join(root, 'dist', 'Luggage-Room-Test.html'), room);
+  console.log('Wrote dist/Luggage-Room-Test.html (' + Buffer.byteLength(room) + ' bytes)');
   fs.writeFileSync(path.join(root, 'dist', 'Builder-Test-Corner.html'), bundle('test-corner'));
   console.log('Wrote dist/Builder-Test-Corner.html, a numbered test world that is never shipped');
 }
