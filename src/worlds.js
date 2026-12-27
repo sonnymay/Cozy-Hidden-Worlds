@@ -32,7 +32,9 @@
 //              An optional riddle is offered before the plain hint.
 //   surprises  Optional repeatable interactions {id, name, x, y, r, line}.
 //              Each gets a keyboard stop and calls scene.openSurprise(item, time).
-//              Their temporary state stays in the scene, outside the save.
+//              Their temporary state stays in the scene, outside the save. With
+//              keep: true, openSurprise returns true when a treasure comes out.
+//              It is saved, and openSurprise(item, time, true) restores it.
 //   guests     [id, x, y, radius, spoken name, first line]
 //   lookalikes Optional things that resemble a find: {x, y, width, height,
 //              guest, line}. That guest makes a short joke about it.
@@ -43,7 +45,8 @@
 //   chats      More lines and bubble positions. A guest may be left out.
 //   sounds     {guest id: {chord: [...]} or {notes: [[...], ...]}}. Optional.
 //   ending     {duration, quietStart, cues, view(world, elapsed)}. Times are
-//              seconds. quietStart is where a player without motion joins.
+//              seconds. quietStart is where a player without motion joins. The
+//              view is {x, y}, and near: 1 brings it to normal walking size.
 //   build(art, tools)              Returns the animated scene described below.
 //   drawTag(ctx, scene, step)      Paints the 318 x 154 clue tag. The two steps
 //                                  after the last task are the ending and photo.
@@ -64,6 +67,10 @@
 //   and collects. Older saves restore open covers before the first frame.
 //   Optional drawOverlay(ctx, time, width, height) uses screen coordinates
 //   in CSS pixels, independent of the current pan or zoom.
+//   A big world may come in parts. ready(view) then resolves when the first view
+//   is sharp, and view also has near, where 1 is normal size, and ahead, the part
+//   the camera is on its way to. tools.loadPicture(src) fetches a later picture.
+//   Optional partyView(time) leads the camera, {x, y, near}, while celebrating.
 // state.endingAt is the time the ending began, or -1.
 const worlds = [];
 function addWorld(world) {

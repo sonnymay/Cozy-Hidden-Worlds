@@ -29,8 +29,63 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Character** · centre and tap radius, the `face` for the tag, its `layers`, what it `says`, and the move that a `tap` plays. `above` and `below` are where speech bubbles point.
 - **Find** · `cut` is its box in a layer and `shape` an optional outline. `fill` is a nearby patch that covers the gap once it is taken. `reaction` names who says thanks.
 - **Toy** · an area that plays a move when tapped. No words, no points.
-- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch` or `squash` them around a pivot. `show` reveals a layer for a moment.
+- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch`, `squash`, `raise`, `slide` or `twirl` them around a pivot. `raise` and `slide` go somewhere, wait and come back. `show` reveals a layer for a moment and `hide` puts one away, which swaps two poses.
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
+
+## Bringing it to life
+
+The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run `npm run corner` to play it. Everything is data. Leave out what a piece does not need.
+
+| Ability | Write this |
+| --- | --- |
+| **Hiding place** | On a find: `cover: {name, closed, open, front}`, naming its layers, plus `riddle`, `hint` and `size`, the width of the prize. `reaction` is the guest who misses it. That guest gives the hint when asked, and gets the prize. One tap opens it. The prize flies home and stays in the paws at `hold: [x, y, width]`. With `stays: true` a hidden guest pops up behind `front` and stays. |
+| **Soft arms, tails and ears** | On a piece: `bends: [{layer, pivot, joint, swing, side, every}]`. `joint` is the radius of the shoulder. `side: 1` or `-1` swings one way only. |
+| **Everyday movement** | On a character: `act: 'walk'`, `'hop'`, `'sway'` or `'doze'`. Add `stroll: {to: [x, y], every}` to go there and back, and `shadow` for the layer that stays on the ground. |
+| **Traveller** | On a piece: `travels: {path: [{at, x, y}, …], every, first, wheels}`. `at` is in seconds. The same place twice in a row is a stop. `wheels: [{layer, pivot, r}]` turn. Characters on board travel too. Finds and story guests may not. A toy can bring it with `calls: 'piece'`, and the ending with `call: 'piece'`. |
+| **Steam** | On a piece: `steam: [{x, y, size, high, count, every, when}]`. `when` is `'moving'` or the name of a move. All steam shares one wisp. A layer called `wisp` in `small` replaces it with a painted one. |
+| **Camera in the ending** | `ending.look: [{at, x, y, near}, {at, follow, near}, …]`. `follow` is a guest or a piece. `near: 1` is normal size. Without `near` the whole world is in view. `ending.call` brings a traveller. |
+| **Party for the last find** | `party: {duration, look}`. The camera follows `look`, everybody jumps and all the finds parade past. A touch gives the camera back. Then `groupPhoto` opens. |
+
+**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It cannot judge stacking either: a sleeve is drawn over the arm, the arm turns inside it, and the cuff faces the way the arm goes. It needs Playwright.
+
+The [luggage room](../scenes/train-station/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that is passed on** | On a toy: `relay: 'yawns'`. On the scene: `relays: {yawns: {every, moves: [[piece, move], …]}}`. A tap starts it there and it goes once round the others. `alone: 11` lets one do it by itself every 11 seconds. `last: [piece, move]` plays when all are done. |
+| **Movement that ends with the story** | On an `idle`: `tillEnding: true`. |
+| **A secret treasure** | On a piece: `secrets: [{id, name, x, y, r, rest, blink, taps: [{show, move, shift, dim}, …], after, again, prize}]`. Each tap shows its next picture. The last tap sends out the `prize: {picture, size, at, path}`. It is on no list, has no words and no counter. The save remembers it. |
+| **A guest without words** | `says: []`. A tap only plays the move. |
+| **A special thank you** | On a find: `glad`, a move of the guest who gets it. `spin` turns the prize in their hand. |
+| **A guest who stays somewhere new** | On a character: `later: {at, to: [x, y], layers}`. `at` seconds into the ending, these layers take over there for good. |
+
+## A world in parts
+
+A world too big for a phone's memory loads near the player. Set `whole` to one small picture of everything, about 1920 × 1280, with the guests and closed lids in it. It is always in memory, so the screen is never blank.
+
+- **Every piece is a part.** It loads just before it comes into view and leaves when the player has moved on. Travellers and pieces with `always: true` stay.
+- **`small`** names a layer set with one little picture for each find and each story guest. The list and the flying prizes use it.
+- **Slice wide rooms** with `python3 scripts/slice.py room.png scenes/<world>/<room>`. Keep a guest and everything they own in one part.
+- **`ground: true`** marks the painted floor and walls. All grounds are painted before anything that stands on them. **`detail: .5`** means the file is half as large as its place on the artboard.
+- A wide place may list several `spots: [[x, y], …]`. A clue visits the nearest one.
+- A tap outside every place leads back to the nearest one. So a world can be played while some of it is still a sketch.
+- From far away the small picture is enough, so a guest whose part is not loaded holds still there, and an opened lid looks closed.
+
+`npm run check` walks over the whole world with four kinds of screen and stops anything over a budget.
+
+| | Limit |
+| --- | --- |
+| Always in memory | 20 MB |
+| One part | 4 MB |
+| Worst screen, with 150 pixels around it | 60 MB |
+| First pictures to download | 6 MB |
+| Whole download | 16 MB |
+
+A scene that loads all at once keeps its own limits of 60 MB of memory and 8 MB of download.
+
+A folder in `scenes/` counts as a world once a script in it calls `addScene` or `addWorld`. Until then it may hold a sketch and notes.
+
+## Words
 
 Words stay short. The checker allows 32 letters for a clue and 40 for a spoken line.
 
@@ -38,14 +93,45 @@ Words stay short. The checker allows 32 letters for a clue and 40 for a spoken l
 
 Guests are the same size on screen in every world. A world larger than 1536 × 1024 opens at that **normal** view. The player can lean in **close** or see it all from **far** away, where a tap steps closer. Nothing needs to be set for this.
 
+## Bigger jokes
+
+The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
+
+| Ability | Write this |
+| --- | --- |
+| **A way to follow** | A step with `do: 'ride'` and `amount: [{at, x, y, turn, size, face}, …]`, with `at` from 0 to 1. `face: -1` looks the other way. |
+| **Clock hands and split flaps** | `do: 'spin'` makes whole turns. `do: 'flip'` lets a flap fall over so many times. Swap its picture halfway with `show` and `hide`. |
+| **Behind a frame** | On a piece: `frames: [{layers, x, y, width, height}]`. Those layers are never seen outside the box. |
+| **Something new every tap** | On a toy: `turns: [move, …]`, starting with its `move`. |
+| **A lid that closes again** | In a `cover`: `shuts`, in seconds. |
+| **Marks that stay** | On a piece: `lasting: {layer: seconds}`, counted from the start of the ending. `ending.then: [{at, piece, move}]` goes on somewhere else. |
+| **A thank you with the prize in it** | On the `glad` move: `pocket: {at, for}` puts the prize away for a moment. |
+| **A habit** | On a character: `habit: {every, first, steps}`. A small thing they do again and again without a tap, written like a move. It makes room while a tap plays. Give everybody a different `every`. `do: 'drift'` is a `ride` that slows down at every stop. |
+| **Small jumps** | On a character: `spring`, for somebody behind a counter or under a roof. The usual is their height in hundreds. |
+| **Hearts for something else** | On a character: `loves: [x, y]`. |
+| **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |
+
+A picture that a part lists several times, like the flaps of the board, is loaded and kept once.
+
 ## Layer rules for the art
 
 1. **One artboard per piece.** Every layer is cropped, with its top-left position in the list, ordered back to front.
 2. **Separate whatever moves.** One layer for each character, plus the parts that move, such as a head, an arm or a wing.
-3. **Paint behind the joins.** Continue the neck under the head and the body under the wing, about a quarter of the moving part's width.
+3. **Paint behind the joins.** Continue the neck under the head. Behind an arm, an ear, a tail or a wing the body is painted whole.
 4. **Separate what can be taken or lifted.** One layer for each find and each bowl or lid, with the picture finished underneath. Hiding places need a closed and an open version.
 5. **Paint solid things fully solid.** Only shadows, steam and water are see-through.
 6. **Paint at two to three times the size shown in the world.** More only makes the download larger.
 7. **Characters are the hotel's size in the world.** Small guests are about 100 to 130 world pixels tall and a big baker about 200.
 8. **Keep one pencil.** The same brown outline, paper grain and light from the upper left as the hotel.
 9. **Export WebP** and record the tool and source in the scene's `ASSETS.md`.
+
+## Jokes across parts
+
+The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **A joke that goes on elsewhere** | On a move: `then: [{at, piece, move}]`. |
+| **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
+| **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
+| **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |

@@ -3,10 +3,11 @@ const path = require('node:path');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const {bundle} = require('../scripts/build.cjs');
+const {corner} = require('../scripts/worlds.cjs');
 const root = path.resolve(__dirname,'..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const html = read('index.html');
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => read(m[1]));
+const shipped = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => read(m[1]));
 
 // Run the real startup, pointer handlers, quest, animation loop and end dialog.
 // This harness stubs pixels, audio output and the browser's layout service.
@@ -19,7 +20,9 @@ function memory(value){
     read:()=>entries.has(slot)?{...JSON.parse(entries.get(slot)),...JSON.parse(entries.get(shared)||'{}')}:null};
 }
 async function start({width=1536, height=1024, reduced=false, offline=false,
-  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false}={}) {
+  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false, slow=null}={}) {
+  // The builder's test corner is added the way npm run corner adds it.
+  const scripts = world==='test-corner' ? shipped.toSpliced(-1,0,...corner.map(read)) : shipped;
   const ctx = new Proxy({}, {
     get: (obj,k) => obj[k] || (() => ({addColorStop(){}}))
   });
@@ -56,7 +59,7 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
   const sandbox = vm.createContext({
     window:{localStorage:storage,location:{search:world?'?world='+world:''},devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
     document, URLSearchParams, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
-    Image: class {width=1536; height=1024; async decode(){}},
+    Image: class {width=1536; height=1024; async decode(){await slow?.(this.src);}},
     Audio: class {level=1; get volume(){return fixedVolume?1:this.level;} set volume(v){this.level=v;} play(){return Promise.resolve();} pause(){}},
     Path2D:class {ellipse(){} roundRect(){}}, requestAnimationFrame(fn){handlers.frame=fn;}
   });
