@@ -55,15 +55,19 @@ function addScene(written) {
   const frame = item => {
     const w = who(item.reaction), spots = [item];
     if (item.cover && !item.cover.stays && w && Math.hypot(w.x-item.x,w.y-item.y)<560) spots.push(w);
-    // Somebody farther away may have a part in the thank you as well. Then the
-    // view also keeps clear of the buttons at the top.
-    for (const id of item.watch||[]) spots.push(who(id));
     const left = Math.min(...spots.map(p => p.x-1.2*p.r)), right = Math.max(...spots.map(p => p.x+1.2*p.r));
-    const top = Math.min(...spots.map(p => p.y-1.2*p.r))-(item.watch ? 170 : 0), bottom = Math.max(...spots.map(p => p.y+1.2*p.r));
+    const top = Math.min(...spots.map(p => p.y-1.2*p.r)), bottom = Math.max(...spots.map(p => p.y+1.2*p.r));
     return {x: (left+right)/2, y: (top+bottom)/2, width: right-left, height: bottom-top};
   };
   const finds = gather('finds').map(item => ({...item, sprite: item.id, ...(item.cover ? {addStop: true} : {}),
-    exchange: {thanks: item.thanks, view: frame(item)}}));
+    exchange: {thanks: item.thanks, view: item.watch ? wider(frame(item),item.watch.map(who)) : frame(item)}}));
+  // Somebody farther away may have a part in the thank you as well. The view makes
+  // room for them, and keeps clear of the buttons at the top.
+  function wider({x, y, width, height}, others) {
+    const left = Math.min(x-width/2,...others.map(p => p.x-1.2*p.r)), right = Math.max(x+width/2,...others.map(p => p.x+1.2*p.r));
+    const top = Math.min(y-height/2,...others.map(p => p.y-1.2*p.r))-170, bottom = Math.max(y+height/2,...others.map(p => p.y+1.2*p.r));
+    return {x: (left+right)/2, y: (top+bottom)/2, width: right-left, height: bottom-top};
+  }
   const near = (item, x, y, least = 0) => Math.hypot(x-item.x,y-item.y)<=Math.max(item.r,least);
   // Clues and taps follow a guest who strolls.
   let live = null;
@@ -347,12 +351,11 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
 
   function play(piece, name) {
     if (!name) return;
+    // Some jokes go on somewhere else, even in another part.
+    if (!(now-playing.get(key(piece,name))<piece.moves[name].length)) for (const next of piece.moves[name].then||[]) playing.set(key({id: next.piece},next.move),now+next.at);
     const id = key(piece,name), last = playing.get(id);
     // A second tap lets the first one finish.
-    if (last && now>=last && now-last<piece.moves[name].length) return;
-    playing.set(id,now);
-    // Some jokes go on somewhere else, even in another part.
-    for (const next of piece.moves[name].then||[]) playing.set(key({id: next.piece},next.move),now+next.at);
+    if (!last || now<last || now-last>=piece.moves[name].length) playing.set(id,now);
   }
   // A yawn is catching. The same small joke goes once round the others.
   function pass({every, moves, last}, first) {

@@ -65,8 +65,8 @@ function check({scenes, sets} = load()) {
       for (const c of piece.characters) {
         bad(!c.act || life.acts[c.act], c.id + ' has no everyday movement called ' + c.act);
         bad(!c.stroll || (c.stroll.to?.length === 2 && c.stroll.every > 0), c.id + ' needs a stroll with to and every');
-        if (c.shadow) known([c.shadow], c.id);
         bad(!c.hangs || c.hangs.every(id => c.layers.includes(id)), c.id + ' has something on a string that is not a layer of theirs');
+        if (c.shadow) known([c.shadow], c.id);
         if (c.later) {known(c.later.layers, c.id);bad(c.later.to?.length === 2 && c.later.at >= 0 && c.later.layers.every(id => c.layers.includes(id)), c.id + ' needs a place and layers of its own for later');}
         if (c.act) for (const layer of c.layers) {bad(!twice.has(layer), layer + ' belongs to two guests');twice.add(layer);}
         known(c.layers, c.id);
@@ -75,10 +75,10 @@ function check({scenes, sets} = load()) {
       }
       for (const f of piece.finds) {
         if (f.layer || !f.cover) known([f.layer], f.id);
-        bad(people.includes(f.reaction), f.id + ' is thanked by nobody');
-        bad(!f.glad || scene.pieces.some(p => p.moves[f.glad] && p.characters.some(c => c.id === f.reaction)), f.id + ' starts a move that ' + f.reaction + ' does not have');
         for (const id of f.watch||[]) bad(people.includes(id), f.id + ' watches nobody called ' + id);
         bad(!f.set || scene.pieces.some(p => sets[p.layers].layers.some(l => l.id === f.set)), f.id + ' is put down on a layer that does not exist');
+        bad(people.includes(f.reaction), f.id + ' is thanked by nobody');
+        bad(!f.glad || scene.pieces.some(p => p.moves[f.glad] && p.characters.some(c => c.id === f.reaction)), f.id + ' starts a move that ' + f.reaction + ' does not have');
         short(f.hint, 32, f.id + ' hint');short(f.thanks, 32, f.id + ' thanks');
         const x = piece.x+f.x*piece.scale, y = piece.y+f.y*piece.scale;
         bad(x > 0 && y > 0 && x < W && y < H, f.id + ' is outside the world');
