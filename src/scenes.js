@@ -60,7 +60,14 @@ function addScene(written) {
     return {x: (left+right)/2, y: (top+bottom)/2, width: right-left, height: bottom-top};
   };
   const finds = gather('finds').map(item => ({...item, sprite: item.id, ...(item.cover ? {addStop: true} : {}),
-    exchange: {thanks: item.thanks, view: frame(item)}}));
+    exchange: {thanks: item.thanks, view: item.watch ? wider(frame(item),item.watch.map(who)) : frame(item)}}));
+  // Somebody farther away may have a part in the thank you as well. The view makes
+  // room for them, and keeps clear of the buttons at the top.
+  function wider({x, y, width, height}, others) {
+    const left = Math.min(x-width/2,...others.map(p => p.x-1.2*p.r)), right = Math.max(x+width/2,...others.map(p => p.x+1.2*p.r));
+    const top = Math.min(y-height/2,...others.map(p => p.y-1.2*p.r))-170, bottom = Math.max(y+height/2,...others.map(p => p.y+1.2*p.r));
+    return {x: (left+right)/2, y: (top+bottom)/2, width: right-left, height: bottom-top};
+  }
   const near = (item, x, y, least = 0) => Math.hypot(x-item.x,y-item.y)<=Math.max(item.r,least);
   // Clues and taps follow a guest who strolls.
   let live = null;
@@ -305,7 +312,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     // Out of sight for a moment, while a thank you plays with it.
     if (finds.some(({reaction, glad}) => {const pocket = reaction===who.id && who.piece.moves[glad]?.pocket;return pocket && during(who.piece,glad,pocket)})) return;
     let latest = null;
-    for (const item of finds) if (item.reaction===who.id && item.cover && !item.cover.stays && openedFor(item.id)<Infinity && openedFor(item.id)>=FLY &&
+    for (const item of finds) if (item.reaction===who.id && item.cover && !item.set && !item.cover.stays && openedFor(item.id)<Infinity && openedFor(item.id)>=FLY &&
       (!latest || collected.get(item.id)>=collected.get(latest.id))) latest = item;
     if (!latest) return;
     c.save();c.translate(who.hold[0],who.hold[1]);
@@ -344,6 +351,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
 
   function play(piece, name) {
     if (!name) return;
+    // Some jokes go on somewhere else, even in another part.
+    if (!(now-playing.get(key(piece,name))<piece.moves[name].length)) for (const next of piece.moves[name].then||[]) playing.set(key({id: next.piece},next.move),now+next.at);
     const id = key(piece,name), last = playing.get(id);
     // A second tap lets the first one finish.
     if (!last || now<last || now-last>=piece.moves[name].length) playing.set(id,now);
@@ -432,6 +441,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     const spent = coverOf(piece,layer.id), age = spent?.cover.shuts && openedFor(spent.id);
     if (age>=spent?.cover.shuts && age<Infinity) return layer.id===spent.cover.closed;
     const lid = coverOf(piece,layer.id);
+    const placed = finds.find(item => item.set===layer.id); // A prize that is put down where it belongs.
+    if (placed) return openedFor(placed.id)<Infinity && openedFor(placed.id)>=FLY;
     if (lid) return (layer.id===lid.cover.open)===(openedFor(lid.id)<Infinity && openedFor(lid.id)>=.2);
     // The picture of a hidden find is only shown by its hiding place.
     if (piece.finds.some(item => item.cover && item.layer===layer.id)) return false;

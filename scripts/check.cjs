@@ -65,6 +65,7 @@ function check({scenes, sets} = load()) {
       for (const c of piece.characters) {
         bad(!c.act || life.acts[c.act], c.id + ' has no everyday movement called ' + c.act);
         bad(!c.stroll || (c.stroll.to?.length === 2 && c.stroll.every > 0), c.id + ' needs a stroll with to and every');
+        bad(!c.hangs || c.hangs.every(id => c.layers.includes(id)), c.id + ' has something on a string that is not a layer of theirs');
         if (c.shadow) known([c.shadow], c.id);
         if (c.later) {known(c.later.layers, c.id);bad(c.later.to?.length === 2 && c.later.at >= 0 && c.later.layers.every(id => c.layers.includes(id)), c.id + ' needs a place and layers of its own for later');}
         if (c.act) for (const layer of c.layers) {bad(!twice.has(layer), layer + ' belongs to two guests');twice.add(layer);}
@@ -74,6 +75,8 @@ function check({scenes, sets} = load()) {
       }
       for (const f of piece.finds) {
         if (f.layer || !f.cover) known([f.layer], f.id);
+        for (const id of f.watch||[]) bad(people.includes(id), f.id + ' watches nobody called ' + id);
+        bad(!f.set || scene.pieces.some(p => sets[p.layers].layers.some(l => l.id === f.set)), f.id + ' is put down on a layer that does not exist');
         bad(people.includes(f.reaction), f.id + ' is thanked by nobody');
         bad(!f.glad || scene.pieces.some(p => p.moves[f.glad] && p.characters.some(c => c.id === f.reaction)), f.id + ' starts a move that ' + f.reaction + ' does not have');
         short(f.hint, 32, f.id + ' hint');short(f.thanks, 32, f.id + ' thanks');
@@ -138,6 +141,8 @@ function check({scenes, sets} = load()) {
       for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
         bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
+      for (const [name, move] of Object.entries(piece.moves)) for (const next of move.then||[])
+        bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), name + ' goes on with a move that does not exist');
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';
     const known = [...people, ...scene.pieces.map(p => p.id)];

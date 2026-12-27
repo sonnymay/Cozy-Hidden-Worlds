@@ -35,6 +35,8 @@ async function inspect(id, allowed) {
   const data = story.pieces.find(piece => piece.characters.some(item => item.id === id)), who = data.characters.find(item => item.id === id);
   const [x, y] = world.center([id]);
   if (world.ready) await world.ready({left: x-20, right: x+20, top: y-20, bottom: y+20});
+  // Something on a string is no part of the body. Without it, nothing can hide behind it.
+  for (const id of who.hangs||[]) who.layers.splice(who.layers.indexOf(id),1);
   const layers = layerSets[data.layers].layers.filter(layer => who.layers.includes(layer.id)), pad = 70;
   const left = Math.min(...layers.map(l => l.x))-pad, top = Math.min(...layers.map(l => l.y))-pad;
   const w = Math.ceil(Math.max(...layers.map(l => l.x+l.width))+pad-left), h = Math.ceil(Math.max(...layers.map(l => l.y+l.height))+pad-top);
