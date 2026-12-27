@@ -416,6 +416,8 @@ function activate(x,y){
  const double=story.lookalikes?.find(under);
  if(double){
   world.fire(double.guest,x,y,now,false);
+  const own=story.toys?.find(t=>t.id===double.toy);
+  if(own)world.playToy(own,now);
   tell(double.guest,double.line,double);
   return;
  }

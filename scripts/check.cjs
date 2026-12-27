@@ -127,6 +127,16 @@ function check({scenes, sets} = load()) {
         known(step.layers || [step.layer], name);
         bad(step.at+step.for <= move.length, name + ' has a step that outlasts it');
       }
+      for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
+      for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
+      known(Object.keys(piece.lasting||{}), 'what the ending leaves');
+      bad(!piece.moves.habit, piece.id + ' has a move called habit, which is a word of its own');
+      for (const {id, habit} of piece.characters) if (habit) {
+        bad(habit.every > 0 && habit.steps.every(step => step.at >= 0 && step.at+step.for <= habit.every), id + ' has a habit that outlasts itself');
+        known(habit.steps.flatMap(step => step.layers), id);
+      }
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
+        bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';
@@ -136,6 +146,8 @@ function check({scenes, sets} = load()) {
       bad(stop.follow ? known.includes(stop.follow) : stop.x >= 0 && stop.x <= W && stop.y >= 0 && stop.y <= H, 'the ' + name + ' camera looks at nothing');
     }
     bad(!scene.ending.call || scene.pieces.some(p => p.id === scene.ending.call && p.travels), 'the ending calls something that does not travel');
+    for (const next of scene.ending.then||[]) bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), 'the ending goes on with a move that does not exist');
+    for (const l of scene.lookalikes||[]) bad(!l.toy || scene.pieces.some(p => p.toys.some(t => t.id === l.toy)), 'a lookalike plays a toy that does not exist');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
     for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && [...relay.moves, ...relay.last ? [relay.last] : []].every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');
     // A world in parts is never in memory all at once, so its total says nothing.

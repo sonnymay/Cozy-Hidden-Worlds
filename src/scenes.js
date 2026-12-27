@@ -8,7 +8,19 @@ const sceneMoves = (() => {
   const {PI, sin, abs} = Math;
   const ease = u => {const v = Math.min(1,Math.max(0,u));return v*v*(3-2*v)};
   const hold = u => ease(u/.22)*(1-ease((u-.74)/.26));
+  // Along a list of moments {at, x, y, turn, size, face}, at running from 0 to 1.
+  function ride(u, path, soft) {
+    const i = Math.max(1,path.findIndex(p => p.at>u)), a = path[i-1], b = path[i], w = (u-a.at)/(b.at-a.at), v = soft ? w*w*(3-2*w) : w;
+    const mix = (key, rest) => (a[key] ?? rest)+((b[key] ?? rest)-(a[key] ?? rest))*v, size = mix('size',1);
+    return {dx: mix('x',0), dy: mix('y',0), turn: mix('turn',0), tall: size, wide: size*mix('face',1)};
+  }
   return {
+    ride,
+    // The same, slowing down at every stop.
+    drift: (u, path) => ride(u,path,true),
+    // Whole turns, and a flap that falls over so many times. Both end where they began.
+    spin: (u, n) => ({turn: 2*PI*n*ease(u)}),
+    flip: (u, n) => ({tall: Math.max(.02,abs(Math.cos(PI*n*u)))}),
     hop: (u, n) => ({dy: -n*abs(sin(2*PI*u))*(1-u)}),
     nod: (u, n) => ({dy: n*abs(sin(3*PI*u))}),
     lean: (u, n) => ({turn: n*hold(u)}),
@@ -172,12 +184,17 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
 
   // Everything that is not always here comes and goes with the view.
   const parts = pieces.filter(piece => piece.part).map(piece => ({
-    id: piece.id, box: sceneParts.box(piece,piece.set), bytes: sceneParts.weight(piece,piece.set), piece, fresh: null,
+    id: piece.id, box: sceneParts.box(piece,piece.set), bytes: sceneParts.weight(piece,piece.set,true), piece, fresh: null,
     load: () => Promise.all(piece.set.layers.map(layer => loadPicture(layer.file))),
     steps(pictures) {
       this.fresh = [];
       return piece.set.layers.flatMap((layer, i) => [
-        () => {this.fresh[i] = paint(piece,layer,pictures[i]);pictures[i] = null},
+        () => {
+          // The same picture in several places is kept once.
+          const twin = sceneParts.twin(piece,piece.set,i);
+          this.fresh[i] = twin<0 ? paint(piece,layer,pictures[i]) : {...layer, picture: this.fresh[twin].picture};
+          pictures[i] = null;
+        },
         ...soften(piece,layer).map(job => () => job(this.fresh[i]))]);
     },
     open() {piece.layers = this.fresh;piece.since = now;this.fresh = null},
@@ -212,7 +229,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
 
   // -- Guests ------------------------------------------------------------------
   const crowd = new Map(characters.map((item, i) => [item.id,{...item, beat: i*1.37%7,
-    feet: item.feet || item.below, tall: (item.below[1]-item.above[1])/100, last: item.layers[item.layers.length-1]}]));
+    feet: item.feet || item.below, tall: item.spring ?? (item.below[1]-item.above[1])/100, last: item.layers[item.layers.length-1]}]));
   const ownerOf = (piece, name) => piece.owners ? piece.owners.get(name) : (piece.owners = new Map(piece.characters.flatMap(item =>
     item.layers.map(layer => [layer,crowd.get(item.id)])))).get(name);
   const tapAge = id => taps.has(id) ? now-taps.get(id) : 99;
@@ -285,6 +302,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   // What came home last stays in the paws.
   function held(c, who) {
     if (!who?.hold) return;
+    // Out of sight for a moment, while a thank you plays with it.
+    if (finds.some(({reaction, glad}) => {const pocket = reaction===who.id && who.piece.moves[glad]?.pocket;return pocket && during(who.piece,glad,pocket)})) return;
     let latest = null;
     for (const item of finds) if (item.reaction===who.id && item.cover && !item.cover.stays && openedFor(item.id)<Infinity && openedFor(item.id)>=FLY &&
       (!latest || collected.get(item.id)>=collected.get(latest.id))) latest = item;
@@ -371,6 +390,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     if (shade?.stroll) {const s = strolled(crowd.get(shade.id));list.push({pivot: [0,0], dx: s.dx, dy: s.dy})}
     const wheel = piece.travels?.wheels?.find(item => item.layer===name);
     if (wheel) list.push({pivot: wheel.pivot, turn: ((whereabouts(piece).x-piece.x)/(wheel.r*piece.scale))%(2*PI)});
+    list.push(...habits(piece,name));
     for (const [move, {length, steps}] of Object.entries(piece.moves)) {
       const age = now-playing.get(key(piece,move));
       if (!(age<length)) continue;
@@ -401,7 +421,16 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     const size = long(a,b)/long(from,to);
     return [{pivot: from, dx: a[0]-from[0], dy: a[1]-from[1], turn: angle(a,b)-angle(from,to), wide: size, tall: size}];
   }
+  // Is this stretch {at, for} of a move going on right now?
+  const during = (piece, move, item) => {const age = now-playing.get(key(piece,move));return age>=item.at && age<item.at+item.for};
   function shown(piece, layer) {
+    // A move may put anything away, even an open lid.
+    for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && during(piece,move,item))) return false;
+    // What the ending leaves behind.
+    if (now-endedAt>=piece.lasting?.[layer.id]) return true;
+    // Some hiding places close again behind their find.
+    const spent = coverOf(piece,layer.id), age = spent?.cover.shuts && openedFor(spent.id);
+    if (age>=spent?.cover.shuts && age<Infinity) return layer.id===spent.cover.closed;
     const lid = coverOf(piece,layer.id);
     if (lid) return (layer.id===lid.cover.open)===(openedFor(lid.id)<Infinity && openedFor(lid.id)>=.2);
     // The picture of a hidden find is only shown by its hiding place.
@@ -415,6 +444,28 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       if (show.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return true;
     }
     return layer.visible!==false && !(piece.hidden||[]).includes(layer.id);
+  }
+  // The small things a guest does again and again without being asked. They make
+  // room while something they were tapped for is playing.
+  function habits(piece, name) {
+    const list = [];
+    for (const {habit, layers} of piece.characters) {
+      if (!habit?.steps.some(step => step.layers.includes(name))) continue;
+      let calm = 1;
+      for (const [move, {length, steps}] of Object.entries(piece.moves)) {
+        const age = now-playing.get(key(piece,move));
+        if (!(age<length+.5) || !steps.some(step => step.layers.some(id => layers.includes(id)))) continue;
+        calm = min(calm,max(1-age/.2,(age-length)/.5,0));
+      }
+      const at = (now+habit.every-(habit.first||0))%habit.every;
+      for (const step of habit.steps) {
+        const u = (at-step.at)/step.for;
+        if (!(calm>0 && u>0 && u<1 && step.layers.includes(name))) continue;
+        const {dx = 0, dy = 0, turn = 0, lean = 0, wide = 1, tall = 1} = sceneMoves[step.do](u,step.amount);
+        list.push({pivot: step.pivot, dx: dx*calm, dy: dy*calm, turn: turn*calm, lean: lean*calm, wide: 1+(wide-1)*calm, tall: 1+(tall-1)*calm});
+      }
+    }
+    return list;
   }
   function outline(c, item) {
     c.beginPath();
@@ -467,6 +518,9 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       if (!shown(piece,layer) || !(busy && !layer.ground) && !visible(piece,who?.stroll ? wander(layer,who) : layer,here)) continue;
       const string = piece.ties?.find(item => item.layer===layer.id);
       c.save();
+      // Something seen through a window or inside a frame never leaves it.
+      const frame = piece.frames?.find(item => item.layers.includes(layer.id));
+      if (frame) {c.beginPath();c.rect(frame.x,frame.y,frame.width,frame.height);c.clip()}
       steps(c,string ? tie(piece,string) : motions(piece,layer.id));
       const dim = secretOf(piece,layer.id) && secretNow(secretOf(piece,layer.id)).tap?.dim;
       if (dim) c.globalAlpha *= 1-dim; // Deeper in the dark of the shelf.
@@ -506,6 +560,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     if (!still) for (let i=0;i<count;i++) hearts.push({x: x+(i-(count-1)/2)*26, y, start: now+i*.07, r: 9+i%3*3});
   }
 
+  const turned = new Map(); // What a toy with turns did last.
   const landing = []; // Prizes in the air, and who is waiting for them.
   const scene = {
     draw(c, time, state, view) {
@@ -520,6 +575,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
           if (guest) call(pieces.find(item => item.id===guest));
           play(pieces.find(item => item.id===piece),move);
           for (const spot of spots) cheer(...place(pieces.find(item => item.id===piece),spot),5);
+          for (const next of data.ending.then||[]) playing.set(key({id: next.piece},next.move),now+next.at);
         }
       }
       if (wantParty && finds.every(item => scene.exchangeStage(item.id)==='done')) {
@@ -553,8 +609,16 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       if (item) play(pieceOf(item),move || item.tap);
       if (item && tapAge(id)>1) taps.set(id,now);
       if (item && big) cheer(x,y-20,3);
+      if (item?.loves && !big) cheer(...place(item.piece,item.loves),3);
     },
     playToy(toy, time) {
+      // Some toys have something new every time, and then start again.
+      if (toy.turns) {
+        const last = turned.get(toy.id), {moves} = toy.piece;
+        if (last && time-playing.get(key(toy.piece,last))<moves[last].length) return;
+        turned.set(toy.id,toy.turns[(toy.turns.indexOf(last)+1)%toy.turns.length]);
+        toy = {...toy, move: turned.get(toy.id)};
+      }
       now = time;play(pieceOf(toy),toy.move);
       if (toy.relay) pass(data.relays[toy.relay],toy.move);
       if (toy.calls) call(pieces.find(piece => piece.id===toy.calls));
@@ -633,8 +697,9 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       const who = crowd.get(id), piece = pieces.find(item => item.id===who.piece.id), kept = [now,still,new Map(playing)];
       still = false;playing.clear();
       if (move) {now = 0;playing.set(key(piece,move),-at)}
-      const only = move ? piece.moves[move].steps : [];
+      const only = move==='habit' ? who.habit.steps : move ? piece.moves[move].steps : []; // A habit is checked like a move.
       for (const layer of piece.layers) {
+        if (move && (piece.moves[move]?.hide||[]).some(item => item.layer===layer.id && during(piece,move,item))) continue;
         if (!who.layers.includes(layer.id) || !(shown(piece,layer) || only.some(step => step.layers.includes(layer.id) && layer.visible!==false))) continue;
         const like = whole || layer.id;
         c.save();
