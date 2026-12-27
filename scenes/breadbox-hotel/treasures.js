@@ -1,10 +1,15 @@
 // Dimensions describe the painted fronts. Tap tolerance is independent of
 // the illustration, so even a narrow spine can be selected on a phone.
 function breadboxHidingPlaces(){
+  const sounds = {
+    case:'knock', basket:'rustle', shelf:'knock', planter:'rustle',
+    curtain:'rustle', towels:'rustle', drawer:'knock', book:'rustle',
+    crate:'knock', tin:'pop', pastry:'knock', caddy:'pop'
+  };
   function hide(id,name,reaction,x,y,width,height,kind,cover,hint,thanks,tx,ty){
     return {
       id,name,reaction,addStop:true,sprite:id,x,y,r:31,hint,
-      cover:{kind,name:cover,width,height},
+      cover:{kind,name:cover,width,height,sound:sounds[kind]},
       destination:[tx,ty],
       exchange:{thanks,view:{
         x:(x+tx)/2,y:(y+ty)/2-24,

@@ -17,6 +17,8 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 Three other spots open to a little joke, one on each floor. Visit them as often as you like. Your breakfast and hunt progress stay the same.
 
+With sound and motion on, listen for a soft knock, rustle or pop when a hiding place or joke opens. Adjust **Effects** to change these sounds and the chimes. You can turn **Music** and **Rooms** down separately.
+
 The picture list fills gaps with things you still need. Use the arrow to see the next group of missing pictures. It disappears when three or fewer are left. You can collect any find even with the list folded. Try finding the yarn to see what the kittens do with it. Each find starts a little scene. Once all 15 are home, the guests send a thank-you. With motion paused, you'll see still pictures instead. You can skip the hunt or finish it after breakfast with **Keep exploring**.
 
 **A special delivery.** Find a blue sock and watch the mouse pilot catch it on a paper plane and carry it to the squirrels’ laundry basket. Tap the pilot and the laundry crew afterward to see what they say. You can keep playing throughout.

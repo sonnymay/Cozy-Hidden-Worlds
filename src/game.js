@@ -313,7 +313,8 @@ function showExchange(item,keepView){
 }
 function collectFind(item,x,y){
  mixer.endInvite();
- const covered=item.cover && !journal.data.found.includes(item.id);
+ // Collecting removes an already-open cover from an older save.
+ const openingSound=journal.data.opened.includes(item.id)?null:item.cover?.sound;
  const [px,py]=world.findCenter(item), from=screen(px,py);
  const first=finds.collect(item);
  // Manual movement dismisses the ring but keeps the selected clue.
@@ -325,7 +326,8 @@ function collectFind(item,x,y){
  if(first){
    const complete=finds.complete;
    finds.fly(item,from,paused,now);
-   if(covered){
+   if(item.cover){
+     if(openingSound && !paused)mixer.opening(ac,openingSound);
      // The end of a double tap must not start a chat over the prize.
      justFound={x,y,until:now+.8};
      if(!paused)holdUntil=now+.8;
@@ -392,6 +394,7 @@ function activate(x,y){
  }
  // A room surprise is independent of both the story and the checklist.
  const extra=surprises.find(s=>Math.hypot(x-s.x,y-s.y)<=Math.max(s.r,Math.min(40,19/cam.s)));
+ if(extra?.sound && !paused)mixer.opening(ac,extra.sound);
  if(extra){
   world.openSurprise(extra,now);
   message(extra.line,4.5,extra);

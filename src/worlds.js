@@ -27,6 +27,7 @@
 //              named by reaction says thanks. Keep it to one short line.
 //              An optional cover {name} opens and gives its prize in one tap.
 //              Its shape, opening and contents belong to the scene.
+//              A cover or surprise may set sound to 'knock', 'rustle' or 'pop'.
 //              Set addStop to keep the guest's own keyboard stop as well.
 //              An optional riddle is offered before the plain hint.
 //   surprises  Optional repeatable interactions {id, name, x, y, r, line}.

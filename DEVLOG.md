@@ -244,6 +244,13 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Rendered the hotel art in five simulated desktop and phone layouts, including the offline game. Browser layout and touch on hardware remain unverified. Local Chromium was missing and the cloud browser could not reach the local server.
 - Next, include the hunt after breakfast in the [five-find test](FUN_TEST.md) with 3–5 new players. Real iPhone, Safari and Firefox checks, save migration, accessibility, desktop testing and asset rights review remain before Sonny's Steam decision.
 
+### 2026-12-27 · Small sounds when the hotel opens up
+
+- The 12 covered finds and three repeatable jokes now make a soft knock, rustle or pop to match what opens. The Effects slider controls them independently of music and room sounds. Quick repeat taps cannot pile up sounds. Pausing motion, muting or leaving the page stops them.
+- All 127 tests passed. Four new checks cover the 15 openings, sample levels, double taps, independent volumes, mute, older saves, hints, keyboard input and reduced motion. Scene checks and the offline build passed.
+- Rendered the hotel with a Node canvas and simulated pointer input at 1366 × 768, 390 × 664 and 844 × 390, including the offline build. Three runs triggered all 45 expected opening sounds. Two reduced-motion runs triggered none in 30 taps. Each run collected exactly 12 finds. Checked the audio samples and playback calls. Local Chromium was unavailable and the cloud browser could not reach the local server, so browser layout, physical touch and listening still need testing.
+- Next, try the [five-find test](FUN_TEST.md) with 3–5 new players, including a hunt after breakfast. Listen on a real iPhone with Effects alone and again with music and room sounds. Safari, Firefox, save migration, accessibility, desktop packaging and asset rights checks remain before Sonny's Steam decision.
+
 ## 2026-12-25 · First scene built from data
 
 - `src/scenes.js` turns a data file and painted layers into a playable world. `docs/SCENES.md` describes the format and the layer rules. `npm run check` finds missing layers, long lines, overlapping finds and heavy art.

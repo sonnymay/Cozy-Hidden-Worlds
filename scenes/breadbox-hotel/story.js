@@ -182,11 +182,11 @@ const after = {
     size: {width: 1536, height: 1024},
     art, tasks, guests, after, matches, finds, findAt, reply, gone, sounds, ending,
     surprises: [
-      {id:'blankets',name:'Blanket chest',x:709,y:295,r:22,
+      {id:'blankets',name:'Blanket chest',x:709,y:295,r:22,sound:'knock',
         line:'One sheep… Oh, that’s me. Good night!'},
-      {id:'mail',name:'Mail cubby',x:728,y:433,r:21,
+      {id:'mail',name:'Mail cubby',x:728,y:433,r:21,sound:'rustle',
         line:'Express delivery! I left last Tuesday.'},
-      {id:'flour',name:'Flour jar',x:543,y:725,r:21,
+      {id:'flour',name:'Flour jar',x:543,y:725,r:21,sound:'pop',
         line:'Boo! Sorry. I’m just very well floured.'}
     ],
     melody: 'scenes/breadbox-hotel/melody.mp3',

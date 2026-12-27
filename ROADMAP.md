@@ -34,7 +34,7 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 - [x] Dec 25 · One tap opens and collects, guests say their own thanks, lookalikes get jokes and finds fly to the list.
 - [x] Dec 25 · Clues moved off the picture. Seven silly toys, four ways to open a hiding place, a group photo ending and neighbours who cheer for breakfast.
 - [x] Dec 26 · Fox can answer the moon riddle after breakfast. Tapping the bed opens the postcard only when no Little finds clue is active. The luggage tag still works throughout.
-- [ ] Add a soft sound when a cover or a joke opens, using the Effects volume.
+- [x] Dec 27 · Twelve hiding places and three jokes make a soft knock, rustle or pop as they open. Effects controls the volume. Pausing motion silences these sounds.
 - [ ] Run the [five-find fun test](FUN_TEST.md) with riddles and helpful guests. Include a hunt after breakfast, then decide on the other ten.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
 - [ ] Test on a real iPhone with sound, and in Safari and Firefox.

@@ -62,3 +62,13 @@ Codex drew the following layers with JavaScript and Canvas 2D. All paths and cut
 ## Bathtub test pictures
 
 `docs/bathtub-test/*.png` are enlarged crops of `scenes/floating-market/market-sketch.webp` and `scenes/breadbox-hotel/source.webp`. They are for an art test only and are not in any build.
+
+## 2026-12-27 · Opening sounds
+
+Codex created three original effects with JavaScript and the Web Audio API. The source is `openingBuffer` in `src/audio.js`. Each sound lasts 180 ms at 24 kHz in mono and uses no external recording. The hotel assigns these sounds in `scenes/breadbox-hotel/treasures.js` and `scenes/breadbox-hotel/story.js`.
+
+| Sound | Source and use |
+| --- | --- |
+| Knock | Two damped taps for the suitcase, shelf, desk drawer, crate, pastry drawer and blanket chest. |
+| Rustle | Two soft swells of filtered noise for the baskets, window box, curtain, book and mail cubby. |
+| Pop | A rising tone that fades quickly for the flour tin, tea caddy and flour jar. |
