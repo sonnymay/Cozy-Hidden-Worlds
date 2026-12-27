@@ -35,10 +35,6 @@ function bundle(...folders) {
 
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-  // For Sonny's phone. One file with the waiting room of the third scene.
-  const waiting = bundle('station-waiting-room');
-  fs.writeFileSync(path.join(root, 'dist', 'Waiting-Room-Test.html'), waiting);
-  console.log('Wrote dist/Waiting-Room-Test.html (' + Buffer.byteLength(waiting) + ' bytes)');
   for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Noodle-Boat-Preview', 'floating-market'],
     ['Market-Walk-Preview', 'market-walk', 'floating-market/noodle-boat']]) {
     const html = bundle(...folders);
@@ -47,5 +43,11 @@ if (require.main === module) {
   }
   fs.writeFileSync(path.join(root, 'dist', 'Builder-Test-Corner.html'), bundle('test-corner'));
   console.log('Wrote dist/Builder-Test-Corner.html, a numbered test world that is never shipped');
+}
+// For Sonny's phone. One file with the waiting room of the third scene.
+if (require.main === module) {
+  const waiting = bundle('station-waiting-room');
+  fs.writeFileSync(path.join(root, 'dist', 'Waiting-Room-Test.html'), waiting);
+  console.log('Wrote dist/Waiting-Room-Test.html (' + Buffer.byteLength(waiting) + ' bytes)');
 }
 module.exports = { bundle };
