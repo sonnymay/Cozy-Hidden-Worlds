@@ -172,7 +172,7 @@ addScene((() => {
         lasting: {'ticket-imprint': .95, 'counter-imprint': 2.15, 'nose-imprint': 3.45},
         characters: [
           {id: 'mole-ticket-seller', name: 'Mole ticket seller', x: 2564, y: 786, r: 150, face: [2480,670,190,190], layers: mole, tap: 'stamp',
-            act: 'sway', pace: .55, feet: [2572,974], above: [2572,664], below: [2572,1060], says: ['One ticket. Stamp! Stamp! Stamp!']},
+            act: 'sway', pace: .55, spring: 1.2, feet: [2572,974], above: [2572,664], below: [2572,1060], says: ['One ticket. Stamp! Stamp! Stamp!']},
           {id: 'tall-giraffe', name: 'Tall giraffe', x: 2082, y: 1254, r: 172, face: [1828,994,260,260], layers: giraffe, shadow: 'giraffe-shadow', tap: 'bump',
             act: 'sway', pace: .35, feet: [2118,1638], above: [1960,990], below: [2118,1656], says: []},
           {id: 'news-pelican', name: 'News pelican', x: 2714, y: 1192, r: 138, face: [2690,1058,180,180], layers: ['pencil-tuck','news-pelican'], tap: 'gulp',

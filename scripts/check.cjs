@@ -106,11 +106,6 @@ function check({scenes, sets} = load()) {
         bad(sets[scene.small]?.layers.some(l => l.id === s.prize.picture), s.id + ' has no small picture of its treasure');
         bad(s.prize.size > 0 && s.prize.path.every((p, i, all) => !i ? p.at === 0 : p.at > all[i-1].at), s.id + ' needs a path with rising times for its treasure');
       }
-      for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
-      for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
-      known(Object.keys(piece.lasting||{}), 'what the ending leaves');
-      for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
-        bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       // A soft limb is its own picture. The body behind it is another one, painted whole.
       for (const b of piece.bends||[]) {
         known([b.layer], 'a bend');
@@ -132,6 +127,11 @@ function check({scenes, sets} = load()) {
         known(step.layers || [step.layer], name);
         bad(step.at+step.for <= move.length, name + ' has a step that outlasts it');
       }
+      for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
+      for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
+      known(Object.keys(piece.lasting||{}), 'what the ending leaves');
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of move.steps) if (step.do === 'ride')
+        bad(step.amount?.[0]?.at === 0 && step.amount[step.amount.length-1].at === 1 && step.amount.every((p, i, all) => !i || p.at > all[i-1].at), name + ' needs a ride with times rising from 0 to 1');
       if (1/piece.scale > 3) notes.push(scene.id + ': ' + piece.id + ' is painted ' + (1/piece.scale).toFixed(1) + ' times larger than it is shown');
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';

@@ -165,6 +165,11 @@ test('the ticket seller’s arm goes into the sleeve and comes out of the cuff',
   assert.deepEqual([...scene.pieces[2].characters[0].layers].slice(-3),['stamp-sleeve','stamp-arm','stamp-sleeve-front']);
 });
 
+test('the ticket seller jumps for joy without leaving the window',() => {
+  const {scene} = found(), {spring, above, below} = scene.pieces[2].characters[0];
+  assert.ok(spring<(below[1]-above[1])/300);
+});
+
 test('the little train never leaves its map',async () => {
   const g = await hall(), {scene} = found(), {x, y, width, height} = scene.pieces[0].frames[0];
   await touch(g,450,750);g.frames(70);

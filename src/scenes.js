@@ -227,7 +227,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
 
   // -- Guests ------------------------------------------------------------------
   const crowd = new Map(characters.map((item, i) => [item.id,{...item, beat: i*1.37%7,
-    feet: item.feet || item.below, tall: (item.below[1]-item.above[1])/100, last: item.layers[item.layers.length-1]}]));
+    feet: item.feet || item.below, tall: item.spring ?? (item.below[1]-item.above[1])/100, last: item.layers[item.layers.length-1]}]));
   const ownerOf = (piece, name) => piece.owners ? piece.owners.get(name) : (piece.owners = new Map(piece.characters.flatMap(item =>
     item.layers.map(layer => [layer,crowd.get(item.id)])))).get(name);
   const tapAge = id => taps.has(id) ? now-taps.get(id) : 99;
