@@ -32,6 +32,14 @@ function bundle(...folders) {
       notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre></template>\n</body>');
 }
 
+// For Sonny's phone. One file with the café corner of the third scene.
+if (require.main === module) {
+  const cafe = bundle('cafe-corner');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Cafe-Corner-Test.html'), cafe);
+  console.log('Wrote dist/Cafe-Corner-Test.html (' + Buffer.byteLength(cafe) + ' bytes)');
+}
+
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Floating-Market', 'floating-market']]) {
