@@ -1,8 +1,8 @@
 # Waiting room file inventory
 
-**101 files** for Scene 3. The 94 individual WebPs have 105 placements. The three review images sit one level up. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
+**104 files** for Scene 3. The 96 individual WebPs have 105 base placements plus 2 grip overlays. The three original review images sit one level up and predate the two grip overlays. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
 
-## Guides, placement and proofs · 7
+## Guides, placement and proofs · 8
 
 | File | Purpose | Source |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | [../waiting-room.webp](../waiting-room.webp) | Assembled room at rest, 3060 × 1040, with all three prizes hidden. | Composite |
 | [ASSETS.md](ASSETS.md) | Dated sources, painting directions and export notes for all the pictures. | Room data |
 | [FILES.md](FILES.md) | Complete file inventory for this room, including this page. | Room data |
+| [grips.json](grips.json) | Two grip overlays, recommended bouquet position and shared pivots for the moving props. | Room data |
 | [placement.json](placement.json) | Placement rectangles, stacking order, pivots, guest groups, reveals, toy pieces and reunion notes. | Room data |
 | [README.md](README.md) | Assembly instructions, find coordinates and inspection results. | Room data |
 
@@ -46,7 +47,7 @@
 | [scenery/west-lamp.webp](scenery/west-lamp.webp) | Honey glass pendant beside the cuckoo clock. | clockfish |
 | [scenery/yarn-ball.webp](scenery/yarn-ball.webp) | Scarlet ball of wool with a curled loose strand. | knits |
 
-## Guests and moving pieces · 27
+## Guests and moving pieces · 29
 
 | File | Purpose | Source |
 | --- | --- | --- |
@@ -59,6 +60,7 @@
 | [actors/knitting-yak.webp](actors/knitting-yak.webp) | Shaggy seated yak with two big horns and a solid lap beneath both arms. | balcony |
 | [actors/lemon-bird.webp](actors/lemon-bird.webp) | Lemon songbird napping on the outer antler. | nest |
 | [actors/lemur-tail.webp](actors/lemur-tail.webp) | Loose black and cream ringed tail with a generous base. | travelers |
+| [actors/lion-paws.webp](actors/lion-paws.webp) | Golden paws that follow both outer edges of the paper, including when the cub hides. | grips |
 | [actors/lion-mane.webp](actors/lion-mane.webp) | Puffy copper mane behind the complete face, ready to flatten and spring back. | balcony |
 | [actors/lookout-meerkat.webp](actors/lookout-meerkat.webp) | Whole upright meerkat with paws on its chest, room overhead for a pop-up. | balcony |
 | [actors/lookout-tail.webp](actors/lookout-tail.webp) | Dark-tipped tail curling out from the lookout’s back. | balcony |
@@ -69,6 +71,7 @@
 | [actors/playing-flipper.webp](actors/playing-flipper.webp) | Long loose foreleg reaching from the shell towards the chessboard. | repairs |
 | [actors/restless-hare.webp](actors/restless-hare.webp) | White hare with both thighs and a sleeveless blue vest. The feet stay free to tap. | chess |
 | [actors/shy-lion.webp](actors/shy-lion.webp) | Whole shy lion cub with a complete golden head and ears beneath the mane. | balcony |
+| [actors/skunk-paws.webp](actors/skunk-paws.webp) | Two charcoal paws curled around the bouquet wrapper above the bow. | grips |
 | [actors/skunk-plume.webp](actors/skunk-plume.webp) | Cream-striped plume with a thick base behind the waiting skunk. | travelers |
 | [actors/skunk-with-flowers.webp](actors/skunk-with-flowers.webp) | Whole seated skunk with a white bib and empty paws painted beneath the bouquet. | travelers |
 | [actors/sky-bird.webp](actors/sky-bird.webp) | Blue songbird tucked into the next fork. | nest |

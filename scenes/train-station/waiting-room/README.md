@@ -4,6 +4,15 @@
 
 ![The yak’s scarf winds around the chess players and both benches](../waiting-room.webp)
 
+## 2026-12-27 · Two grips
+
+The review pictures above show the original assembly. The new layers in [grips.json](grips.json) sit immediately above their props. Apply each prop’s full transform to both members of its pair on every frame, including the idle and ending poses. The base placement file is unchanged so the new grips can be integrated independently of the scarf and umbrella adjustments.
+
+| Pair | Shared pivot | Registration in local art pixels |
+| --- | --- | --- |
+| `station-paper` + `lion-paws` | 1104, 400 | Paper at 913, 212. Paws at 900, 298. Both rise 128 together for the hide. |
+| `bouquet` + `skunk-paws` | 1960, 790 | Place bunch at 1908, 698, centred over the resting paws. Grips at 1932, 789. Carry both through the sniff and reunion. |
+
 ## Placement
 
 The waiting room occupies **(2980, 420) to (4510, 940)** on the 4608 × 3072 station. It is 1530 × 520 world pixels. [placement.json](placement.json) uses a 3060 × 1040 artboard. Halve each local coordinate and add the room origin. The bounds and fields named `world` already use station units.
@@ -48,4 +57,4 @@ The guest proof shows three rows, with the resting pose first. The columns run f
 
 ## Art checks
 
-At scale 0.5 and sharpness 1.5, the four sections from west to east use an estimated **3.70, 3.32, 3.26 and 1.74 MiB** including prepared poses. The review pictures stay out of the layer list. All 102 sampled guest poses at sharpness 1.5 and 2 passed the project’s pink-hole test in an offline canvas check. The pictures and registration data are ready for integration. Playable interactions and physical phone testing remain with the station build.
+At scale 0.5 and sharpness 1.5, the four sections from west to east use an estimated **3.70, 3.32, 3.26 and 1.74 MiB** including prepared poses. The review pictures stay out of the layer list. The original 102 sampled guest poses at sharpness 1.5 and 2 passed the project’s pink-hole test in an offline canvas check. The pictures and registration data are ready for integration. Playable interactions and physical phone testing remain with the station build.

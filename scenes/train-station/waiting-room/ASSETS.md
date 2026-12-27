@@ -2,7 +2,7 @@
 
 **2026-12-26 · Cozy Hidden Worlds · Train station**
 
-All paintings for this room were made with OpenAI ImageGen in ChatGPT on this date. [FILES.md](FILES.md) assigns each exported layer to the corresponding sheet below. The three review images were assembled from those same layers.
+The original paintings for this room were made with OpenAI ImageGen in ChatGPT on this date. [FILES.md](FILES.md) assigns each exported layer to the corresponding sheet below. The three review images were assembled from those same layers.
 
 ## Project references
 
@@ -34,3 +34,7 @@ Use a warm, front-facing picture-book railway room, lit from the upper left. Ble
 The smooth finish guided every sheet from the start. The replacement moose and tortoise improve joint coverage. The additional scarf bends take the yarn continuously from the yak around the benches. Whole silhouettes were exported from the transparent sheets. No guest was cut up for moving pieces. The hare’s two feet and the yak’s forelegs use mirrored or resized versions of independently painted parts.
 
 Sharp and libvips handled transparent bounds, sizing, colour-preserving WebP export and the shared cover rectangles. The ground cuts overlap by five station pixels. Canvas compositing produced the resting and reveal pictures. The guest proof uses the project’s pose sampling and pink-hole check from [the ticket hall work](https://github.com/sonnymay/Cozy-Hidden-Worlds/tree/86b7b756946007acea3f379d192121774dd7ccf8).
+
+## 2026-12-27 · grips
+
+OpenAI ImageGen in ChatGPT, using this room’s resting proof as the reference. Paint two inward-facing honey-gold cub paws and two charcoal skunk paws curled around invisible vertical edges. Keep three soft rounded fingers, cinnamon contours, gentle highlights and smoothly blended colour. Pack each matching pair as one transparent, lossless WebP. The bodies and the two held objects are unchanged.

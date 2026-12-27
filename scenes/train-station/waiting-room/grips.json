@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "coordinates": "Local waiting room art pixels. Apply together with the prop. These are additions for the guest animations. Keep the existing scene placement until wired.",
+  "pairs": [
+    {
+      "owner": "shy-lion",
+      "prop": {
+        "id": "station-paper",
+        "file": "actors/station-paper.webp",
+        "x": 913,
+        "y": 212,
+        "width": 382,
+        "height": 208,
+        "detail": 0.5,
+        "part": 2
+      },
+      "overlay": {
+        "id": "lion-paws",
+        "file": "actors/lion-paws.webp",
+        "x": 900,
+        "y": 298,
+        "width": 408,
+        "height": 61,
+        "part": 2
+      },
+      "pivot": [
+        1104,
+        400
+      ],
+      "registration": "Draw together, with the paws in front. Use the same rotation, translation, pivot and scale on both."
+    },
+    {
+      "owner": "skunk-with-flowers",
+      "prop": {
+        "id": "bouquet",
+        "file": "actors/bouquet.webp",
+        "x": 1908,
+        "y": 698,
+        "width": 192,
+        "height": 186,
+        "part": 3
+      },
+      "overlay": {
+        "id": "skunk-paws",
+        "file": "actors/skunk-paws.webp",
+        "x": 1932,
+        "y": 789,
+        "width": 121,
+        "height": 44,
+        "part": 3
+      },
+      "pivot": [
+        1960,
+        790
+      ],
+      "registration": "Draw together, with the paws in front. Use the same rotation, translation, pivot and scale on both."
+    }
+  ]
+}
