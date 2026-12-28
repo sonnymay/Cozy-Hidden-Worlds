@@ -32,6 +32,14 @@ function bundle(...folders) {
       notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre></template>\n</body>');
 }
 
+// For Sonny's phone. One file with the post office of the third scene.
+if (require.main === module) {
+  const post = bundle('station-post-office');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Post-Office-Test.html'), post);
+  console.log('Wrote dist/Post-Office-Test.html (' + Buffer.byteLength(post) + ' bytes)');
+}
+
 // For Sonny's phone. One file with the platform of the third scene.
 if (require.main === module) {
   const platform = bundle('platform');
