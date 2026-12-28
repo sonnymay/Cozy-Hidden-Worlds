@@ -40,6 +40,14 @@ if (require.main === module) {
   console.log('Wrote dist/Cafe-Corner-Test.html (' + Buffer.byteLength(cafe) + ' bytes)');
 }
 
+// For Sonny's phone. One file with the flower arcade of the third scene.
+if (require.main === module) {
+  const arcade = bundle('flower-arcade');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Flower-Arcade-Test.html'), arcade);
+  console.log('Wrote dist/Flower-Arcade-Test.html (' + Buffer.byteLength(arcade) + ' bytes)');
+}
+
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   for (const [name, ...folders] of [['Cozy-Hidden-Worlds'], ['Floating-Market', 'floating-market']]) {

@@ -2,11 +2,11 @@
 // cut into the five parts that load by themselves. Every part uses the room's own artboard.
 addLayers('flower-arcade/arcade-1', {width: 2960, height: 840, layers: [
   {id: 'ground-1', file: 'scenes/train-station/flower-arcade/scenery/ground-1.webp', x: 0, y: 0, width: 600, height: 840, detail: 0.625, ground: true},
-  {id: 'tub-shadow', file: 'scenes/train-station/flower-arcade/shadows/tub-shadow.webp', x: -6, y: 791, width: 248, height: 40, detail: 0.5},
+  {id: 'tub-shadow', file: 'scenes/train-station/flower-arcade/shadows/tub-shadow.webp', x: 0, y: 791, width: 248, height: 40, detail: 0.5},
   {id: 'tulip-tub', file: 'scenes/train-station/flower-arcade/scenery/tulip-tub.webp', x: 6, y: 629, width: 232, height: 192, detail: 0.75},
   {id: 'tulip-closed', file: 'scenes/train-station/flower-arcade/covers/tulip-closed.webp', x: 120, y: 638, width: 60, height: 96, detail: 0.75},
   {id: 'tulip-open', file: 'scenes/train-station/flower-arcade/covers/tulip-open.webp', x: 118, y: 635, width: 64, height: 100, detail: 0.75, visible: false},
-  {id: 'alpaca-shadow', file: 'scenes/train-station/flower-arcade/shadows/alpaca-shadow.webp', x: 236, y: 787, width: 328, height: 56, detail: 0.5},
+  {id: 'alpaca-shadow', file: 'scenes/train-station/flower-arcade/shadows/alpaca-shadow.webp', x: 236, y: 784, width: 328, height: 56, detail: 0.5},
   {id: 'grazing-alpaca', file: 'scenes/train-station/flower-arcade/actors/grazing-alpaca.webp', x: 275, y: 494, width: 248, height: 328, detail: 0.75},
   {id: 'alpaca-flower', file: 'scenes/train-station/flower-arcade/actors/alpaca-flower.webp', x: 171, y: 535, width: 128, height: 76, detail: 0.75}
 ]});
@@ -38,18 +38,21 @@ addLayers('flower-arcade/arcade-3', {width: 2960, height: 840, layers: [
   {id: 'petal-1', file: 'scenes/train-station/flower-arcade/toys/petal-1.webp', x: 1496, y: 776, width: 40, height: 28, detail: 0.75},
   {id: 'petal-2', file: 'scenes/train-station/flower-arcade/toys/petal-2.webp', x: 1460, y: 792, width: 64, height: 40, detail: 0.75},
   {id: 'petal-3', file: 'scenes/train-station/flower-arcade/toys/petal-3.webp', x: 1515, y: 800, width: 36, height: 28, detail: 0.75},
-  {id: 'can-water', file: 'scenes/train-station/flower-arcade/toys/can-water.webp', x: 1166, y: 637, width: 40, height: 56, detail: 0.75, visible: false}
+  {id: 'can-water', file: 'scenes/train-station/flower-arcade/toys/can-water.webp', x: 1166, y: 637, width: 40, height: 56, detail: 0.75, visible: false},
+  {id: 'splash-1', file: 'scenes/train-station/flower-arcade/toys/splash.webp', x: 1410, y: 641, width: 20, height: 32, detail: 0.75, visible: false},
+  {id: 'splash-2', file: 'scenes/train-station/flower-arcade/toys/splash.webp', x: 1474, y: 641, width: 20, height: 32, detail: 0.75, visible: false},
+  {id: 'splash-3', file: 'scenes/train-station/flower-arcade/toys/splash.webp', x: 1538, y: 641, width: 20, height: 32, detail: 0.75, visible: false}
 ]});
 addLayers('flower-arcade/arcade-4', {width: 2960, height: 840, layers: [
   {id: 'ground-4', file: 'scenes/train-station/flower-arcade/scenery/ground-4.webp', x: 1776, y: 0, width: 600, height: 840, detail: 0.625, ground: true},
+  {id: 'bike-shadow', file: 'scenes/train-station/flower-arcade/shadows/bike-shadow.webp', x: 1930, y: 715, width: 600, height: 100, detail: 0.5},
+  {id: 'bicycle-bulldog', file: 'scenes/train-station/flower-arcade/actors/bicycle-bulldog.webp', x: 1942, y: 245, width: 580, height: 532, detail: 0.75},
+  {id: 'bike-bell', file: 'scenes/train-station/flower-arcade/actors/bike-bell.webp', x: 2303, y: 380, width: 68, height: 48, detail: 0.75},
   {id: 'donkey-shadow', file: 'scenes/train-station/flower-arcade/shadows/donkey-shadow.webp', x: 1672, y: 787, width: 300, height: 48, detail: 0.5},
   {id: 'butterfly-donkey', file: 'scenes/train-station/flower-arcade/actors/butterfly-donkey.webp', x: 1668, y: 519, width: 276, height: 300, detail: 0.75},
   {id: 'big-butterfly', file: 'scenes/train-station/flower-arcade/actors/big-butterfly.webp', x: 1659, y: 506, width: 84, height: 92, detail: 0.75},
   {id: 'blue-butterfly', file: 'scenes/train-station/flower-arcade/actors/blue-butterfly.webp', x: 1760, y: 495, width: 28, height: 28, detail: 0.75},
-  {id: 'pink-butterfly', file: 'scenes/train-station/flower-arcade/actors/pink-butterfly.webp', x: 1829, y: 529, width: 20, height: 24, detail: 0.75},
-  {id: 'bike-shadow', file: 'scenes/train-station/flower-arcade/shadows/bike-shadow.webp', x: 1930, y: 715, width: 600, height: 100, detail: 0.5},
-  {id: 'bicycle-bulldog', file: 'scenes/train-station/flower-arcade/actors/bicycle-bulldog.webp', x: 1942, y: 245, width: 580, height: 532, detail: 0.75},
-  {id: 'bike-bell', file: 'scenes/train-station/flower-arcade/actors/bike-bell.webp', x: 2303, y: 380, width: 68, height: 48, detail: 0.75}
+  {id: 'pink-butterfly', file: 'scenes/train-station/flower-arcade/actors/pink-butterfly.webp', x: 1829, y: 529, width: 20, height: 24, detail: 0.75}
 ]});
 addLayers('flower-arcade/arcade-5', {width: 2960, height: 840, layers: [
   {id: 'ground-5', file: 'scenes/train-station/flower-arcade/scenery/ground-5.webp', x: 2368, y: 0, width: 592, height: 840, detail: 0.625, ground: true},
@@ -57,10 +60,10 @@ addLayers('flower-arcade/arcade-5', {width: 2960, height: 840, layers: [
   {id: 'cactus-middle', file: 'scenes/train-station/flower-arcade/toys/cactus-middle.webp', x: 2747, y: 444, width: 108, height: 152, detail: 0.75},
   {id: 'cactus-closed', file: 'scenes/train-station/flower-arcade/covers/cactus-closed.webp', x: 2697, y: 482, width: 76, height: 108, detail: 0.75},
   {id: 'cactus-open', file: 'scenes/train-station/flower-arcade/covers/cactus-open.webp', x: 2722, y: 483, width: 80, height: 104, detail: 0.75, visible: false},
-  {id: 'aardvark-shadow', file: 'scenes/train-station/flower-arcade/shadows/aardvark-shadow.webp', x: 2406, y: 793, width: 308, height: 52, detail: 0.5},
+  {id: 'aardvark-shadow', file: 'scenes/train-station/flower-arcade/shadows/aardvark-shadow.webp', x: 2406, y: 788, width: 308, height: 52, detail: 0.5},
   {id: 'sneezing-aardvark', file: 'scenes/train-station/flower-arcade/actors/sneezing-aardvark.webp', x: 2414, y: 495, width: 296, height: 336, detail: 0.75},
   {id: 'checked-hanky', file: 'scenes/train-station/flower-arcade/actors/checked-hanky.webp', x: 2355, y: 614, width: 108, height: 144, detail: 0.75},
-  {id: 'hedgehog-shadow', file: 'scenes/train-station/flower-arcade/shadows/hedgehog-shadow.webp', x: 2690, y: 805, width: 220, height: 40, detail: 0.5},
+  {id: 'hedgehog-shadow', file: 'scenes/train-station/flower-arcade/shadows/hedgehog-shadow.webp', x: 2690, y: 800, width: 220, height: 40, detail: 0.5},
   {id: 'hedgehog-pot', file: 'scenes/train-station/flower-arcade/actors/hedgehog-pot.webp', x: 2693, y: 668, width: 196, height: 164, detail: 0.75, visible: false},
   {id: 'hedgehog-out', file: 'scenes/train-station/flower-arcade/actors/hedgehog-out.webp', x: 2672, y: 536, width: 232, height: 264, detail: 0.75, visible: false},
   {id: 'cactus-hedgehog', file: 'scenes/train-station/flower-arcade/actors/cactus-hedgehog.webp', x: 2675, y: 536, width: 228, height: 296, detail: 0.75},
