@@ -74,6 +74,14 @@ if (require.main === module) {
   fs.writeFileSync(path.join(root, 'dist', 'Ticket-Hall-Test.html'), hall);
   console.log('Wrote dist/Ticket-Hall-Test.html (' + Buffer.byteLength(hall) + ' bytes)');
 }
+// For Sonny's phone. One file with the clock-tower roof of the third scene.
+if (require.main === module) {
+  const roof = bundle('station-clock-roof');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Clock-Roof-Test.html'), roof);
+  console.log('Wrote dist/Clock-Roof-Test.html (' + Buffer.byteLength(roof) + ' bytes)');
+}
+
 // For Sonny's phone. One file with the waiting room of the third scene.
 if (require.main === module) {
   const waiting = bundle('station-waiting-room');

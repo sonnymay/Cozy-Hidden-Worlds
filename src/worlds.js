@@ -14,6 +14,8 @@
 //   melody     Music path.
 //   moreMusic  Optional music paths to play in order before looping.
 //   arrival    Optional {x, y, across} for a world larger than one screen.
+//   sky        Optional {height, color}. A little more sky over the top edge of a
+//              big world, so the buttons never cover what stands up there.
 //   placeOf(item)  Optional. The part of a big world, {x, y}, that a clue visits.
 //              The camera moves over as far as needed to have the item in view.
 //   roomAt(x, y)  Optional function returning a short ambience path or null.
