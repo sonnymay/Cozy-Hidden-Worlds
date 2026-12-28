@@ -48,6 +48,14 @@ if (require.main === module) {
   console.log('Wrote dist/Cafe-Corner-Test.html (' + Buffer.byteLength(cafe) + ' bytes)');
 }
 
+// For Sonny's phone. One file with the Sleeper of the third scene.
+if (require.main === module) {
+  const sleeper = bundle('station-sleeper');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Sleeper-Test.html'), sleeper);
+  console.log('Wrote dist/Sleeper-Test.html (' + Buffer.byteLength(sleeper) + ' bytes)');
+}
+
 // For Sonny's phone. One file with the flower arcade of the third scene.
 if (require.main === module) {
   const arcade = bundle('flower-arcade');
