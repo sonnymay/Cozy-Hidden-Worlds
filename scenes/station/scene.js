@@ -3,7 +3,7 @@
 // the walrus, the surprise trains, the ending and the lines for the whole place.
 addScene((() => {
   const path = (...stops) => stops.map(([at, x = 0, y = 0, turn = 0, size = 1, face = 1]) => ({at,x,y,turn,size,face}));
-  const chef = ['station-walrus'], boots = [220,430], nap = [160,248], card = [1500,868];
+  const chef = ['brass-key','station-walrus'], boots = [420,536], ring = [642,406], nap = [160,248], card = [1500,868];
   // The three painted trains roll in on the lower track, stop to be looked at, and
   // leave again. They only come when the picture board calls them.
   const visit = (id, y, stop) => ({
@@ -93,8 +93,10 @@ addScene((() => {
         }
       },
       {
-        id: 'stationmaster', place: 'platform', layers: 'station/stationmaster', x: 2230, y: 1783, scale: .5, sharp: 1.5, after: 'platform-8',
-        characters: [{id: 'station-walrus', name: 'Walrus stationmaster', x: 220, y: 240, r: 190, layers: chef, shadow: 'walrus-shadow', act: 'sway', pace: .8, feet: boots, above: [220,10], below: [220,440], face: [60,20,320,320], tap: 'salute',
+        id: 'stationmaster', place: 'platform', layers: 'station/stationmaster', x: 2130, y: 1730, scale: .5, sharp: 1.5, after: 'platform-8',
+        // The key hangs from his paw. It may swing 8 degrees each way, no more.
+        idle: [{layers: ['brass-key'], sway: .13, every: 1.7, pivot: ring}],
+        characters: [{id: 'station-walrus', name: 'Walrus stationmaster', x: 420, y: 310, r: 200, layers: chef, hangs: ['brass-key'], shadow: 'walrus-shadow', act: 'sway', pace: .8, feet: boots, above: [440,60], below: [420,546], face: [240,60,310,310], tap: 'salute',
           says: ['Welcome in, little Pip.','Take your time looking around.','Every train waits for friends.','Mind the puddles by the door.','There is tea in the café.','Glad to see your bright eyes.'],
           habit: {every: 7.4, first: 1.2, steps: [{layers: chef, do: 'drift', at: 0, for: 2.2, pivot: boots, amount: path([0],[.25,0,0,-.09],[.5,0,0,.09],[.75,0,0,-.06],[1])}]}}],
         moves: {salute: {length: 2, steps: [{layers: chef, do: 'drift', at: 0, for: 2, pivot: boots, amount: path([0],[.16,0,0,.13,1.03],[.34,0,-26,-.11,1.05],[.52,0,0,.1,.97],[.7,0,-14,-.06,1.02],[1])}]}}
