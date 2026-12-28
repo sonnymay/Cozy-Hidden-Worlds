@@ -66,6 +66,21 @@ test('the walrus welcomes the player with the six lines of the words pack',async
   assert.equal(g.ui.status.textContent,'Who stamps all the tickets?','the next clue waits for him to finish');
 });
 
+test('the painted walrus stands clear of the hippo and the umbrella, with his key behind the paw',async () => {
+  const {all, scene} = found(), piece = scene.pieces.find(p => p.id==='stationmaster'), layers = all.sets[piece.layers].layers;
+  assert.deepEqual([...layers.map(l => l.id)],['walrus-shadow','brass-key','station-walrus'],'key first, body on top');
+  const box = id => {const l = layers.find(l => l.id===id);return [piece.x+l.x*piece.scale,piece.y+l.y*piece.scale,piece.x+(l.x+l.width)*piece.scale,piece.y+(l.y+l.height)*piece.scale]};
+  const key = box('brass-key'), body = box('station-walrus');
+  assert.ok(Math.abs(body[3]-1998)<4,'feet where the stand-in stood');
+  assert.ok(key[0]>2400,'the key is on the far side from the hippo');
+  const g = await station(), umbrella = ids(g,"(f=>[f.x,f.y])(story.finds.find(f=>f.id==='tiny-umbrella'))");
+  await touch(g,...umbrella);
+  assert.ok(ids(g,'journal.data.found').includes('tiny-umbrella'),'he never blocks the find beside him');
+  const swing = piece.idle.find(i => i.layers.includes('brass-key'));
+  assert.ok(swing.sway>.05 && swing.sway<=8*Math.PI/180,'the paw covers the ring up to 8 degrees');
+  assert.ok(!scene.pieces.some(p => [...p.finds||[],...p.secrets||[]].some(f => /brass-key/.test(f.id))),'his key is not a find');
+});
+
 test('the guests keep their own first line and then say one from the words pack',() => {
   const {scene} = found(), lines = says(scene);
   assert.deepEqual([...lines['weepy-hippo']],['Goodbye, whoever you are!','I packed six pillows just in case.']);
@@ -188,5 +203,5 @@ test('the art is all there and its sources are written down',() => {
   const {all, scene} = found(), listed = Object.entries(all.sets).filter(([id]) => id.startsWith('station/') && id!=='station/all-small').flatMap(([, set]) => set.layers.map(l => l.file));
   const here = fs.readdirSync(folder,{recursive: true}).filter(f => f.endsWith('.webp')).map(f => 'scenes/train-station/station/'+f);
   assert.deepEqual([...new Set([...listed,scene.whole,scene.postcard.image])].sort(),here.sort());
-  assert.match(fs.readFileSync(path.join(folder,'ASSETS.md'),'utf8'),/A stand-in/);
+  assert.doesNotMatch(fs.readFileSync(path.join(folder,'ASSETS.md'),'utf8'),/stand-in/i);
 });
