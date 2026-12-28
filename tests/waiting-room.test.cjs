@@ -252,6 +252,25 @@ test('the newspaper covers the lion’s lap in every move, however high it goes'
   assert.ok(seen.has('flat') && frames>400);
 });
 
+test('the two lions swap without a jump, and the flat mane lasts one second before it poofs',async () => {
+  const size = name => {const b = fs.readFileSync(path.join(root,folder,'actors',name));
+    for (let at=12;at<b.length;at+=8+b.readUInt32LE(at+4)+b.readUInt32LE(at+4)%2) {const kind = b.toString('latin1',at,at+4), d = at+8;
+      if (kind==='VP8X') return [1+b.readUIntLE(d+4,3),1+b.readUIntLE(d+7,3)];
+      if (kind==='VP8L') {const v = b.readUInt32LE(d+1);return [1+(v&16383),1+(v>>>14&16383)]}}};
+  assert.deepEqual(size('lion-body.webp'),[213,237]);assert.deepEqual(size('lion-flat.webp'),[213,237]);
+  const layers = plan().layers, where = id => {const {x, y, width, height, detail} = layers.find(l => l.id===id);return [x,y,width,height,detail]};
+  assert.deepEqual(where('lion-flat'),where('shy-lion'));
+  const g = await room(), film = [];
+  await touch(g,...spots['pink-comb']);
+  for (let i=0;i<300;i++) {g.frames(1);const m = lionNow(g), flat = !!m['lion-flat'], c = m['lion-flat']||m['shy-lion'];film.push({at: g.run('now'), flat, tall: Math.hypot(c[2],c[3])})}
+  const flat = film.filter(f => f.flat), first = film.indexOf(flat[0]), last = film.indexOf(flat.at(-1)), usual = film[0].tall;
+  assert.equal(last-first+1,flat.length,'flat once');
+  const lasts = film[last+1].at-film[first].at;assert.ok(lasts>.9 && lasts<1.15,'flat for '+lasts);
+  assert.ok(Math.abs(film[last+1].tall/film[last].tall-1)<.06,'no jump at the swap');
+  const poof = Math.max(...film.slice(last+1,last+45).map(f => f.tall))/usual;assert.ok(poof>1.1 && poof<1.3,'poof '+poof);
+  assert.ok(Math.max(...film.slice(-90).map(f => f.tall))/usual<1.06,'and he settles');
+});
+
 test('everybody keeps their own time',() => {
   const {scene} = found(), guests = scene.pieces.flatMap(p => p.characters), habits = guests.map(c => c.habit.every);
   assert.equal(new Set(habits).size,9);

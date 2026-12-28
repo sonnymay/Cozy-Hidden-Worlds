@@ -52,7 +52,7 @@
 | File | Purpose | Source |
 | --- | --- | --- |
 | [actors/lion-body.webp](actors/lion-body.webp) | Whole shy lion with his mane. He has no front legs, so the paper always covers his lap. | new lion |
-| [actors/lion-flat.webp](actors/lion-flat.webp) | The same lion with his hair combed flat, bent from the same painting. | new lion |
+| [actors/lion-flat.webp](actors/lion-flat.webp) | The same lion with his hair combed flat. Tidied version, the same size as the whole lion. | new lion |
 | [actors/lion-newspaper.webp](actors/lion-newspaper.webp) | Newspaper and the two paws that hold it, in one piece. | new lion |
 | [actors/skunk-paws.webp](actors/skunk-paws.webp) | Two charcoal paws curled around the bouquet wrapper. | grips |
 | [actors/bouquet.webp](actors/bouquet.webp) | Paper-wrapped tulips, daisies and roses resting in the skunk’s paws. | knits |
