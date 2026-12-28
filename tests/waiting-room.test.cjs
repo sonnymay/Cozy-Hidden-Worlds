@@ -208,20 +208,48 @@ test('all nine guests visibly move with nobody tapped, and hold still when asked
   }
 });
 
-test('paws hold the newspaper and the flowers in every pose',() => {
-  const {all, scene} = found();
-  for (const [room, id, prop, paws] of [['room-2','shy-lion','station-paper','lion-paws'],['room-3','skunk-with-flowers','bouquet','skunk-paws']]) {
-    const part = scene.pieces.find(p => p.id===room), who = part.characters.find(c => c.id===id), layers = all.sets[part.layers].layers, at = name => layers.findIndex(l => l.id===name);
-    assert.equal(at(paws),at(prop)+1,'the paws lie right in front of what they hold');
-    assert.ok(who.layers.includes(prop) && who.layers.includes(paws));
-    let moves = 0;
-    for (const {steps} of [who.habit,...Object.values(part.moves)]) for (const step of steps) {
-      assert.equal(step.layers.includes(prop),step.layers.includes(paws));
-      moves += step.layers.includes(prop);
-    }
-    assert.ok(moves>2);
-    for (const list of [part.bends||[],part.idle||[]]) assert.ok(!list.some(item => [prop,paws].some(name => item.layer===name || item.layers?.includes(name))));
+test('the skunk’s paws hold the flowers in every pose',() => {
+  const {all, scene} = found(), part = scene.pieces.find(p => p.id==='room-3'), who = part.characters.find(c => c.id==='skunk-with-flowers');
+  const layers = all.sets[part.layers].layers, at = name => layers.findIndex(l => l.id===name), prop = 'bouquet', paws = 'skunk-paws';
+  assert.equal(at(paws),at(prop)+1,'the paws lie right in front of what they hold');
+  assert.ok(who.layers.includes(prop) && who.layers.includes(paws));
+  let moves = 0;
+  for (const {steps} of [who.habit,...Object.values(part.moves)]) for (const step of steps) {
+    assert.equal(step.layers.includes(prop),step.layers.includes(paws));
+    moves += step.layers.includes(prop);
   }
+  assert.ok(moves>2);
+  for (const list of [part.bends||[],part.idle||[]]) assert.ok(!list.some(item => [prop,paws].some(name => item.layer===name || item.layers?.includes(name))));
+});
+
+// Where each of the lion's pictures is drawn right now, as matrices.
+const lionNow = g => json(g,`(()=>{const p=story.pieces.find(p=>p.id==='room-2'),own=layerSets[p.layers].layers.filter(l=>['shy-lion','lion-flat','lion-newspaper'].includes(l.id)),out={},stack=[];let m=[1,0,0,1,0,0];
+  const by=(a,b,c,d,e,f)=>{const [A,B,C,D,E,F]=m;m=[A*a+C*b,B*a+D*b,A*c+C*d,B*c+D*d,A*e+C*f+E,B*e+D*f+F]};
+  const act={save:()=>{stack.push(m)},restore:()=>{m=stack.pop()},translate:(x,y)=>by(1,0,0,1,x,y),scale:(x,y)=>by(x,0,0,y,0,0),rotate:a=>by(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0),transform:by,
+    drawImage:(i,x,y,w,h)=>{const l=own.find(l=>l.x===x&&l.y===y&&l.width===w);if(l)out[l.id]=m}};
+  world.draw(new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:act[k]||(()=>({addColorStop(){}})),set:()=>true}),now,state,null);return out})()`);
+// The new lion has no front legs. The paper may go down or unfold, but his lap stays covered.
+const lap = [[1006,313],[1006,370],[1026,390],[1070,396],[1127,397],[1184,396],[1226,390],[1247,370],[1247,313],[1127,313]];
+const sheet = [[958,232],[1122,253],[1282,221],[1264,385],[1122,411],[977,388]];
+const bare = m => {
+  const cub = m['shy-lion']||m['lion-flat'], [a,b,c,d,e,f] = m['lion-newspaper'], det = a*d-b*c;
+  return lap.filter(([x, y]) => {
+    const X = cub[0]*x+cub[2]*y+cub[4]-e, Y = cub[1]*x+cub[3]*y+cub[5]-f, u = (d*X-c*Y)/det, v = (a*Y-b*X)/det;
+    let inside = false;
+    sheet.forEach(([x1, y1], i) => {const [x2, y2] = sheet[(i+1)%sheet.length];if (y1>v!==y2>v && u<(x2-x1)*(v-y1)/(y2-y1)+x1) inside = !inside});
+    return !inside;
+  }).length;
+};
+test('the newspaper covers the lion’s lap in every move, however high it goes',async () => {
+  const g = await room(), seen = new Set();let frames = 0, tallest = 0;
+  const watch = (n, what) => {for (let i=0;i<n;i++) {g.frames(3);const m = lionNow(g);assert.ok(m['lion-newspaper'],'the paper is always there');
+    assert.equal(!!m['shy-lion']+!!m['lion-flat'],1,'one lion at a time');assert.equal(bare(m),0,what);frames++;
+    const p = m['lion-newspaper'], c = m['shy-lion']||m['lion-flat'];tallest = Math.max(tallest,Math.hypot(p[2],p[3])/Math.hypot(c[2],c[3]));if (m['lion-flat']) seen.add('flat')}};
+  watch(180,'a quiet moment');
+  await touch(g,1103,221);watch(80,'a tap');
+  await touch(g,...spots['pink-comb']);watch(170,'the comb');
+  assert.ok(tallest>1.6,'he really hides');
+  assert.ok(seen.has('flat') && frames>400);
 });
 
 test('everybody keeps their own time',() => {

@@ -31,7 +31,7 @@ The guest proof shows three rows, with the resting pose first. The columns run f
 | Sleeping moose | Turn the ear at the cheek. Keep the nest and antlers together. The three napping birds can breathe independently. |
 | Thinking tortoise | Bend the long foreleg from the shell towards the board. |
 | Restless hare | Tap one foot and then both. Both thighs remain on the whole body. |
-| Shy lion | Lower the paper for a peek. Flatten the mane behind the intact head. |
+| Shy lion | He has no front legs, so the paper never leaves his lap. Lower it for a peek, or let it unfold upwards from its bottom edge while he ducks. Swap to the flat-hair picture for the comb. |
 | Lookout meerkat | Flick the tail. Keep the feet at local y = 405 for the double-height pose. |
 | Knitting yak | Alternate the two needle tips above the red scarf. |
 | Skunk with flowers | Sway the white-tipped tail and lift the bouquet. Three hidden loose flowers can scatter when the friend arrives at the ending. |
@@ -53,8 +53,8 @@ All of them reuse the same paintings.
 - The ten contact shadows were almost white. They are now the warm brown of the other rooms.
 - The scarf showed cut ends where its runs meet. The runs now line up and overlap softly, and the lower one climbs into the roll.
 - The coral hook and the candy cane floated behind the stand. The stand is now two pieces, front and back, and both sit 44 local pixels lower, inside it.
-- A pale sliver in the lion's mane is filled.
-- Two pairs of paws hold the newspaper and the flowers, painted on 2026-12-27. They lie right in front of the thing they hold and share its every move. The bouquet sits 62 pixels right and 13 down from its first place, between the paws.
+- The shy lion was replaced on 2026-12-28. The old one had painted front legs that showed when the paper went up. The new one sits in the same place at the same size, and the paper and its paws are one layer.
+- A pair of paws holds the flowers, painted on 2026-12-27. They lie right in front of the bouquet and share its every move. The bouquet sits 62 pixels right and 13 down from its first place, between the paws.
 
 ## Art checks
 
