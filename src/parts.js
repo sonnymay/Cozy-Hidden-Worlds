@@ -121,5 +121,39 @@ const sceneParts = (() => {
       get memory() {return {used, peak, room}}
     };
   }
-  return {MB, limits, margin, stays, grain, size, twin, weight, box, meets, stream};
+  // One big world made of rooms that can each be played alone. data.rooms names
+  // them, scenes holds them as they were written, and sets gets their small
+  // pictures in one list. A room keeps its people, finds, toys and jokes. Its own
+  // story, ending and postcard stay behind.
+  function join(data, scenes, sets) {
+    const rooms = data.rooms.map(id => {
+      const room = scenes.find(scene => scene.id===id);
+      if (!room) throw new Error(data.id+' needs the room '+id+', which is not here yet');
+      return room;
+    });
+    const own = (room, name) => name && room.id+'/'+name, says = data.says || {};
+    const gone = new Set(data.pieces.flatMap(piece => piece.instead||[]));
+    const without = (item, ...keys) => Object.fromEntries(Object.entries(item).filter(([key]) => !keys.includes(key)));
+    const named = (room, toy) => ({...toy, id: own(room,toy.id), ...(toy.relay && {relay: own(room,toy.relay)})});
+    const pieces = rooms.flatMap(room => room.pieces.map(piece => ({...without(piece,'lasting'),
+      characters: (piece.characters||[]).map(item => ({...without(item,'later'), says: [...item.says,...says[item.id]||[]]})),
+      toys: (piece.toys||[]).map(toy => named(room,toy)).filter(toy => !gone.has(toy.id)),
+      ...(piece.idle && {idle: piece.idle.map(item => without(item,'tillEnding'))})})));
+    // New pieces go last, unless they name a neighbour.
+    for (const piece of data.pieces) {
+      const next = pieces.findIndex(item => item.id===(piece.after || piece.before));
+      if ((piece.after || piece.before) && next<0) throw new Error(piece.id+' has no neighbour called '+(piece.after || piece.before));
+      pieces.splice(next<0 ? pieces.length : next+!!piece.after,0,without(piece,'after','before','instead'));
+    }
+    // Only the small pictures this world shows, not the story guests of every room.
+    const wanted = new Set(['wisp',...data.tasks.map(task => task.find),...pieces.flatMap(piece => [...(piece.finds||[]).map(item => item.id),...(piece.secrets||[]).map(item => item.prize.picture)])]);
+    const small = [data.small,...rooms.map(room => room.small)].flatMap(id => sets[id]?.layers||[]).filter(layer => wanted.has(layer.id)), side = key => Math.max(...small.map(layer => layer[key]));
+    const list = data.id+'/all-small', sky = rooms.find(room => room.sky)?.sky;
+    sets[list] = {width: side('width'), height: side('height'), layers: small.filter((layer, i) => small.findIndex(other => other.id===layer.id)===i)};
+    return {...(sky && {sky}), ...data, pieces, small: list,
+      places: [...rooms.flatMap(room => room.places),...data.places||[]],
+      lookalikes: [...rooms.flatMap(room => (room.lookalikes||[]).map(item => ({...item, ...(item.toy && {toy: own(room,item.toy)})}))),...data.lookalikes||[]],
+      relays: Object.assign({},...rooms.flatMap(room => Object.entries(room.relays||{}).map(([name, relay]) => ({[own(room,name)]: relay}))),data.relays)};
+  }
+  return {MB, limits, margin, stays, grain, size, twin, weight, box, meets, stream, join};
 })();

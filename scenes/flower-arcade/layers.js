@@ -21,7 +21,7 @@ addLayers('flower-arcade/arcade-2', {width: 2960, height: 840, layers: [
   {id: 'teacup', file: 'scenes/train-station/flower-arcade/actors/teacup.webp', x: 734, y: 633, width: 56, height: 44, detail: 0.75},
   {id: 'poodle-shadow', file: 'scenes/train-station/flower-arcade/shadows/poodle-shadow.webp', x: 801, y: 795, width: 248, height: 40, detail: 0.5},
   {id: 'perfume-bottle', file: 'scenes/train-station/flower-arcade/actors/perfume-bottle.webp', x: 1006, y: 576, width: 68, height: 72, detail: 0.75},
-  {id: 'perfume-puff', file: 'scenes/train-station/flower-arcade/actors/perfume-puff.webp', x: 988, y: 571, width: 36, height: 28, detail: 0.75, visible: false},
+  {id: 'perfume-puff', file: 'scenes/train-station/flower-arcade/actors/perfume-puff.webp', x: 974, y: 566, width: 52, height: 48, detail: 0.75},
   {id: 'perfume-poodle', file: 'scenes/train-station/flower-arcade/actors/perfume-poodle.webp', x: 814, y: 499, width: 236, height: 324, detail: 0.75},
   {id: 'counter-bell', file: 'scenes/train-station/flower-arcade/toys/counter-bell.webp', x: 1052, y: 505, width: 88, height: 76, detail: 0.75},
   {id: 'butterfly-coral', file: 'scenes/train-station/flower-arcade/toys/butterfly-coral.webp', x: 1073, y: 477, width: 32, height: 24, detail: 0.75},
@@ -81,6 +81,6 @@ addLayers('flower-arcade/arcade-5', {width: 2960, height: 840, layers: [
 addLayers('flower-arcade/small', {width: 320, height: 400, layers: [
   {id: 'little-can', file: 'scenes/train-station/flower-arcade/finds/little-can.webp', x: 0, y: 0, width: 112, height: 79},
   {id: 'strawberry', file: 'scenes/train-station/flower-arcade/finds/strawberry.webp', x: 0, y: 0, width: 91, height: 112},
-  {id: 'garden-glove', file: 'scenes/train-station/flower-arcade/finds/garden-glove.webp', x: 0, y: 0, width: 92, height: 112},
+  {id: 'garden-glove', file: 'scenes/train-station/flower-arcade/finds/garden-glove.webp', x: 0, y: 0, width: 104, height: 112},
   {id: 'sneezing-aardvark', file: 'scenes/train-station/flower-arcade/actors/sneezing-aardvark.webp', x: 0, y: 0, width: 296, height: 336, detail: 0.75}
 ]});

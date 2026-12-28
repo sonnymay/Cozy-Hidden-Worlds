@@ -30,7 +30,7 @@ async function touch(g, x, y) {
 const drawn = (g, part, names) => names.filter(name => g.run(`(()=>{let hit=false;const p=story.pieces.find(p=>p.id==='${part}'),l=layerSets[p.layers].layers.find(l=>l.id==='${name}');
   const c=new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:k==='drawImage'?(i,x,y,w,h)=>{if(x===l.x&&y===l.y&&w===l.width&&h===l.height)hit=true}:()=>({addColorStop(){}}),set:()=>true});
   world.draw(c,now,state,null);return hit})()`)).join();
-const spots = {'gold-whistle': [3140,408], 'tiny-umbrella': [4934,560], 'lemon-drop': [2692,553]};
+const spots = {'gold-whistle': [3140,408], 'tiny-umbrella': [4900,560], 'lemon-drop': [2692,553]};
 const saved = () => {const entries = new Map();return {entries, storage: {getItem: k => entries.get(k) ?? null, setItem: (k, v) => entries.set(k,v)}}};
 
 // The corners of every picture of one guest, on the page, at one moment.
@@ -116,7 +116,7 @@ test('the finds are kept after a reload, and a new game hides them again',async 
   g = await room({storage});
   assert.equal(drawn(g,'platform-5',['bubble-left','whistle-peeking']),'bubble-left');
   g.run(look(1346,1867));await settle(g);assert.equal(drawn(g,'platform-4',['dark-light','lemon-light']),'dark-light');
-  g.run(look(2467,1870));await settle(g);assert.equal(drawn(g,'platform-7',['flag-small','umbrella-rolled']),'flag-small');
+  g.run(look(2467,1870));await settle(g);assert.equal(drawn(g,'platform-7',['tub-gap','umbrella-rolled']),'tub-gap');
   assert.deepEqual(Object.keys(JSON.parse(entries.get('cozy-hidden-worlds:v1:platform'))),['stage','found','opened','postcard','group']);
   g.run('reset()');await settle(g);g.run('endTour();'+look(1720,1800));await settle(g);
   assert.equal(drawn(g,'platform-5',['bubble-left','whistle-peeking']),'whistle-peeking');

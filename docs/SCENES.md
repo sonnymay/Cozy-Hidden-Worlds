@@ -85,6 +85,21 @@ A scene that loads all at once keeps its own limits of 60 MB of memory and 8 MB 
 
 A folder in `scenes/` counts as a world once a script in it calls `addScene` or `addWorld`. Until then it may hold a sketch and notes.
 
+## A world made of rooms
+
+The [station](../scenes/station/scene.js) joins ten rooms that can each be played alone.
+
+| Ability | Write this |
+| --- | --- |
+| **Join rooms** | `rooms: [world id, …]`, in the order of their finds. Load the rooms first in `index.html`. Their guests, finds, toys, jokes, places and small pictures come along. Their stories, endings and postcards do not. Toys and relays are then called `room/toy`. |
+| **Something of its own** | More `pieces`, last in the row, or `after` or `before` a piece of a room. `instead: ['room/toy']` takes that toy's place. |
+| **More to say** | `says: {guest: [line, …]}`, after the lines from the room. |
+| **A step that is all the finds** | On the last task: `all: true`. The ending starts by itself when the last find is home, however far the story was. |
+| **A guest who answers a task** | On a task: `talks: true`. |
+| **A visitor who has to be called** | `travels` without `every`. A toy `calls` it, or `ending.call` does. A toy with `turns` may have one visitor for each: `calls: [piece, …]`. |
+| **Show the way there** | On that toy: `look`, a camera path. Any touch takes the view back, and otherwise it goes home by itself. `busy` is a small move for a tap before it is over. |
+| **Hearts later on** | A third number in `ending.hearts`, in seconds. |
+
 ## Words
 
 Words stay short. The checker allows 32 letters for a clue and 40 for a spoken line.

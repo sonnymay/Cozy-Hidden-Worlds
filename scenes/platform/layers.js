@@ -34,12 +34,12 @@ addLayers('platform/platform-3', {width: 6080, height: 840, layers: [
 addLayers('platform/platform-4', {width: 6080, height: 840, layers: [
   {id: 'ground-4', file: 'scenes/train-station/platform/scenery/ground-4.webp', x: 2280, y: 0, width: 768, height: 840, detail: 0.5, ground: true},
   {id: 'canopy-4', file: 'scenes/train-station/platform/scenery/canopy-4.webp', x: 2280, y: 0, width: 768, height: 368, detail: 0.5, ground: true},
-  {id: 'footbridge', file: 'scenes/train-station/platform/scenery/footbridge.webp', x: 2149, y: 516, width: 444, height: 324, detail: 0.5},
+  {id: 'footbridge', file: 'scenes/train-station/platform/scenery/footbridge.webp', x: 2051, y: 484, width: 572, height: 356, detail: 0.75},
   {id: 'signal-shadow', file: 'scenes/train-station/platform/shadows/signal-shadow.webp', x: 2608, y: 732, width: 168, height: 40, detail: 0.5},
   {id: 'signal-post', file: 'scenes/train-station/platform/scenery/signal-post.webp', x: 2645, y: 418, width: 96, height: 344, detail: 0.75},
   {id: 'red-light', file: 'scenes/train-station/platform/toys/red-light.webp', x: 2665, y: 460, width: 56, height: 56, detail: 0.75, visible: false},
   {id: 'green-light', file: 'scenes/train-station/platform/toys/green-light.webp', x: 2665, y: 593, width: 56, height: 56, detail: 0.75, visible: false},
-  {id: 'lemon-light', file: 'scenes/train-station/platform/covers/lemon-light.webp', x: 2666, y: 532, width: 52, height: 44, detail: 0.75},
+  {id: 'lemon-light', file: 'scenes/train-station/platform/covers/lemon-light.webp', x: 2661, y: 535, width: 64, height: 36, detail: 0.75},
   {id: 'dark-light', file: 'scenes/train-station/platform/covers/dark-light.webp', x: 2665, y: 534, width: 56, height: 48, detail: 0.75, visible: false},
   {id: 'yellow-light', file: 'scenes/train-station/platform/toys/yellow-light.webp', x: 2665, y: 534, width: 56, height: 48, detail: 0.75, visible: false},
   {id: 'goat-shadow', file: 'scenes/train-station/platform/shadows/goat-shadow.webp', x: 2766, y: 752, width: 228, height: 40, detail: 0.5},
@@ -56,11 +56,11 @@ addLayers('platform/platform-5', {width: 6080, height: 840, layers: [
   {id: 'tuba', file: 'scenes/train-station/platform/actors/tuba.webp', x: 3067, y: 396, width: 184, height: 308, detail: 0.75},
   {id: 'frog-hand-far', file: 'scenes/train-station/platform/actors/frog-hand-far.webp', x: 3113, y: 525, width: 72, height: 72, detail: 0.75},
   {id: 'frog-hand-near', file: 'scenes/train-station/platform/actors/frog-hand-near.webp', x: 3180, y: 567, width: 96, height: 56, detail: 0.75},
-  {id: 'whistle-peeking', file: 'scenes/train-station/platform/covers/whistle-peeking.webp', x: 3126, y: 403, width: 48, height: 32, detail: 0.75},
+  {id: 'whistle-peeking', file: 'scenes/train-station/platform/covers/whistle-peeking.webp', x: 3142, y: 382, width: 40, height: 44, detail: 0.75},
   {id: 'bubble-left', file: 'scenes/train-station/platform/covers/bubble-left.webp', x: 3139, y: 366, width: 52, height: 48, detail: 0.75, visible: false},
   {id: 'drum-shadow', file: 'scenes/train-station/platform/shadows/drum-shadow.webp', x: 3530, y: 746, width: 300, height: 48, detail: 0.5},
   {id: 'hen-drum', file: 'scenes/train-station/platform/actors/hen-drum.webp', x: 3556, y: 604, width: 248, height: 176, detail: 0.75},
-  {id: 'surprise-egg', file: 'scenes/train-station/platform/actors/surprise-egg.webp', x: 3652, y: 572, width: 64, height: 76, detail: 0.75, visible: false},
+  {id: 'surprise-egg', file: 'scenes/train-station/platform/actors/surprise-egg.webp', x: 3651, y: 571, width: 64, height: 76, detail: 0.75, visible: false},
   {id: 'drum-hen', file: 'scenes/train-station/platform/actors/drum-hen.webp', x: 3554, y: 463, width: 248, height: 192, detail: 0.75}
 ]});
 addLayers('platform/platform-6', {width: 6080, height: 840, layers: [
@@ -87,11 +87,9 @@ addLayers('platform/platform-7', {width: 6080, height: 840, layers: [
   {id: 'ground-7', file: 'scenes/train-station/platform/scenery/ground-7.webp', x: 4560, y: 0, width: 768, height: 840, detail: 0.5, ground: true},
   {id: 'flags-shadow', file: 'scenes/train-station/platform/shadows/flags-shadow.webp', x: 4830, y: 760, width: 260, height: 44, detail: 0.5},
   {id: 'flag-tub-inside', file: 'scenes/train-station/platform/scenery/flag-tub-inside.webp', x: 4864, y: 681, width: 196, height: 32, detail: 0.75},
-  {id: 'flag-green', file: 'scenes/train-station/platform/scenery/flag-green.webp', x: 4815, y: 464, width: 96, height: 268, detail: 0.75},
-  {id: 'flag-red', file: 'scenes/train-station/platform/scenery/flag-red.webp', x: 5012, y: 463, width: 92, height: 268, detail: 0.75},
-  {id: 'flag-small', file: 'scenes/train-station/platform/covers/flag-small.webp', x: 4910, y: 532, width: 44, height: 200, detail: 0.75, visible: false},
-  {id: 'umbrella-rolled', file: 'scenes/train-station/platform/covers/umbrella-rolled.webp', x: 4890, y: 450, width: 88, height: 260, detail: 0.75},
-  {id: 'flag-blue', file: 'scenes/train-station/platform/scenery/flag-blue.webp', x: 4963, y: 454, width: 56, height: 276, detail: 0.75},
+  {id: 'flags-long', file: 'scenes/train-station/platform/scenery/flags-long.webp', x: 4909, y: 445, width: 140, height: 300, detail: 0.75},
+  {id: 'tub-gap', file: 'scenes/train-station/platform/covers/tub-gap.webp', x: 4936, y: 688, width: 36, height: 16, detail: 0.75, visible: false},
+  {id: 'umbrella-rolled', file: 'scenes/train-station/platform/covers/umbrella-rolled.webp', x: 4861, y: 451, width: 96, height: 260, detail: 0.75},
   {id: 'flag-tub', file: 'scenes/train-station/platform/scenery/flag-tub.webp', x: 4844, y: 693, width: 224, height: 100, detail: 0.75}
 ]});
 addLayers('platform/platform-8', {width: 6080, height: 840, layers: [
@@ -102,8 +100,8 @@ addLayers('platform/platform-8', {width: 6080, height: 840, layers: [
 ]});
 // Small pictures for the list, the clue tag and whatever is on its way home.
 addLayers('platform/small', {width: 320, height: 400, layers: [
-  {id: 'gold-whistle', file: 'scenes/train-station/platform/finds/gold-whistle.webp', x: 0, y: 0, width: 112, height: 72},
+  {id: 'gold-whistle', file: 'scenes/train-station/platform/finds/gold-whistle.webp', x: 0, y: 0, width: 112, height: 66},
   {id: 'tiny-umbrella', file: 'scenes/train-station/platform/finds/tiny-umbrella.webp', x: 0, y: 0, width: 35, height: 112},
-  {id: 'lemon-drop', file: 'scenes/train-station/platform/finds/lemon-drop.webp', x: 0, y: 0, width: 112, height: 69},
+  {id: 'lemon-drop', file: 'scenes/train-station/platform/finds/lemon-drop.webp', x: 0, y: 0, width: 112, height: 65},
   {id: 'triangle-mouse', file: 'scenes/train-station/platform/actors/triangle-mouse.webp', x: 0, y: 0, width: 228, height: 272, detail: 0.75}
 ]});

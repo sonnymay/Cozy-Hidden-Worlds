@@ -37,8 +37,8 @@
 | [board/panel-sun.webp](board/panel-sun.webp) | panel-1 |
 | [covers/bubble-left.webp](covers/bubble-left.webp) | bubble-left |
 | [covers/dark-light.webp](covers/dark-light.webp) | dark-light |
-| [covers/flag-small.webp](covers/flag-small.webp) | flag-small |
 | [covers/lemon-light.webp](covers/lemon-light.webp) | lemon-light |
+| [covers/tub-gap.webp](covers/tub-gap.webp) | tub-gap |
 | [covers/umbrella-rolled.webp](covers/umbrella-rolled.webp) | umbrella-rolled |
 | [covers/whistle-peeking.webp](covers/whistle-peeking.webp) | whistle-peeking |
 | [finds/gold-whistle.webp](finds/gold-whistle.webp) | gold-whistle (find) |
@@ -52,9 +52,7 @@
 | [scenery/canopy-4.webp](scenery/canopy-4.webp) | canopy-4 |
 | [scenery/canopy-5.webp](scenery/canopy-5.webp) | canopy-5 |
 | [scenery/canopy-6.webp](scenery/canopy-6.webp) | canopy-6 |
-| [scenery/flag-blue.webp](scenery/flag-blue.webp) | flag-blue |
-| [scenery/flag-green.webp](scenery/flag-green.webp) | flag-green |
-| [scenery/flag-red.webp](scenery/flag-red.webp) | flag-red |
+| [scenery/flags-long.webp](scenery/flags-long.webp) | flags-long |
 | [scenery/flag-tub-inside.webp](scenery/flag-tub-inside.webp) | flag-tub-inside |
 | [scenery/flag-tub.webp](scenery/flag-tub.webp) | flag-tub |
 | [scenery/footbridge.webp](scenery/footbridge.webp) | footbridge |

@@ -11,17 +11,28 @@ function embed(file) {
   return 'data:' + mime[path.extname(file)] + ';base64,' + data;
 }
 
+// The rooms of a world that is made of rooms, or none.
+function roomsOf(folder) {
+  const file = 'scenes/' + folder + '/scene.js';
+  const list = fs.existsSync(path.join(root, file)) && read(file).match(/^    rooms: \[([^\]]+)\]/m);
+  return list ? [...list[1].matchAll(/'([\w-]+)'/g)].map(match => match[1]) : [];
+}
+
 // Each file holds one world, so a world in progress never reaches players.
 function bundle(...folders) {
   if (!folders.length) folders = ['breadbox-hotel'];
+  // Rooms joined into a bigger world bring no music, map or postcard of their own.
+  const joined = folders.flatMap(roomsOf);
+  folders = [...folders, ...joined];
   const page = folders.includes('test-corner') ? withCorner(read('index.html')) : read('index.html');
   const shell = page.replace(/<script src="scenes\/([^"]+)"><\/script>\n/g,
     (tag, file) => folders.some(folder => file.startsWith(folder + '/')) ? tag : '');
   const css = read('src/styles.css').replace(/url\(\.\.\/(assets\/[\w/-]+\.woff)\)/g,
     (_, file) => 'url(' + embed(file) + ')');
   const scripts = shell.replace(/<script src="([\w/.-]+)"><\/script>/g, (_, file) => {
+    const room = joined.includes(file.split('/')[1]);
     const js = read(file).replace(/(['"])((?:scenes|assets|tests\/fixtures)\/[\w/.-]+\.(?:mp3|webp))\1/g,
-      (_, quote, file) => quote + embed(file) + quote);
+      (all, quote, file) => room && /\.mp3$|\/(whole|postcard)[\w-]*\.webp$/.test(file) ? all : quote + embed(file) + quote);
     return '<script>\n' + js + '\n</script>';
   });
   const notices = ['Caveat', 'Nunito', 'Lucide']
@@ -88,6 +99,9 @@ if (require.main === module) {
     console.log('Wrote dist/' + name + '.html (' + Buffer.byteLength(html) + ' bytes)');
   }
   // For Sonny's phone. One file with the finished room of the third scene.
+  const station = bundle('station');
+  fs.writeFileSync(path.join(root, 'dist', 'Train-Station.html'), station);
+  console.log('Wrote dist/Train-Station.html (' + Buffer.byteLength(station) + ' bytes)');
   const room = bundle('train-station');
   fs.writeFileSync(path.join(root, 'dist', 'Luggage-Room-Test.html'), room);
   console.log('Wrote dist/Luggage-Room-Test.html (' + Buffer.byteLength(room) + ' bytes)');

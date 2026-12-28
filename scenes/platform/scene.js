@@ -19,7 +19,7 @@ addScene((() => {
   const mouse = ['triangle-mouse','silver-triangle','beater','mouse-paw-near','mouse-paw-far'], toes = [3990,766], paw = [4018,684], string = [4073,622];
   const lamps = [2692,760], lights = ['signal-post','red-light','green-light','yellow-light','lemon-light','dark-light'];
   const hippo = ['weepy-hippo','hanky','hippo-fingers'], feet = [4355,774], corner = [4392,647], eye = [4385,512], handle = [4223,515];
-  const rolled = [['flag-green',[4918,785]],['umbrella-rolled',[4940,785]],['flag-small',[4942,785]],['flag-blue',[4978,785]],['flag-red',[5018,785]]];
+  const rolled = [['flags-long',[5004,785]],['umbrella-rolled',[4920,785]]];
   const bench = ['bench-seat'], hinge = [5590,707];
   // The accordion opens to the right, and the far hoof goes along with it.
   const squeeze = (at, length, wide) => [
@@ -203,11 +203,11 @@ addScene((() => {
         ...part(7),
         idle: rolled.map(([layer, pivot], i) => ({layers: [layer], sway: .018, every: 3.3+i*.4, pivot})),
         finds: [
-          {id: 'tiny-umbrella', name: 'Tiny umbrella', x: 4934, y: 560, r: 52, size: 62, reaction: 'weepy-hippo', glad: 'rain', watch: ['weepy-hippo'],
-            cover: {name: 'rolled-up flags', closed: 'umbrella-rolled', open: 'flag-small'},
+          {id: 'tiny-umbrella', name: 'Tiny umbrella', x: 4900, y: 560, r: 52, size: 62, reaction: 'weepy-hippo', glad: 'rain', watch: ['weepy-hippo'],
+            cover: {name: 'rolled-up flags', closed: 'umbrella-rolled', open: 'tub-gap'},
             riddle: 'I open when the sky cries.', hint: 'Check the rolled-up flags.', thanks: 'For my happy tears!'}
         ],
-        toys: [{id: 'rolled-flags', x: 4965, y: 735, width: 210, height: 120, move: 'rustle'}],
+        toys: [{id: 'rolled-flags', x: 4965, y: 660, width: 230, height: 310, move: 'rustle'}],
         moves: {
           rustle: {length: 1.8, steps: rolled.map(([layer, pivot], i) => ({layers: [layer], do: 'shake', amount: .12, at: i*.08, for: 1.4, pivot}))}
         }

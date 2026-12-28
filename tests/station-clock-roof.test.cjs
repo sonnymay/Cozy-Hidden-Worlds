@@ -125,12 +125,12 @@ test('the finds are kept after a reload, and a new game hides them again',async 
   for (const [part, closed, open, x, y] of covers) {g.run(look(...world(x,y)));await settle(g);assert.equal(drawn(g,part,[closed,open]),closed)}
 });
 
-test('the roof can slide down from under the buttons, and no other world moves',async () => {
+test('the roof can slide down from under the buttons, and no world without a roof moves',async () => {
   const g = await room(), top = () => g.run('goal={x:2170,y:-900,s:normal};constrain(goal);cam={...goal};viewOf(cam).top');
   assert.ok(Math.abs(top()+130)<.01,'there is some sky over the roof');
   assert.ok(g.run('goal={x:2170,y:-900,s:full};constrain(goal);viewOf(goal).top')>-.01,'the whole picture has none');
   const others = json(g,'worlds.filter(w => w.sky).map(w => w.id)');
-  assert.deepEqual(others,['station-clock-roof']);
+  assert.deepEqual(others,['station-clock-roof','station'].sort((a,b)=>others.indexOf(a)-others.indexOf(b)),'the joined station has the roof too');
   const plain = await start({world: 'platform', width: 390, height: 556});
   assert.ok(plain.run('goal={x:2170,y:-900,s:normal};constrain(goal);viewOf(goal).top')>-.01);
 });
