@@ -1,8 +1,10 @@
 # Luggage room · Scene 3
 
-[At rest](../luggage-room.webp) · [Opened](../luggage-room-open.webp) · [Guest poses](../guest-check.webp) · [Inventory](../FILES.md) · [Art sources](../ASSETS.md)
+[At rest](../luggage-room-smooth.webp) · [Before smoothing](../luggage-room.webp) · [Opened](../luggage-room-open.webp) · [Guest poses](../guest-check.webp) · [Inventory](../FILES.md) · [Art sources](../ASSETS.md)
 
 This is the finished room artwork for the station phone trial. Both room pictures are proofs assembled from the same individual WebPs. The open proof shows several reveals together so their alignment is easy to inspect. Only the files in [placement.json](placement.json) belong in the room.
+
+The game shows the `-smooth.webp` copies. To change a piece, edit the original, then run `python3 tools/smooth_grain.py in.png out.png 9` and save the result as its smoothed copy.
 
 ## Placement
 
