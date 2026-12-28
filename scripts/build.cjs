@@ -40,6 +40,14 @@ if (require.main === module) {
   console.log('Wrote dist/Platform-Test.html (' + Buffer.byteLength(platform) + ' bytes)');
 }
 
+// For Sonny's phone. One file with the far platform of the third scene.
+if (require.main === module) {
+  const far = bundle('station-far-platform');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Far-Platform-Test.html'), far);
+  console.log('Wrote dist/Far-Platform-Test.html (' + Buffer.byteLength(far) + ' bytes)');
+}
+
 // For Sonny's phone. One file with the café corner of the third scene.
 if (require.main === module) {
   const cafe = bundle('cafe-corner');
