@@ -54,6 +54,7 @@ All of them reuse the same paintings.
 - The scarf showed cut ends where its runs meet. The runs now line up and overlap softly, and the lower one climbs into the roll.
 - The coral hook and the candy cane floated behind the stand. The stand is now two pieces, front and back, and both sit 44 local pixels lower, inside it.
 - The shy lion was replaced on 2026-12-28. The old one had painted front legs that showed when the paper went up. The new one sits in the same place at the same size, and the paper and its paws are one layer.
+- The flat-haired lion was tidied later that day: no loose mane under the ears, and a clean outline. Both lions are exactly 213 × 237 pixels in the same place, or he would jump when they swap. The flat mane stays for one second, then poofs back a little too big before it settles.
 - A pair of paws holds the flowers, painted on 2026-12-27. They lie right in front of the bouquet and share its every move. The bouquet sits 62 pixels right and 13 down from its first place, between the paws.
 
 ## Art checks
