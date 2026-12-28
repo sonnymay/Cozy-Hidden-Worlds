@@ -146,10 +146,13 @@ function controlAreas(){
  return ['tag','tools','finds','invite'].map(id=>$(id).getBoundingClientRect()).map(r=>({
   left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top}));
 }
+// A place at the very top may have a little more sky, so the buttons do not cover it.
+// It comes with the zoom. The whole picture has none.
+const skyAt=s=>story.sky?story.sky.height*limit((s-full)/(normal-full||1),0,1):0;
 function constrain(v){
  v.s=limit(v.s,fit,closest);
  const dx=Math.min(middle.x,W/2/v.s),dy=Math.min(middle.y,H/2/v.s);
- v.x=limit(v.x,dx,WW-dx);v.y=limit(v.y,dy,WH-dy)
+ v.x=limit(v.x,dx,WW-dx);v.y=limit(v.y,dy-skyAt(v.s),WH-dy)
 }
 let resized=false;
 function resize(){
@@ -567,6 +570,7 @@ function draw(ms){
  ctx.setTransform(1,0,0,1,0,0);
  ctx.fillStyle='#583c2d';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(cam.s*dpr,0,0,cam.s*dpr,(W/2-cam.x*cam.s)*dpr,(H/2-cam.y*cam.s)*dpr);
+ if(story.sky){ctx.fillStyle=story.sky.color;ctx.fillRect(0,-story.sky.height-1,WW,story.sky.height+2)}
  world.draw(ctx,now,state,{...viewOf(cam),near:cam.s/normal,ahead:vast?viewOf(exchangeView||goal):null});
  drawHintRing();
  chats.update(now);
