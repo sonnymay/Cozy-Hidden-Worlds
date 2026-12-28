@@ -1156,11 +1156,11 @@
   },
   {
    "letter": "E",
-   "id": "compass",
+   "id": "sand-dollar",
    "place": 2,
-   "name": "Compass",
+   "name": "Sand dollar",
    "hides": "Set in the stone wall like a round stone.",
-   "clue": "The red needle points north.",
+   "clue": "A flat star from the sea.",
    "spot": [
     640,
     441
@@ -1172,7 +1172,7 @@
    "place": 2,
    "name": "Message in a bottle",
    "hides": "Between the rocks at the shore.",
-   "clue": "Someone wrote a letter to the sea.",
+   "clue": "A letter for the sea.",
    "spot": [
     905,
     318
@@ -1180,11 +1180,11 @@
   },
   {
    "letter": "G",
-   "id": "golden-gear",
+   "id": "crank-handle",
    "place": 3,
-   "name": "Golden gear",
-   "hides": "On the fish scale, used as a weight.",
-   "clue": "It has teeth but never bites.",
+   "name": "Crank handle with a red knob",
+   "hides": "On the side of the fish scale, like its own handle.",
+   "clue": "Turn me round and round.",
    "spot": [
     585,
     640
@@ -1193,11 +1193,11 @@
   },
   {
    "letter": "H",
-   "id": "pearl-shell",
+   "id": "blue-marble",
    "place": 3,
-   "name": "Pearl shell",
+   "name": "Blue marble",
    "hides": "On the ice, next to the fish.",
-   "clue": "A small moon sleeps in a shell.",
+   "clue": "A tiny round sea in glass.",
    "spot": [
     556,
     802
@@ -1282,7 +1282,7 @@
    "place": 5,
    "name": "Gold coin",
    "hides": "On the sand. It shows only when the water is out.",
-   "clue": "Something shines under the water.",
+   "clue": "It shines under the water.",
    "spot": [
     1748,
     1232
@@ -1299,18 +1299,18 @@
    "difference": "has soil in it, no handle"
   },
   {
-   "id": "pocket-mirror",
-   "name": "Pocket mirror",
-   "looksLike": "compass",
+   "id": "sand-cookie",
+   "name": "Sand cookie",
+   "looksLike": "sand-dollar",
    "place": 2,
-   "difference": "round and gold, no needle"
+   "difference": "round and pale, but crumbly, with a flower pressed in"
   },
   {
-   "id": "flower-biscuit",
-   "name": "Flower biscuit",
-   "looksLike": "golden-gear",
+   "id": "toy-wind-up-key",
+   "name": "Toy wind-up key",
+   "looksLike": "crank-handle",
    "place": 3,
-   "difference": "golden, but round and crumbly"
+   "difference": "golden, but no red knob"
   },
   {
    "id": "yellow-pear",
@@ -1392,9 +1392,9 @@
    },
    {
     "step": 2,
-    "find": "golden-gear",
+    "find": "crank-handle",
     "lampRoom": "clean, turns, still dark",
-    "gull": "puts the gear in",
+    "gull": "puts the crank in and turns it",
     "line": "Now the big lamp can turn."
    },
    {
