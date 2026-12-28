@@ -1,6 +1,6 @@
 # Waiting room file inventory
 
-**104 files** for Scene 3. The 97 individual WebPs have 108 placements. The three review images sit one level up. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
+**103 files** for Scene 3. The 96 individual WebPs have 107 placements. The three review images sit one level up. A reused egg, pawn, feather, flower or heater rib counts as one file. Source names refer to [ASSETS.md](ASSETS.md).
 
 ## Guides, placement and proofs · 7
 
@@ -47,11 +47,13 @@
 | [scenery/west-lamp.webp](scenery/west-lamp.webp) | Honey glass pendant beside the cuckoo clock. | clockfish |
 | [scenery/yarn-ball.webp](scenery/yarn-ball.webp) | Scarlet ball of wool with a curled loose strand. | knits |
 
-## Guests and moving pieces · 29
+## Guests and moving pieces · 28
 
 | File | Purpose | Source |
 | --- | --- | --- |
-| [actors/lion-paws.webp](actors/lion-paws.webp) | Golden paws that hold both edges of the newspaper. | grips |
+| [actors/lion-body.webp](actors/lion-body.webp) | Whole shy lion with his mane. He has no front legs, so the paper always covers his lap. | new lion |
+| [actors/lion-flat.webp](actors/lion-flat.webp) | The same lion with his hair combed flat, bent from the same painting. | new lion |
+| [actors/lion-newspaper.webp](actors/lion-newspaper.webp) | Newspaper and the two paws that hold it, in one piece. | new lion |
 | [actors/skunk-paws.webp](actors/skunk-paws.webp) | Two charcoal paws curled around the bouquet wrapper. | grips |
 | [actors/bouquet.webp](actors/bouquet.webp) | Paper-wrapped tulips, daisies and roses resting in the skunk’s paws. | knits |
 | [actors/coat-rack-opossum.webp](actors/coat-rack-opossum.webp) | Whole sleeping opossum hanging by the tail between two coats. | travelers |
@@ -62,7 +64,6 @@
 | [actors/knitting-yak.webp](actors/knitting-yak.webp) | Shaggy seated yak with two big horns and a solid lap beneath both arms. | balcony |
 | [actors/lemon-bird.webp](actors/lemon-bird.webp) | Lemon songbird napping on the outer antler. | nest |
 | [actors/lemur-tail.webp](actors/lemur-tail.webp) | Loose black and cream ringed tail with a generous base. | travelers |
-| [actors/lion-mane.webp](actors/lion-mane.webp) | Puffy copper mane behind the complete face, ready to flatten and spring back. | balcony |
 | [actors/lookout-meerkat.webp](actors/lookout-meerkat.webp) | Whole upright meerkat with paws on its chest, room overhead for a pop-up. | balcony |
 | [actors/lookout-tail.webp](actors/lookout-tail.webp) | Dark-tipped tail curling out from the lookout’s back. | balcony |
 | [actors/moose-antlers.webp](actors/moose-antlers.webp) | Paired caramel paddles, complete behind the nest and birds. | chess |
@@ -71,13 +72,11 @@
 | [actors/peach-bird.webp](actors/peach-bird.webp) | Peach bird beside the nest on the right antler. | nest |
 | [actors/playing-flipper.webp](actors/playing-flipper.webp) | Long loose foreleg reaching from the shell towards the chessboard. | repairs |
 | [actors/restless-hare.webp](actors/restless-hare.webp) | White hare with both thighs and a sleeveless blue vest. The feet stay free to tap. | chess |
-| [actors/shy-lion.webp](actors/shy-lion.webp) | Whole shy lion cub with a complete golden head and ears beneath the mane. | balcony |
 | [actors/skunk-plume.webp](actors/skunk-plume.webp) | Cream-striped plume with a thick base behind the waiting skunk. | travelers |
 | [actors/skunk-with-flowers.webp](actors/skunk-with-flowers.webp) | Whole seated skunk with a white bib and empty paws painted beneath the bouquet. | travelers |
 | [actors/sky-bird.webp](actors/sky-bird.webp) | Blue songbird tucked into the next fork. | nest |
 | [actors/sleeping-moose.webp](actors/sleeping-moose.webp) | Whole sleeping moose with a rounded head painted under the near ear. | repairs |
 | [actors/spinning-yo-yo.webp](actors/spinning-yo-yo.webp) | Red daisy yo-yo and straight orange string from the outstretched hand. | knits |
-| [actors/station-paper.webp](actors/station-paper.webp) | Folded newspaper held in front of the lion’s jaw and lap. | knits |
 | [actors/thinking-tortoise.webp](actors/thinking-tortoise.webp) | Whole green tortoise with exposed chest and a contemplative paw beneath the chin. | repairs |
 | [actors/yo-yo-lemur.webp](actors/yo-yo-lemur.webp) | Whole delighted lemur in a tangle of orange string. | travelers |
 

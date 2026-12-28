@@ -29,6 +29,7 @@ Use a warm, front-facing picture-book railway room, lit from the upper left. Ble
 | knits | Paint cherry wool with paired cream stripes, long rippling runs, a rolled tassel end and a ball of yarn. Include an illustrated paper, flower yo-yo with string, wrapped bouquet and soft painted shadow. |
 | folds | Match the knits sheet. Paint a continuous left bend and the loose winding length below the yak’s paws, both without extra needles. Add one separate pink cosmos blossom for the reunion. |
 | grips | 2026-12-27. Paint two inward-facing honey-gold cub paws and two charcoal skunk paws curled around invisible vertical edges. Three soft rounded fingers, cinnamon contours, gentle highlights. |
+| new lion | 2026-12-28. The approved round 4 lion on pink: the whole lion, and his newspaper with both paws as its own layer. The older balcony lion and mane, the knits paper and the golden grips paws are no longer used. |
 
 ## Assembly
 
