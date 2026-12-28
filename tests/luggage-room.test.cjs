@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {check, load} = require('../scripts/check.cjs');
+const {check, load, webpSize} = require('../scripts/check.cjs');
 const {measure, parts} = require('../scripts/worlds.cjs');
 const {bundle} = require('../scripts/build.cjs');
 const {start} = require('./harness.cjs');
@@ -49,6 +49,18 @@ test('the room stands at its planned place, and every painted layer is where the
   const names = new Set(order.map(l => l.id)), floorFirst = list => [...list.filter(l => l.ground),...list.filter(l => !l.ground)].map(l => l.id);
   assert.deepEqual(floorFirst(ours.map(([, l]) => l).filter(l => names.has(l.id))),floorFirst(order),'same order, back to front');
   assert.deepEqual([...scene.pieces.flatMap(p => p.characters.map(c => c.id))].sort(),plan.characters.map(c => c.id).sort());
+});
+
+test('the room wears its smoothed pieces, and every original is still beside them',() => {
+  const {all, scene} = found(), pixels = file => webpSize(path.join(root,file));
+  const files = [...new Set(scene.pieces.flatMap(p => all.sets[p.layers].layers.map(l => l.file)))];
+  assert.ok(files.length>100);
+  for (const file of [...files,scene.whole,scene.postcard.image,'scenes/train-station/luggage-room-smooth.webp']) {
+    assert.match(file,/-smooth\.webp$/);
+    const before = file.replace('-smooth.webp','.webp');
+    assert.ok(fs.existsSync(path.join(root,before)),before);
+    assert.deepEqual(pixels(file),pixels(before),file+' keeps its size');
+  }
 });
 
 test('the room fits every budget at the size of the whole world',() => {

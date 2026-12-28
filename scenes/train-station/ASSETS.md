@@ -23,3 +23,7 @@ The following source sheet names and prompt summaries apply to the [individual e
 On the same date the separated paintings were registered, scaled and packed with Sharp/libvips. The two full-room views use the exported layers. The pink inspection sheet uses those same guest layers, Node Canvas and the pose math from [the scene builder](https://github.com/sonnymay/Cozy-Hidden-Worlds/pull/17). No audio or external stock assets were added.
 
 `whole.webp` is the approved big sketch above, made smaller, with the painted room placed at its real spot. `postcard.webp` is a crop of the room's exported layers. Both were made with Pillow and nothing new was painted. The music is the hotel's own track, as in the other test worlds.
+
+### Smoothed copies · 2026-12-28
+
+Sonny kept this room and asked for less paper grain. [tools/smooth_grain.py](../../tools/smooth_grain.py) ran at strength 9 on 103 pieces and at strength 4 on the 8 with pale dots or flowers (the wardrobe, the two hat box piles, the hidden hat box closed and open, and the three wall panels). The results were saved as `-smooth.webp` at quality 90 with the exact same see-through edge. The lantern had a floor shadow painted into the wall behind it. It was lifted out of the two smoothed wall panels by brightening the wall back to the colour around it, so the glow and wallpaper are the original paint. Nothing was repainted and the originals are untouched.

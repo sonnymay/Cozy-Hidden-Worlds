@@ -1,6 +1,6 @@
 # Luggage room file inventory
 
-**118 files** in the painted handoff. The 111 individual WebPs are used in 116 layer placements. Some tags, locks and wheels reuse the same image. The three proofs are separate from the layer set.
+**118 files** in the painted handoff, all kept as they were painted. The 111 individual WebPs are used in 116 layer placements. Some tags, locks and wheels reuse the same image. The three proofs are separate from the layer set.
 
 ## Room guides and proofs · 7
 
@@ -10,7 +10,7 @@
 | [FILES.md](FILES.md) | This inventory of the station luggage room. |
 | [guest-check.webp](guest-check.webp) | Pink inspection sheet with guest poses and the rolled armadillo. |
 | [luggage-room-open.webp](luggage-room-open.webp) | Open view with the egg, finds and toy poses, 2600 × 1120. |
-| [luggage-room.webp](luggage-room.webp) | Resting view with the old suitcase peeking, 2600 × 1120. |
+| [luggage-room.webp](luggage-room.webp) | Original resting view with the old suitcase peeking, 2600 × 1120. |
 | [luggage-room/README.md](luggage-room/README.md) | Registration, state changes and phone trial notes. |
 | [luggage-room/placement.json](luggage-room/placement.json) | Layer order, bounds, anchors, guests, moving parts, toys and reveals. |
 
@@ -22,6 +22,19 @@
 | [scene.js](scene.js) | Everything that moves, hides, yawns or talks. |
 | [whole.webp](whole.webp) | The small picture of the whole station, 1920 × 1280. The approved sketch with the finished room in it. |
 | [postcard.webp](postcard.webp) | The porter in front of the trunk, cut from the room's own layers. |
+
+## Smoothed copies · 114
+
+The game shows these. Every one has the same size and place as its original, which stays beside it untouched.
+
+| File | Purpose |
+| --- | --- |
+| `luggage-room/**/<name>-smooth.webp` | One for each of the 111 pieces listed below, with the rough paper grain smoothed away. The lantern's floor shadow is gone from `ground-2-smooth.webp` and `ground-3-smooth.webp`. |
+| [luggage-room-smooth.webp](luggage-room-smooth.webp) | The whole resting room, put together from the smoothed pieces. |
+| [whole-smooth.webp](whole-smooth.webp) | The far view with the smoothed room in it. |
+| [postcard-smooth.webp](postcard-smooth.webp) | The postcard, cut from the smoothed pieces. |
+
+The check picture, [luggage-room-smooth-check.jpg](luggage-room-smooth-check.jpg), is a real screenshot of the running game with the buttons hidden.
 
 ## Scenery · 33
 

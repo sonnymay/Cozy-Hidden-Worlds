@@ -31,7 +31,7 @@ addScene((() => {
     scene: 3,
     title: 'The Train Station',
     size: {width: 4608, height: 3072},
-    whole: 'scenes/train-station/whole.webp',
+    whole: 'scenes/train-station/whole-smooth.webp',
     small: 'train-station/small',
     arrival: {x: 790, y: 1260, across: 3700},
     melody: 'scenes/breadbox-hotel/melody.mp3',
@@ -52,7 +52,7 @@ addScene((() => {
       cues: [{at: .2, chord: [67,71]}, {at: 1.2, chord: [67,71,74,79], always: true}]
     },
     postcard: {
-      image: 'scenes/train-station/postcard.webp', alt: 'A tiny shrew in a green cap throws both arms up in front of a huge trunk covered in stickers.',
+      image: 'scenes/train-station/postcard-smooth.webp', alt: 'A tiny shrew in a green cap throws both arms up in front of a huge trunk covered in stickers.',
       headline: 'So that’s who!', text: 'The tiny porter carried it all alone.', download: 'Luggage-Room.webp'
     },
     pieces: [
