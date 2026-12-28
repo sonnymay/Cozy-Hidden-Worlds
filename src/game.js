@@ -203,9 +203,14 @@ function label(){
 function visit(item){
  const place=vast && story.placeOf?.(item);
  if(!place)return;
- const {x,y}=item, edge=40, p=screen(x,y);
+ const {x,y}=item, edge=40;
  const hidden=q=>controlAreas().some(r=>q.x>r.left-14&&q.x<r.right+14&&q.y>r.top-14&&q.y<r.bottom+14);
- if(cam.s>=normal*.8 && p.x>edge && p.x<W-edge && p.y>edge && p.y<H-edge && !hidden(p))return;
+ const shown=v=>{
+  const p={x:(x-v.x)*v.s+W/2,y:(y-v.y)*v.s+H/2};
+  return v.s>=normal*.8 && p.x>edge && p.x<W-edge && p.y>edge && p.y<H-edge && !hidden(p);
+ };
+ // In view now, and still in view once the camera is back from a thank you.
+ if(shown(cam) && shown(goal))return;
  // Leave the corners to the buttons and the clue.
  const side=(W/2-Math.min(110,W*.2))/normal, rise=(H/2-Math.min(120,H*.25))/normal;
  goal={x:limit(place.x,x-side,x+side),y:limit(place.y,y-rise,y+rise),s:normal};constrain(goal);
