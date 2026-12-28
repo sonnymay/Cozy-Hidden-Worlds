@@ -4,7 +4,7 @@
 
 The plan is Claude chat’s. [scene-4-data.json](scene-4-data.json) is the source, and this page is a summary of it. If the two differ, the JSON is right.
 
-**Before painting the finds, read [the finds check](#the-finds-check).** Three of the 15 finds are already in the game.
+Three finds and two lookalikes were swapped on December 28, because they repeated finds of earlier scenes. See [the finds check](#the-finds-check).
 
 ## The idea in one breath
 
@@ -12,7 +12,7 @@ The lighthouse light is out, and a lost seal pup in a tiny boat cannot find home
 
 ![Map of the harbor with its five places, the guests at real size and the 15 finds](scene-4-map.jpg)
 
-The sketch under the labels still shows the old animals. The labels show the new plan.
+The sketch under the labels still shows the old animals. The labels show the new plan, with three old names: E is now the sand dollar, G the crank handle and H the blue marble.
 
 ## Size and places
 
@@ -21,8 +21,8 @@ The world is **2304 × 1536**, with 5 places, 45 guests, 15 finds and 5 lookalik
 | Place | Guests | Finds |
 | --- | --- | --- |
 | Little Sea Station | 9 | Feather duster, Sand bucket, Snow globe |
-| Lighthouse Hill | 9 | Lamp plug, Compass, Message in a bottle |
-| Fish Market | 9 | Golden gear, Pearl shell, Little anchor |
+| Lighthouse Hill | 9 | Lamp plug, Sand dollar, Message in a bottle |
+| Fish Market | 9 | Crank handle with a red knob, Blue marble, Little anchor |
 | Beach Cafés | 9 | Light bulb, Snorkel mask, Sun cream |
 | The Pier | 9 | Fishing float, Ship bell, Gold coin |
 
@@ -110,23 +110,23 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | B | **Sand bucket** | Little Sea Station | Upside down on the train’s chimney. | “The train wears it like a hat.” |
 | C | **Snow globe** | Little Sea Station | On a quay post, like a lamp. | “It always snows in here.” |
 | D | **Lamp plug** · story | Lighthouse Hill | Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go. | “Follow the long cord.” |
-| E | **Compass** | Lighthouse Hill | Set in the stone wall like a round stone. | “The red needle points north.” |
-| F | **Message in a bottle** | Lighthouse Hill | Between the rocks at the shore. | “Someone wrote a letter to the sea.” |
-| G | **Golden gear** · story | Fish Market | On the fish scale, used as a weight. | “It has teeth but never bites.” |
-| H | **Pearl shell** | Fish Market | On the ice, next to the fish. | “A small moon sleeps in a shell.” |
+| E | **Sand dollar** | Lighthouse Hill | Set in the stone wall like a round stone. | “A flat star from the sea.” |
+| F | **Message in a bottle** | Lighthouse Hill | Between the rocks at the shore. | “A letter for the sea.” |
+| G | **Crank handle with a red knob** · story | Fish Market | On the side of the fish scale, like its own handle. | “Turn me round and round.” |
+| H | **Blue marble** | Fish Market | On the ice, next to the fish. | “A tiny round sea in glass.” |
 | I | **Little anchor** | Fish Market | On the stall post, used as a hook. | “It keeps a boat from leaving.” |
 | J | **Light bulb** · story | Beach Cafés | In the string of café lights. | “One of the lights is too big.” |
 | K | **Snorkel mask** | Beach Cafés | On the green window shutter. | “You wear it to meet the fish.” |
 | L | **Sun cream** | Beach Cafés | On the little shop’s window sill. | “It goes on your nose at noon.” |
 | M | **Fishing float** | The Pier | On the rope, next to the life ring. | “It bobs up when a fish says hi.” |
 | N | **Ship bell** | The Pier | On top of the last pier post. | “Ding-ding, the boat is leaving!” |
-| O | **Gold coin** | The Pier | On the sand. It shows only when the water is out. | “Something shines under the water.” |
+| O | **Gold coin** | The Pier | On the sand. It shows only when the water is out. | “It shines under the water.” |
 
 | Lookalike | Looks like | Place | The difference |
 | --- | --- | --- | --- |
 | Blue flower pot | Sand bucket | Little Sea Station | has soil in it, no handle |
-| Pocket mirror | Compass | Lighthouse Hill | round and gold, no needle |
-| Flower biscuit | Golden gear | Fish Market | golden, but round and crumbly |
+| Sand cookie | Sand dollar | Lighthouse Hill | round and pale, but crumbly, with a flower pressed in |
+| Toy wind-up key | Crank handle with a red knob | Fish Market | golden, but no red knob |
 | Yellow pear | Light bulb | Beach Cafés | hangs in the same string, has a leaf |
 | Mint candy | Fishing float | The Pier | red and white, but flat and wrapped |
 
@@ -155,7 +155,7 @@ It opens with “The lighthouse light is out!” and “A little boat can’t fi
 | Step | Find | The gull | Line |
 | --- | --- | --- | --- |
 | 1 | Feather duster | dusts the lamp, a big dust cloud | “Now the big lamp is clean.” |
-| 2 | Golden gear | puts the gear in | “Now the big lamp can turn.” |
+| 2 | Crank handle with a red knob | puts the crank in and turns it | “Now the big lamp can turn.” |
 | 3 | Light bulb | screws it in, nothing happens, shrugs | “A new bulb, but still no light?” |
 | 4 | Lamp plug | cheers | “Oh, it was never plugged in!” |
 
@@ -178,30 +178,27 @@ The harbor stays in evening light and every joke still works. One slow beam. Not
 
 ## The finds check
 
-Checked on December 28, 2026: all 15 finds and 5 lookalikes against the 15 finds of the hotel, the 15 of the Floating Market and the 30 of the Train Station.
+Checked on December 28, 2026 against the 15 finds of the hotel, the 15 of the Floating Market and the 30 of the Train Station. Three finds were already in the game. Sonny chose the swaps the same day.
 
-### Repeats: swap these before they are painted
-
-| Scene 4 | Already in the game | Why it matters | Idea for a swap |
+| | Was | Already in the game | Now |
 | --- | --- | --- | --- |
-| **E · Compass** | Compass, station luggage room | The same thing with the same name. The clues are the same idea too: “I always know the way north.” | **Sand dollar.** Round and pale, so it still hides as a stone in the wall. “A flat star from the sea.” |
-| **G · Golden gear** | Little gear, station ticket hall | The painted one is a golden gear already. It is also story step 2. | **Crank handle** with a red knob, on the side of the fish scale. “Turn me round and round.” The line “Now the big lamp can turn.” still fits. |
-| **H · Pearl shell** | Pink seashell in the hotel, Pink shell in the market, Seashell on the far platform | It would be the fourth shell in four scenes. | **Blue marble** on the ice. “A tiny round sea in glass.” |
+| E | Compass | Compass, station luggage room | **Sand dollar** |
+| G | Golden gear | Little gear, station ticket hall, painted gold | **Crank handle with a red knob** |
+| H | Pearl shell | Shells in the hotel, the market and on the far platform | **Blue marble** |
 
-Two lookalikes belong to these finds and change with them: the pocket mirror (compass) and the flower biscuit (golden gear). The flower biscuit is also close to the cookie, a find in the station café.
+Two lookalikes changed with them: the pocket mirror is now a **sand cookie**, the double of the sand dollar, and the flower biscuit is now a **toy wind-up key**, the double of the crank handle.
 
-### Near-repeats: can stay if they are painted differently
+### Paint these differently from what is in the game
 
 | Scene 4 | Close to | How to keep them apart |
 | --- | --- | --- |
-| **N · Ship bell** | Gold bell, market. A round jingle bell with a red bow. | Paint an open bell on a bracket with a rope. No bow, and not round. |
-| **C · Snow globe** | Little globe, station luggage room. A world globe on a brown foot. | Clear glass, white snow and a tiny house. No map, and no brown foot. |
+| **Ship bell** | Gold bell, market. A round jingle bell with a red bow. | An open bell on a bracket with a rope. No bow, and not round. |
+| **Snow globe** | Little globe, station luggage room. A world globe on a brown foot. | Clear glass, white snow and a tiny house. No map, and no brown foot. |
+| **Toy wind-up key** (lookalike) | Brass key, market. Copper key, hotel. | A flat butterfly handle and a short round stem. No teeth like a door key. |
+| **Sand cookie** (lookalike) | Cookie, station café | Pale sand colour with a pressed flower. No chocolate chips. |
 
-### No clash
+The other finds have no clash.
 
-Feather duster, sand bucket, lamp plug, message in a bottle, little anchor, light bulb, snorkel mask, sun cream, fishing float and gold coin. The message in a bottle has a letter in it, like the sealed letter of the hotel, but it looks like a bottle.
+## One thing to settle before the build
 
-## Small things to settle before the build
-
-- **Two clues are too long** for the 32 characters the scene checker allows: “Someone wrote a letter to the sea.” (34) and “Something shines under the water.” (33). Shorter: “A letter for the sea.” and “It shines under the water.”
 - **The snow globe** belongs to the Little Sea Station, but its spot (1375, 1283) lies inside the outline of the Pier.
