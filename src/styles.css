@@ -389,3 +389,5 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
   #status:not(.top) {bottom: max(3px, env(safe-area-inset-bottom))}
   #flip {top: 17px; left: 69px}
 }
+/* A postcard may be a small verse, one line under the other. */
+#postcardText {white-space: pre-line}

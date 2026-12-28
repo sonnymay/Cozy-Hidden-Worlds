@@ -25,6 +25,8 @@
 //              wholeView, ending, allFound, allThanks. Optional startWhole
 //              replaces start when the whole picture is already in view.
 //   tasks      Story steps in order: {label, pic, x, y, r, clue, tip, chime}.
+//              With talks: true the guest also says something when tapped for it.
+//              A last step with all: true is over once every find is home.
 //   finds      Optional objects: {id, name, sprite, reaction, x, y, r, hint}.
 //              Add exchange {thanks, view} when a find plays a scene. The guest
 //              named by reaction says thanks. Keep it to one short line.
@@ -59,6 +61,8 @@
 //   help(guest id, find id)        Optional. What this guest says while the
 //                                  player looks for that find, or null.
 //   gone(id, done)                 Has this guest left their usual place?
+//   apart(x, y, u, v)              Optional. True when two spots are in different
+//                                  rooms, so a tap in one never reaches the other.
 //   opensPostcard(x, y)            Spot that reopens the photo after the story.
 //
 // The scene that build returns provides:
@@ -74,11 +78,14 @@
 //   is sharp, and view also has near, where 1 is normal size, and ahead, the part
 //   the camera is on its way to. tools.loadPicture(src) fetches a later picture.
 //   Optional partyView(time) leads the camera, {x, y, near}, while celebrating.
+//   tripView(time) does the same for something a toy has started far away.
 // state.endingAt is the time the ending began, or -1.
 const worlds = [];
 function addWorld(world) {
   if (worlds.some(other => other.id===world.id)) throw new Error('Two worlds share the id '+world.id);
-  worlds.push(world);
+  // A world made of rooms comes before them, so a file with only these opens it.
+  const first = world.rooms ? worlds.findIndex(other => world.rooms.includes(other.id)) : -1;
+  worlds.splice(first<0 ? worlds.length : first,0,world);
 }
 
 // Open a world with ?world=its-id. Anything else opens the first one. Each world

@@ -59,7 +59,7 @@ function once(id,text){
  return ' '+text;
 }
 let world,art={},W=0,H=0,dpr=1,now=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,delivered=false,inCard=false,focus=-1,nextCue=0;
-let goal={...middle,s:1},cam={...goal},fit=1,full=1,normal=1,closest=2,tour=null,partyFree=false,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
+let goal={...middle,s:1},cam={...goal},fit=1,full=1,normal=1,closest=2,tour=null,partyFree=false,tripHome=null,toastUntil=0,nextFrame=0,opener=null,lastUI=null;
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),crop=()=>Math.abs(W/H-WW/WH)>.05 || vast;
 // Guests are the same size on screen in every world. A world wider than this
 // opens close to them and is seen whole only from far away.
@@ -259,8 +259,14 @@ function hint(){
   if(item)findClue(item,false);else message(words.allFound+' '+words.allThanks,3.6);
   return;
  }
- clearFindHint(true);
- let target=story.tasks[state.stage];state.hintLevel++;
+ let target=story.tasks[state.stage];
+ // The last step may be the finds themselves.
+ if(target.all){
+  const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
+  if(item)findClue(item,false);
+  return;
+ }
+ clearFindHint(true);state.hintLevel++;
  if(state.hintLevel===1){
   storyNote={text:target.tip+once('goal','Ask again for a gold ring.'),target};
   visit(target);showClue();note(72);return
@@ -372,7 +378,7 @@ function tell(id,line,target){
 function nearest(x,y){
  let score=Infinity,best=null;
  for(const item of stars){const [gx,gy]=world.center(item);let d=Math.hypot(x-gx,y-gy);
-  if(story.roomAt && story.roomAt(x,y)!==story.roomAt(gx,gy))continue; // Nobody answers through a floor.
+  if(story.roomAt && story.roomAt(x,y)!==story.roomAt(gx,gy) || story.apart?.(x,y,gx,gy))continue; // Nobody answers through a floor.
   if(d<item[3]+8&&d<score){score=d;best=item}}
  return best
 }
@@ -383,6 +389,30 @@ function homeward(x,y){
  const far=([a,b])=>Math.hypot(a-x,b-y);
  const [a,b]=story.places.flatMap(p=>p.spots||[[p.x,p.y]]).reduce((p,q)=>far(q)<far(p)?q:p);
  return {x:a,y:b};
+}
+// One step further in the story, or to its end.
+function advance(to=state.stage+1){
+ clearFindHint();
+ state.stage=to;
+ journal.update({stage:state.stage});
+ state.hint=0;state.hintLevel=0;focus=-1;storyNote=null;
+ if(inEnding()){
+  exchangeReply=null;exchangeView=null;chats.hush();
+  finds.hidden=true;
+  state.endingAt=now;nextCue=0;statusNode.classList.remove('on','clue');clueShown='';toastUntil=0;$('hint').hidden=true;
+  if(paused)state.endingAt=now-ending.quietStart;
+ }else{
+  storyClue();showClue();
+  if(goal.s>normal*1.01){goal.s=normal;constrain(goal);syncZoom()}
+ }
+ label();
+}
+// Where the last step is the finds, the story ends when every one of them is home
+// and the last thank you has been read, however far the other steps had come.
+function allHome(){
+ const last=story.tasks.length-1;
+ return story.tasks[last].all && state.stage<=last && !delivered && finds.complete && !tour && !exchangeReply && !chats.talking &&
+  now>=holdUntil && points.size===0 && story.finds.every(item=>world.exchangeStage(item.id)==='done');
 }
 function activate(x,y){
  if(inCard||!world)return;
@@ -403,21 +433,10 @@ function activate(x,y){
  const target=story.matches(state.stage,x,y,cam.s);
  let item=nearest(x,y);
  if(target){
-  clearFindHint();
-  const {pic,chime}=story.tasks[state.stage];
-  world.fire(pic,x,y,now,true);chord(chime);state.stage++;
-  journal.update({stage:state.stage});
-  state.hint=0;state.hintLevel=0;focus=-1;storyNote=null;
-  if(inEnding()){
-   exchangeReply=null;chats.hush();
-   finds.hidden=true;
-   state.endingAt=now;nextCue=0;statusNode.classList.remove('on','clue');clueShown='';toastUntil=0;$('hint').hidden=true;
-   if(paused)state.endingAt=now-ending.quietStart;
-  }else{
-   storyClue();showClue();
-   if(goal.s>normal*1.01){goal.s=normal;constrain(goal);syncZoom()}
-  }
-  label();return
+  const {pic,chime,talks}=story.tasks[state.stage];
+  world.fire(pic,x,y,now,true);chord(chime);advance();
+  if(talks && !inEnding())talk(stars.find(guest=>guest[0]===pic));
+  return
  }
  // A room surprise is independent of both the story and the checklist.
  const extra=surprises.find(s=>Math.hypot(x-s.x,y-s.y)<=Math.max(s.r,Math.min(40,19/cam.s)));
@@ -439,7 +458,10 @@ function activate(x,y){
  }
  // Toys are silly for a moment and say nothing, so a waiting clue stays put.
  const toy=story.toys?.find(under);
- if(toy){world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)%stars.length]),.5,.05);return}
+ if(toy){
+  // It may show the way to what it has started, and back again.
+  if(toy.look && !paused && !world.tripView(now)){tripHome={...goal};partyFree=false}
+  world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)%stars.length]),.5,.05);return}
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
   if(story.sounds?.[k])play(story.sounds[k]);
@@ -559,10 +581,14 @@ function draw(ms){
  }
  // Moving the view puts the ring away, so go back to the written clue.
  else if(clueShown && clueShown!==clueText())showClue();
+ if(allHome())advance(story.tasks.length);
  if(inEnding() && playEnding()){finish();return}
  // A party for the last find may lead the view, until the player takes over.
- const led=paused||inEnding()?null:world.partyView?.(now);
- if(!led)partyFree=false;
+ const led=paused||inEnding()?null:world.partyView?.(now)||world.tripView?.(now);
+ if(!led){
+  if(tripHome && !partyFree && !inEnding() && !paused){goal=tripHome;constrain(goal);syncZoom()}
+  tripHome=null;partyFree=false;
+ }
  else if(!partyFree){goal={x:led.x,y:led.y,s:led.near?normal*led.near:full};constrain(goal);syncZoom()}
  if(exchangeView&&world.exchangeStage(exchangeView.id)==='done'&&!chats.talking)exchangeView=null;
  // Hold still while a prize pops out, then follow it.

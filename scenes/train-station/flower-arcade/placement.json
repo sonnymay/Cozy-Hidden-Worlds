@@ -9,7 +9,7 @@
   "coordinates": "Local art pixels. Multiply by 0.5 and add (3080, 1585). Draw all grounds first and the remaining layers in list order, skipping visible false.",
   "pieces": [
     {"part": 1, "ground": "ground-1", "fileBytes": 108314},
-    {"part": 2, "ground": "ground-2", "fileBytes": 112346},
+    {"part": 2, "ground": "ground-2", "fileBytes": 112896},
     {"part": 3, "ground": "ground-3", "fileBytes": 105146},
     {"part": 4, "ground": "ground-4", "fileBytes": 174902},
     {"part": 5, "ground": "ground-5", "fileBytes": 150146}
@@ -33,7 +33,7 @@
     {"id": "teacup", "file": "actors/teacup.webp", "x": 734, "y": 633, "width": 56, "height": 44, "detail": 0.75, "part": 2},
     {"id": "poodle-shadow", "file": "shadows/poodle-shadow.webp", "x": 801, "y": 795, "width": 248, "height": 40, "detail": 0.5, "part": 2},
     {"id": "perfume-bottle", "file": "actors/perfume-bottle.webp", "x": 1006, "y": 576, "width": 68, "height": 72, "detail": 0.75, "part": 2},
-    {"id": "perfume-puff", "file": "actors/perfume-puff.webp", "x": 988, "y": 571, "width": 36, "height": 28, "detail": 0.75, "part": 2, "visible": false},
+    {"id": "perfume-puff", "file": "actors/perfume-puff.webp", "x": 974, "y": 566, "width": 52, "height": 48, "detail": 0.75, "part": 2},
     {"id": "perfume-poodle", "file": "actors/perfume-poodle.webp", "x": 814, "y": 499, "width": 236, "height": 324, "detail": 0.75, "part": 2},
     {"id": "counter-bell", "file": "toys/counter-bell.webp", "x": 1052, "y": 505, "width": 88, "height": 76, "detail": 0.75, "part": 2},
     {"id": "butterfly-coral", "file": "toys/butterfly-coral.webp", "x": 1073, "y": 477, "width": 32, "height": 24, "detail": 0.75, "part": 2},

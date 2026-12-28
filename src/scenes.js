@@ -34,7 +34,10 @@ const sceneMoves = (() => {
   };
 })();
 
+const writtenScenes = [];
 function addScene(written) {
+  writtenScenes.push(written);
+  if (written.rooms) written = sceneParts.join(written,writtenScenes,layerSets);
   // Lists may be left out when a piece has none.
   const data = {...written, pieces: written.pieces.map(piece => {
     // A traveller's own position is where it waits.
@@ -110,12 +113,18 @@ function addScene(written) {
     guests: characters.map(item => [item.id,item.x,item.y,item.r,item.name,item.says[0]]),
     ending: {duration: data.ending.duration, quietStart: data.ending.duration-1.2, cues: data.ending.cues,
       view: (scene, elapsed) => data.ending.look ? scene.follow(data.ending.look,elapsed) : null},
-    matches: (step, x, y) => !!tasks[step] && near(tasks[step],x,y),
+    // A task marked all is over when the last find is home, not with a tap.
+    matches: (step, x, y) => !!tasks[step] && !tasks[step].all && near(tasks[step],x,y),
     findAt,
     reply: guest => guest[5],
     // The guest who misses something hidden also knows where to look.
     help: (guest, find) => {const f = finds.find(item => item.id===find);return f?.cover && f.reaction===guest ? f.hint : null},
     gone: () => false,
+    // In a world of many rooms nobody answers through a floor.
+    ...(data.rooms && {apart: (x, y, u, v) => {
+      const room = (x, y) => data.places.find(p => Math.abs(x-p.x)<=p.width/2 && Math.abs(y-p.y)<=p.height/2);
+      return room(x,y)!==room(u,v);
+    }}),
     opensPostcard: () => false,
     drawTag: (ctx, scene, step) => scene.tag(ctx,tasks[step]),
     build: (images, tools) => live = buildScene(data,{images,tasks,characters,finds,place,...tools})
@@ -223,9 +232,11 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
   function whereabouts(piece) {
     if (!piece.travels) return piece;
     const {path, every, first = 0} = piece.travels;
-    if (still) return sceneLife.waits(path);
-    const start = path[0].at, asked = now-called.get(piece.id)+start;
-    if (asked<path[path.length-1].at) return sceneLife.trip(path,asked);
+    const start = path[0].at, asked = now-called.get(piece.id)+start, here = asked<path[path.length-1].at;
+    // Without a timetable it only comes when it is asked to.
+    if (still) return every || here ? sceneLife.waits(path) : {...path[0], away: true, moving: false};
+    if (here) return sceneLife.trip(path,asked);
+    if (!every) return {...path[0], away: true, moving: false};
     const lap = now-first+start;
     return sceneLife.trip(path,lap<start ? start : (lap-start)%every+start);
   }
@@ -567,11 +578,12 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     c.beginPath();c.moveTo(0,.8);c.bezierCurveTo(-1.5,-.3,-.7,-1.2,0,-.45);c.bezierCurveTo(.7,-1.2,1.5,-.3,0,.8);
     c.fillStyle = '#ed7470';c.fill();c.lineWidth = .16;c.strokeStyle = '#8f3f2c';c.stroke();c.restore();
   }
-  function cheer(x, y, count) {
-    if (!still) for (let i=0;i<count;i++) hearts.push({x: x+(i-(count-1)/2)*26, y, start: now+i*.07, r: 9+i%3*3});
+  function cheer(x, y, count, late = 0) {
+    if (!still) for (let i=0;i<count;i++) hearts.push({x: x+(i-(count-1)/2)*26, y, start: now+late+i*.07, r: 9+i%3*3});
   }
 
   const turned = new Map(); // What a toy with turns did last.
+  let trip = null; // Something far away that a toy has started, and is worth following.
   const landing = []; // Prizes in the air, and who is waiting for them.
   const scene = {
     draw(c, time, state, view) {
@@ -585,7 +597,7 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
           const {piece, move, hearts: spots = [], call: guest} = data.ending;
           if (guest) call(pieces.find(item => item.id===guest));
           play(pieces.find(item => item.id===piece),move);
-          for (const spot of spots) cheer(...place(pieces.find(item => item.id===piece),spot),5);
+          for (const spot of spots) cheer(...place(pieces.find(item => item.id===piece),spot),5,spot[2]);
           for (const next of data.ending.then||[]) playing.set(key({id: next.piece},next.move),now+next.at);
         }
       }
@@ -626,13 +638,16 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       // Some toys have something new every time, and then start again.
       if (toy.turns) {
         const last = turned.get(toy.id), {moves} = toy.piece;
-        if (last && time-playing.get(key(toy.piece,last))<moves[last].length) return;
+        if (last && time-playing.get(key(toy.piece,last))<moves[last].length) {if (toy.busy) play(pieceOf(toy),toy.busy);return}
         turned.set(toy.id,toy.turns[(toy.turns.indexOf(last)+1)%toy.turns.length]);
         toy = {...toy, move: turned.get(toy.id)};
       }
       now = time;play(pieceOf(toy),toy.move);
       if (toy.relay) pass(data.relays[toy.relay],toy.move);
-      if (toy.calls) call(pieces.find(piece => piece.id===toy.calls));
+      // Several to call take turns with the moves.
+      const guest = Array.isArray(toy.calls) ? toy.calls[toy.turns.indexOf(toy.move)] : toy.calls;
+      if (guest) call(pieces.find(piece => piece.id===guest));
+      if (toy.look) trip = {start: now, look: toy.look, length: toy.look[toy.look.length-1].at};
     },
     toyActive: id => {const toy = data.pieces.flatMap(piece => (piece.toys||[]).map(item => ({...item,piece}))).find(item => item.id===id);
       return now-playing.get(key(toy.piece,toy.move))<toy.piece.moves[toy.move].length},
@@ -649,8 +664,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
       cheer(item.x,item.y-40,5);
       return true;
     },
-    quiet(on) {still = on;if (on) {hearts.length = landing.length = 0;partyAt = -99}},
-    reset() {playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
+    quiet(on) {still = on;if (on) {hearts.length = landing.length = 0;partyAt = -99;trip = null}},
+    reset() {trip = null;turned.clear();playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
     center: guest => crowd.has(guest[0]) ? standing(guest[0]) : [guest[1],guest[2]],
     findCenter: item => [item.x,item.y],
     startExchange(id, already) {
@@ -679,6 +694,8 @@ function buildScene(data, {images, tasks, characters, finds, place, createCanvas
     }),
     // The party for the last find leads the camera until the player takes over.
     get celebrating() {return !!data.party && !still && (wantParty || now-partyAt<data.party.duration)},
+    // The way to something a toy has started, and how long that takes.
+    tripView: time => trip && !still && time-trip.start<trip.length ? scene.follow(trip.look,time-trip.start) : null,
     partyView: time => data.party && !still && time-partyAt<data.party.duration ? scene.follow(data.party.look,time-partyAt) : null,
     // Everything that was found parades across the screen in a shower of confetti.
     drawOverlay(c, time, W, H) {

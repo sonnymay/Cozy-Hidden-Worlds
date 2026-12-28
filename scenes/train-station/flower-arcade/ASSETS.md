@@ -9,7 +9,8 @@
 | Tulip, bell and butterflies, watering can, cactus, petal basket, flower tub | Painted in ChatGPT, 2026-12-27, toy packs A and B |
 | Little watering can | The toy can without its water |
 | Hanging pots | The flower basket of the bulldog’s bicycle, on a drawn rope |
-| Perfume puff | Drawn in code. A stand-in until the solid white puff of task 031 is in the repository. |
-| Strawberry, garden glove, fountain drops, contact shadows | Drawn in code for this room |
+| Perfume bottle with its solid white puff | Painted in ChatGPT, task 031, cut into bottle and puff |
+| Strawberry, garden glove | Painted in ChatGPT, props pack of the finale |
+| Fountain drops, contact shadows | Drawn in code for this room |
 
 Every piece was cut from bright pink. The pink that shone through wheel spokes, leaves, outlines and sweat drops was removed as well.

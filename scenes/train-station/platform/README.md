@@ -8,7 +8,7 @@
 
 The platform runs along the tracks, from **(0, 1590) to (3040, 2010)** in the 4608 × 3072 station. [placement.json](placement.json) uses a 6080 × 840 local artboard. Halve local coordinates and add the room origin. Draw all grounds first, then everything else in list order. There are eight west-to-east sections. The canopy belongs to the grounds. The playable room is in [scenes/platform](../../platform/scene.js).
 
-The room is about seven times wider than tall, so only the middle strip of the painting shows. The **footbridge** is on top. It is still the sketch, cut out, and it goes on over the tracks. Everybody stands on the planks and nobody on the bridge.
+The room is about seven times wider than tall, so only the middle strip of the painting shows. The **footbridge** is on top. It is the painted one, and it goes on over the tracks in the joined station. Everybody stands on the planks and nobody on the bridge.
 
 ## Six guests
 

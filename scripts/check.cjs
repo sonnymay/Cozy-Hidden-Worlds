@@ -21,7 +21,8 @@ function load() {
   const box = vm.createContext({addWorld: world => worlds.push(world), addScene: data => scenes.push(data), addLayers: (id, set) => {sets[id] = set}});
   const listed = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="(scenes\/[^"]+)"/g)].map(m => m[1]);
   for (const file of new Set([...listed, ...example])) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), box);
-  return {scenes, sets, worlds};
+  // A world made of rooms is checked the way it is played, all in one.
+  return {scenes: scenes.map(scene => scene.rooms ? parts.join(scene, scenes, sets) : scene), sets, worlds};
 }
 
 function check({scenes, sets, worlds} = load()) {
@@ -56,6 +57,7 @@ function check({scenes, sets, worlds} = load()) {
       bad(people.includes(task.find), 'nobody is called ' + task.find);
       for (const key of ['label', 'clue', 'tip']) short(task[key], 32, task.find + ' ' + key);
       bad(task.tag?.length === 2, task.find + ' needs two tag words');
+      bad(!task.all || task === scene.tasks[scene.tasks.length-1], task.find + ' waits for every find, so it must be the last step');
     }
     bad(scene.pieces.some(p => p.id === scene.ending.piece && p.moves[scene.ending.move]), 'the ending needs a move');
     let pixels = 0, bytes = 0;
@@ -112,7 +114,9 @@ function check({scenes, sets, worlds} = load()) {
       for (const t of piece.toys) {
         bad(piece.moves[t.move], t.id + ' has no move called ' + t.move);
         bad(!t.relay || scene.relays?.[t.relay]?.moves.some(([id, move]) => id === piece.id && move === t.move), t.id + ' is not part of ' + t.relay);
-        bad(!t.calls || scene.pieces.some(p => p.id === t.calls && p.travels), t.id + ' calls ' + t.calls + ', which does not travel');
+        for (const guest of [t.calls||[]].flat()) bad(scene.pieces.some(p => p.id === guest && p.travels), t.id + ' calls ' + guest + ', which does not travel');
+        bad(!Array.isArray(t.calls) || t.calls.length === t.turns?.length, t.id + ' needs somebody to call for every turn');
+        bad(!t.busy || piece.moves[t.busy], t.id + ' has no move called ' + t.busy);
       }
       // Something that pretends. It is on no list, so only its spoken name is text.
       for (const s of piece.secrets||[]) {
@@ -135,7 +139,8 @@ function check({scenes, sets, worlds} = load()) {
       if (piece.travels) {
         const {path: way, every, wheels = []} = piece.travels;
         bad(way.length > 1 && way.every((p, i) => !i || p.at > way[i-1].at), piece.id + ' needs a path with rising times');
-        bad(every >= way[way.length-1].at-way[0].at, piece.id + ' sets off again before it has left');
+        const asked = scene.ending.call === piece.id || scene.pieces.some(p => p.toys?.some(t => [t.calls].flat().includes(piece.id)));
+        bad(every >= way[way.length-1].at-way[0].at || !every && asked, piece.id + ' sets off again before it has left, or never comes');
         for (const p of [way[0], way[way.length-1]]) bad(p.x >= W || p.y >= H || p.x+set.width*piece.scale <= 0 || p.y+set.height*piece.scale <= 0, piece.id + ' starts or ends its trip in full view');
         known(wheels.map(w => w.layer), piece.id);
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
@@ -160,7 +165,8 @@ function check({scenes, sets, worlds} = load()) {
     }
     const mb = n => (n/1048576).toFixed(1) + ' MB';
     const known = [...people, ...scene.pieces.map(p => p.id)];
-    for (const [name, stops] of [['ending', scene.ending.look], ['party', scene.party?.look]]) for (const [i, stop] of (stops||[]).entries()) {
+    const trips = scene.pieces.flatMap(p => (p.toys||[]).filter(t => t.look).map(t => [t.id, t.look]));
+    for (const [name, stops] of [['ending', scene.ending.look], ['party', scene.party?.look], ...trips]) for (const [i, stop] of (stops||[]).entries()) {
       bad(!i || stop.at > stops[i-1].at, 'the ' + name + ' camera needs rising times');
       bad(stop.follow ? known.includes(stop.follow) : stop.x >= 0 && stop.x <= W && stop.y >= 0 && stop.y <= H, 'the ' + name + ' camera looks at nothing');
     }
