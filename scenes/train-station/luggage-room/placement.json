@@ -19,19 +19,19 @@
       "part": 1,
       "ground": "ground-1",
       "decodedBytesWithPoses": 3796336,
-      "fileBytes": 311248
+      "fileBytes": 324074
     },
     {
       "part": 2,
       "ground": "ground-2",
       "decodedBytesWithPoses": 3687292,
-      "fileBytes": 240794
+      "fileBytes": 248370
     },
     {
       "part": 3,
       "ground": "ground-3",
       "decodedBytesWithPoses": 3729736,
-      "fileBytes": 285040
+      "fileBytes": 292884
     }
   ],
   "layers": [

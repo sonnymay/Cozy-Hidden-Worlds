@@ -6,6 +6,8 @@ This is the finished room artwork for the station phone trial. Both room picture
 
 The game shows the `-smooth.webp` copies. To change a piece, edit the original, then run `python3 tools/smooth_grain.py in.png out.png 9` and save the result as its smoothed copy.
 
+**Smoothing rule for this and later rooms:** strength 9 for plain pieces, strength 4 for anything with pale dots or flowers.
+
 ## Placement
 
 On the 4,608 × 3,072 station the room starts at **(60, 980)** and measures **1,300 × 560**. The working canvas is 2,600 × 1,120. To convert an art point to a station point, halve its coordinates and add the room origin. Bounds and fields marked `world` already use station coordinates.
