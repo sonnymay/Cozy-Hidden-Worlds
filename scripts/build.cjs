@@ -32,6 +32,14 @@ function bundle(...folders) {
       notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre></template>\n</body>');
 }
 
+// For Sonny's phone. One file with the platform of the third scene.
+if (require.main === module) {
+  const platform = bundle('platform');
+  fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'dist', 'Platform-Test.html'), platform);
+  console.log('Wrote dist/Platform-Test.html (' + Buffer.byteLength(platform) + ' bytes)');
+}
+
 // For Sonny's phone. One file with the café corner of the third scene.
 if (require.main === module) {
   const cafe = bundle('cafe-corner');
