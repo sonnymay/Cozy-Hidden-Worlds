@@ -30,6 +30,75 @@ test('a clue stays on the grass unless its target is down there',async()=>{
   }
 });
 
+test('compact layouts keep the clue above the bottom row of pictures',()=>{
+  // Check the cascade too. A later bottom rule used to undo both media queries.
+  const compact=css.slice(css.indexOf('@media (max-width: 880px), (max-height: 377px)'));
+  const rows=compact.slice(0,compact.indexOf('(min-aspect-ratio: 17/10)'));
+  const gaps=[...rows.matchAll(/#status:not\(\.top\)\s*\{bottom: calc\(max\([^}]+?\+ (\d+)px\)/g)];
+  assert.equal(gaps.length,2);
+  for(const [i,height] of [58,54].entries())assert.ok(Number(gaps[i][1])>=height+6,'space above the list');
+  const outsideMedia=compact.replace(/@media[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g,'');
+  assert.doesNotMatch(outsideMedia,/#status:not\(\.top\)\s*\{[^}]*bottom:/);
+});
+
+test('the music offer waits alongside the welcome and gives way to a requested clue',async()=>{
+  for(const [world,first] of [['floating-market','story'],['station','find']]){
+    const g=await start({width:480,height:320,world,reduced:true});
+    g.ui.status.offsetTop=194; // The bottom row and a 20 px home indicator.
+    g.handlers.resize();g.frames(2);
+    assert.ok(g.ui.status.classList.contains('top'));
+    assert.equal(g.ui.invite.hidden,false);
+    if(first==='story')g.ui.hint.onclick();
+    else g.ui.findItems.children[0].onclick();
+    assert.ok(g.ui.invite.hidden);
+    assert.ok(g.ui.status.classList.contains('clue'));
+    assert.equal(g.run('enabled'),false);
+  }
+});
+
+test('the raised clue clears the pastry drawer and its gold ring, then dismisses without collecting',async()=>{
+  for(const reduced of [false,true]){
+    const g=await start({width:800,height:600,reduced});
+    const {status,findItems,findNext,finds}=g.ui;
+    finds.getBoundingClientRect=()=>({left:242,right:558,top:537,bottom:591});
+    status.offsetTop=480; // One line, 44 px tall, 76 px above the bottom.
+    for(let page=1;page<5;page++)findNext.onclick();
+    const picture=findItems.children[13];
+    assert.equal(picture.hidden,false);
+    picture.onclick();
+    assert.match(status.textContent,/Mint macaron/);
+    assert.ok(status.classList.contains('top'),'the clue would hide its drawer');
+    picture.onclick();g.frames(30);
+    assert.ok(g.run('state.findHint'));
+    assert.ok(status.classList.contains('top'),'the ring reaches into the lower clue');
+    status.onclick({detail:0});
+    assert.ok(!status.classList.contains('on'));
+    assert.equal(g.run('state.findHint'),null);
+    assert.equal(g.ui.findCount.textContent,'0 / 15');
+  }
+});
+
+test('a waiting clue rechecks its wrapped height on resize and follows the view without measuring every frame',async()=>{
+  const g=await start({width:640,height:440,reduced:true});
+  const {status,game}=g.ui;
+  let reads=0,lowerEdge=440-67-63;
+  Object.defineProperty(status,'offsetTop',{get(){
+    reads++;
+    assert.ok(status.classList.contains('clue'),'measure with the dismiss button');
+    return status.classList.contains('top')?84:lowerEdge;
+  }});
+  for(let page=1;page<5;page++)g.ui.findNext.onclick();
+  g.ui.findItems.children[14].onclick(); // Tea at y=311 would be behind a two-line clue.
+  const clue=status.textContent;
+  assert.ok(status.classList.contains('top'));
+  lowerEdge=1024-8-53;
+  game.getBoundingClientRect=()=>({left:0,top:0,width:1536,height:1024});
+  g.handlers.resize();g.frames(30);
+  assert.equal(status.textContent,clue);
+  assert.ok(!status.classList.contains('top'),'the desktop leaves room at the bottom again');
+  assert.equal(reads,2);
+});
+
 test('every toy plays without words, points or saved progress, then settles',async()=>{
   for(const reduced of [false,true]){
     const g=await start({reduced});

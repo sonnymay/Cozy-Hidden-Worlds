@@ -281,3 +281,10 @@ Grow the hotel to 12 to 15 finds behind things that open, in `scenes/breadbox-ho
 - Player #1 saw a flat teal shape across the otter cook's ladle arm. It was a hole. The arm had been cut out of the painting and nothing was painted behind it, so the canal showed through. The chest, shoulder and apron are painted in, and the arm now stays on the shoulder while the ladle stirs.
 - All 47 guests checked at both ends of every movement. Limbs now bend softly out of the joint instead of turning as one stiff piece. Where a piece uncovers the guest, the gap is mended with that guest's own paint. The scene README lists who was repaired.
 - The butterflies are painted pictures and the steam is a soft curling wisp.
+
+## 2026-12-28 · Keep clues clear of Little finds
+
+- In compact landscape windows the picture row could cover the clue and its close button. Clues now sit above that row, wrap between side controls and move up when a hiding place or gold ring needs the space. The welcome leaves room for the music offer. Asking for a hint dismisses the offer without switching on sound.
+- All 366 tests passed, including four new checks for the layout rules, the first music offer, the mint macaron drawer with motion on and off, and a wrapped clue across a resize. Scene checks and the offline build passed.
+- Simulated the hotel layout at 26 screen sizes with two bottom insets and checked the market and station at seven sizes each. Rendered the offline hotel with Node canvas at eight sizes, tried all 15 picture hints and tapped Pip and the jam. The controls and inputs were simulated. Local Chromium was missing, the cloud browser could not reach the game and Qt WebEngine rendered a blank window. Live browser layout and physical touch remain unverified.
+- Next, check landscape clues on a real iPhone with sound and run the [five-find test](FUN_TEST.md) with 3–5 new players, including a hunt after breakfast. Safari and Firefox, save migration, accessibility, desktop packaging and asset rights still need checks before Sonny decides on Steam.

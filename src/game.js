@@ -51,7 +51,7 @@ function updateSound(){
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
 let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justFound = null, holdUntil = 0;
 let findNote = null, storyNote = null, clueShown = '', clued = new Set(); // The clue that is waiting, and what it says now.
-const RING='Look inside the gold ring.';
+const RING='Look inside the gold ring.', ringRadius=58; // Includes the outline.
 // Explain a second tap once. After that the player knows.
 function once(id,text){
  if(journal.data.taught.includes(id))return '';
@@ -72,13 +72,14 @@ const home=()=>{
 };
 const inEnding=()=>state.stage===story.tasks.length&&!delivered;
 function play({chord:tones,notes=[]}){if(tones)chord(tones);notes.forEach(n=>note(...n))}
-let clueTarget=null;
+let clueTarget=null, lowerClueTop=0;
 function message(txt,span=2.7,target=null){
  // A newer hint or guest reply takes priority over a pending thank-you.
  exchangeReply=null;
  chats?.hush();
- clueTarget=target;clueShown='';statusNode.classList.remove('clue');
- statusNode.textContent=txt;statusNode.classList.add('on');placeClue();toastUntil=performance.now()/1000+span;
+ clueTarget=target;clueShown=span===Infinity?txt:'';
+ statusNode.classList.toggle('clue',!!clueShown);
+ statusNode.textContent=txt;statusNode.classList.add('on');placeClue(true);toastUntil=performance.now()/1000+span;
 }
 // A clue waits on screen until its object is found or the player taps it away.
 // Short messages and speech may borrow its place, then it comes back.
@@ -94,7 +95,6 @@ function showClue(){
  const text=clueText();
  if(!text)return;
  message(text,Infinity,(findNote||storyNote).target);
- clueShown=text;statusNode.classList.add('clue');
 }
 function dismissClue(){
  if(!clueShown)return false;
@@ -107,10 +107,15 @@ function storyClue(){
  const task=story.tasks[state.stage];
  storyNote={text:task.clue,target:task};
 }
-// The clue rests on the grass at the very bottom. It only moves up when the
-// thing it talks about is down there. On an upright phone it has its own shelf.
-function placeClue(){
- statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>H-Math.max(80,H*.12));
+// Measure the lower position after the text wraps above the picture list.
+// While the camera moves, only the target and the ring change.
+function placeClue(measure=false){
+ if(measure && clueTarget){
+  statusNode.classList.remove('top');
+  lowerClueTop=statusNode.offsetTop ?? H;
+ }
+ const edge=Math.min(H-Math.max(80,H*.12),lowerClueTop-Math.max(24,ringRadius*cam.s));
+ statusNode.classList.toggle('top',!!clueTarget && screen(clueTarget.x,clueTarget.y).y>edge);
 }
 // While the player looks for a find, a guest may help instead of making small talk.
 function helpLine(id){
@@ -169,7 +174,8 @@ function resize(){
  const page=[W/PAGE.width,H/PAGE.height];
  normal=Math.max(full,...page);closest=Math.max(Math.min(...page)*2.6,normal*1.92);
  // In a big world, stay where the player was looking.
- goal=before && resized?{x:before.x,y:before.y,s:before.near*normal}:home();resized=true;constrain(goal);cam={...goal};syncZoom()
+ goal=before && resized?{x:before.x,y:before.y,s:before.near*normal}:home();resized=true;constrain(goal);cam={...goal};syncZoom();
+ if(clueTarget && statusNode.classList.contains('on'))placeClue(true);
 }
 function syncZoom(){
  const mode=goal.s>=normal*1.16?'fit':(goal.s<=fit*1.05&&crop()?'in':'near');
@@ -242,7 +248,7 @@ function tourView(){
 }
 function reveal(x,y,s){
  const panel=controlAreas()[2];
- const roomBelow=WH-y-58; // maximum ring radius including its outline
+ const roomBelow=WH-y-ringRadius;
  if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
  goal={x,y,s};constrain(goal);
  if(paused)cam={...goal};
@@ -253,6 +259,7 @@ function reveal(x,y,s){
 function hint(){
  exchangeView=null;
  if(inEnding())return;
+ mixer.endInvite(); // The first-visit question shares the upper clue space.
  if(delivered){
   // The story is done, so help with whatever is still hidden.
   const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
@@ -291,6 +298,7 @@ function clearFindHint(restoreView=false){
 }
 function findClue(item,done){
  if(inCard || inEnding()) return;
+ mixer.endInvite();
  exchangeView=null;
  if(done){message(item.name+' already found.');return}
  state.hint=0;
