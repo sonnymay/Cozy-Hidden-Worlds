@@ -3,10 +3,6 @@
 // because the artboard is twice that size. The plan with every joke is in
 // docs/scene-4-seaside-harbor.
 addScene((() => {
-  // Finds whose picture is painted. Add a name once its layer is in layers.js and
-  // the find is in the game. The rest of it is already written below.
-  const painted = ['lamp-plug'];
-
   const at = (x, y) => [2*x,2*y];
   const way = (...stops) => stops.map(([t, x = 0, y = 0, turn = 0, size = 1, face = 1]) => ({at: t, x: 2*x, y: 2*y, turn, size, face}));
   // ride goes at one speed, go slows down at every stop.
@@ -37,30 +33,30 @@ addScene((() => {
   // -- The finds ---------------------------------------------------------------
   // [name, what it is, place, x, y, clue, who is glad, thanks, more]
   const hidden = [
-    ['feather-duster','Feather duster',train,330,1452,'One pink flower is not a flower.','gull',''],
-    ['sand-bucket','Sand bucket',train,421,892,'The train wears it like a hat.','sloth','My bucket! I was… looking…'],
-    ['snow-globe','Snow globe',train,1446,1250,'It always snows in here.','penguin','Snow! At last!'],
+    ['feather-duster','Feather duster',train,330,1452,'One pink flower is not a flower.','gull','',{r: 30}],
+    ['sand-bucket','Sand bucket',train,421,892,'The train wears it like a hat.','sloth','My bucket! I was… looking…',{r: 26}],
+    ['snow-globe','Snow globe',train,1446,1250,'It always snows in here.','penguin','Snow! At last!',{r: 28}],
     ['lamp-plug','Lamp plug',hill,290,428,'Follow the long cord.','capybara','Oh. Was I sitting on that?',{glad: 'lift', r: 26}],
     ['sand-dollar','Sand dollar',hill,640,441,'A flat star from the sea.','sheep','Pretty! Can I eat it?'],
-    ['message-in-a-bottle','Message in a bottle',hill,985,326,'A letter for the sea.','kiwi-bird','Mail! It flew here!'],
-    ['crank-handle','Crank handle with a red knob',market,83,612,'Turn me round and round.','gull',''],
+    ['message-in-a-bottle','Message in a bottle',hill,985,326,'A letter for the sea.','kiwi-bird','Mail! It flew here!',{r: 26}],
+    ['crank-handle','Crank handle with a red knob',market,101,607,'Turn me round and round.','gull','',{r: 32}],
     ['blue-marble','Blue marble',market,535,792,'A tiny round sea in glass.','cat','So shiny! And not a fish.'],
-    ['little-anchor','Little anchor',market,297,640,'It keeps a boat from leaving.','shoebill','…Thank you.'],
-    ['light-bulb','Light bulb',cafes,1832,294,'One of the lights is too big.','gull',''],
-    ['snorkel-mask','Snorkel mask',cafes,1994,158,'You wear it to meet the fish.','bear','Now I match my ring!'],
-    ['sun-cream','Sun cream',cafes,1312,388,'It goes on your nose at noon.','turtle','My nose thanks you!'],
-    ['fishing-float','Fishing float',pier,1945,822,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.'],
-    ['ship-bell','Ship bell',pier,2216,962,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!'],
+    ['little-anchor','Little anchor',market,297,640,'It keeps a boat from leaving.','shoebill','…Thank you.',{r: 25}],
+    ['light-bulb','Light bulb',cafes,1832,294,'One of the lights is too big.','gull','',{r: 25}],
+    ['snorkel-mask','Snorkel mask',cafes,1994,158,'You wear it to meet the fish.','bear','Now I match my ring!',{r: 27}],
+    ['sun-cream','Sun cream',cafes,1312,388,'It goes on your nose at noon.','turtle','My nose thanks you!',{r: 25}],
+    ['fishing-float','Fishing float',pier,1945,822,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.',{r: 24}],
+    ['ship-bell','Ship bell',pier,2216,962,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!',{r: 30}],
     ['gold-coin','Gold coin',pier,1755,1222,'It shines under the water.','narwhal','A treasure! For my horn!',{needs: 'whale', home: 'below'}]
   ];
   // Where the layer of each find is painted. The rest are in a layer set of their own.
   const homes = {'lamp-plug': 'capybara'};
   const find = ([id, name, place, x, y, hint, reaction, thanks, {r = 22, home, ...more} = {}]) => ({id, name, place, x: 2*x, y: 2*y, r: 2*r, hint, reaction, thanks,
     layer: id, taken: true, cut: [2*(x-r),2*(y-r),4*r,4*r], ...more});
-  const found = home => hidden.filter(([id, , , , , , , , more]) => painted.includes(id) && (more?.home || homes[id] || 'finds')===home).map(find);
+  const found = home => hidden.filter(([id, , , , , , , , more]) => (more?.home || homes[id] || 'finds')===home).map(find);
   // The gull looks after the lamp. His three jobs come in this order, whatever is found first.
   const jobs = [['feather-duster','clean','Now the big lamp is clean.'],['crank-handle','turn','Now the big lamp can turn.'],['light-bulb','bulb','A new bulb, but still no light?']]
-    .filter(([id]) => painted.includes(id)).map(([find, move, line]) => ({find, piece: 'lamp', move, line}));
+    .map(([find, move, line]) => ({find, piece: 'lamp', move, line}));
 
   // -- Pull the Plug -------------------------------------------------------------
   // Two seconds out, two seconds in. A different surprise lies on the sand each time.
@@ -104,7 +100,7 @@ addScene((() => {
     words: {
       loading: 'The tide is coming in…', start: 'Tap the gull up on the lighthouse.',
       instructions: 'A harbor by the sea with a dark lighthouse. Drag to explore, pinch or scroll to zoom. Use Tab and Enter to tap. H gives a hint.',
-      wholeView: 'See the whole harbor', ending: 'Follow the light!', allFound: painted.length>1 ? 'All '+painted.length+' found!' : 'Found it!', allThanks: 'Look at the lamp!'
+      wholeView: 'See the whole harbor', ending: 'Follow the light!', allFound: 'All '+hidden.length+' found!', allThanks: 'Look at the lamp!'
     },
     places: [
       {id: train, name: 'Little Sea Station', x: 640, y: 1230, width: 1280, height: 612},
@@ -116,11 +112,18 @@ addScene((() => {
     tasks: [
       {find: 'gull', talks: true, label: 'Find the light keeper', tag: ['Light','keeper'], clue: 'Who keeps the lighthouse?', tip: 'Look up, by the big lamp.'},
       {find: 'harbor-master', talks: true, label: 'Find the harbor master', tag: ['Harbor','master'], clue: 'Who runs the harbor?', tip: 'He waves, with a blue cap on.'},
-      {find: 'lost-pup', all: true, label: 'Find what the lamp needs', tag: ['Light the','lamp'], clue: painted.length>1 ? 'Now find all the little things!' : 'Why is the lamp still dark?', tip: 'Tap a picture for a clue.'}
+      {find: 'lost-pup', all: true, label: 'Find what the lamp needs', tag: ['Light the','lamp'], clue: 'Now find all the little things!', tip: 'Tap a picture for a clue.'}
     ],
     waits: 'Ooh, I will need this soon!',
     steps: jobs,
-    lookalikes: [],
+    // Almost the thing on the list. The nearest guest knows better.
+    lookalikes: [
+      {x: 680, y: 1088, width: 96, height: 100, guest: 'sloth', line: 'That one… is for… flowers…'},
+      {x: 440, y: 439, width: 64, height: 56, guest: 'quokka', line: 'That’s my snack. It’s a cookie!'},
+      {x: 862, y: 722, width: 76, height: 80, guest: 'pufferfish', line: 'That winds up toys. No red knob!'},
+      {x: 1706, y: 280, width: 64, height: 88, guest: 'pelican', line: 'Not a light. That’s my lunch!'},
+      {x: 2238, y: 778, width: 100, height: 60, guest: 'zebra', line: 'Stripes like mine! But it’s candy.'}
+    ],
 
     ending: {
       piece: 'flying-plug', move: 'fly', duration: 22.5, calm: 'plug',
@@ -395,6 +398,6 @@ addScene((() => {
         fly: {length: 3.1, show: on('plug-in-hand',.2,2.8), steps: [go('plug-in-hand',.2,2.8,[284,429],[0,60,260,0,3],[.3,70,120,.3,2.6],[.6,60,-20,6.283,2.2],[.85,52,-44,6.283,1.4],[1,26,-44,6.283,.9])]}
       }),
       piece('finds',train,[],{},{finds: found('finds')})
-    ].filter(item => item.id!=='finds' || item.finds.length)
+    ]
   };
 })());
