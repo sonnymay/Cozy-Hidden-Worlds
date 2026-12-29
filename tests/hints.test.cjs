@@ -1,6 +1,90 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {start, targets} = require('./harness.cjs');
+const {start, targets, memory} = require('./harness.cjs');
+
+// Canvas sizes inside the side controls or above the portrait clue shelf.
+function turn(g,width,height){
+  g.ui.game.getBoundingClientRect=()=>({left:0,top:0,width,height});
+  g.handlers.resize();
+  g.frames(2);
+}
+
+test('turning a phone keeps the breakfast ring on screen and tappable',async()=>{
+  for(const reduced of [false,true]){
+    const g=await start({width:480,height:320,reduced,storage:memory('{"stage":2}')});
+    g.ui.hint.onclick();g.ui.hint.onclick();
+    g.frames(reduced?2:30);
+    turn(g,390,736);
+    assert.equal(g.ui.status.textContent,'Look inside the gold ring.');
+    const {x,y}=g.run('screen(story.tasks[2].x,story.tasks[2].y)');
+    assert.ok(x>40 && x<350 && y>70 && y<696,'the baker stays in reach');
+    g.tap(x,y);
+    assert.equal(g.run('state.stage'),3);
+  }
+});
+
+test('turning after a written clue costs no tap and keeps the selected picture after breakfast',async()=>{
+  const g=await start({width:480,height:320,storage:memory('{"stage":4}'),reduced:true});
+  for(let page=1;page<5;page++)g.ui.findNext.onclick();
+  g.ui.findItems.children[13].onclick();
+  assert.match(g.ui.status.textContent,/Mint macaron/);
+  turn(g,320,460);
+  assert.equal(g.run('state.findHint'),null);
+  g.ui.hint.onclick();
+  assert.equal(g.ui.status.textContent,'Open the pastry drawer.');
+  assert.equal(g.run('state.findHint?.item.id'),'macaron');
+});
+
+test('a find ring survives repeated turns and returns to the earlier place at the new scale',async()=>{
+  for(const reduced of [false,true]){
+    const g=await start({width:480,height:320,reduced,offline:true});
+    const picture=g.ui.findItems.children[3];
+    g.ui.findNext.onclick();
+    picture.onclick();picture.onclick();
+    const startTime=g.run('state.findHint.start');
+    // Turn mid-glide, then resize again as browser controls move.
+    turn(g,390,556);turn(g,390,736);
+    assert.equal(g.run('state.findHint?.start'),startTime);
+    assert.equal(g.ui.status.textContent,'Open the trunk.');
+    const {x,y}=g.run('screen(214,285)');
+    assert.ok(x>35 && x<355 && y>70 && y<700);
+    g.tap(x,y);
+    assert.equal(g.ui.findCount.textContent,'1 / 15');
+    assert.equal(g.run('state.findHint'),null);
+    assert.equal(g.run('goal.s'),g.run('normal'));
+    assert.equal(g.run('goal.x'),768);
+  }
+});
+
+test('a turn never brings back a find ring the player put away by dragging',async()=>{
+  const g=await start({width:480,height:320,reduced:true});
+  const picture=g.ui.findItems.children[1];
+  picture.onclick();picture.onclick();
+  g.drag(180,130,210,130);g.frames(2);
+  turn(g,390,556);
+  assert.equal(g.run('state.findHint'),null);
+  assert.match(g.ui.status.textContent,/Travel camera/);
+  picture.onclick();
+  assert.equal(g.run('state.findHint?.item.id'),'camera');
+  g.ui.status.onclick({detail:0});
+  turn(g,480,320);
+  assert.equal(g.run('state.findHint'),null);
+  assert.ok(!g.ui.status.classList.contains('on'));
+});
+
+test('the harbor coin stays uncovered and tappable when the checklist moves below the ring',async()=>{
+  const g=await start({world:'harbor',width:390,height:556,reduced:true});
+  const coin=g.ui.findItems.children[g.run("story.finds.findIndex(f=>f.id==='gold-coin')")];
+  coin.onclick();coin.onclick();
+  g.ui.finds.getBoundingClientRect=()=>({left:86,right:394,top:262,bottom:316});
+  turn(g,480,320);
+  g.frames(105); // Let the water settle.
+  assert.equal(g.run('state.findHint?.item.id'),'gold-coin');
+  const {x,y}=g.run('screen(...world.findCenter(state.findHint.item))');
+  assert.ok(y+g.run('ringRadius*cam.s')<262);
+  g.tap(x,y);
+  assert.deepEqual(Array.from(g.run('journal.data.found')),['gold-coin']);
+});
 
 test('two hints bring every breakfast target into reach on a phone, even above the checklist', async () => {
   const g = await start({width:390, height:844, reduced:true, offline:true});

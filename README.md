@@ -17,7 +17,7 @@ Explore a busy illustrated world at your own pace. Each small find helps a chara
 
 **Little finds** is an optional hunt for 15 objects in any order. Tap the blue sock, travel camera and teddy bear directly. Four more treasures hide on each floor. Tap a drawer, curtain or lid once to open it and collect the treasure inside. A small green check marks a place you've finished.
 
-When the pictures sit along the bottom, look just above them for your clue. It moves up if the hiding place or gold ring needs that space. Tap the clue or press **Esc** to put it away. Asking for a hint closes the first music offer. You can still turn sound on with the speaker.
+When the pictures sit along the bottom, look just above them for your clue. It moves up if the hiding place or gold ring needs that space. Turning your phone keeps the same clue and brings any active gold ring back into view. Tap the clue or press **Esc** to put it away. Asking for a hint closes the first music offer. You can still turn sound on with the speaker.
 
 Three other spots open to a little joke, one on each floor. Visit them as often as you like. Your breakfast and hunt progress stay the same.
 

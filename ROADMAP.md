@@ -1,6 +1,6 @@
 # Cozy Hidden Worlds roadmap
 
-Updated December 28, 2026. The project owner alone decides whether to offer the game for sale on Steam.
+Updated December 29, 2026. The project owner alone decides whether to offer the game for sale on Steam.
 
 ## Direction
 
@@ -37,10 +37,10 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 - [x] Dec 26 · Fox can answer the moon riddle after breakfast. Tapping the bed opens the postcard only when no Little finds clue is active. The luggage tag still works throughout.
 - [x] Dec 27 · Twelve hiding places and three jokes make a soft knock, rustle or pop as they open. Effects controls the volume. Pausing motion silences these sounds.
 - [x] Dec 28 · Landscape clues leave space for the picture list, the luggage tag and the side buttons. A clue moves up to reveal a low hiding place or hint ring.
-- [ ] Check the first hint, the mint macaron drawer and dismissing a clue in a narrow landscape browser. Turn the phone with a clue showing and try again with motion paused.
+- [x] Dec 29 · Turning the phone keeps the selected clue and its gold ring in view. Checked the first hint, mint macaron drawer and clue dismissal in a narrow landscape browser with motion on and paused.
 - [ ] Run the [five-find fun test](FUN_TEST.md) with riddles and helpful guests. Include a hunt after breakfast, then decide on the other ten.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
-- [ ] Test on a real iPhone with sound, and in Safari and Firefox.
+- [ ] Test on a real iPhone with sound, including turning the phone during a hint. Check Safari and Firefox.
 - [ ] Fix what those tests show. Sonny then decides whether the hotel is finished.
 
 - [x] Dec 25 · Worlds share sound, motion and lessons already seen. Each keeps its own progress.

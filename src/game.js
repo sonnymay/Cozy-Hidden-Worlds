@@ -162,19 +162,19 @@ function constrain(v){
 let resized=false;
 function resize(){
  exchangeView=null;tour=null;
- // Turning a phone moves the view but must not take the clue away.
- const kept=findNote;
- clearFindHint();
- if(kept)findNote={...kept,ring:''};
- const before=world && vast && {...goal,near:goal.s/normal};
+ // A find borrows the view. Resize the place we will return to as well.
+ const before=state.findHint?.returnTo || (vast && resized && goal);
+ const near=before && before.s/normal;
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height; // An upright phone keeps a shelf below it.
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
  const page=[W/PAGE.width,H/PAGE.height];
  normal=Math.max(full,...page);closest=Math.max(Math.min(...page)*2.6,normal*1.92);
- // In a big world, stay where the player was looking.
- goal=before && resized?{x:before.x,y:before.y,s:before.near*normal}:home();resized=true;constrain(goal);cam={...goal};syncZoom();
+ goal=before?{...before,s:near*normal}:home();resized=true;constrain(goal);
+ if(state.findHint)state.findHint.returnTo=goal;
+ if(state.findHint || state.hint)frameRing();
+ cam={...goal};syncZoom();
  if(clueTarget && statusNode.classList.contains('on'))placeClue(true);
 }
 function syncZoom(){
@@ -246,11 +246,17 @@ function tourView(){
  const m=Math.abs(a.s-b.s)<1e-6?k:(1/a.s-1/s)/(1/a.s-1/b.s);
  return {x:a.x+(b.x-a.x)*m,y:a.y+(b.y-a.y)*m,s};
 }
-function reveal(x,y,s){
+// A turn of the phone can reframe a ring without replaying the hint or its chime.
+function frameRing(scale=normal){
+ const {x,y}=state.findHint?findNote.target:story.tasks[state.stage];
+ let s=state.findHint?Math.max(normal,fit*1.65):Math.max(normal,Math.min(.85,fit*1.65),vast?0:scale*.75);
  const panel=controlAreas()[2];
  const roomBelow=WH-y-ringRadius;
  if(panel.top>H/2 && roomBelow>0)s=Math.max(s,(H-panel.top+5)/roomBelow);
  goal={x,y,s};constrain(goal);
+}
+function reveal(){
+ frameRing(cam.s);
  if(paused)cam={...goal};
  syncZoom();
  showClue();
@@ -281,7 +287,7 @@ function hint(){
  storyNote={text:target.tip,ring:RING,target};
  focus=-1;
  state.hint=Math.max(now,.0001);
- reveal(target.x,target.y,Math.max(normal,Math.min(.85,fit*1.65),vast?0:cam.s*.75));
+ reveal();
 }
 // A visual clue borrows the camera until the player finds the object or
 // switches clues. A manual pan or zoom takes ownership of the view instead.
@@ -327,7 +333,7 @@ function findClue(item,done){
  const returnTo=state.findHint?.returnTo || {...goal};
  state.findHint={item,start:now,returnTo};
  findNote={id:item.id,target:{x,y},text:plain,ring:closed?'Open the '+item.cover.name+'.':RING};
- reveal(x,y,Math.max(normal,fit*1.65));
+ reveal();
 }
 // A phone or a zoomed-in view can crop out part of a find's scene. Temporarily
 // frame all of it without changing the player's chosen camera position.
