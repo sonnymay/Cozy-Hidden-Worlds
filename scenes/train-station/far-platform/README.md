@@ -30,9 +30,9 @@ The track at the bottom is kept, because it goes on as the Sleeper’s track. Th
 | --- | --- | --- |
 | 1 · Seashell | In a striped sock on the washing line | The seal holds it to an ear and rocks like a wave. |
 | 2 · Banana | It is the yellow flag under the roof | The gorilla takes one bite, and offers the peel. |
-| 3 · Little spoon | A stem in the flower box | The soup blows a bubble as big as the pot. |
+| 3 · Wind chime | On the fence, with its leaf in the flower box | The warthog rings it for dinner, and the soup blows a bubble as big as the pot. |
 
-**Changed from the plan.** The seal already wears sunglasses, so the find there is a seashell. The gorilla’s chair is red and cream, so the banana hides among the flags. No wind chime was painted, so the spoon hides in the flower box.
+**Changed from the plan.** The seal already wears sunglasses, so the find there is a seashell. The gorilla’s chair is red and cream, so the banana hides among the flags. The little spoon was replaced by the wind chime on December 28.
 
 ## Loose things
 

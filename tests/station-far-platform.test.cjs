@@ -30,8 +30,8 @@ async function touch(g, x, y) {
 const drawn = (g, part, names) => names.filter(name => g.run(`(()=>{let hit=false;const p=story.pieces.find(p=>p.id==='${part}'),l=layerSets[p.layers].layers.find(l=>l.id==='${name}');
   const c=new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:k==='drawImage'?(i,x,y,w,h)=>{if(x===l.x&&y===l.y&&w===l.width&&h===l.height)hit=true}:()=>({addColorStop(){}}),set:()=>true});
   world.draw(c,now,state,null);return hit})()`)).join();
-const spots = {'seashell': [452, 665], 'banana': [1087, 487], 'little-spoon': [1745, 700]};
-const covers = [['far-platform-1', 'shell-in-sock', 'sand-left', 452, 665], ['far-platform-2', 'banana-flag', 'yellow-flag', 1087, 487], ['far-platform-3', 'spoon-stem', 'flower-up', 1745, 700]];
+const spots = {'seashell': [452, 665], 'banana': [1087, 487], 'wind-chime': [1789, 700]};
+const covers = [['far-platform-1', 'shell-in-sock', 'sand-left', 452, 665], ['far-platform-2', 'banana-flag', 'yellow-flag', 1087, 487], ['far-platform-3', 'hanging-chime', 'flower-up', 1789, 700]];
 const saved = () => {const entries = new Map();return {entries, storage: {getItem: k => entries.get(k) ?? null, setItem: (k, v) => entries.set(k,v)}}};
 
 // The corners of every picture of one guest, on the page, at one moment.
@@ -59,7 +59,7 @@ test('the far platform stands at its planned place, and every painted layer is w
 test('nine guests and three finds, and every line is one short sentence',() => {
   const {scene} = found(), {characters} = plan();
   assert.deepEqual([...scene.pieces.flatMap(p => (p.characters||[]).map(c => c.id))].sort(),[...characters].sort());
-  assert.deepEqual([...scene.pieces.flatMap(p => (p.finds||[]).map(f => f.id))].sort(),['banana', 'little-spoon', 'seashell']);
+  assert.deepEqual([...scene.pieces.flatMap(p => (p.finds||[]).map(f => f.id))].sort(),['banana', 'seashell', 'wind-chime']);
   const lines = [...scene.pieces.flatMap(p => [...(p.characters||[]).flatMap(c => c.says),...(p.finds||[]).flatMap(f => [f.riddle,f.hint,f.thanks])]),
     ...scene.tasks.flatMap(t => [t.label,t.clue,t.tip]),...scene.lookalikes.map(l => l.line),...Object.values(scene.words).filter(text => text!==scene.words.instructions),scene.postcard.headline,scene.postcard.text];
   for (const line of lines) assert.ok(line.length<=36,line);
@@ -75,8 +75,8 @@ test('the art notes are kept: one book, the purple scarf body, and the hammock b
   assert.ok(Math.abs(bed.x-1308*scale)<30 && Math.abs(bed.x+bed.width-1665*scale)<30,'it is tied to both posts');
   // Nobody stands on the track, which goes on as the track of the Sleeper.
   for (const l of layers) if (!l.ground) assert.ok(l.y+l.height<1060,l.id+' is on the track');
-  // The seal has sunglasses already, and no wind chime was painted.
-  assert.doesNotMatch(JSON.stringify(found().scene),/sunglasses|chime/i);
+  // The seal has sunglasses already, and the wind chime took the place of the spoon.
+  assert.doesNotMatch(JSON.stringify(found().scene),/sunglasses|spoon/i);
 });
 
 test('the room fits every budget at the size of the whole station',() => {
@@ -125,12 +125,12 @@ test('the finds are kept after a reload, and a new game hides them again',async 
   for (const [part, closed, open, x, y] of covers) {g.run(look(...world(x,y)));await settle(g);assert.equal(drawn(g,part,[closed,open]),closed)}
 });
 
-test('the banana is in one place at a time, and the spoon makes one very big bubble',async () => {
+test('the banana is in one place at a time, and the wind chime makes one very big bubble',async () => {
   const g = await room();let half = 0, peel = 0, bubble = 0;
   await touch(g,...spots.banana);
   for (let i=0;i<330;i++) {g.frames(1);const now = drawn(g,'far-platform-2',['banana-flag','banana-half','banana-peel']);assert.doesNotMatch(now,/,/);if (now==='banana-half') half++;if (now==='banana-peel') peel++}
   assert.ok(half>20 && peel>20);
-  await touch(g,...spots['little-spoon']);
+  await touch(g,...spots['wind-chime']);
   for (let i=0;i<330;i++) {g.frames(1);if (drawn(g,'far-platform-4',['soup-bubble'])) bubble++}
   assert.ok(bubble>60);assert.equal(drawn(g,'far-platform-4',['soup-bubble']),'');
 });
