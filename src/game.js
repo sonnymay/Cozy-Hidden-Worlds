@@ -465,11 +465,14 @@ function activate(x,y){
   return;
  }
  // Toys are silly for a moment and say nothing, so a waiting clue stays put.
- const toy=story.toys?.find(under);
+ const toy=story.toys?.find(t=>under(t) && (!t.needs || world.awake(t)));
  if(toy){
   // It may show the way to what it has started, and back again.
   if(toy.look && !paused && !world.tripView(now)){tripHome={...goal};partyFree=false}
-  world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)%stars.length]),.5,.05);return}
+  world.playToy(toy,now);note(voice(stars[story.toys.indexOf(toy)%stars.length]),.5,.05);
+  const line=toy.line && once(toy.id,toy.line); // Said the very first time only.
+  if(line)message(line.trim(),2.7);
+  return}
  if(item){
   const [k]=item;world.fire(k,x,y,now,false);
   if(story.sounds?.[k])play(story.sounds[k]);
@@ -558,7 +561,7 @@ function toggleMotion(){
 function playEnding(){
  const elapsed=now-state.endingAt, look=paused?null:ending.view(world,elapsed);
  if(look){goal={x:look.x,y:look.y,s:look.near?normal*look.near:full};constrain(goal)}
- for(let cue;(cue=ending.cues[nextCue])&&elapsed>=cue.at;nextCue++)if(!paused||cue.always)play(cue);
+ for(let cue;(cue=ending.cues[nextCue])&&elapsed>=cue.at;nextCue++)if(!paused||cue.always){play(cue);if(cue.line)tell(cue.guest,cue.line)}
  return elapsed>=ending.duration;
 }
 // The gold ring belongs to the hint system, so it looks the same in every world.

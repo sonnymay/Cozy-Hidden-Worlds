@@ -1,6 +1,6 @@
 # Scene 4 · Seaside Harbor
 
-**Approved by Sonny. Painting has started.** Nothing is coded yet. Spoiler warning: this page says where everything hides.
+**Built as a preview at `?world=harbor`.** All 45 guests, Pull the Plug, the lamp story and the ending are in. Only 1 of the 15 finds has a picture so far, so the preview has one find. See [what is still to paint](../../scenes/harbor/ASSETS.md#still-to-paint). Spoiler warning: this page says where everything hides.
 
 The plan is Claude chat’s. [scene-4-data.json](scene-4-data.json) is the source, and this page is a summary of it. If the two differ, the JSON is right.
 
@@ -16,7 +16,7 @@ The sketch under the labels still shows the old animals. The labels show the new
 
 ## Size and places
 
-The world is **2304 × 1536**, with 5 places, 45 guests, 15 finds and 5 lookalikes. All spots are a first guess from the sketch. They move once the art is in.
+The world is **2304 × 1536**, with 5 places, 45 guests, 15 finds and 5 lookalikes. The spots of the finds are the ones measured on the finished background.
 
 | Place | Guests | Finds |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | D | **Lamp plug** · story | Lighthouse Hill | Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go. | “Follow the long cord.” |
 | E | **Sand dollar** | Lighthouse Hill | Set in the stone wall like a round stone. | “A flat star from the sea.” |
 | F | **Message in a bottle** | Lighthouse Hill | Between the rocks at the shore. | “A letter for the sea.” |
-| G | **Crank handle with a red knob** · story | Fish Market | On the side of the fish scale, like its own handle. | “Turn me round and round.” |
+| G | **Crank handle with a red knob** · story | Fish Market | On the little sign on the house wall, like its own handle. | “Turn me round and round.” |
 | H | **Blue marble** | Fish Market | On the ice, next to the fish. | “A tiny round sea in glass.” |
 | I | **Little anchor** | Fish Market | On the stall post, used as a hook. | “It keeps a boat from leaving.” |
 | J | **Light bulb** · story | Beach Cafés | In the string of café lights. | “One of the lights is too big.” |
@@ -199,6 +199,8 @@ Two lookalikes changed with them: the pocket mirror is now a **sand cookie**, th
 
 The other finds have no clash.
 
-## One thing to settle before the build
+## Decided for the build
 
-- **The snow globe** belongs to the Little Sea Station, but its spot (1375, 1283) lies inside the outline of the Pier.
+- **A thin dark line around every guest** (style B, Sonny’s pick). 2 scene pixels wide, dark warm brown `#552F17`, about 95% solid, with a soft edge of about 1 pixel. It goes around the outside of the guest and what they hold, also on Pip, the harbor master and the lost pup. Finds never get a line, and there is none where two moving parts join.
+- **The octopus in the Fish Market keeps his chef hat.** The octopus in the station café wears the same one. It is a running joke.
+- **The snow globe** counts for the Little Sea Station, although its post stands close to the pier.
