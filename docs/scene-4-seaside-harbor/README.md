@@ -107,19 +107,19 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | | Find | Place | Hides | Clue |
 | --- | --- | --- | --- | --- |
 | A | **Feather duster** · story | Little Sea Station | Stuck in the pink flowers by the track. | “One pink flower is not a flower.” |
-| B | **Sand bucket** | Little Sea Station | Upside down on the train’s chimney. | “The train wears it like a hat.” |
+| B | **Sand bucket** | Little Sea Station | Upside down on the train's chimney. | “The train wears it like a hat.” |
 | C | **Snow globe** | Little Sea Station | On a quay post, like a lamp. | “It always snows in here.” |
-| D | **Lamp plug** · story | Lighthouse Hill | Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go. | “Follow the long cord.” |
-| E | **Sand dollar** | Lighthouse Hill | Set in the stone wall like a round stone. | “A flat star from the sea.” |
-| F | **Message in a bottle** | Lighthouse Hill | Between the rocks at the shore. | “A letter for the sea.” |
-| G | **Crank handle with a red knob** · story | Fish Market | On the little sign on the house wall, like its own handle. | “Turn me round and round.” |
-| H | **Blue marble** | Fish Market | On the ice, next to the fish. | “A tiny round sea in glass.” |
+| D | **Lamp plug** · story | Lighthouse Hill | Next to the capybara. He lies on the cord. Tap it, and he lifts his paws. | “Follow the long cord.” |
+| E | **Sand dollar** | Lighthouse Hill | On the stone steps by the water, like a round stone. | “No shop takes this dollar.” |
+| F | **Message in a bottle** | Lighthouse Hill | In the sea, between the two rocks. | “A letter for the sea.” |
+| G | **Crank handle with a red knob** · story | Fish Market | On the wooden plate on the house wall, like a window handle. | “It loves to go round and round.” |
+| H | **Blue marble** | Fish Market | On the ice, like a blue ice cube. | “One ice cube never melts.” |
 | I | **Little anchor** | Fish Market | On the stall post, used as a hook. | “It keeps a boat from leaving.” |
-| J | **Light bulb** · story | Beach Cafés | In the string of café lights. | “One of the lights is too big.” |
+| J | **Light bulb** · story | Beach Cafés | In the string of café lights, in an empty holder. | “One of the lights is too big.” |
 | K | **Snorkel mask** | Beach Cafés | On the green window shutter. | “You wear it to meet the fish.” |
-| L | **Sun cream** | Beach Cafés | On the little shop’s window sill. | “It goes on your nose at noon.” |
+| L | **Sun cream** | Beach Cafés | On the little shop's window sill. | “It goes on your nose at noon.” |
 | M | **Fishing float** | The Pier | On the rope, next to the life ring. | “It bobs up when a fish says hi.” |
-| N | **Ship bell** | The Pier | On top of the last pier post. | “Ding-ding, the boat is leaving!” |
+| N | **Ship bell** | The Pier | On the last pier post. | “Ding-ding, the boat is leaving!” |
 | O | **Gold coin** | The Pier | On the sand. It shows only when the water is out. | “It shines under the water.” |
 
 | Lookalike | Looks like | Place | The difference |

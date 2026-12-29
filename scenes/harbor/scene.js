@@ -33,24 +33,24 @@ addScene((() => {
   // -- The finds ---------------------------------------------------------------
   // [name, what it is, place, x, y, clue, who is glad, thanks, more]
   const hidden = [
-    ['feather-duster','Feather duster',train,330,1452,'One pink flower is not a flower.','gull','',{r: 30}],
-    ['sand-bucket','Sand bucket',train,421,892,'The train wears it like a hat.','sloth','My bucket! I was… looking…',{r: 26}],
-    ['snow-globe','Snow globe',train,1446,1250,'It always snows in here.','penguin','Snow! At last!',{r: 28}],
-    ['lamp-plug','Lamp plug',hill,290,428,'Follow the long cord.','capybara','Oh. Was I sitting on that?',{glad: 'lift', r: 26}],
-    ['sand-dollar','Sand dollar',hill,640,441,'A flat star from the sea.','sheep','Pretty! Can I eat it?'],
-    ['message-in-a-bottle','Message in a bottle',hill,985,326,'A letter for the sea.','kiwi-bird','Mail! It flew here!',{r: 26}],
-    ['crank-handle','Crank handle with a red knob',market,101,607,'Turn me round and round.','gull','',{r: 32}],
-    ['blue-marble','Blue marble',market,535,792,'A tiny round sea in glass.','cat','So shiny! And not a fish.'],
-    ['little-anchor','Little anchor',market,297,640,'It keeps a boat from leaving.','shoebill','…Thank you.',{r: 25}],
-    ['light-bulb','Light bulb',cafes,1832,294,'One of the lights is too big.','gull','',{r: 25}],
-    ['snorkel-mask','Snorkel mask',cafes,1994,158,'You wear it to meet the fish.','bear','Now I match my ring!',{r: 27}],
-    ['sun-cream','Sun cream',cafes,1312,388,'It goes on your nose at noon.','turtle','My nose thanks you!',{r: 25}],
-    ['fishing-float','Fishing float',pier,1945,822,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.',{r: 24}],
-    ['ship-bell','Ship bell',pier,2216,962,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!',{r: 30}],
-    ['gold-coin','Gold coin',pier,1755,1222,'It shines under the water.','narwhal','A treasure! For my horn!',{needs: 'whale', home: 'below'}]
+    ['feather-duster','Feather duster',train,447,1455,'One pink flower is not a flower.','gull','',{r: 30}],
+    ['sand-bucket','Sand bucket',train,421,909,'The train wears it like a hat.','sloth','My bucket! I was… looking…',{r: 36}],
+    ['snow-globe','Snow globe',train,1444,1255,'It always snows in here.','penguin','Snow! At last!',{r: 32}],
+    ['lamp-plug','Lamp plug',hill,300,426,'Follow the long cord.','capybara','Oh. Was I sitting on that?',{glad: 'lift', r: 30}],
+    ['sand-dollar','Sand dollar',hill,120,334,'No shop takes this dollar.','moth','Pretty! Can I eat it?',{r: 28}],
+    ['message-in-a-bottle','Message in a bottle',hill,911,327,'A letter for the sea.','kiwi-bird','Mail! It flew here!',{r: 28}],
+    ['crank-handle','Crank handle with a red knob',market,109,608,'It loves to go round and round.','gull','',{r: 36}],
+    ['blue-marble','Blue marble',market,543,786,'One ice cube never melts.','cat','So shiny! And not a fish.',{r: 26}],
+    ['little-anchor','Little anchor',market,303,643,'It keeps a boat from leaving.','shoebill','…Thank you.',{r: 28}],
+    ['light-bulb','Light bulb',cafes,1832,304,'One of the lights is too big.','gull','',{r: 28}],
+    ['snorkel-mask','Snorkel mask',cafes,1994,152,'You wear it to meet the fish.','bear','Now I match my ring!',{r: 28}],
+    ['sun-cream','Sun cream',cafes,1305,376,'It goes on your nose at noon.','turtle','My nose thanks you!',{r: 28}],
+    ['fishing-float','Fishing float',pier,1941,834,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.',{r: 28}],
+    ['ship-bell','Ship bell',pier,2215,1020,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!',{r: 34}],
+    ['gold-coin','Gold coin',pier,1755,1218,'It shines under the water.','narwhal','A treasure! For my horn!',{r: 28, needs: 'whale', home: 'below'}]
   ];
   // Where the layer of each find is painted. The rest are in a layer set of their own.
-  const homes = {'lamp-plug': 'capybara'};
+  const homes = {'lamp-plug': 'capybara', 'blue-marble': 'ice-box'};
   const find = ([id, name, place, x, y, hint, reaction, thanks, {r = 22, home, ...more} = {}]) => ({id, name, place, x: 2*x, y: 2*y, r: 2*r, hint, reaction, thanks,
     layer: id, taken: true, cut: [2*(x-r),2*(y-r),4*r,4*r], ...more});
   const found = home => hidden.filter(([id, , , , , , , , more]) => (more?.home || homes[id] || 'finds')===home).map(find);
@@ -75,8 +75,9 @@ addScene((() => {
 
   // -- The ending, in seconds ------------------------------------------------------
   const click = 3, night = 3.6, sweep = 5.2, sail = 9.4, hug = 15, gag = 17.6;
-  const seat = [[2340,1500],[2050,1478],[1800,1420],[1700,1350]].map(([x, y]) => [x-1700,y-1350]);
-  const jumps = [[1700,1290],[1592,1228],[1410,1125],[1070,1190]].map(([x, y]) => [x-1770,y-1251]);
+  const berth = [1745,1352], leap = [1745,1300];
+  const seat = [[2400,1500],[2050,1470],[1860,1405],berth].map(([x, y]) => [x-berth[0],y-berth[1]]);
+  const jumps = [leap,[1592,1228],[1410,1125],[955,1200]].map(([x, y]) => [x-leap[0],y-leap[1]]);
   const hops = jumps.slice(1).flatMap(([x, y], i) => {const [u, v] = jumps[i];return [[(i+.5)/3,(x+u)/2,Math.min(y,v)-90,i%2 ? -.12 : .1],[(i+1)/3,x,y]]});
   const circle = Array.from({length: 17}, (_, i) => {const a = i/16*2*Math.PI;return [i/16,-34+34*Math.cos(a),11*Math.sin(a),.05*Math.sin(4*a),1,Math.max(-1,Math.min(1,3*Math.sin(a)))]});
   const lampOn = keep(0,['lamp-4','cord-in'],['lamp-1','lamp-2','lamp-3','cord-loose']);
@@ -118,11 +119,11 @@ addScene((() => {
     steps: jobs,
     // Almost the thing on the list. The nearest guest knows better.
     lookalikes: [
-      {x: 680, y: 1088, width: 96, height: 100, guest: 'sloth', line: 'That one… is for… flowers…'},
-      {x: 440, y: 439, width: 64, height: 56, guest: 'quokka', line: 'That’s my snack. It’s a cookie!'},
-      {x: 862, y: 722, width: 76, height: 80, guest: 'pufferfish', line: 'That winds up toys. No red knob!'},
-      {x: 1706, y: 280, width: 64, height: 88, guest: 'pelican', line: 'Not a light. That’s my lunch!'},
-      {x: 2238, y: 778, width: 100, height: 60, guest: 'zebra', line: 'Stripes like mine! But it’s candy.'}
+      {x: 684, y: 1065, width: 60, height: 62, guest: 'sloth', line: 'That one… is for… flowers…'},
+      {x: 629, y: 380, width: 60, height: 60, guest: 'sheep-with-a-sun-hat', line: 'That’s my snack. It’s a cookie!'},
+      {x: 953, y: 698, width: 60, height: 60, guest: 'pufferfish', line: 'That winds up toys. No red knob!'},
+      {x: 1702, y: 284, width: 60, height: 60, guest: 'pelican', line: 'Not a light. That’s my lunch!'},
+      {x: 2222, y: 787, width: 62, height: 60, guest: 'zebra', line: 'Stripes like mine! But it’s candy.'}
     ],
 
     ending: {
@@ -173,6 +174,9 @@ addScene((() => {
       piece('lights',cafes,[],{ring: {length: 1.6, steps: [act('cafe-lights','shake',.02,0,1.6,[1800,192])]}},{
         toys: [{id: 'string-lights', x: 3600, y: 500, width: 920, height: 120, move: 'ring'}], idle: [{layers: ['cafe-lights'], sway: .004, every: 4.6, pivot: at(1800,192)}]
       }),
+
+      // Everybody stands in front of these.
+      piece('finds',train,[],{},{finds: found('finds')}),
 
       // -- Lighthouse Hill ------------------------------------------------------------
       piece('moth',hill,[guest('moth','Moth in love with the lamp',[232,142],62,['moth','moth-free'],['Wake up, big lamp.','I brought you flowers.'],{act: 'sway', pace: 1.4, r: 34, spring: .3, lantern: false,
@@ -282,7 +286,7 @@ addScene((() => {
       ],{
         sniff: {length: 3.2, steps: [go(['cat-fish','cat-paw'],0,3.2,[430,652],[0],[.22,20,-6,.3],[.45,20,-6,.3],[.6],[1]), go('cat',0,3.2,[500,798],[0],[.22,-3,0,-.03],[.45,-3,0,-.03],[.62,5,0,.06],[.82,5,0,.06],[1])]},
         drop: {length: 3, steps: [go('moustache',0,3,[629,734],[0],[.1,3,10,.3],[.2,-4,34,-.3],[.28,0,58,.1],[.66,0,58,.1],[.84,0,-4],[1]), act('lobster','hop',14,.4,1,[628,800])]}
-      }).tap('cat','sniff').tap('lobster','drop'),
+      },{finds: found('ice-box')}).tap('cat','sniff').tap('lobster','drop'),
       piece('shoebill',market,[guest('shoebill','Shoebill with a basket',[336,884],185,['shoebill'],['…','…'],{act: 'doze', pace: .35, spring: 0,
         habit: {every: 8.3, first: 3, steps: [go('shoebill',0,1.4,[336,884],[0],[.3,0,0,.03],[.7,0,0,.03],[1])]}})],{
         fish: {length: 4, show: [...on('basket-fish-1',.1,3.8),...on('basket-fish-2',.8,3.1),...on('basket-front',.1,3.8)], steps: [ride('basket-fish-1',.1,.8,[355,824],[0,96,40,-2.4],[.5,46,-96,-1],[1]), ride('basket-fish-2',.8,.8,[376,818],[0,84,48,-2.4],[.5,40,-90,-1],[1]),
@@ -390,14 +394,13 @@ addScene((() => {
 
       // -- Coming home --------------------------------------------------------------------
       piece('rescue',pier,[],{
-        arrive: {length: 6, show: [...on('rescue-boat',0,3.2),...on('jumping-pup',3.3,2.28)], keep: keep(3.2,['empty-boat']), steps: [
-          go('rescue-boat',0,3.2,[1700,1350],[0,...seat[0]],[.4,...seat[1],.04],[.78,...seat[2],-.04],[1]), act('empty-boat','squash',.05,3.2,1,[1700,1350]),
-          ride('jumping-pup',3.3,2.3,[1770,1251],[0,...jumps[0]],...hops)]}
-      },{idle: [{layers: ['rescue-boat','empty-boat'], rise: 4, sway: .015, every: 3.7, pivot: at(1700,1350)}]}),
+        arrive: {length: 6, show: [...on('rescue-boat',0,3.2),...on('boat-foam',0,4.6),...on('jumping-pup',3.3,2.28)], keep: keep(3.2,['empty-boat']), steps: [
+          go(['rescue-boat','boat-foam'],0,3.2,berth,[0,...seat[0]],[.4,...seat[1],.04],[.78,...seat[2],-.04],[1]), fade('boat-foam',1,0,3.4,1.2), act('empty-boat','squash',.05,3.2,1,berth),
+          ride('jumping-pup',3.3,2.3,[1748,1247],[0,...jumps[0]],...hops)]}
+      },{idle: [{layers: ['rescue-boat','boat-foam','empty-boat'], rise: 4, sway: .015, every: 3.7, pivot: at(...berth)}]}),
       piece('flying-plug',hill,[],{
-        fly: {length: 3.1, show: on('plug-in-hand',.2,2.8), steps: [go('plug-in-hand',.2,2.8,[284,429],[0,60,260,0,3],[.3,70,120,.3,2.6],[.6,60,-20,6.283,2.2],[.85,52,-44,6.283,1.4],[1,26,-44,6.283,.9])]}
-      }),
-      piece('finds',train,[],{},{finds: found('finds')})
+        fly: {length: 3.1, show: on('plug-in-hand',.2,2.8), steps: [go('plug-in-hand',.2,2.8,[300,426],[0,60,260,0,3],[.3,70,120,.3,2.6],[.6,60,-20,6.283,2.2],[.85,4,-44,6.283,1.4],[1,-12,-42,6.283,.9])]}
+      })
     ]
   };
 })());
