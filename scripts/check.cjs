@@ -100,6 +100,9 @@ function check({scenes, sets, worlds} = load()) {
         const x = piece.x+f.x*piece.scale, y = piece.y+f.y*piece.scale;
         bad(x > 0 && y > 0 && x < W && y < H, f.id + ' is outside the world');
         bad(!piece.travels, f.id + ' is on something that travels');
+        // A hint has to be able to show it, so something must bring it out.
+        const by = f.needs && scene.pieces.flatMap(p => p.toys).find(t => t.id === f.by);
+        bad(!f.needs || by, f.id + ' is hidden at first, and no toy (by) brings it out');
         if (big) {
           const room = scene.places.find(p => p.id === (f.place || piece.place));
           bad(room && Math.abs(x-room.x) <= room.width/2 && Math.abs(y-room.y) <= room.height/2, f.id + ' is outside its own place');

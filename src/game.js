@@ -569,6 +569,8 @@ function drawHintRing(){
  const find=state.findHint, target=find?.item || (state.hint && story.tasks[state.stage]);
  const age=now-(find?.start ?? state.hint);
  if(!target)return;
+ // The ring never stands around something nobody can see.
+ if(find)world.uncover?.(target,now);
  const [x,y]=find?world.findCenter(target):[target.x,target.y];
  ctx.beginPath();ctx.arc(x,y,Math.min(50,target.r+7)+(paused?0:4*Math.sin(age*4)),0,2*Math.PI);
  ctx.lineWidth=8;ctx.strokeStyle='#86441f';ctx.stroke();
