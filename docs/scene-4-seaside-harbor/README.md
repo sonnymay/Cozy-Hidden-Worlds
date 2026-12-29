@@ -1,6 +1,6 @@
 # Scene 4 · Seaside Harbor
 
-**Built as a preview at `?world=harbor`.** All 45 guests, Pull the Plug, the lamp story and the ending are in. Only 1 of the 15 finds has a picture so far, so the preview has one find. See [what is still to paint](../../scenes/harbor/ASSETS.md#still-to-paint). Spoiler warning: this page says where everything hides.
+**Built as a preview at `?world=harbor`.** All 45 guests, all 15 finds, the 5 lookalikes, Pull the Plug, the lamp story and the ending are in. See [what is still to paint](../../scenes/harbor/ASSETS.md#still-to-paint). Spoiler warning: this page says where everything hides.
 
 The plan is Claude chat’s. [scene-4-data.json](scene-4-data.json) is the source, and this page is a summary of it. If the two differ, the JSON is right.
 

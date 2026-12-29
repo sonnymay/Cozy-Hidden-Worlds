@@ -1167,7 +1167,7 @@
    "name": "Crank handle with a red knob",
    "hides": "On the little sign on the house wall, like its own handle.",
    "clue": "Turn me round and round.",
-   "spot": [83, 612],
+   "spot": [101, 607],
    "storyStep": 2
   },
   {

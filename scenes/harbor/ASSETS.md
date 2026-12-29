@@ -6,6 +6,7 @@
 | All 45 guests and their moving pieces | Claude's master pack, painted by ChatGPT and Gemini, all checked |
 | Harbor master, lost pup | Claude's master pack |
 | Big plug, drain, whale, sea floor | The plug pack |
+| 14 finds and 5 lookalikes | Painted by Gemini, Tasks 054 and 055 |
 | Lamp plug | A stand-in drawn by Claude, until the painted one is here |
 | Pup jumping, empty boat, pup hug, crab at the tea party, lost socks | Task 056, `art/scene-4-ending` |
 | Pip | The painted Pip of the Floating Market, `actors/pip.webp` |
@@ -26,14 +27,18 @@ It is painted into the pictures, so it costs nothing while playing.
 
 The octopus in the Fish Market keeps his chef hat, like the octopus in the station café.
 
+## Finds and lookalikes
+
+14 finds and 5 lookalikes were painted by Gemini (Tasks 054 and 055) on pink paper. The pink was taken away, the paper grain was smoothed with `tools/smooth_grain.py`, and each picture was made to fit its hiding place.
+
+- **Strength 4**, for pale dots or flowers: sand bucket, snow globe, sand dollar, sand cookie, yellow pear.
+- **Strength 9**, for the rest: feather duster, message in a bottle, crank handle, blue marble, little anchor, light bulb, snorkel mask, sun cream, fishing float, ship bell, gold coin, blue flower pot, toy wind-up key, mint candy.
+- No outline was added.
+- The sand bucket stands upside down on the chimney, so in the world its sand and most of its handle are out of sight, and its rim is bent to match. Its icon shows the whole painting. The bottle leans a little.
+
+The pictures in the world are in `art/finds/` (the coin is in `art/below/`, under the water). The bigger icons for the list are in `art/small/`. To swap one, replace both files and keep the middle in the same place. Its words, place and tap circle are in [scene.js](scene.js).
+
 ## Still to paint
-
-**Finds.** The words, places, clues and thanks of all 15 are in [scene.js](scene.js). These 14 have no picture in the repository, so they are not in the game yet:
-`feather-duster`, `sand-bucket`, `snow-globe`, `sand-dollar`, `message-in-a-bottle`, `crank-handle`, `blue-marble`, `little-anchor`, `light-bulb`, `snorkel-mask`, `sun-cream`, `fishing-float`, `ship-bell`, `gold-coin`
-
-To add one: put its picture in `art/finds/`, list it in `layers.js` under `harbor/finds` (`gold-coin` goes in `harbor/below`), and add its name to `painted` at the top of `scene.js`. Finds get no line.
-
-**Lookalikes.** Blue flower pot, sand cookie, toy wind-up key, yellow pear, mint candy.
 
 **Surprises on the sand.** Flat fish in bed, bathtub with a fish, clam choir, shrimp with a vacuum cleaner. The tea party and the socks take turns until then.
 
