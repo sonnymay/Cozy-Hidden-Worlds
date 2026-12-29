@@ -1682,6 +1682,8 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     quiet(on) {still = on;if (on) {hearts.length = landing.length = 0;partyAt = -99;trip = null}},
     // Something may only be there while a layer of its piece is.
     awake(item) {const piece = item.needs && pieceOf(item);return !piece || shown(piece,piece.layers.find(layer => layer.id===item.needs))},
+    // Shows what a hint points at: plays the toy that brings it out, if it is hidden now.
+    uncover(item, time) {if (item.by && !this.awake(item)) this.playToy(toys.find(toy => toy.id===item.by),time)},
     // What is said for a find that moves the story on, or that has to wait its turn.
     stepLine(id) {const i = story.findIndex(step => step.find===id);return i<0 ? undefined : i<told ? story[told-1].line : data.waits},
     reset() {trip = null;told = 0;telling = -Infinity;turned.clear();playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
@@ -2715,7 +2717,7 @@ addScene((() => {
     ['sun-cream','Sun cream',cafes,1305,376,'It goes on your nose at noon.','turtle','My nose thanks you!',{r: 28}],
     ['fishing-float','Fishing float',pier,1941,834,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.',{r: 28}],
     ['ship-bell','Ship bell',pier,2215,1020,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!',{r: 34}],
-    ['gold-coin','Gold coin',pier,1755,1218,'It shines under the water.','narwhal','A treasure! For my horn!',{r: 28, needs: 'whale', home: 'below'}]
+    ['gold-coin','Gold coin',pier,1755,1218,'It shines under the water.','narwhal','A treasure! For my horn!',{r: 28, needs: 'whale', by: 'plug', home: 'below'}]
   ];
   // Where the layer of each find is painted. The rest are in a layer set of their own.
   const homes = {'lamp-plug': 'capybara', 'blue-marble': 'ice-box'};
@@ -3669,6 +3671,8 @@ function drawHintRing(){
  const find=state.findHint, target=find?.item || (state.hint && story.tasks[state.stage]);
  const age=now-(find?.start ?? state.hint);
  if(!target)return;
+ // The ring never stands around something nobody can see.
+ if(find)world.uncover?.(target,now);
  const [x,y]=find?world.findCenter(target):[target.x,target.y];
  ctx.beginPath();ctx.arc(x,y,Math.min(50,target.r+7)+(paused?0:4*Math.sin(age*4)),0,2*Math.PI);
  ctx.lineWidth=8;ctx.strokeStyle='#86441f';ctx.stroke();
