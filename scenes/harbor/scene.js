@@ -60,7 +60,7 @@ addScene((() => {
     ['sun-cream','Sun cream',cafes,1305,376,'It goes on your nose at noon.','turtle','My nose thanks you!',{r: 28}],
     ['fishing-float','Fishing float',pier,1941,834,'It bobs up when a fish says hi.','basset-hound','Now I can really fish.',{r: 28}],
     ['ship-bell','Ship bell',pier,2215,1020,'Ding-ding, the boat is leaving!','penguin-in-a-deck-chair-2','Ding! One more coconut!',{r: 34}],
-    ['gold-coin','Gold coin',pier,1755,1218,'It shines under the water.','narwhal','A treasure! For my horn!',{r: 28, needs: 'whale', home: 'below'}]
+    ['gold-coin','Gold coin',pier,1755,1218,'It shines under the water.','narwhal','A treasure! For my horn!',{r: 28, needs: 'whale', by: 'plug', home: 'below'}]
   ];
   // Where the layer of each find is painted. The rest are in a layer set of their own.
   const homes = {'lamp-plug': 'capybara', 'blue-marble': 'ice-box'};

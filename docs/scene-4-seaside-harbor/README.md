@@ -139,7 +139,7 @@ A rough mock-up to show the joke, not final art.
 - Tap the basset hound or the big plug. His hook pulls out the harbor’s plug, and all the water runs out in 2 seconds. The first time only, a line says “Oops, he pulled the plug!”
 - The harbor stays empty until the next tap. Then the water comes back in 2 seconds.
 - The rowing boats, the narwhal and the flamingo sit down on the sand. The penguins’ boat sits on a sleeping whale. Tap the whale: he snores, and the boat goes up and down.
-- The **gold coin** shows only while the water is out. The dog’s rod shakes a little now and then, and more when only the coin is left.
+- The **gold coin** shows only while the water is out. The dog’s rod shakes a little now and then, and more when only the coin is left. Ask for its gold ring, and the plug comes out by itself.
 - Every pull shows one surprise on the sand, in this order, then from the start again:
   1. A crab has a tea party all by himself
   2. A flat fish asleep in a real bed

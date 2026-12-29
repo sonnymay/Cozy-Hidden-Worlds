@@ -767,6 +767,8 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     quiet(on) {still = on;if (on) {hearts.length = landing.length = 0;partyAt = -99;trip = null}},
     // Something may only be there while a layer of its piece is.
     awake(item) {const piece = item.needs && pieceOf(item);return !piece || shown(piece,piece.layers.find(layer => layer.id===item.needs))},
+    // Shows what a hint points at: plays the toy that brings it out, if it is hidden now.
+    uncover(item, time) {if (item.by && !this.awake(item)) this.playToy(toys.find(toy => toy.id===item.by),time)},
     // What is said for a find that moves the story on, or that has to wait its turn.
     stepLine(id) {const i = story.findIndex(step => step.find===id);return i<0 ? undefined : i<told ? story[told-1].line : data.waits},
     reset() {trip = null;told = 0;telling = -Infinity;turned.clear();playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},

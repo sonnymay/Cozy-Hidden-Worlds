@@ -46,7 +46,7 @@ The [test corner](../tests/fixtures/test-corner/scene.js) uses all of this. Run 
 | **Camera in the ending** | `ending.look: [{at, x, y, near}, {at, follow, near}, …]`. `follow` is a guest or a piece. `near: 1` is normal size. Without `near` the whole world is in view. `ending.call` brings a traveller. |
 | **Party for the last find** | `party: {duration, look}`. The camera follows `look`, everybody jumps and all the finds parade past. A touch gives the camera back. Then `groupPhoto` opens. |
 
-**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It cannot judge stacking either: a sleeve is drawn over the arm, the arm turns inside it, and the cuff faces the way the arm goes. It needs Playwright.
+**Never cut a guest apart.** A limb is painted as its own layer, a little too long at the joint, and the body is painted whole behind it. `npm run finds <world>` shows every find at phone size, with its gold ring, and counts how much of it can be seen. `npm run pink <world>` puts every guest on bright pink at both ends of every movement. Pink inside a guest is a hole and fails. It cannot judge a gap that opens towards the outside, so look at the picture it saves as well. It cannot judge stacking either: a sleeve is drawn over the arm, the arm turns inside it, and the cuff faces the way the arm goes. It needs Playwright.
 
 The [luggage room](../scenes/train-station/scene.js) adds these.
 
@@ -160,7 +160,7 @@ The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
 | **Come and go softly** | A step with `do: 'fade'` and `amount: [from, to]`. |
 | **What a move leaves behind** | On a move: `keep: [{layer, at, on}, …]`. The layer stays shown or hidden until another move says otherwise. The last word counts. |
 | **A guest with something new every tap** | On a character: `turns: [move, …]`, starting with its `tap`. |
-| **Only while something is there** | On a find or a toy: `needs`, a layer of the same piece. It cannot be tapped while that layer is hidden. |
+| **Only while something is there** | On a find or a toy: `needs`, a layer of the same piece. It cannot be tapped while that layer is hidden. A find also names the toy that brings it out, `by`. The gold ring of a hint plays that toy, so it never stands around something nobody can see. |
 | **A find painted on the scene** | On a find: `taken: true`. Its layer disappears when it is found. |
 | **A line the first time** | On a toy: `line`. |
 | **Finds that move the story on** | `steps: [{find, piece, move, line}, …]`. They play in this order. A find that comes too early gets the line in `waits`. |

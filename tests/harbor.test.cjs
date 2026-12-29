@@ -214,6 +214,57 @@ test('all 15 finds: the lamp story keeps its order, and the coin needs an empty 
   assert.equal(g.run('state.stage'),3);
 });
 
+// Everything that is drawn, in order, with the box it fills on the artboard.
+const painted = g => json(g,`(()=>{const all=[],kept=[];let alpha=1;
+  const own={save:()=>kept.push(alpha),restore:()=>{alpha=kept.pop()},drawImage:(i,x,y,w,h)=>{if(w)all.push({x,y,w,h,alpha})}};
+  world.draw(new Proxy({},{get:(o,k)=>k==='globalAlpha'?alpha:own[k]||(()=>({addColorStop(){}})),set:(o,k,v)=>{if(k==='globalAlpha')alpha=v;return true}}),now,state,null);return all})()`);
+// What may lie on top of the middle of a find: only its own little front piece.
+const fronts = {'blue-marble': ['ice-cubes'], 'gold-coin': ['coin-sand'], 'message-in-a-bottle': ['bottle-foam'], 'feather-duster': ['flower-leaf']};
+const covering = (g, id) => {
+  const layers = json(g,"Object.entries(layerSets).filter(([id])=>id.startsWith('harbor/')&&id!=='harbor/small').flatMap(([set,s])=>s.layers.map(l=>({set,id:l.id,x:l.x,y:l.y,w:l.width,h:l.height})))");
+  const own = layers.find(layer => layer.id===id), [x, y] = [own.x+own.w/2,own.y+own.h/2];
+  const over = l => l.x<x && l.x+l.w>x && l.y<y && l.y+l.h>y, same = (a, b) => ['x','y','w','h'].every(k => Math.abs(a[k]-b[k])<.01);
+  // The name of everything painted at the middle of the find, from the bottom to the top.
+  const pile = painted(g).filter(b => b.alpha>.02 && over(b)).flatMap(b => {
+    const one = layers.find(l => same(l,b));
+    if (one) return one.id===id && b.alpha<1 ? [] : one.id;
+    // Neighbours that never move are painted together.
+    for (let i=0;i<layers.length;i++) for (let j=i+1;j<layers.length && layers[j].set===layers[i].set;j++) {
+      const some = layers.slice(i,j+1), left = Math.min(...some.map(l => l.x)), top = Math.min(...some.map(l => l.y));
+      const box = {x: left, y: top, w: Math.max(...some.map(l => l.x+l.w))-left, h: Math.max(...some.map(l => l.y+l.h))-top};
+      if (same(box,b)) return some.filter(over).map(l => l.id);
+    }
+    return 'something unknown';
+  });
+  return pile.includes(id) ? pile.slice(pile.lastIndexOf(id)+1).filter(name => !fronts[id]?.includes(name)) : ['not drawn'];
+};
+
+for (const reduced of [false,true]) test('the gold ring always stands around a find you can see and tap'+(reduced ? ', without motion too' : ''),async () => {
+  for (const id of names) {
+    const g = await harbor({reduced});
+    meet(g);
+    // The player never touched the plug. Two taps on the picture in the list bring the ring.
+    const ask = () => g.run(`findClue(story.finds.find(f=>f.id==='${id}'),false)`);
+    ask();wait(g,.5);ask();wait(g,4);
+    assert.equal(g.ui.status.textContent,'Look inside the gold ring.',id);
+    assert.deepEqual(covering(g,id),[],id+' is under something');
+    const [x, y] = placeOf(g,id), p = g.run(`screen(${x},${y})`);
+    g.tap(p.x,p.y);wait(g,.3);
+    assert.deepEqual(json(g,'journal.data.found'),[id],id+' is found by a tap in the ring');
+  }
+});
+
+test('the ring stays good when the water comes back, and without a hint the coin waits under water',async () => {
+  const g = await harbor(), coin = () => covering(g,'gold-coin');
+  meet(g);
+  assert.notDeepEqual(coin(),[],'the test sees that water hides it');
+  const ask = () => g.run("findClue(story.finds.find(f=>f.id==='gold-coin'),false)");
+  ask();wait(g,.5);assert.notDeepEqual(coin(),[],'the first clue keeps the secret');
+  ask();wait(g,4);assert.deepEqual(coin(),[]);
+  g.run("world.playToy(story.toys.find(t=>t.id==='plug'),now)");wait(g,9);
+  assert.deepEqual(coin(),[],'out again, as long as the ring is there');
+});
+
 test('the lamp jobs that were done stay done after a reload',async () => {
   const storage = saved();
   let g = await harbor({storage});
