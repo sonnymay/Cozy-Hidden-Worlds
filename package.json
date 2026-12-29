@@ -7,6 +7,7 @@
     "dev": "node scripts/serve.cjs",
     "corner": "node scripts/serve.cjs --corner",
     "pink": "node scripts/pink.cjs",
+    "finds": "node scripts/finds.cjs",
     "check": "node scripts/check.cjs",
     "build": "node scripts/build.cjs",
     "test": "node --test"
