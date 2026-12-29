@@ -29,7 +29,7 @@ A world is made of **pieces**, such as one boat or one stall. Everything inside 
 - **Character** · centre and tap radius, the `face` for the tag, its `layers`, what it `says`, and the move that a `tap` plays. `above` and `below` are where speech bubbles point.
 - **Find** · `cut` is its box in a layer and `shape` an optional outline. `fill` is a nearby patch that covers the gap once it is taken. `reaction` names who says thanks.
 - **Toy** · an area that plays a move when tapped. No words, no points.
-- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch`, `squash`, `raise`, `slide` or `twirl` them around a pivot. `raise` and `slide` go somewhere, wait and come back. `show` reveals a layer for a moment and `hide` puts one away, which swaps two poses.
+- **Move** · steps that take some layers and `hop`, `nod`, `lean`, `shake`, `stretch`, `flat`, `squash`, `raise`, `slide` or `twirl` them around a pivot. `raise` and `slide` go somewhere, wait and come back. `show` reveals a layer for a moment (`turning: true` leaves it out without motion). A `keep` item may go `with` another layer and `hide` puts one away, which swaps two poses.
 - **Idle** · gentle movement that never stops. **Tie** · keeps a string attached at both ends.
 
 ## Bringing it to life
@@ -121,7 +121,7 @@ The [ticket hall](../scenes/ticket-hall/scene.js) uses all of these.
 | **A lid that closes again** | In a `cover`: `shuts`, in seconds. |
 | **Marks that stay** | On a piece: `lasting: {layer: seconds}`, counted from the start of the ending. `ending.then: [{at, piece, move}]` goes on somewhere else. |
 | **A thank you with the prize in it** | On the `glad` move: `pocket: {at, for}` puts the prize away for a moment. |
-| **A habit** | On a character: `habit: {every, first, steps}`. A small thing they do again and again without a tap, written like a move. It makes room while a tap plays. Give everybody a different `every`. `do: 'drift'` is a `ride` that slows down at every stop. |
+| **A habit** | On a character: `habit: {every, first, steps}`. A small thing they do again and again without a tap, written like a move. It makes room while a tap plays. Give everybody a different `every`. `do: 'drift'` is a `ride` that slows down at every stop. `eager: {find, times}` makes it bigger when that find is the last one left. |
 | **Small jumps** | On a character: `spring`, for somebody behind a counter or under a roof. The usual is their height in hundreds. |
 | **Hearts for something else** | On a character: `loves: [x, y]`. |
 | **A lookalike that is a toy** | On a lookalike: `toy`, the id of the toy that plays too. |
@@ -150,3 +150,23 @@ The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
 | **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
 | **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
 | **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |
+
+## A world that changes
+
+The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **Come and go softly** | A step with `do: 'fade'` and `amount: [from, to]`. |
+| **What a move leaves behind** | On a move: `keep: [{layer, at, on}, …]`. The layer stays shown or hidden until another move says otherwise. The last word counts. |
+| **A guest with something new every tap** | On a character: `turns: [move, …]`, starting with its `tap`. |
+| **Only while something is there** | On a find or a toy: `needs`, a layer of the same piece. It cannot be tapped while that layer is hidden. |
+| **A find painted on the scene** | On a find: `taken: true`. Its layer disappears when it is found. |
+| **A line the first time** | On a toy: `line`. |
+| **Finds that move the story on** | `steps: [{find, piece, move, line}, …]`. They play in this order. A find that comes too early gets the line in `waits`. |
+| **An evening that stays** | `ending.dusk`: `at`, `for`, `color`, `lights: [{x, y, r, off}]`, one slow `beam` and a `lantern` `{picture, size, glow}` for everyone it touches. `lantern: false` on a character leaves theirs out, and `[x, y]` puts it somewhere else. |
+| **Put a toy back first** | `ending.calm`, a toy whose `turns` go there and back. |
+| **Somebody speaks in the ending** | On a cue: `guest` and `line`. |
+| **A string that keeps its thickness** | On a tie: `thin: true`. |
+
+What an ending leaves behind with `keep` is still there after a reload.

@@ -20,7 +20,7 @@ function memory(value){
     read:()=>entries.has(slot)?{...JSON.parse(entries.get(slot)),...JSON.parse(entries.get(shared)||'{}')}:null};
 }
 async function start({width=1536, height=1024, reduced=false, offline=false,
-  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false, slow=null}={}) {
+  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false, slow=null, edit=null}={}) {
   // The builder's test corner is added the way npm run corner adds it.
   const scripts = world==='test-corner' ? shipped.toSpliced(-1,0,...corner.map(read)) : shipped;
   const ctx = new Proxy({}, {
@@ -68,7 +68,8 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
   // The second test world loads exactly like a shipped one, just before the game.
   if (world) js.splice(-1,0,read('tests/fixtures/pond.js'));
   if (world==='noodle-corner') js.splice(-1,0,read('scenes/floating-market/noodle-boat/layers.js'),read('tests/fixtures/noodle-corner.js'));
-  for (const part of js) await run(part);
+  // A test may change a script first, to play with pictures that are not painted yet.
+  for (const part of js) await run(edit ? edit(part) : part);
   assert.equal(elements.loading.hidden,true,'Startup must finish');
   const frames = n => {for(let i=0;i<n;i++){time+=40;handlers.frame(time);}};
   const point = (x,y) => ({clientX:x,clientY:y,pointerId:1,button:0});

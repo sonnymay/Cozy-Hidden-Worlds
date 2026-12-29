@@ -37,7 +37,7 @@ addLayers('station-far-platform/far-platform-2', {width: 2960, height: 1348, lay
 addLayers('station-far-platform/far-platform-3', {width: 2960, height: 1348, layers: [
   {id: 'ground-3', file: 'scenes/train-station/far-platform/scenery/ground-3.webp', x: 1184, y: 0, width: 600, height: 1348, detail: 0.5, ground: true},
   {id: 'flower-up', file: 'scenes/train-station/far-platform/covers/flower-up.webp', x: 1715, y: 692, width: 64, height: 156, detail: 0.75, visible: false},
-  {id: 'spoon-stem', file: 'scenes/train-station/far-platform/covers/spoon-stem.webp', x: 1715, y: 670, width: 60, height: 180, detail: 0.75},
+  {id: 'hanging-chime', file: 'scenes/train-station/far-platform/covers/hanging-chime.webp', x: 1755, y: 618, width: 68, height: 168, detail: 0.75},
   {id: 'flower-front', file: 'scenes/train-station/far-platform/scenery/flower-front.webp', x: 1713, y: 759, width: 72, height: 96, detail: 0.5},
   {id: 'camel-shadow', file: 'scenes/train-station/far-platform/shadows/camel-shadow.webp', x: 1180, y: 871, width: 400, height: 68, detail: 0.5},
   {id: 'tent-camel', file: 'scenes/train-station/far-platform/actors/tent-camel.webp', x: 1190, y: 591, width: 392, height: 324, detail: 0.75},
@@ -85,6 +85,6 @@ addLayers('station-far-platform/far-platform-5', {width: 2960, height: 1348, lay
 addLayers('station-far-platform/small', {width: 356, height: 360, layers: [
   {id: 'seashell', file: 'scenes/train-station/far-platform/finds/seashell.webp', x: 0, y: 0, width: 112, height: 101},
   {id: 'banana', file: 'scenes/train-station/far-platform/finds/banana.webp', x: 0, y: 0, width: 59, height: 112},
-  {id: 'little-spoon', file: 'scenes/train-station/far-platform/finds/little-spoon.webp', x: 0, y: 0, width: 32, height: 112},
+  {id: 'wind-chime', file: 'scenes/train-station/far-platform/finds/wind-chime.webp', x: 0, y: 0, width: 92, height: 224},
   {id: 'hammock-orangutan', file: 'scenes/train-station/far-platform/actors/hammock-orangutan.webp', x: 0, y: 0, width: 356, height: 360, detail: 0.75}
 ]});
