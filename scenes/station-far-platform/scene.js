@@ -131,9 +131,9 @@ addScene((() => {
             above: [1420,775], below: [1420,994], says: []}
         ],
         finds: [
-          {id: 'little-spoon', name: 'Little spoon', x: 1745, y: 700, r: 48, size: 58, reaction: 'soup-warthog', glad: 'taste', watch: ['soup-warthog'],
-            cover: {name: 'flower box', closed: 'spoon-stem', open: 'flower-up'},
-            riddle: 'I stir things up.', hint: 'Check the flower box.', thanks: 'The soup says thank you!'}
+          {id: 'wind-chime', name: 'Wind chime', x: 1789, y: 700, r: 56, size: 84, reaction: 'soup-warthog', glad: 'taste', watch: ['soup-warthog'],
+            cover: {name: 'flower box', closed: 'hanging-chime', open: 'flower-up'},
+            riddle: 'I sing when the wind blows.', hint: 'Check the flower box.', thanks: 'A dinner bell! Soup’s ready!'}
         ],
         toys: [{id: 'campfire', x: 1690, y: 965, width: 220, height: 120, move: 'spark'}],
         moves: {
@@ -164,7 +164,7 @@ addScene((() => {
           // The lid cannot stay down.
           boil: {length: 3, steps: [{layers: kettle, do: 'shake', amount: .05, at: 0, for: 2.6, pivot: stove}, {layers: ['kettle-lid'], do: 'drift', at: .2, for: 2.6, pivot: rim, amount: path([0],[.12,-4,-34,-.3],[.24],[.36,6,-52,.35],[.48],[.62,-4,-74,-.4],[.76],[.86,0,-18,.15],[1])}]},
           stir: {length: 2.8, steps: [{layers: ['ladle'], do: 'shake', amount: .2, at: 0, for: 2.2, pivot: wrist}, {layers: cook, do: 'shake', amount: .04, at: 0, for: 2.2, pivot: feet}, {layers: ['soup-bowl'], do: 'squash', amount: .07, at: .4, for: 1, pivot: bowl}, {layers: ['soup-bowl'], do: 'stretch', amount: .08, at: 1.4, for: 1, pivot: bowl}]},
-          // Stir, stir… and the soup blows a bubble as big as the pot.
+          // Ding, ding! Dinner… and the soup blows a bubble as big as the pot.
           taste: {length: 5.6, pocket: {at: 0, for: 5.2}, show: [{layer: 'soup-bubble', at: 1.2, for: 3.9}],
             steps: [{layers: cook, do: 'shake', amount: .05, at: .2, for: 1.6, pivot: feet}, {layers: ['soup-bowl'], do: 'shake', amount: .06, at: .2, for: 2.6, pivot: bowl}, {layers: ['soup-bubble'], do: 'drift', at: 1.2, for: 3.9, pivot: bubble, amount: path([0,0,30,0,.12],[.2,0,10,0,.5],[.4,0,-40,.05,1.15],[.55,-10,-110,-.06,1.1],[.8,16,-260,.08,1.15],[.94,0,-330,0,1.2],[1,0,-345,0,.05])},
               {layers: cook, do: 'lean', amount: -.07, at: 2.4, for: 2.2, pivot: feet}, {layers: cook, do: 'hop', amount: 30, at: 4.8, for: .7, pivot: feet}]},

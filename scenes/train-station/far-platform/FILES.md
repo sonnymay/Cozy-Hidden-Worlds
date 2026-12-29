@@ -34,10 +34,10 @@
 | [covers/flower-up.webp](covers/flower-up.webp) | flower-up |
 | [covers/sand-left.webp](covers/sand-left.webp) | sand-left |
 | [covers/shell-in-sock.webp](covers/shell-in-sock.webp) | shell-in-sock |
-| [covers/spoon-stem.webp](covers/spoon-stem.webp) | spoon-stem |
+| [covers/hanging-chime.webp](covers/hanging-chime.webp) | hanging-chime |
 | [covers/yellow-flag.webp](covers/yellow-flag.webp) | yellow-flag |
 | [finds/banana.webp](finds/banana.webp) | banana (find) |
-| [finds/little-spoon.webp](finds/little-spoon.webp) | little-spoon (find) |
+| [finds/wind-chime.webp](finds/wind-chime.webp) | wind-chime (find) |
 | [finds/seashell.webp](finds/seashell.webp) | seashell (find) |
 | [reactions/banana-half.webp](reactions/banana-half.webp) | banana-half |
 | [reactions/banana-peel.webp](reactions/banana-peel.webp) | banana-peel |
