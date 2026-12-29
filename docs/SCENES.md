@@ -165,6 +165,9 @@ The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
 | **A line the first time** | On a toy: `line`. |
 | **Finds that move the story on** | `steps: [{find, piece, move, line}, …]`. They play in this order. A find that comes too early gets the line in `waits`. |
 | **An evening that stays** | `ending.dusk`: `at`, `for`, `color`, `lights: [{x, y, r, off}]`, one slow `beam` and a `lantern` `{picture, size, glow}` for everyone it touches. `lantern: false` on a character leaves theirs out, and `[x, y]` puts it somewhere else. |
+| **An evening without a beam** | Leave out `beam`. Then the lantern needs `from: [x, y]`, `at` and `for`: the lanterns near `from` come on first. A light may have its own `at`. |
+| **Something on every head** | `ending.wear: {picture, size, at}` with a picture in `small`, and on each guest who gets one `wears: [x, y, turn, size]`, the middle of its lower edge. It moves with the head and stays. |
+| **A toy that shows itself once** | `arrival.plays: {toy, at}`, in seconds from the start of the first visit. A touch before that leaves it for the player. |
 | **Put a toy back first** | `ending.calm`, a toy whose `turns` go there and back. |
 | **Somebody speaks in the ending** | On a cue: `guest` and `line`. |
 | **A string that keeps its thickness** | On a tie: `thin: true`. |
