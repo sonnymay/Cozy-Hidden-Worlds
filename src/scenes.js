@@ -463,7 +463,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   const during = (piece, move, item) => {const age = now-playing.get(key(piece,move));return age>=item.at && age<item.at+item.for};
   function shown(piece, layer) {
     // A move may put anything away, even an open lid.
-    for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && during(piece,move,item))) return false;
+    for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && !(still && item.turning) && during(piece,move,item))) return false;
     if (piece.finds.some(item => item.taken && item.layer===layer.id && collected.has(item.id))) return false;
     // What the ending leaves behind.
     if (now-endedAt>=piece.lasting?.[layer.id]) return true;
@@ -481,7 +481,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     if (settled(who)) return who.later.layers.includes(layer.id);
     for (const [move, {show = [], hide = []}] of Object.entries(piece.moves)) {
       const age = now-playing.get(key(piece,move));
-      if (hide.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return false;
+      if (hide.some(item => item.layer===layer.id && !(still && item.turning) && age>=item.at && age<item.at+item.for)) return false;
       if (show.some(item => item.layer===layer.id && !(still && item.turning) && age>=item.at && age<item.at+item.for)) return true;
     }
     return kept(piece,layer.id) ?? (layer.visible!==false && !(piece.hidden||[]).includes(layer.id));

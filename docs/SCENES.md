@@ -168,6 +168,7 @@ The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
 | **An evening without a beam** | Leave out `beam`. Then the lantern needs `from: [x, y]`, `at` and `for`: the lanterns near `from` come on first. A light may have its own `at`. |
 | **Something on every head** | `ending.wear: {picture, size, at}` with a picture in `small`, and on each guest who gets one `wears: [x, y, turn, size]`, the middle of its lower edge. It moves with the head and stays. |
 | **A toy that shows itself once** | `arrival.plays: {toy, at}`, in seconds from the start of the first visit. A touch before that leaves it for the player. |
+| **Hidden only while it moves** | `turning: true` on something in `hide`, like in `show`. Without motion it does not count. |
 | **Put a toy back first** | `ending.calm`, a toy whose `turns` go there and back. |
 | **Somebody speaks in the ending** | On a cue: `guest` and `line`. |
 | **A string that keeps its thickness** | On a tie: `thin: true`. |
