@@ -1,8 +1,8 @@
 # Scene 4 · Seaside Harbor
 
-**Built as a preview at `?world=harbor`.** All 45 guests, all 15 finds, the 5 lookalikes, Pull the Plug, the lamp story and the ending are in. See [what is still to paint](../../scenes/harbor/ASSETS.md#still-to-paint). Spoiler warning: this page says where everything hides.
+**Built as a preview at `?world=harbor`.** Everything is painted and in: Pip, all 45 guests, all 15 finds, the 5 lookalikes, Pull the Plug with its six surprises, the lamp story and the ending. Spoiler warning: this page says where everything hides.
 
-The plan is Claude chat’s. [scene-4-data.json](scene-4-data.json) is the source, and this page is a summary of it. If the two differ, the JSON is right.
+The plan is Claude chat’s. [scene-4-data.json](scene-4-data.json) is the source, and this page is a summary of it. If the two differ, the JSON is right. The game keeps two things of its own: shorter clues for the bottle and the coin, and no line around finds.
 
 Three finds and two lookalikes were swapped on December 28, because they repeated finds of earlier scenes. See [the finds check](#the-finds-check).
 
@@ -54,7 +54,7 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | 11 | Moth | small bunch of flowers | In love with the lamp. He waits for it to wake up. |
 | 12 | Sheep with a sun hat | watermelon slice | Spits seeds. Ping! They hit the other sheep. |
 | 13 | Sheep, no hat | watermelon slice | Spits them right back. |
-| 14 | Kiwi bird | kite | He cannot fly, so he hangs from a kite. |
+| 14 | Kiwi bird | kite | He cannot fly. But one strong wind, and his kite lifts him up. |
 | 15 | Fennec fox | umbrella | The wind flips his umbrella and lifts him off the ground. |
 | 16 | Capybara | orange on his head | Nothing moves him. Each tap adds an orange, up to five. |
 | 17 | Quokka | camera on a stick | Click! One soft flash, and everyone near him jumps. |
@@ -69,7 +69,7 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | 21 | Big badger | giant fish | The fish hides his view. He bumps into the wall. |
 | 22 | Little badger | goldfish in a bowl | This one is not dinner. This one is his friend. |
 | 23 | Hedgehog | lemons on his back | Everything sticks to him. One more lemon lands. |
-| 24 | Raccoon | pink cotton candy | He washes it in his water bowl. It is gone! He gets a new one. |
+| 24 | Raccoon | pink cotton candy | He washes it in his water tub. It is gone! He gets a new one. |
 | 25 | Lobster | fake moustache | He hides among the fish. The moustache falls off. |
 | 26 | Shoebill | shopping basket | He never moves. But fish keep jumping into his basket. |
 | 27 | Pufferfish | bunch of balloons | Sold as a balloon by mistake. Tap: puff! |
@@ -86,7 +86,7 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | 33 | Pelican | three scoops of ice cream | Gulp, all gone! Then it comes back with one more scoop. |
 | 34 | Calico cat | cherry sundae | The cherry jumps off. She catches it on her nose. |
 | 35 | Cream cat | tall glass of pudding | He pushes the glass to the edge, looking at you. |
-| 36 | Zebra | striped beach towel | Stripes on stripes. He rolls over, and you lose him again. |
+| 36 | Zebra | striped beach towel | The towel turns into his stripes. Now where is the towel? |
 
 ### The Pier
 
@@ -100,26 +100,26 @@ The joke is what a tap does. It is for the team and is never shown in the game.
 | 42 | Penguin in a deck chair | straw hat on his face | The hat flies up with every snore. |
 | 43 | Penguin in a deck chair | coconut drink | Slurp! One long last sip. She never looks around. |
 | 44 | Narwhal | swim rings on his horn | Ring toss, and he is the pole. One more ring lands. |
-| 45 | Flamingo | flamingo swim float | It looks just like her. Tap: they swap places. |
+| 45 | Flamingo | flamingo swim float | It looks just like her. Tap: they swap places. The float hops onto her head. |
 
 ## The finds
 
 | | Find | Place | Hides | Clue |
 | --- | --- | --- | --- | --- |
 | A | **Feather duster** · story | Little Sea Station | Stuck in the pink flowers by the track. | “One pink flower is not a flower.” |
-| B | **Sand bucket** | Little Sea Station | Upside down on the train’s chimney. | “The train wears it like a hat.” |
+| B | **Sand bucket** | Little Sea Station | Upside down on the train's chimney. | “The train wears it like a hat.” |
 | C | **Snow globe** | Little Sea Station | On a quay post, like a lamp. | “It always snows in here.” |
-| D | **Lamp plug** · story | Lighthouse Hill | Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go. | “Follow the long cord.” |
-| E | **Sand dollar** | Lighthouse Hill | Set in the stone wall like a round stone. | “A flat star from the sea.” |
-| F | **Message in a bottle** | Lighthouse Hill | Between the rocks at the shore. | “A letter for the sea.” |
-| G | **Crank handle with a red knob** · story | Fish Market | On the little sign on the house wall, like its own handle. | “Turn me round and round.” |
-| H | **Blue marble** | Fish Market | On the ice, next to the fish. | “A tiny round sea in glass.” |
+| D | **Lamp plug** · story | Lighthouse Hill | Next to the capybara. He lies on the cord. Tap it, and he lifts his paws. | “Follow the long cord.” |
+| E | **Sand dollar** | Lighthouse Hill | On the stone steps by the water, like a round stone. | “No shop takes this dollar.” |
+| F | **Message in a bottle** | Lighthouse Hill | In the sea, between the two rocks. | “A letter for the sea.” |
+| G | **Crank handle with a red knob** · story | Fish Market | On the wooden plate on the house wall, like a window handle. | “It loves to go round and round.” |
+| H | **Blue marble** | Fish Market | On the ice, like a blue ice cube. | “One ice cube never melts.” |
 | I | **Little anchor** | Fish Market | On the stall post, used as a hook. | “It keeps a boat from leaving.” |
-| J | **Light bulb** · story | Beach Cafés | In the string of café lights. | “One of the lights is too big.” |
+| J | **Light bulb** · story | Beach Cafés | In the string of café lights, in an empty holder. | “One of the lights is too big.” |
 | K | **Snorkel mask** | Beach Cafés | On the green window shutter. | “You wear it to meet the fish.” |
-| L | **Sun cream** | Beach Cafés | On the little shop’s window sill. | “It goes on your nose at noon.” |
+| L | **Sun cream** | Beach Cafés | On the little shop's window sill. | “It goes on your nose at noon.” |
 | M | **Fishing float** | The Pier | On the rope, next to the life ring. | “It bobs up when a fish says hi.” |
-| N | **Ship bell** | The Pier | On top of the last pier post. | “Ding-ding, the boat is leaving!” |
+| N | **Ship bell** | The Pier | On the last pier post. | “Ding-ding, the boat is leaving!” |
 | O | **Gold coin** | The Pier | On the sand. It shows only when the water is out. | “It shines under the water.” |
 
 | Lookalike | Looks like | Place | The difference |
@@ -141,7 +141,7 @@ A rough mock-up to show the joke, not final art.
 - The rowing boats, the narwhal and the flamingo sit down on the sand. The penguins’ boat sits on a sleeping whale. Tap the whale: he snores, and the boat goes up and down.
 - The **gold coin** shows only while the water is out. The dog’s rod shakes a little now and then, and more when only the coin is left.
 - Every pull shows one surprise on the sand, in this order, then from the start again:
-  1. Three small crabs at a tiny tea party
+  1. A crab has a tea party all by himself
   2. A flat fish asleep in a real bed
   3. A mountain of lost odd socks
   4. A bathtub, still full, with a fish in it
@@ -201,6 +201,6 @@ The other finds have no clash.
 
 ## Decided for the build
 
-- **A thin dark line around every guest** (style B, Sonny’s pick). 2 scene pixels wide, dark warm brown `#552F17`, about 95% solid, with a soft edge of about 1 pixel. It goes around the outside of the guest and what they hold, also on Pip, the harbor master and the lost pup. Finds never get a line, and there is none where two moving parts join.
+- **A thin dark line around every guest** (style B, Sonny’s pick). 2 scene pixels wide, dark warm brown `#4A2A14`, about 95% solid, with a soft edge of about 1 pixel. It goes around the outside of the guest and what they hold, also on Pip, the harbor master and the lost pup. Finds never get a line, and there is none where two moving parts join.
 - **The octopus in the Fish Market keeps his chef hat.** The octopus in the station café wears the same one. It is a running joke.
 - **The snow globe** counts for the Little Sea Station, although its post stands close to the pier.

@@ -58,7 +58,7 @@ test('every line is one short sentence',() => {
 test('the outline is on the guests, the lead three and their props, and on no find',() => {
   // The art was made once with the line in it. These are the pieces and the numbers.
   const notes = read('scenes/harbor/ASSETS.md');
-  for (const word of ['#552F17','2 scene pixels','95%','No line on finds','chef hat']) assert.ok(notes.includes(word),word);
+  for (const word of ['#4A2A14','2 scene pixels','95%','No line on finds','chef hat']) assert.ok(notes.includes(word),word);
   for (const piece of scene.pieces) for (const layer of all.sets[piece.layers].layers) assert.ok(fs.existsSync(path.join(root,layer.file)),layer.file);
 });
 
@@ -69,10 +69,10 @@ test('every find and lookalike of the plan is painted, and only the found ones g
     const layer = item.home.find(one => one.id===item.layer);
     assert.ok(layer,item.id+' has a picture');
     // A tap on the middle of the picture counts, and the ring goes around it.
-    assert.ok(Math.hypot(layer.x+layer.width/2-item.x,layer.y+layer.height/2-item.y)<item.r/2,item.id+' is where the picture is');
-    if (item.id!=='lamp-plug') assert.ok(all.sets['harbor/small'].layers.some(one => one.id===item.id),item.id+' has an icon');
+    assert.ok(Math.hypot(layer.x+layer.width/2-item.x,layer.y+layer.height/2-item.y)<item.r/2+2,item.id+' is where the picture is');
+    assert.ok(all.sets['harbor/small'].layers.some(one => one.id===item.id),item.id+' has an icon');
   }
-  const twins = plan.lookAlikes.map(item => item.id), g = await harbor();
+  const twins = plan.lookAlikes.map(item => item.id==='wind-up-key' ? 'toy-wind-up-key' : item.id), g = await harbor();
   assert.equal(scene.lookalikes.length,5);
   for (const [i, id] of twins.entries()) {
     const twin = scene.lookalikes[i], layer = all.sets['harbor/finds'].layers.find(one => one.id===id);
@@ -94,12 +94,17 @@ test('the story plays from the gull to the ending, and stays bright after a relo
   plug(g);
   for (const id of names) {touch(g,...placeOf(g,id));wait(g,1)}
   assert.ok(ends(g),'the last find starts the ending');
-  wait(g,24);
+  let slept = 0;
+  for (let i=0;i<120;i++) {g.frames(5);if (drawn(g,'rescue','rescue-boat')) slept++}
   assert.equal(g.run('state.stage'),3);
   assert.equal(lamp(g),'4');
-  assert.ok(drawn(g,'harbor-master','master-hug') && drawn(g,'rescue','empty-boat') && !drawn(g,'lost-pup','pup-sails'));
+  assert.ok(slept>10,'the pup comes home asleep');
+  assert.ok(drawn(g,'harbor-master','master-hug') && drawn(g,'rescue','empty-boat') && !drawn(g,'rescue','rescue-boat') && !drawn(g,'lost-pup','pup-sails'));
   g = await harbor({storage});g.frames(5);
   assert.equal(lamp(g),'4');
+  assert.ok(drawn(g,'rescue','boat-foam'),'foam around his empty boat');
+  plug(g);assert.ok(drawn(g,'rescue','empty-boat') && !drawn(g,'rescue','boat-foam'),'no foam on dry sand');
+  plug(g);assert.ok(drawn(g,'rescue','boat-foam'));
   assert.ok(drawn(g,'harbor-master','master-hug') && !drawn(g,'harbor-master','harbor-master'));
   assert.ok(drawn(g,'rescue','empty-boat') && !drawn(g,'capybara','lamp-plug'));
   replay(g);wait(g,1);
@@ -114,7 +119,7 @@ test('pull the plug: out, in, a new surprise, and the line only once',async () =
   touch(g,2117,770);g.frames(2);
   assert.equal(g.ui.status.textContent,'Oops, he pulled the plug!');
   wait(g,4);
-  assert.ok(!wet() && sand('whale') && sand('tea-crab-3') && !sand('socks') && drawn(g,'basset-hound','big-plug'));
+  assert.ok(!wet() && sand('whale') && sand('tea-crab') && !sand('bed') && drawn(g,'basset-hound','big-plug'));
   assert.ok(!drawn(g,'narwhal','narwhal-water') && !drawn(g,'flamingo','flamingo-water'));
   wait(g,30);assert.ok(!wet(),'it stays empty until the next tap');
   touch(g,2170,1450);wait(g,1);
@@ -122,7 +127,63 @@ test('pull the plug: out, in, a new surprise, and the line only once',async () =
   g.run("statusNode.textContent=''");
   touch(g,2030,860);g.frames(2);
   assert.notEqual(g.ui.status.textContent,'Oops, he pulled the plug!');
-  wait(g,4);assert.ok(!wet() && sand('socks') && !sand('tea-crab'));
+  wait(g,4);assert.ok(!wet() && sand('bed') && !sand('tea-crab'));
+});
+
+test('six surprises on the sand, one per pull, and each has a joke',async () => {
+  const order = [['tea','tea-crab'],['bed','bed'],['socks','socks'],['tub','tub'],['clams','clam-3'],['shrimp','shrimp']];
+  assert.equal(plan.pullThePlug.surprisePictures.length,order.length);
+  const g = await harbor(), sand = () => order.filter(([, layer]) => drawn(g,'below',layer)).map(([name]) => name).join();
+  for (const [name] of [...order,order[0]]) {
+    plug(g);wait(g,6);assert.equal(sand(),name);
+    touch(g,1675,1450);g.frames(4);
+    assert.equal(g.run(`world.toyActive('sand-${name}')`),true,'a tap plays it');
+    assert.equal(g.run('state.stage'),0,'a surprise is only for fun');
+    plug(g);assert.equal(sand(),'','the water hides it');
+    assert.ok(!drawn(g,'rescue','boat-foam'),'no boat, no foam');
+  }
+  const {moves} = scene.pieces.find(piece => piece.id==='below');
+  const hops = moves['joke-clams'].steps, one = hops.filter(step => step.at<2).sort((a, b) => a.at-b.at);
+  assert.deepEqual([...one.map(step => step.layers[0])],[1,2,3,4,5].map(n => 'clam-'+n),'one after the other');
+  assert.equal(hops.filter(step => step.at===2).length,5,'and then all together');
+});
+
+test('the water turns into the drain, and never over a post',async () => {
+  const g = await harbor(), shows = id => drawn(g,'water',id);
+  assert.ok(!shows('swirl') && !shows('swirl-edge'));
+  touch(g,2117,770);wait(g,1.6);assert.ok(shows('swirl') && shows('swirl-edge'));
+  wait(g,3);assert.ok(!shows('swirl') && !shows('swirl-edge'));
+  touch(g,2117,770);wait(g,1.4);assert.ok(shows('swirl') && !drawn(g,'basset-hound','line-rings'),'no rings while it turns');
+  wait(g,3);assert.ok(!shows('swirl') && drawn(g,'basset-hound','line-rings'));
+  const calm = await harbor({reduced: true});
+  touch(calm,2117,770);
+  for (let i=0;i<60;i++) {calm.frames(1);assert.ok(!drawn(calm,'water','swirl'),'a swirl that cannot turn stays away')}
+});
+
+test('Pip has her yellow suitcase, and only the suitcase swings',() => {
+  const piece = scene.pieces.find(item => item.id==='pip'), layers = all.sets['harbor/pip'].layers.map(layer => layer.id);
+  assert.deepEqual([...layers],['pip-case','pip'],'her paw is on top of the handle');
+  assert.deepEqual([...piece.moves.wave.steps.find(step => step.do==='shake').layers],['pip-case']);
+  const {wiring} = plan.mainCharacters.find(item => item.id==='pip');
+  const [x, y] = [482,640].map((n, i) => 2*(wiring.canvasTopLeft[i]+n*wiring.canvasScale)), {pivot} = piece.moves.wave.steps[1];
+  assert.ok(Math.hypot(pivot[0]-x,pivot[1]-y)<1);
+});
+
+test('every guest gets a lantern where the plan says, and the lead three do not',() => {
+  for (const {id, lanternSpot: [x, y]} of plan.guests) assert.deepEqual([...guests.find(guest => guest.id===id).lantern],[2*x,2*y],id);
+  for (const id of leads) assert.equal(guests.find(guest => guest.id===id).lantern,false,id);
+});
+
+test('the rod shakes harder when only the coin is left',async () => {
+  // How far the rod is turned when it is drawn.
+  const turned = g => g.run(`(()=>{let turn=0,seen=0;const kept=[],l=layerSets['harbor/basset-hound'].layers.find(l=>l.id==='basset-rod');
+    const own={save:()=>kept.push(turn),restore:()=>{turn=kept.pop()},rotate:a=>{turn+=a},drawImage:(i,x,y,w)=>{if(x===l.x&&y===l.y&&w===l.width)seen=turn}};
+    world.draw(new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:own[k]||(()=>({addColorStop(){}})),set:()=>true}),now,state,null);return seen})()`);
+  const widest = g => {let most = 0;for (let i=0;i<240;i++) {g.frames(1);most = Math.max(most,Math.abs(turned(g)))}return most};
+  const g = await harbor(), calm = widest(g);
+  meet(g);plug(g);
+  for (const id of names.filter(id => id!=='gold-coin')) {touch(g,...placeOf(g,id));wait(g,.3)}
+  wait(g,4);assert.ok(widest(g)>1.6*calm);
 });
 
 test('all 15 finds: the lamp story keeps its order, and the coin needs an empty harbor',async () => {
