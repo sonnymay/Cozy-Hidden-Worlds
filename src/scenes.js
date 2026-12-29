@@ -29,6 +29,7 @@ const sceneMoves = (() => {
     raise: (u, n) => ({dy: -n*hold(u)}),
     slide: (u, n) => ({dx: n*hold(u)}),
     twirl: (u, n) => ({wide: Math.cos(2*PI*n*ease(u))}),
+    flat: (u, n) => ({tall: n}), // Pressed flat, all the time. Put it before a turn, to turn first.
     stretch: (u, n) => ({tall: 1+n*hold(u)}),
     squash: (u, n) => {const v = n*sin(5*PI*u)*(1-u);return {tall: 1-v, wide: 1+v*.6}},
     // From one strength to another. What stays behind afterwards is up to keep.
@@ -445,6 +446,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     return [{pivot: from, dx: a[0]-from[0], dy: a[1]-from[1], turn: angle(a,b)-angle(from,to), wide: thin ? 1 : size, tall: size}];
   }
   // What a move leaves behind: {layer, at, on}. The last word on a layer counts.
+  // One that goes `with` another layer only comes when that one has come.
   const keepsOf = piece => piece.keeps ||= Object.entries(piece.moves).reduce((all, [move, {keep = []}]) => {
     for (const item of keep) all.set(item.layer,[...all.get(item.layer)||[],{...item, move}]);
     return all;
@@ -453,7 +455,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     let last = -Infinity, on;
     for (const item of keepsOf(piece).get(name)||[]) {
       const at = playing.get(key(piece,item.move))+item.at;
-      if (at<=now && at>last) {last = at;on = item.on}
+      if (at<=now && at>last && (!item.with || kept(piece,item.with))) {last = at;on = item.on}
     }
     return on;
   }
@@ -480,7 +482,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     for (const [move, {show = [], hide = []}] of Object.entries(piece.moves)) {
       const age = now-playing.get(key(piece,move));
       if (hide.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return false;
-      if (show.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return true;
+      if (show.some(item => item.layer===layer.id && !(still && item.turning) && age>=item.at && age<item.at+item.for)) return true;
     }
     return kept(piece,layer.id) ?? (layer.visible!==false && !(piece.hidden||[]).includes(layer.id));
   }
@@ -490,12 +492,15 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     const list = [];
     for (const {habit, layers} of piece.characters) {
       if (!habit?.steps.some(step => step.layers.includes(name))) continue;
+      // Somebody may get eager when one find is the last one left.
+      const {eager} = habit;
       let calm = 1;
       for (const [move, {length, steps}] of Object.entries(piece.moves)) {
         const age = now-playing.get(key(piece,move));
         if (!(age<length+.5) || !steps.some(step => step.layers.some(id => layers.includes(id)))) continue;
         calm = min(calm,max(1-age/.2,(age-length)/.5,0));
       }
+      if (eager && !collected.has(eager.find) && collected.size===finds.length-1) calm *= eager.times;
       const at = (now+habit.every-(habit.first||0))%habit.every;
       for (const step of habit.steps) {
         const u = (at-step.at)/step.for;
@@ -661,7 +666,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     }
     c.globalCompositeOperation = 'lighter';
     for (const {x, y, r, off = []} of dusk.lights) if (!off.some(item => age>=item.at && age<item.at+item.for)) shine(x,y,r*(still ? 1 : 1+.03*sin(1.7*now+x)),level);
-    for (const [x, y, k] of lit) shine(x,y-dusk.lantern.size*.4,dusk.lantern.size*2.3*k,.75);
+    for (const [x, y, k] of lit) shine(x,y-dusk.lantern.size*.4,(dusk.lantern.glow||dusk.lantern.size*2.3)*k,.75);
     const v = (age-beam.at)/beam.for;
     if (v>0 && v<1 && !still) {
       const angle = beam.from+(beam.to-beam.from)*v, light = c.createLinearGradient(0,0,beam.length,0);

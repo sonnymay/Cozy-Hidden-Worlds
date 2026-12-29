@@ -16,10 +16,22 @@ addScene((() => {
   // One pose for another, and back.
   const swap = (away, here, start, long) => ({hide: on(away,start,long), show: on(here,start,long)});
 
+  // Where the small lantern of each guest pops up in the evening.
+  const lanterns = {
+    crab: [761,1432], squirrel: [28,1179], penguin: [346,1161], corgi: [1017,1402], sloth: [664,1190], 'red-panda': [923,1530], beaver: [1206,1530],
+    ant: [1320,1530], 'tokay-gecko': [284,1266], gull: [375,204], moth: [248,204], 'sheep-with-a-sun-hat': [540,411], sheep: [753,405],
+    'kiwi-bird': [925,292], 'fennec-fox': [674,278], capybara: [144,431], quokka: [387,430], 'prairie-dog': [866,346], cat: [411,804],
+    octopus: [832,748], 'big-badger': [19,890], 'little-badger': [179,892], hedgehog: [836,905], raccoon: [1156,905], lobster: [684,800],
+    shoebill: [418,866], pufferfish: [964,662], fox: [1052,562], bear: [1220,545], turtle: [1383,580], swan: [1412,548],
+    'swan-with-a-sun-hat': [1562,534], pelican: [1890,622], 'calico-cat': [1986,517], 'cream-cat': [2052,517], zebra: [2166,645],
+    'spotted-seal': [1468,848], otter: [1686,1076], 'otter-with-a-flower': [1394,880], 'basset-hound': [2008,836], 'golden-puppy': [1928,798],
+    'penguin-in-a-deck-chair': [2079,1167], 'penguin-in-a-deck-chair-2': [2256,1169], narwhal: [1893,1160], flamingo: [1470,792]
+  };
   // A guest: feet and height as in the plan, tap circle around the middle.
   const guest = (id, name, [x, y], height, layers, says, more = {}) => ({
     id, name, x: 2*(more.mid?.[0] ?? x), y: 2*(more.mid?.[1] ?? y-height*.48), r: 2*(more.r ?? Math.min(74,Math.max(42,height*.42))),
     layers, feet: at(x,y), above: at(more.mid?.[0] ?? x,y-height-4), below: at(x,y+8), face: [2*(x-height*.36),2*(y-height),height*1.44,height*1.44], says,
+    lantern: !!lanterns[id] && at(...lanterns[id]),
     ...Object.fromEntries(Object.entries(more).filter(([key]) => key!=='mid' && key!=='r'))
   });
   // .tap(guest, move) says what a tap does. A list of moves takes turns.
@@ -28,6 +40,7 @@ addScene((() => {
   });
   const [train, hill, market, cafes, pier] = ['little-sea','hill','market','cafes','pier'];
 
+  const grip = [739.6,1270.9];  // Pip's paw on the handle
   const boat = () => ['penguin-boat','nap-penguin','boat-chair','straw-hat','straw-hat-flying','drink-penguin','coconut','drink-flipper'];
 
   // -- The finds ---------------------------------------------------------------
@@ -61,17 +74,30 @@ addScene((() => {
   // -- Pull the Plug -------------------------------------------------------------
   // Two seconds out, two seconds in. A different surprise lies on the sand each time.
   const rod = [2108.9,768.2], tip = at(2030.6,664.3), dry = 2.9;
-  const treats = [['tea',['tea-crab','tea-crab-2','tea-crab-3']],['socks',['socks']]];
+  // [name, layers, how long the joke takes, the joke]. It plays once by itself and again with every tap.
+  const clams = [1,2,3,4,5].map(n => 'clam-'+n), feetOf = [[1594,1496],[1630,1427],[1675,1508],[1720,1427],[1757,1496]];
+  const treats = [
+    ['tea',['tea-crab'],1.6,t => [go('tea-crab',t,1.6,[1675,1517],[0],[.35,0,0,.052],[.65,0,0,.052],[1])]],
+    ['bed',['bed'],3.6,t => [0,1.8].map(wait => act('bed','stretch',-.03,t+wait,1.8,[1675,1518]))],
+    ['socks',['socks'],1.6,t => [act('socks','shake',.035,t,1.6,[1675,1519])]],
+    ['tub',['tub'],2,t => [act('tub','shake',.052,t,2,[1675,1517])]],
+    ['clams',clams,2.8,t => clams.flatMap((id, i) => [t+i*.32,t+2].map(when => go(id,when,.6,feetOf[i],[0],[.45,0,-8],[.9],[1])))],
+    ['shrimp',['shrimp'],2.4,t => [go('shrimp',t,2.4,[1661,1508],[0],[.25,14],[.5],[.75,14],[1])]]
+  ];
+  const pulls = treats.flatMap(([name], n) => ['pull-'+name,'fill-'+(n+1)]);
   const pull = n => ({length: 3.4,
     show: on('big-plug',.9,2.5), hide: on(['long-line','line-rings'],.9,2.5), keep: keep(.9,['big-plug','short-line'],['long-line','line-rings']),
     steps: [go('basset-rod',0,1.5,rod,[0],[.3,0,0,-.175],[.58,0,0,-.175],[.74,0,0,.14],[1]), go('big-plug',.9,.7,[2030,860],[0,0,230],[.75,0,-14],[1]), act('big-plug','shake',.12,1.6,1.4,[2030.6,770]),
       act(['basset-hound','basset-paw'],'squash',.07,.9,1.1,[2117,836])],
-    then: then([.9,'water','drain'],[.9,'below','show-'+treats[n][0]],[1.6,'narwhal','sit'],[1.9,'flamingo','sit'],[2.2,'penguin-boat','land'])});
-  const fill = n => ({length: 2.8, keep: keep(.6,['long-line','line-rings'],['big-plug','short-line']),
+    then: then([.9,'water','drain'],[.9,'below','show-'+treats[n][0]],[1.6,'narwhal','sit'],[1.9,'flamingo','sit'],[2.2,'penguin-boat','land'],[1.4,'rescue','dry'])});
+  const fill = () => ({length: 2.8, keep: [...keep(.6,['long-line'],['big-plug','short-line']),...keep(2.6,['line-rings'])],
     steps: [go('basset-rod',0,1,rod,[0],[.5,0,0,-.08],[1]), go('big-plug',0,.6,[2030,860],[0],[1,0,230])],
-    then: then([.6,'water','flow'],[2.6,'below','under'],[1.7,'narwhal','float'],[1.9,'flamingo','float'],[1.6,'penguin-boat','land'])});
-  const treasure = (name, layers) => ['show-'+name,{length: 6, keep: keep(0,['whale',...layers],treats.flatMap(([, all]) => all).filter(id => !layers.includes(id))),
-    steps: name==='tea' ? layers.map((id, i) => act(id,'hop',26,2.2+i*.25,3,[1610+i*60,1500])) : [act(layers,'shake',.12,2.2,2.4,[1676,1370])]}];
+    then: then([.6,'water','flow'],[2.6,'below','under'],[1.7,'narwhal','float'],[1.9,'flamingo','float'],[1.6,'penguin-boat','land'],[1.6,'rescue','wet'])});
+  const treasure = ([name, layers, , joke]) => ['show-'+name,{length: 6, keep: keep(0,['whale',...layers],treats.flatMap(([, all]) => all).filter(id => !layers.includes(id))), steps: joke(2.4)}];
+  // The round picture turns first and is pressed flat after that. The other way round when the water comes back.
+  // Without motion there is no swirl at all.
+  const eddy = on(['swirl','swirl-edge'],0,2).map(item => ({...item, turning: true}));
+  const drain = [2030,1004], swirl = (...stops) => [act('swirl','flat',.42,0,2,drain), ride('swirl',0,2,drain,...stops)];
 
   // -- The ending, in seconds ------------------------------------------------------
   const click = 3, night = 3.6, sweep = 5.2, sail = 9.4, hug = 15, gag = 17.6;
@@ -141,7 +167,7 @@ addScene((() => {
         at: night, for: 2.2, color: '#929cd6',
         lights: [{x: 297, y: 122, r: 210, off: [{at: gag+.7, for: .9}]}, ...[[1624,236],[1664,256],[1706,268],[1748,280],[1790,284],[1832,280],[1874,280],[1916,264],[1958,252],[2000,236]].map(([x, y]) => ({x, y, r: 34}))],
         beam: {x: 297, y: 122, length: 2300, at: sweep, for: 4.2, from: -.06, to: 1.72},
-        lantern: {picture: 'lantern', size: 30}
+        lantern: {picture: 'lantern', size: 46, glow: 45}
       }
     },
     postcard: {
@@ -153,16 +179,18 @@ addScene((() => {
       piece('floor',hill,[],{}),
       // What lies on the sand, under the water.
       piece('below',pier,[],{
-        ...Object.fromEntries(treats.map(([name, layers]) => treasure(name,layers))),
+        ...Object.fromEntries(treats.flatMap(treat => [treasure(treat),['joke-'+treat[0],{length: treat[2], steps: treat[3](0)}]])),
         under: {length: .1, steps: [], keep: keep(0,[],['whale',...treats.flatMap(([, all]) => all)])},
         snore: {length: 3.2, steps: [act('whale','stretch',.07,0,1.5,[2050,1506]), act('whale','stretch',.07,1.6,1.5,[2050,1506])], then: then([0,'penguin-boat','rock'])}
       },{
-        toys: [{id: 'whale', x: 4100, y: 2790, width: 860, height: 230, move: 'snore', needs: 'whale'}],
-        idle: [{layers: ['whale'], sway: .006, rise: 2, every: 4.2, pivot: at(2050,1506)}], finds: found('below')
+        toys: [{id: 'whale', x: 4100, y: 2790, width: 860, height: 230, move: 'snore', needs: 'whale'},
+          ...treats.map(([name, layers]) => ({id: 'sand-'+name, x: 3350, y: 2880, width: 470, height: 320, move: 'joke-'+name, needs: layers[0]}))],
+        idle: [{layers: ['whale'], sway: .006, rise: 2, every: 4.2, pivot: at(2050,1506)}, {layers: ['tea-crab'], sway: .018, every: 2.9, pivot: at(1675,1517)}, {layers: ['shrimp'], sway: .02, every: 2.3, pivot: at(1661,1508)},
+          ...clams.map((id, i) => ({layers: [id], sway: .035, every: 1.7+.23*i, pivot: at(...feetOf[i])}))], finds: found('below')
       }),
       piece('water',pier,[],{
-        drain: {length: 2.1, show: on('swirl',0,2.1), keep: keep(2,[],['harbor-water']), steps: [fade('harbor-water',1,0,0,2.1), ride('swirl',0,2.1,[2030,1004],...[0,1,2,3].flatMap(i => [[i/4,0,0,0,2.6-i*.4],[i/4+.24,0,0,0,.4]]),[1,0,0,0,.3])]},
-        flow: {length: 2.1, keep: keep(0,['harbor-water']), steps: [fade('harbor-water',0,1,0,2)]}
+        drain: {length: 2.1, show: eddy, keep: keep(2,[],['harbor-water']), steps: [fade('harbor-water',1,0,.3,1.7), ...swirl([0,0,0,0,.02],[.15,0,0,-1],[.75,0,0,-19.85],[1,0,0,-24,.02])]},
+        flow: {length: 2.1, show: eddy, keep: keep(0,['harbor-water']), steps: [fade('harbor-water',0,1,0,1.7), ...swirl([0,0,0,-24,.02],[.25,0,0,-19.85],[.85,0,0,-1],[1,0,0,0,.02])]}
       }),
       piece('lamp',hill,[],{
         clean: {length: 2.6, show: on('dust',.2,2.2), keep: keep(1.2,['lamp-2'],['lamp-1']), steps: [go('dust',.2,2.2,[310,135],[0,0,10,0,.4],[.4,0,-6,.1,1.35],[1,14,-34,.2,1.7]), fade('dust',1,0,1.3,1.1)], then: then([0,'gull','dust'])},
@@ -179,32 +207,32 @@ addScene((() => {
       piece('finds',train,[],{},{finds: found('finds')}),
 
       // -- Lighthouse Hill ------------------------------------------------------------
-      piece('moth',hill,[guest('moth','Moth in love with the lamp',[232,142],62,['moth','moth-free'],['Wake up, big lamp.','I brought you flowers.'],{act: 'sway', pace: 1.4, r: 34, spring: .3, lantern: false,
+      piece('moth',hill,[guest('moth','Moth in love with the lamp',[232,142],62,['moth','moth-free'],['Wake up, big lamp.','I brought you flowers.'],{act: 'sway', pace: 1.4, r: 34, spring: .3,
         habit: {every: 6.1, steps: [go(['moth','moth-free'],0,3,[232,142],[0],[.25,4,-7,.06],[.5,-3,-10,-.06],[.75,3,-4,.05],[1])]}})],{
         bonk: {length: 1.8, steps: [go('moth',0,1.8,[232,142],[0],[.2,14,-6,.14],[.42,-3,-2,-.1],[.62,14,-8,.14],[1])]},
         hug: {length: 2, keep: keep(0,['moth-free'],['moth']), steps: [go('moth-free',0,2,[232,142],[0,0,0],[.35,-6,-14,-.1],[.75,24,-4,.16,1.1],[1])]}
       }).tap('moth','bonk'),
-      piece('gull',hill,[guest('gull','Gull, the light keeper',[390,172],90,['gull','gull-body','gull-light','gull-wing'],['The lighthouse light is out!','My small light helps a bit.','Blink, blink. Anybody?'],{act: 'sway', pace: .8, r: 42, spring: .4, after: ['Bright as a star!','I only had to look down.'], lantern: false,
+      piece('gull',hill,[guest('gull','Gull, the light keeper',[390,172],90,['gull','gull-body','gull-light','gull-wing'],['The lighthouse light is out!','My small light helps a bit.','Blink, blink. Anybody?'],{act: 'sway', pace: .8, r: 42, spring: .4, after: ['Bright as a star!','I only had to look down.'],
         habit: {every: 5.3, first: 1, steps: [act(['gull','gull-body','gull-light','gull-wing'],'hop',10,0,.9,[390,172])]}})],{
         wave: {length: 2.1, ...swap('gull',['gull-body','gull-light','gull-wing'],0,2.1), steps: [act(['gull-light','gull-wing'],'shake',.26,0,2.1,[408.4,128.2])]},
         dust: {length: 1.8, ...swap('gull',['gull-body','gull-light','gull-wing'],0,1.8), steps: [act(['gull-light','gull-wing'],'shake',.4,0,1.8,[408.4,128.2]), act(['gull','gull-body','gull-light','gull-wing'],'nod',6,0,1.8,[390,172])]},
         shrug: {length: 1.2, steps: [act('gull','squash',.14,0,1.2,[390,172])]},
         cheer: {length: 2.6, steps: [act('gull','hop',34,0,1.3,[390,172]), act('gull','hop',34,1.3,1.3,[390,172])]}
       }).tap('gull','wave'),
-      piece('lost-pup',hill,[guest('lost-pup','Little pup in a tiny boat',[1120,176],82,['pup-sails','pup-waves'],['Hello! Which way is home?','It is so dark over there.'],{mid: [1086,134], r: 62, lantern: false, after: ['Home smells like fish!'],
+      piece('lost-pup',hill,[guest('lost-pup','Little pup in a tiny boat',[1120,176],82,['pup-sails','pup-waves'],['Hello! Which way is home?','It is so dark over there.'],{mid: [1086,134], r: 62, after: ['Home smells like fish!'],
         later: {at: hug, to: [2*(925-1086),2*(1150-134)], layers: []},
         habit: {every: 16, steps: [ride(['pup-sails','pup-waves'],0,15.99,[1120,176],...circle)]}})],{
         wave: {length: 2.2, ...swap('pup-sails','pup-waves',0,2.2), steps: [act('pup-waves','squash',.08,0,1.6,[1120,176]), act('pup-waves','hop',10,0,1.4,[1120,176])]},
         leave: {length: 4.2, keep: keep(4,[],['pup-sails','pup-waves']), steps: [go(['pup-sails','pup-waves'],0,4.2,[1120,176],[0],[.2,-16,4,.05],[1,190,8,-.03])]}
       },{frames: [{layers: ['pup-sails','pup-waves'], x: 1960, y: 0, width: 520, height: 420}]}).tap('lost-pup','wave'),
-      piece('kiwi-bird',hill,[guest('kiwi-bird','Kiwi bird with a kite',[880,270],185,['kiwi-bird'],['I can fly! With help.','Up, up… and down.'],{mid: [880,222], r: 56, act: 'sway', pace: .7, spring: .4, lantern: [1720,536]})],{
+      piece('kiwi-bird',hill,[guest('kiwi-bird','Kiwi bird with a kite',[900,270],185,['kiwi-bird'],['I can fly! With help.','Up, up… and down.'],{mid: [880,222], r: 56, act: 'sway', pace: .7, spring: .4})],{
         fly: {length: 4, steps: [go('kiwi-bird',0,4,[885,172],[0],[.2,0,-34,.1],[.4,0,-60,-.14],[.6,0,-56,.14],[.8,0,-30,-.08],[1])]}
       }).tap('kiwi-bird','fly'),
       piece('fennec-fox',hill,[guest('fennec-fox','Fennec fox with an umbrella',[738,286],110,['fennec-fox','fennec-body','fennec-umbrella','fennec-paw'],['Hold on tight, umbrella!','Whoosh! Again!'],{act: 'sway', pace: 1.1, spring: .3})],{
         whoosh: {length: 3.6, ...swap('fennec-fox',['fennec-body','fennec-umbrella','fennec-paw'],1,1.5), steps: [go(['fennec-fox','fennec-body','fennec-umbrella','fennec-paw'],0,3.6,[738,286],[0],[.27,0,-45,.06],[.5,3,-49,-.07],[.7,0,-45,.05],[1])]},
         startle: nudge(['fennec-fox'],[738,286])
       }).tap('fennec-fox','whoosh'),
-      piece('prairie-dog',hill,[guest('prairie-dog','Prairie dog with a periscope',[803,346],97,['prairie-dog','prairie-paws','periscope','periscope-looks'],['I see you!','Shh. I am a rock.'],{mid: [800,304], r: 46, act: 'doze', spring: .2, lantern: false,
+      piece('prairie-dog',hill,[guest('prairie-dog','Prairie dog with a periscope',[803,346],97,['prairie-dog','prairie-paws','periscope','periscope-looks'],['I see you!','Shh. I am a rock.'],{mid: [800,304], r: 46, act: 'doze', spring: .2,
         habit: {every: 7.7, first: 2, steps: [go(['prairie-dog','prairie-paws','periscope'],0,2.4,[803,346],[0],[.3,0,9],[.6,0,9,.05],[1])]}})],{
         plop: {length: 4.2, ...swap('periscope','periscope-looks',1.1,1.5), steps: [go(['prairie-dog','prairie-paws'],0,4.2,[803,346],[0],[.12,0,75],[.75,0,75],[1]), go(['periscope','periscope-looks'],0,4.2,[815,300],[0],[.14,-16,46],[.75,-16,46],[1])]},
         startle: nudge(['prairie-dog','prairie-paws','periscope'],[803,346])
@@ -220,7 +248,7 @@ addScene((() => {
           ...seeds('out',[660,346],[575,318],30).map(step => ({...step, at: step.at+.4}))], then: then([1.3,'sheep-with-a-sun-hat','ping'])},
         startle: nudge(['sheep','sheep-melon','sheep-hooves'],[690,405])
       }).tap('sheep','chomp'),
-      piece('quokka',hill,[guest('quokka','Quokka with a camera',[474,430],112,['quokka'],['Click! Say cheese.','One more with me in it.'],{act: 'hop', pace: .8, spring: .4})],{
+      piece('quokka',hill,[guest('quokka','Quokka with a camera',[464,430],112,['quokka'],['Click! Say cheese.','One more with me in it.'],{act: 'hop', pace: .8, spring: .4})],{
         click: {length: 1.3, show: on('quokka-flash',.1,1), steps: [fade('quokka-flash',0,1,.1,.3), fade('quokka-flash',1,0,.4,.7)],
           then: then([.2,'sheep-with-a-sun-hat','startle'],[.28,'sheep','startle'],[.34,'fennec-fox','startle'],[.42,'prairie-dog','startle'])}
       }).tap('quokka','click'),
@@ -258,9 +286,9 @@ addScene((() => {
         pop: {length: 2.8, hide: on('ice-lolly',.6,.5), show: on('cold-puff',.7,1.4), steps: [go('ice-lolly',0,.6,[1272,480],[0],[.55,44,-104,1.2,.8],[1,84,-24,2.6,.4]), ride('ice-lolly',1.1,1.1,[1272,480],[0,84,30,3,.6],[.45,46,-96,5],[1,0,0,6.283]),
           go('cold-puff',.7,1.4,[1298,464],[0,60,-2,0,.4],[.4,60,-24,0,1.2],[1,66,-52,0,1.5]), fade('cold-puff',.95,0,1.2,.9)]}
       }).tap('turtle','pop'),
-      piece('pelican',cafes,[guest('pelican','Pelican with ice cream',[1790,622],160,['pelican','pelican-body','scoop-1','scoop-2','scoop-3'],['Gulp! What ice cream?','One more scoop, please.'],{act: 'sway', pace: .8, spring: .5})],{
+      piece('pelican',cafes,[guest('pelican','Pelican with ice cream',[1800,622],160,['pelican','pelican-body','scoop-1','scoop-2','scoop-3'],['Gulp! What ice cream?','One more scoop, please.'],{act: 'sway', pace: .8, spring: .5})],{
         ...Object.fromEntries([1,2,3].map(n => ['gulp-'+n,{length: 3.2, hide: on(['pelican','scoop-1','scoop-2','scoop-3'],0,2.2), show: [...on('pelican-body',0,2.2),...on('pelican-cone',0,.95)], keep: n===1 ? keep(2.2,['scoop-1'],['scoop-2','scoop-3']) : keep(2.2,['scoop-'+n]),
-          steps: [ride('pelican-cone',0,.95,[1851,520],[0],[.45,-4,-44,-.4],[1,-32,-12,-1.4,.35]), act('pelican-body','squash',.12,.9,1.2,[1790,622]), go('scoop-'+n,2.2,.9,[1857,438],[0,0,-60],[.5],[.7,0,-9],[1])]}]))
+          steps: [ride('pelican-cone',0,.95,[1851,520],[0],[.45,-4,-44,-.4],[1,-32,-12,-1.4,.35]), act('pelican-body','squash',.12,.9,1.2,[1800,622]), go('scoop-'+n,2.2,.9,[1857,438],[0,0,-60],[.5],[.7,0,-9],[1])]}]))
       }).tap('pelican',['gulp-1','gulp-2','gulp-3']),
       piece('zebra',cafes,[guest('zebra','Zebra with a towel',[2236,645],160,['zebra','zebra-striped'],['Where did my towel go?','Oh! There it is.'],{act: 'sway', pace: .75})],{
         stripes: {length: .8, keep: keep(.7,[],['zebra']), show: on('zebra-striped',0,.8), steps: [fade('zebra',1,0,0,.72)], then: then([.7,'zebra','striped'])},
@@ -281,8 +309,8 @@ addScene((() => {
           go('juggled-3',0,4.2,[791,598],[0],[.09,-60,-46,-2],[.18,-120,-2,-4],[.27,-60,-46,-5],[.36,0,0,-6.283],[1,0,0,-6.283])]}
       },{idle: [{layers: ['juggled-1'], rise: 7, sway: .08, every: 1.7, pivot: at(670,597)}, {layers: ['juggled-2'], rise: 9, sway: .06, every: 1.45, pivot: at(731,559)}, {layers: ['juggled-3'], rise: 7, sway: .08, every: 1.9, pivot: at(791,598)}]}).tap('octopus','juggle'),
       piece('ice-box',market,[
-        guest('cat','Cat, the fish seller',[500,798],200,['cat','cat-fish','cat-paw'],['I am not hungry. Not at all.','Do not look at me, fish.'],{mid: [500,676], act: 'sway', pace: .6, spring: .12, lantern: false}),
-        guest('lobster','Lobster in a moustache',[628,800],100,['lobster','moustache'],['No lobster here. Only a man.','A very normal man.'],{act: 'sway', pace: 1.2, r: 44, spring: .4, lantern: false})
+        guest('cat','Cat, the fish seller',[500,798],200,['cat','cat-fish','cat-paw'],['I am not hungry. Not at all.','Do not look at me, fish.'],{mid: [500,676], act: 'sway', pace: .6, spring: .12}),
+        guest('lobster','Lobster in a moustache',[628,800],100,['lobster','moustache'],['No lobster here. Only a man.','A very normal man.'],{act: 'sway', pace: 1.2, r: 44, spring: .4})
       ],{
         sniff: {length: 3.2, steps: [go(['cat-fish','cat-paw'],0,3.2,[430,652],[0],[.22,20,-6,.3],[.45,20,-6,.3],[.6],[1]), go('cat',0,3.2,[500,798],[0],[.22,-3,0,-.03],[.45,-3,0,-.03],[.62,5,0,.06],[.82,5,0,.06],[1])]},
         drop: {length: 3, steps: [go('moustache',0,3,[629,734],[0],[.1,3,10,.3],[.2,-4,34,-.3],[.28,0,58,.1],[.66,0,58,.1],[.84,0,-4],[1]), act('lobster','hop',14,.4,1,[628,800])]}
@@ -301,24 +329,26 @@ addScene((() => {
       piece('hedgehog',market,[guest('hedgehog','Hedgehog with lemons',[912,905],150,['hedgehog','lemons'],['Is something on my back?','Lemons like me.'],{act: 'walk', pace: .3, spring: .3})],{
         lemon: {length: 3.4, show: on('one-lemon',0,3.4), steps: [ride('one-lemon',0,.7,[941,785],[0,60,-150,-4],[1]), act(['hedgehog','lemons'],'squash',.1,.65,1,[912,905]), ride('one-lemon',2.5,.9,[941,785],[0],[.4,34,-24,2],[1,60,126,6]), fade('one-lemon',1,0,3,.4)]}
       }).tap('hedgehog','lemon'),
-      piece('raccoon',market,[guest('raccoon','Raccoon with cotton candy',[1080,905],150,['raccoon','raccoon-empty'],['First, I wash it.','It was here a second ago!'],{act: 'sway', pace: .85, spring: .4})],{
-        wash: {length: 3.8, ...swap('raccoon','raccoon-empty',0,3), show: [...on('raccoon-empty',0,3),...on('candy-fluff',0,1.9)], steps: [go('candy-fluff',0,1.9,[1017,786],[0],[.3,-6,-10],[.55,-8,84],[.75,-4,90,.1,.5],[1,-8,92,0,.05]), act('water-tub','shake',.05,1,1,[1010,918]), act('raccoon-empty','squash',.08,1.9,1,[1080,905]), act('raccoon','hop',16,3,.8,[1080,905])]}
+      piece('raccoon',market,[guest('raccoon','Raccoon with cotton candy',[1062,905],150,['raccoon','raccoon-empty'],['First, I wash it.','It was here a second ago!'],{act: 'sway', pace: .85, spring: .4})],{
+        wash: {length: 3.8, ...swap('raccoon','raccoon-empty',0,3), show: [...on('raccoon-empty',0,3),...on('candy-fluff',0,1.9)], steps: [go('candy-fluff',0,1.9,[1017,786],[0],[.3,-6,-10],[.55,-8,84],[.75,-4,90,.1,.5],[1,-8,92,0,.05]), act('water-tub','shake',.05,1,1,[1010,918]), act('raccoon-empty','squash',.08,1.9,1,[1062,905]), act('raccoon','hop',16,3,.8,[1062,905])]}
       }).tap('raccoon','wash'),
 
       // -- The Pier -------------------------------------------------------------------
       piece('flamingo',pier,[guest('flamingo','Flamingo with a flamingo',[1398,792],170,['flamingo','flamingo-body'],['Which one is me?','We are twins!'],{act: 'sway', pace: .7, spring: .15, r: 56})],{
         swap: {length: 3, ...swap('flamingo',['flamingo-body','flamingo-float'],0,3), steps: [go('flamingo-float',0,3,[1392,702],[0],[.12,6,-60,-.1],[.25,14,-100,-.21],[.3,14,-94,-.21],[.78,14,-97,-.21],[.88,8,-60,-.1],[1])]},
-        sit: {length: 1.4, keep: keep(0,[],['flamingo-water']), steps: [act(['flamingo','flamingo-body'],'squash',.1,0,1.4,[1398,792])]},
-        float: {length: 1, keep: keep(0,['flamingo-water']), steps: [act(['flamingo','flamingo-body'],'squash',.05,0,1,[1398,792])]}
+        sit: {length: 1.4, keep: keep(.7,[],['flamingo-water']), steps: [fade('flamingo-water',1,0,0,.7), act(['flamingo','flamingo-body'],'squash',.1,0,1.4,[1398,792])]},
+        float: {length: 1, keep: keep(0,['flamingo-water']), steps: [fade('flamingo-water',0,1,0,.7), act(['flamingo','flamingo-body'],'squash',.05,0,1,[1398,792])]}
       }).tap('flamingo','swap'),
       piece('golden-puppy',pier,[guest('golden-puppy','Golden puppy with a long stick',[1793,816],108,['golden-puppy'],['Best stick ever!','Bonk. Bonk. Ta-da!'],{act: 'walk', pace: .5, spring: .4, r: 56})],{
         bonk: {length: 6.4, steps: [go('golden-puppy',0,6.4,[1793,816],[0],[.09,25,0],[.12,12,-8,-.06],[.17,4,0],[.26,25,0],[.29,12,-8,-.06],[.34,4,0],[.42,8,0,0,1,.3],[.58,120,-22,0,1,.3],[.74,120,-22,0,1,.3],[.9,4,0,0,1,.3],[1])]}
       }).tap('golden-puppy','bonk'),
-      piece('basset-hound',pier,[guest('basset-hound','Basset hound with a fishing rod',[2117,836],175,['basset-hound','basset-paw'],[],{lantern: [4370,1690]})],{
-        'pull-tea': pull(0), 'fill-1': fill(0), 'pull-socks': pull(1), 'fill-2': fill(1),
+      piece('basset-hound',pier,[guest('basset-hound','Basset hound with a fishing rod',[2117,836],175,['basset-hound','basset-paw'],[],{
+        // His rod shakes now and then, and harder when only the coin is left.
+        habit: {every: 9, first: 3, steps: [act('basset-rod','shake',.05,0,1.4,rod)], eager: {find: 'gold-coin', times: 3}}})],{
+        ...Object.fromEntries(pulls.map((name, i) => [name,i%2 ? fill() : pull(i/2)])),
         tug: {length: .8, steps: [act('basset-rod','shake',.05,0,.8,rod)]}
       },{
-        toys: [{id: 'plug', x: 4190, y: 1620, width: 440, height: 580, move: 'pull-tea', turns: ['pull-tea','fill-1','pull-socks','fill-2'], line: 'Oops, he pulled the plug!'}],
+        toys: [{id: 'plug', x: 4190, y: 1620, width: 440, height: 580, move: 'pull-tea', turns: pulls, line: 'Oops, he pulled the plug!'}],
         idle: [{layers: ['basset-hound','basset-paw'], sway: .012, every: 3.9, pivot: at(2117,836)}, {layers: ['basset-rod'], sway: .012, every: 3.9, pivot: at(2117,836)}, {layers: ['basset-rod'], sway: .028, every: 2.6, pivot: at(...rod)}, {layers: ['big-plug'], sway: .05, every: 2.3, pivot: at(2030.6,770)}, {layers: ['line-rings'], rise: 2, every: 1.9, pivot: at(2030,1002)}],
         ties: [{layer: 'long-line', from: tip, to: at(2030.6,1002), start: 'basset-rod', follow: 'line-rings', thin: true}, {layer: 'short-line', from: tip, to: at(2030.6,776), start: 'basset-rod', follow: 'big-plug', thin: true}],
         // The plug comes up out of the drain.
@@ -336,8 +366,8 @@ addScene((() => {
           act('otter-paws','shake',.06,0,2,[1619,1019]), go('stone-shine',2.3,1.9,[1631,996],[0,0,0,0,.2],[.25,0,0,.3,1.4],[.6,0,0,-.2,1.1],[1,0,0,0,.2])]}
       }).tap('otter','polish'),
       piece('penguin-boat',pier,[
-        guest('penguin-in-a-deck-chair','Penguin asleep in a deck chair',[1984,1167],132,['nap-penguin','straw-hat','straw-hat-flying'],['Zzz… five more minutes…'],{act: 'doze', pace: .8, spring: 0, lantern: false}),
-        guest('penguin-in-a-deck-chair-2','Penguin with a coconut drink',[2178,1169],100,['drink-penguin','coconut','drink-flipper'],['Slurrrp. Empty? Never.','Nice and calm out here.'],{act: 'doze', pace: .7, spring: 0, r: 50, lantern: false})
+        guest('penguin-in-a-deck-chair','Penguin asleep in a deck chair',[1984,1167],132,['nap-penguin','straw-hat','straw-hat-flying'],['Zzz… five more minutes…'],{act: 'doze', pace: .8, spring: 0}),
+        guest('penguin-in-a-deck-chair-2','Penguin with a coconut drink',[2178,1169],100,['drink-penguin','coconut','drink-flipper'],['Slurrrp. Empty? Never.','Nice and calm out here.'],{act: 'doze', pace: .7, spring: 0, r: 50})
       ],{
         snore: {length: 4.6, ...swap('straw-hat','straw-hat-flying',0,4.5), steps: [go('straw-hat-flying',0,4.5,[1970,1070],[0],[.12,2,-26,.08],[.22,2,-26,.1],[.32],[.44,2,-34,-.08],[.54,2,-34,-.1],[.64],[.78,2,-41,.1],[.9,2,-41,.14],[1])]},
         slurp: {length: 2.8, hide: on('drink-flipper',0,2.8), steps: [go('coconut',0,2.8,[2215,1102],[0],[.25,-22,-11,-.1],[.4,-22,-9,-.16],[.55,-22,-11,-.1],[.72,-22,-9,-.18],[1])]},
@@ -346,30 +376,33 @@ addScene((() => {
       },{idle: [{layers: boat(), rise: 5, sway: .006, every: 4.4, pivot: at(2080,1306)}]}).tap('penguin-in-a-deck-chair','snore').tap('penguin-in-a-deck-chair-2','slurp'),
       piece('narwhal',pier,[guest('narwhal','Narwhal with swim rings',[1788,1160],190,['narwhal-ring','narwhal','narwhal-ring-front'],['Ring toss! I am the pole.','One more!'],{mid: [1786,1086], act: 'sway', pace: .8, spring: .2})],{
         toss: {length: 3, show: on(['narwhal-ring','narwhal-ring-front'],0,3), steps: [go(['narwhal-ring','narwhal-ring-front'],0,1,[1724,990],[0,18,-190,.4],[.7],[.85,0,-8],[1]), act('narwhal','squash',.07,.7,1,[1788,1160]), go(['narwhal-ring','narwhal-ring-front'],2.3,.7,[1724,990],[0],[1,0,-150,-.3]), fade('narwhal-ring',1,0,2.6,.4), fade('narwhal-ring-front',1,0,2.6,.4)]},
-        sit: {length: 1.4, keep: keep(0,[],['narwhal-water']), steps: [act(['narwhal'],'squash',.1,0,1.4,[1788,1160])]},
-        float: {length: 1, keep: keep(0,['narwhal-water']), steps: [act(['narwhal'],'squash',.05,0,1,[1788,1160])]}
+        sit: {length: 1.4, keep: keep(.7,[],['narwhal-water']), steps: [fade('narwhal-water',1,0,0,.7), act(['narwhal'],'squash',.1,0,1.4,[1788,1160])]},
+        float: {length: 1, keep: keep(0,['narwhal-water']), steps: [fade('narwhal-water',0,1,0,.7), act(['narwhal'],'squash',.05,0,1,[1788,1160])]}
       }).tap('narwhal','toss'),
 
       // -- Little Sea Station -----------------------------------------------------------
       piece('train-windows',train,[
-        guest('squirrel','Squirrel with a road map',[158,1170],136,['squirrel','road-map','squirrel-paws'],['Is this up? Or is this?','We go left. No, right.'],{mid: [140,1120], r: 52, act: 'sway', pace: .8, spring: .1, lantern: false}),
-        guest('penguin','Penguin with an ice bag',[284,1161],96,['hot-penguin','ice-bag','penguin-flippers'],['Too hot! More ice, please.','Ahh. Much better.'],{mid: [286,1116], r: 48, act: 'doze', pace: .9, spring: .1, lantern: false})
+        guest('squirrel','Squirrel with a road map',[131,1179],136,['squirrel','road-map','squirrel-paws'],['Is this up? Or is this?','We go left. No, right.'],{mid: [140,1120], r: 52, act: 'sway', pace: .8, spring: .1}),
+        guest('penguin','Penguin with an ice bag',[284,1161],96,['hot-penguin','ice-bag','penguin-flippers'],['Too hot! More ice, please.','Ahh. Much better.'],{mid: [286,1116], r: 48, act: 'doze', pace: .9, spring: .1})
       ],{
         spin: {length: 2.2, steps: [{layers: ['road-map'], do: 'spin', amount: 1, at: 0, for: 2, pivot: at(130.2,1145.8)}]},
         melt: {length: 2.8, hide: on('ice-bag',1.05,.25), steps: [{layers: ['ice-bag'], do: 'drift', at: 0, for: 1.05, pivot: at(286,1098), amount: way([0],[1,0,4,0,.3])}, go('ice-bag',1.3,1.4,[286,1098],[0,0,-90],[.4],[.55,0,-9],[.7],[1])]}
       },{frames: [{layers: ['ice-bag'], x: 500, y: 2040, width: 150, height: 170}]}).tap('squirrel','spin').tap('penguin','melt'),
-      piece('sloth',train,[guest('sloth','Sloth getting off the train',[598,1190],174,['sloth-toe','sloth'],['I am… almost… out.','One… more… toe.'],{r: 58, lantern: false,
+      piece('sloth',train,[guest('sloth','Sloth getting off the train',[598,1190],174,['sloth-toe','sloth'],['I am… almost… out.','One… more… toe.'],{r: 58,
         habit: {every: 9, steps: [go(['sloth','sloth-toe'],0,8.9,[578,1028],[0],[.25,0,0,.05],[.5],[.75,0,0,-.05],[1])]}})],{
         toe: {length: 2.6, steps: [go('sloth-toe',0,2.6,[582.4,1180.1],[0],[.5,0,0,.35],[.7,0,0,.35],[1])]}
       }).tap('sloth','toe'),
-      piece('tokay-gecko',train,[guest('tokay-gecko','Gecko on the train',[225,1266],88,['tokay-gecko'],['Outside is the best seat.','Whee! And up again.'],{act: 'sway', pace: 1.3, spring: .2, lantern: false})],{
+      piece('tokay-gecko',train,[guest('tokay-gecko','Gecko on the train',[225,1266],88,['tokay-gecko'],['Outside is the best seat.','Whee! And up again.'],{act: 'sway', pace: 1.3, spring: .2})],{
         slip: {length: 3.6, steps: [go('tokay-gecko',0,3.6,[225,1230],[0],[.14,0,35,.06],[.4,0,35,-.04],[.55,2,24,.08],[.7,-2,14,-.08],[.85,2,6,.06],[1])]}
       }).tap('tokay-gecko','slip'),
-      piece('harbor-master',train,[guest('harbor-master','Harbor master',[990,1272],235,['master-lantern','harbor-master','master-hug'],['A little boat can’t find home.','Welcome to my harbor, Pip!','The big light, that would help.'],{act: 'sway', pace: .55, spring: .5, r: 92, lantern: false, after: ['Home, safe and sound.','Look at that big light!']})],{
-        salute: {length: 2, steps: [act('master-lantern','shake',.14,0,2,[1085.3,1194.9]), act(['harbor-master','master-lantern','master-hug'],'nod',7,0,2,[990,1272])]},
+      piece('harbor-master',train,[guest('harbor-master','Harbor master',[990,1272],235,['master-lantern','harbor-master','master-hug'],['A little boat can’t find home.','Welcome to my harbor, Pip!','The big light, that would help.'],{act: 'sway', pace: .55, spring: .5, r: 92, after: ['Home, safe and sound.','Look at that big light!']})],{
+        salute: {length: 2, steps: [act('master-lantern','shake',.14,0,2,[1085.3,1194.9]), act(['harbor-master','master-lantern'],'nod',7,0,2,[990,1272]), act('master-hug','shake',.052,0,2,[978,1272])]},
         hug: {length: 2.4, keep: keep(0,['master-hug'],['harbor-master','master-lantern']), steps: [act('master-hug','squash',.12,0,1.4,[990,1272])]}
       },{idle: [{layers: ['master-lantern'], sway: .05, every: 2.1, pivot: at(1085.3,1194.9)}]}).tap('harbor-master','salute'),
-      piece('pip',train,[guest('pip','Pip',[796,1334],225,['pip'],['What a lovely smell of sea!','Let’s light that lamp.'],{act: 'hop', pace: .75, spring: .5, r: 74, lantern: false})],{wave: {length: 1.4, steps: [act('pip','shake',.09,0,1.4,[796,1334])]}}).tap('pip','wave'),
+      piece('pip',train,[guest('pip','Pip with her yellow suitcase',[790,1326],225,['pip-case','pip'],['What a lovely smell of sea!','Let’s light that lamp.'],{act: 'hop', pace: .75, spring: .5, r: 74})],{
+        // Only the suitcase swings. Her paw stays on the handle.
+        wave: {length: 1.5, steps: [go(['pip','pip-case'],0,1.5,[790,1326],[0],[.2,0,-12],[.4],[.6,0,-12],[.8],[1]), act('pip-case','shake',.157,0,1.5,grip)]}
+      },{idle: [{layers: ['pip-case'], sway: .05, every: 2.7, pivot: at(...grip)}]}).tap('pip','wave'),
       piece('corgi',train,[guest('corgi','Corgi with a surfboard',[1122,1402],130,['corgi','surfboard','corgi-arm'],['Watch the board!','Why is everybody down there?'],{act: 'walk', pace: .45, spring: .4})],{
         swing: {length: 2.6, steps: [go('surfboard',0,2.6,[1116,1364],[0],[.25,0,0,.436],[.5,0,0,-.3],[.75,0,0,.2],[1])], then: then([.45,'crab','duck'],[.45,'red-panda','duck'],[.5,'beaver','duck'],[.55,'ant','duck'])}
       }).tap('corgi','swing'),
@@ -394,9 +427,12 @@ addScene((() => {
 
       // -- Coming home --------------------------------------------------------------------
       piece('rescue',pier,[],{
-        arrive: {length: 6, show: [...on('rescue-boat',0,3.2),...on('boat-foam',0,4.6),...on('jumping-pup',3.3,2.28)], keep: keep(3.2,['empty-boat']), steps: [
-          go(['rescue-boat','boat-foam'],0,3.2,berth,[0,...seat[0]],[.4,...seat[1],.04],[.78,...seat[2],-.04],[1]), fade('boat-foam',1,0,3.4,1.2), act('empty-boat','squash',.05,3.2,1,berth),
-          ride('jumping-pup',3.3,2.3,[1748,1247],[0,...jumps[0]],...hops)]}
+        arrive: {length: 6, show: [...on('rescue-boat',0,3.2),...on('jumping-pup',3.3,2.28)], keep: [...keep(0,['boat-foam']),...keep(3.2,['empty-boat'])], steps: [
+          go(['rescue-boat','boat-foam'],0,3.2,berth,[0,...seat[0]],[.4,...seat[1],.04],[.78,...seat[2],-.04],[1]), act('empty-boat','squash',.05,3.2,1,berth),
+          ride('jumping-pup',3.3,2.3,[1748,1247],[0,...jumps[0]],...hops)]},
+        // Foam only while there is water, and only when his boat is here.
+        dry: {length: 1, keep: keep(.8,[],['boat-foam']), steps: [fade('boat-foam',1,0,0,.8)]},
+        wet: {length: 1, keep: [{layer: 'boat-foam', at: 0, on: true, with: 'empty-boat'}], steps: [fade('boat-foam',0,1,0,.8)]}
       },{idle: [{layers: ['rescue-boat','boat-foam','empty-boat'], rise: 4, sway: .015, every: 3.7, pivot: at(...berth)}]}),
       piece('flying-plug',hill,[],{
         fly: {length: 3.1, show: on('plug-in-hand',.2,2.8), steps: [go('plug-in-hand',.2,2.8,[300,426],[0,60,260,0,3],[.3,70,120,.3,2.6],[.6,60,-20,6.283,2.2],[.85,4,-44,6.283,1.4],[1,-12,-42,6.283,.9])]}

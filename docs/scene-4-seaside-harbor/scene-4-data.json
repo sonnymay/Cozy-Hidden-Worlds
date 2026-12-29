@@ -6,18 +6,24 @@
   "height": 1536
  },
  "notes": [
-  "Spots are a first guess from the sketch. Move them once the art is in.",
-  "feet = middle of the bottom edge of the guest. height and width = size in the scene, prop included.",
+  "Every file name starts with its folder in scene-4-ready.zip.",
+  "All pieces share one 1320 x 880 canvas on pink #FF00FF, except the background files, the harbor master, the big plug, the water tub, the two water fronts, the two straws, the soft flash, the water swirl, the small lantern, the foam of the boat, the bottle and the coin in the scene and their front pictures: those are see-through.",
+  "canvasScale = size of the whole canvas in the scene. canvasTopLeft = where the top left corner of the canvas lands.",
+  "flip true = mirror the canvas left to right first.",
+  "files = draw order, back to front.",
   "Player lines: one short sentence, 36 characters at most.",
-  "joke = what a tap does. For the team only, never shown in the game."
+  "joke and tap are for the team only, never shown in the game.",
+  "Finds and look-alikes: wiring = the picture in the scene. inFront = draw it right after, same size and place. tapArea = x0, y0, x1, y1 in the scene. trayPicture = the clean picture for the list."
  ],
  "layersBackToFront": [
-  "town with empty harbor (sand)",
-  "whale, surprise, gold coin",
-  "harbor water",
-  "boats",
-  "pier and posts",
-  "guests, lower feet in front (lobster in front of octopus)",
+  "background-empty-harbor.png at 0,0",
+  "only when the harbor is empty: whale, surprise, gold coin",
+  "harbor-water.png at 0,0 (hide it when the plug is out)",
+  "lamp picture, power-post.png, then the cord on top of it, cafe-lights.png, penguin-boat.png",
+  "finds and look-alikes. Two come later: the lamp plug right before the capybara, the blue marble right after the ice box",
+  "guests, lower feet in front (lobster in front of the ice box)",
+  "front pieces: each one goes right after the guests it covers, see coveredBy",
+  "waterInFront pieces: right after the narwhal and the flamingo, only while the water is in",
   "evening color"
  ],
  "places": [
@@ -262,33 +268,74 @@
    "name": "Pip",
    "prop": "yellow suitcase",
    "feet": [
-    730,
-    1335
+    790,
+    1326
    ],
    "height": 225,
-   "width": 165
+   "width": 177,
+   "wiring": {
+    "files": [
+     "main/pip-suitcase.png",
+     "main/pip-body.png"
+    ],
+    "canvasScale": 0.287,
+    "canvasTopLeft": [
+     601.3,
+     1087.2
+    ],
+    "tap": "She hops twice, 12 px high. Her suitcase swings 9 degrees left and right around canvas point 482, 640. Turn only the suitcase: her paw stays on top of the handle."
+   }
   },
   {
    "id": "harbor-master",
    "name": "Harbor master (grey seal)",
    "prop": "lantern",
    "feet": [
-    1030,
-    1268
+    990,
+    1272
    ],
    "height": 235,
-   "width": 195
+   "width": 224,
+   "wiring": {
+    "files": [
+     "main/harbor-master-lantern-ready.png",
+     "main/harbor-master-body-ready.png"
+    ],
+    "canvasScale": 0.2997,
+    "canvasTopLeft": [
+     793.1,
+     1022.6
+    ],
+    "tap": "The lantern swings 8 degrees left and right around canvas point 975, 575, and he looks happy to see you."
+   }
   },
   {
    "id": "lost-pup",
    "name": "Lost pup (small spotted grey seal, orange life vest)",
    "prop": "tiny sailboat",
    "feet": [
-    1205,
-    163
+    1120,
+    176
    ],
-   "height": 84,
-   "width": 75
+   "height": 82,
+   "width": 91,
+   "note": "x and y are the middle of the small circle the boat sails",
+   "wiring": {
+    "files": [
+     "main/4a-seal-pup-whole.png"
+    ],
+    "filesForTheTap": [
+     "main/4b-seal-pup-body.png"
+    ],
+    "canvasScale": 0.1397,
+    "canvasTopLeft": [
+     1027.9,
+     73.6
+    ],
+    "tap": "He waves (4b), then goes on in circles.",
+    "whenTheLightGoesOn": "He waves (4b) for 2 seconds, then his boat sails out on the right.",
+    "inTheHarbor": "see ending, pictures"
+   }
   }
  ],
  "guests": [
@@ -299,16 +346,29 @@
    "animal": "Crab",
    "prop": "blue suitcase",
    "joke": "He can only walk sideways, so he always misses the exit.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    880,
-    1386
+    868,
+    1432
    ],
-   "height": 115,
-   "width": 172
+   "height": 108,
+   "width": 174,
+   "wiring": {
+    "files": [
+     "station/1b-crab-body.png",
+     "station/1c-blue-suitcase.png",
+     "station/1d-crab-front-claw.png"
+    ],
+    "canvasScale": 0.2045,
+    "canvasTopLeft": [
+     731.9,
+     1284.3
+    ],
+    "tap": "He runs sideways, left and right, and comes back."
+   },
+   "lanternSpot": [
+    761,
+    1432
+   ]
   },
   {
    "no": 2,
@@ -317,16 +377,32 @@
    "animal": "Squirrel (train window)",
    "prop": "huge road map",
    "joke": "The map is upside down. He turns it. Still upside down.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    185,
-    1193
+    131,
+    1179
    ],
-   "height": 125,
-   "width": 120
+   "height": 136,
+   "width": 166,
+   "coveredBy": "background/front-train-windows.png",
+   "wiring": {
+    "files": [
+     "station/2d-squirrel-no-window.png"
+    ],
+    "canvasScale": 0.235,
+    "canvasTopLeft": [
+     -5.2,
+     994.0
+    ],
+    "filesAfterTheCover": [
+     "station/2f-road-map-upside-down.png",
+     "station/2e-squirrel-front-paws.png"
+    ],
+    "tap": "The map (2f) spins one full turn around canvas point 576, 646 and is upside down again."
+   },
+   "lanternSpot": [
+    28,
+    1179
+   ]
   },
   {
    "no": 3,
@@ -335,16 +411,32 @@
    "animal": "Penguin (train window)",
    "prop": "ice bag on his head",
    "joke": "Too hot! The ice melts, and a new bag drops in.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    298,
-    1203
+    284,
+    1161
    ],
-   "height": 125,
-   "width": 100
+   "height": 96,
+   "width": 85,
+   "coveredBy": "background/front-train-windows.png",
+   "wiring": {
+    "files": [
+     "station/3d-penguin-no-window.png",
+     "station/3c-ice-bag.png"
+    ],
+    "canvasScale": 0.235,
+    "canvasTopLeft": [
+     131.6,
+     1004.2
+    ],
+    "filesAfterTheCover": [
+     "station/3e-penguin-front-flippers.png"
+    ],
+    "tap": "The ice bag gets flat (30 percent high, bottom stays). A new one falls in from above, inside the window."
+   },
+   "lanternSpot": [
+    346,
+    1161
+   ]
   },
   {
    "no": 4,
@@ -353,16 +445,29 @@
    "animal": "Corgi",
    "prop": "very long surfboard",
    "joke": "He turns, the board swings, and everyone ducks.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1086,
-    1394
+    1122,
+    1402
    ],
-   "height": 115,
-   "width": 198
+   "height": 130,
+   "width": 170,
+   "wiring": {
+    "files": [
+     "station/4b-corgi-body.png",
+     "station/4c-surfboard.png",
+     "station/4d-corgi-front-arm.png"
+    ],
+    "canvasScale": 0.1793,
+    "canvasTopLeft": [
+     1001.2,
+     1258.2
+    ],
+    "tap": "The board turns 25 degrees and back around canvas point 640, 590. Guests close to him duck."
+   },
+   "lanternSpot": [
+    1017,
+    1402
+   ]
   },
   {
    "no": 5,
@@ -371,16 +476,29 @@
    "animal": "Sloth (train door)",
    "prop": "rolled beach towel",
    "joke": "He is still getting off. Each tap moves one toe.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    590,
-    1310
+    598,
+    1190
    ],
-   "height": 150,
-   "width": 105
+   "height": 174,
+   "width": 92,
+   "wiring": {
+    "files": [
+     "station/5e-door-rail.png",
+     "station/5f-sloth-one-toe.png",
+     "station/5d-sloth-no-door.png"
+    ],
+    "canvasScale": 0.32,
+    "canvasTopLeft": [
+     380.2,
+     960.6
+    ],
+    "tap": "Only the toe (5f) moves: 20 degrees and back around canvas point 632, 686."
+   },
+   "lanternSpot": [
+    664,
+    1190
+   ]
   },
   {
    "no": 6,
@@ -389,16 +507,31 @@
    "animal": "Red panda",
    "prop": "overfull suitcase",
    "joke": "He sits on it to close it. It pops open again.",
-   "layers": [
-    "prop",
-    "body"
-   ],
    "feet": [
-    985,
-    1522
+    1000,
+    1530
    ],
    "height": 125,
-   "width": 140
+   "width": 114,
+   "wiring": {
+    "files": [
+     "station/6a-red-panda-whole.png"
+    ],
+    "canvasScale": 0.1751,
+    "canvasTopLeft": [
+     880.7,
+     1390.3
+    ],
+    "filesForTheTap": [
+     "station/6c-overfull-suitcase.png",
+     "station/6b-red-panda-body.png"
+    ],
+    "tap": "The suitcase (6c) stands on the floor. He (6b) jumps on it, it gets flat, then it pops open and he flies up."
+   },
+   "lanternSpot": [
+    923,
+    1530
+   ]
   },
   {
    "no": 7,
@@ -407,16 +540,31 @@
    "animal": "Beaver",
    "prop": "suitcase made from a log",
    "joke": "He gets hungry and nibbles his own suitcase.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1150,
-    1526
+    1135,
+    1530
    ],
-   "height": 130,
-   "width": 135
+   "height": 128,
+   "width": 125,
+   "wiring": {
+    "files": [
+     "station/7a-beaver-whole.png"
+    ],
+    "canvasScale": 0.1852,
+    "canvasTopLeft": [
+     1016.6,
+     1383.3
+    ],
+    "filesForTheTap": [
+     "station/7b-beaver-body.png",
+     "station/7d-log-with-bite.png"
+    ],
+    "tap": "The log goes up to his teeth and shakes. One bite is missing. After two seconds it is whole again."
+   },
+   "lanternSpot": [
+    1206,
+    1530
+   ]
   },
   {
    "no": 8,
@@ -425,16 +573,35 @@
    "animal": "Ant",
    "prop": "tall tower of bags",
    "joke": "The bags walk alone. Tap: a tiny ant waves from below.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1398,
-    1526
+    1262,
+    1530
    ],
-   "height": 185,
-   "width": 115
+   "height": 215,
+   "width": 77,
+   "wiring": {
+    "files": [
+     "station/8c-bag-tower.png"
+    ],
+    "canvasScale": 0.26,
+    "canvasTopLeft": [
+     1090.4,
+     1306.9
+    ],
+    "moveAtRest": [
+     0,
+     108
+    ],
+    "filesForTheTap": [
+     "station/8b-ant-body.png",
+     "station/8c-bag-tower.png"
+    ],
+    "tap": "At rest the tower stands on the floor (move 8c down 108 canvas px) and hops along. On a tap it goes up to its painted place and the ant waves."
+   },
+   "lanternSpot": [
+    1320,
+    1530
+   ]
   },
   {
    "no": 9,
@@ -443,16 +610,27 @@
    "animal": "Tokay gecko (train side)",
    "prop": "tiny bag on his tail",
    "joke": "He rode outside. He slides down, then climbs back up.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    175,
-    1300
+    225,
+    1266
    ],
-   "height": 85,
-   "width": 120
+   "height": 88,
+   "width": 79,
+   "wiring": {
+    "files": [
+     "station/9a-gecko-whole.png"
+    ],
+    "canvasScale": 0.1406,
+    "canvasTopLeft": [
+     132.8,
+     1157.2
+    ],
+    "tap": "He slides down 35 px, waits, and climbs back up."
+   },
+   "lanternSpot": [
+    284,
+    1266
+   ]
   },
   {
    "no": 10,
@@ -461,16 +639,34 @@
    "animal": "Gull, the light keeper",
    "prop": "tiny flashlight",
    "joke": "The big lamp is out, so he waves a tiny light at the sea.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    412,
-    160
+    390,
+    172
    ],
    "height": 90,
-   "width": 120
+   "width": 79,
+   "coveredBy": "background/front-balcony-rail.png",
+   "wiring": {
+    "files": [
+     "hill/1a-gull-whole-yellow.png"
+    ],
+    "canvasScale": 0.1236,
+    "canvasTopLeft": [
+     304.3,
+     72.0
+    ],
+    "flip": true,
+    "filesForTheTap": [
+     "hill/1b-gull-body-yellow.png",
+     "hill/1c-flashlight.png",
+     "hill/1d-gull-front-feathers.png"
+    ],
+    "tap": "He waves the tiny light at the sea: 1c and 1d turn together, 14 degrees up and down around canvas point 478, 455, three times. 1b stays."
+   },
+   "lanternSpot": [
+    375,
+    204
+   ]
   },
   {
    "no": 11,
@@ -479,16 +675,30 @@
    "animal": "Moth",
    "prop": "small bunch of flowers",
    "joke": "In love with the lamp. He waits for it to wake up.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
     232,
-    140
+    142
    ],
    "height": 62,
-   "width": 70
+   "width": 74,
+   "wiring": {
+    "files": [
+     "hill/2a-moth-whole.png"
+    ],
+    "canvasScale": 0.0853,
+    "canvasTopLeft": [
+     175.7,
+     73.4
+    ],
+    "filesForTheTap": [
+     "hill/2b-moth-body.png"
+    ],
+    "tap": "Bonk: he flies softly against the glass, 14 scene px to the right and back, twice. In the ending his arms are free (2b), and he hugs the lamp."
+   },
+   "lanternSpot": [
+    248,
+    204
+   ]
   },
   {
    "no": 12,
@@ -497,16 +707,30 @@
    "animal": "Sheep with a sun hat",
    "prop": "watermelon slice",
    "joke": "Spits seeds. Ping! They hit the other sheep.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    588,
-    412
+    572,
+    405
    ],
-   "height": 125,
-   "width": 110
+   "height": 123,
+   "width": 93,
+   "wiring": {
+    "files": [
+     "hill/3a-hat-sheep-whole.png"
+    ],
+    "canvasScale": 0.17,
+    "canvasTopLeft": [
+     459.8,
+     268.8
+    ],
+    "filesForTheTap": [
+     "hill/3d-one-seed.png"
+    ],
+    "tap": "Three seeds (3d, canvasScale 0.62) fly in a small arc from her mouth to sheep 13. Ping! Sheep 13 hops 4 scene px."
+   },
+   "lanternSpot": [
+    540,
+    411
+   ]
   },
   {
    "no": 13,
@@ -515,16 +739,33 @@
    "animal": "Sheep, no hat",
    "prop": "watermelon slice",
    "joke": "Spits them right back.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    692,
-    410
+    690,
+    405
    ],
-   "height": 112,
-   "width": 98
+   "height": 119,
+   "width": 86,
+   "wiring": {
+    "files": [
+     "hill/4a-sheep-whole.png",
+     "hill/4c-watermelon-no-bite.png",
+     "hill/4d-sheep-front-hooves.png"
+    ],
+    "canvasScale": 0.17,
+    "canvasTopLeft": [
+     576.1,
+     269.5
+    ],
+    "flip": true,
+    "filesForTheTap": [
+     "hill/3d-one-seed.png"
+    ],
+    "tap": "Chomp: 4c goes away, so the bite shows. Then three seeds fly back to sheep 12, and her hat hops. After 3 seconds 4c is back."
+   },
+   "lanternSpot": [
+    753,
+    405
+   ]
   },
   {
    "no": 14,
@@ -532,17 +773,29 @@
    "place": 2,
    "animal": "Kiwi bird",
    "prop": "kite",
-   "joke": "He cannot fly, so he hangs from a kite.",
-   "layers": [
-    "body",
-    "prop"
-   ],
+   "joke": "He cannot fly. But one strong wind, and his kite lifts him up.",
    "feet": [
-    830,
-    215
+    900,
+    270
    ],
    "height": 185,
-   "width": 110
+   "width": 119,
+   "wiring": {
+    "files": [
+     "hill/5a-kiwi-and-kite.png"
+    ],
+    "canvasScale": 0.2375,
+    "canvasTopLeft": [
+     743.4,
+     73.4
+    ],
+    "outlineB": "only the bird and the kite get the thin dark line, not the small bows and strings",
+    "tap": "The wind pulls: the whole picture goes up 60 scene px and swings 8 degrees left and right around canvas point 750, 190. Then he lands on his rock again."
+   },
+   "lanternSpot": [
+    925,
+    292
+   ]
   },
   {
    "no": 15,
@@ -551,16 +804,32 @@
    "animal": "Fennec fox",
    "prop": "umbrella",
    "joke": "The wind flips his umbrella and lifts him off the ground.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    838,
-    446
+    738,
+    286
    ],
-   "height": 130,
-   "width": 115
+   "height": 110,
+   "width": 87,
+   "wiring": {
+    "files": [
+     "hill/6a-fennec-whole.png"
+    ],
+    "canvasScale": 0.152,
+    "canvasTopLeft": [
+     634.8,
+     164.1
+    ],
+    "filesForTheTap": [
+     "hill/6b-fennec-body.png",
+     "hill/6d-umbrella-inside-out.png",
+     "hill/6e-fennec-front-paw.png"
+    ],
+    "tap": "Whoosh: he floats up 45 scene px. Then the umbrella pops inside out: 6b, 6d (draw it 200 canvas px higher than the others), 6e on top. He hangs there for a second, comes down softly, and it pops back: 6a again."
+   },
+   "lanternSpot": [
+    674,
+    278
+   ]
   },
   {
    "no": 16,
@@ -569,16 +838,30 @@
    "animal": "Capybara",
    "prop": "orange on his head",
    "joke": "Nothing moves him. Each tap adds an orange, up to five.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    95,
-    418
+    222,
+    431
    ],
-   "height": 100,
-   "width": 130
+   "height": 112,
+   "width": 117,
+   "coveredBy": "background/front-roof-tip.png",
+   "wiring": {
+    "files": [
+     "hill/7b-capybara-body.png",
+     "hill/7c-orange.png"
+    ],
+    "canvasScale": 0.177,
+    "canvasTopLeft": [
+     105.2,
+     297.0
+    ],
+    "flip": true,
+    "tap": "Each tap puts one more orange (7c) on top, 107 canvas px higher, up to five. Then they all roll off to the right. He never moves. Only for the lamp plug he lifts up: see the lamp plug."
+   },
+   "lanternSpot": [
+    144,
+    431
+   ]
   },
   {
    "no": 17,
@@ -587,16 +870,30 @@
    "animal": "Quokka",
    "prop": "camera on a stick",
    "joke": "Click! One soft flash, and everyone near him jumps.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    474,
-    428
+    464,
+    430
    ],
    "height": 112,
-   "width": 85
+   "width": 114,
+   "wiring": {
+    "files": [
+     "hill/8a-quokka-whole.png"
+    ],
+    "canvasScale": 0.1753,
+    "canvasTopLeft": [
+     352.2,
+     292.0
+    ],
+    "filesForTheTap": [
+     "hill/8d-soft-flash.png"
+    ],
+    "tap": "Click: one soft light (8d) comes and goes once, 0.3 seconds in and 0.7 seconds out. The two sheep, the fennec fox and the prairie dog hop 10 scene px. The capybara does not."
+   },
+   "lanternSpot": [
+    387,
+    430
+   ]
   },
   {
    "no": 18,
@@ -605,16 +902,33 @@
    "animal": "Prairie dog",
    "prop": "toy periscope",
    "joke": "He pops down. The periscope turns and looks at you.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    752,
-    318
+    803,
+    346
    ],
-   "height": 72,
-   "width": 55
+   "height": 97,
+   "width": 86,
+   "coveredBy": "background/front-hill-rock.png",
+   "wiring": {
+    "files": [
+     "hill/9b-prairie-dog-body.png",
+     "hill/9c-periscope.png",
+     "hill/9d-prairie-dog-front-paws.png"
+    ],
+    "canvasScale": 0.155,
+    "canvasTopLeft": [
+     707.5,
+     234.1
+    ],
+    "filesForTheTap": [
+     "hill/9e-periscope-looks-at-you.png"
+    ],
+    "tap": "Plop: the body and the paws (9b, 9d) go down 75 scene px behind the rock, the periscope (9c) goes 46 down and 16 to the left. Then 9e takes the place of 9c: it looks at you for 1.5 seconds. Then he comes up again."
+   },
+   "lanternSpot": [
+    866,
+    346
+   ]
   },
   {
    "no": 19,
@@ -623,16 +937,29 @@
    "animal": "Cat, the fish seller",
    "prop": "one shiny fish",
    "joke": "He must not eat it. He sniffs it, then looks away.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    470,
-    815
+    500,
+    798
    ],
-   "height": 190,
-   "width": 140
+   "height": 200,
+   "width": 182,
+   "coveredBy": "background/front-ice-box.png",
+   "wiring": {
+    "files": [
+     "market/1b-cat-fish-seller-body.png",
+     "market/1c-shiny-fish-prop.png",
+     "market/1d-cat-fish-seller-front-paw.png"
+    ],
+    "canvasScale": 0.2736,
+    "canvasTopLeft": [
+     319.4,
+     576.1
+    ]
+   },
+   "lanternSpot": [
+    411,
+    804
+   ]
   },
   {
    "no": 20,
@@ -641,16 +968,27 @@
    "animal": "Octopus",
    "prop": "three juggled fish",
    "joke": "He juggles faster. One fish lands on his hat.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    775,
-    800
+    728,
+    748
    ],
-   "height": 235,
-   "width": 280
+   "height": 205,
+   "width": 168,
+   "wiring": {
+    "files": [
+     "market/2b-octopus-body.png",
+     "market/2c-three-fish-prop.png"
+    ],
+    "canvasScale": 0.2908,
+    "canvasTopLeft": [
+     537.0,
+     517.4
+    ]
+   },
+   "lanternSpot": [
+    832,
+    748
+   ]
   },
   {
    "no": 21,
@@ -659,16 +997,28 @@
    "animal": "Big badger",
    "prop": "giant fish",
    "joke": "The fish hides his view. He bumps into the wall.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    85,
-    862
+    92,
+    884
    ],
    "height": 165,
-   "width": 145
+   "width": 150,
+   "wiring": {
+    "files": [
+     "market/3b-big-badger-body.png",
+     "market/3c-giant-fish-prop.png",
+     "market/3d-big-badger-front-paws.png"
+    ],
+    "canvasScale": 0.2285,
+    "canvasTopLeft": [
+     -57.7,
+     699.3
+    ]
+   },
+   "lanternSpot": [
+    19,
+    890
+   ]
   },
   {
    "no": 22,
@@ -677,16 +1027,28 @@
    "animal": "Little badger",
    "prop": "goldfish in a bowl",
    "joke": "This one is not dinner. This one is his friend.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    212,
-    866
+    222,
+    886
    ],
    "height": 125,
-   "width": 95
+   "width": 90,
+   "wiring": {
+    "files": [
+     "market/4b-little-badger-body.png",
+     "market/4c-goldfish-bowl-prop.png",
+     "market/4d-little-badger-front-paws.png"
+    ],
+    "canvasScale": 0.1838,
+    "canvasTopLeft": [
+     105.0,
+     739.3
+    ]
+   },
+   "lanternSpot": [
+    179,
+    892
+   ]
   },
   {
    "no": 23,
@@ -695,16 +1057,30 @@
    "animal": "Hedgehog",
    "prop": "lemons on his back",
    "joke": "Everything sticks to him. One more lemon lands.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    915,
-    918
+    912,
+    905
    ],
    "height": 150,
-   "width": 125
+   "width": 113,
+   "wiring": {
+    "files": [
+     "market/5b-hedgehog-body.png",
+     "market/5c-lemons-prop.png"
+    ],
+    "canvasScale": 0.2165,
+    "canvasTopLeft": [
+     767.4,
+     733.1
+    ],
+    "filesForTheTap": [
+     "market/5d-one-lemon.png"
+    ]
+   },
+   "lanternSpot": [
+    836,
+    905
+   ]
   },
   {
    "no": 24,
@@ -712,17 +1088,36 @@
    "place": 3,
    "animal": "Raccoon",
    "prop": "pink cotton candy",
-   "joke": "He washes it in his water bowl. It is gone! He gets a new one.",
-   "layers": [
-    "body",
-    "prop"
-   ],
+   "joke": "He washes it in his water tub. It is gone! He gets a new one.",
    "feet": [
     1062,
-    910
+    905
    ],
    "height": 150,
-   "width": 145
+   "width": 147,
+   "wiring": {
+    "files": [
+     "market/6a-raccoon-whole.png"
+    ],
+    "canvasScale": 0.1906,
+    "canvasTopLeft": [
+     940.9,
+     745.7
+    ],
+    "filesForTheTap": [
+     "market/6d-raccoon-empty-cone.png",
+     "market/6e-cotton-candy-fluff.png"
+    ],
+    "onTheFloor": {
+     "file": "market/6f-water-tub.png",
+     "x": 968,
+     "y": 866
+    }
+   },
+   "lanternSpot": [
+    1156,
+    905
+   ]
   },
   {
    "no": 25,
@@ -731,16 +1126,27 @@
    "animal": "Lobster",
    "prop": "fake moustache",
    "joke": "He hides among the fish. The moustache falls off.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    690,
+    628,
     800
    ],
-   "height": 60,
-   "width": 90
+   "height": 100,
+   "width": 72,
+   "wiring": {
+    "files": [
+     "market/7b-lobster-body.png",
+     "market/7c-moustache-prop.png"
+    ],
+    "canvasScale": 0.1305,
+    "canvasTopLeft": [
+     545.8,
+     692.6
+    ]
+   },
+   "lanternSpot": [
+    684,
+    800
+   ]
   },
   {
    "no": 26,
@@ -749,16 +1155,31 @@
    "animal": "Shoebill",
    "prop": "shopping basket",
    "joke": "He never moves. But fish keep jumping into his basket.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    350,
-    905
+    336,
+    884
    ],
    "height": 185,
-   "width": 105
+   "width": 123,
+   "wiring": {
+    "files": [
+     "market/8a-shoebill-whole.png"
+    ],
+    "canvasScale": 0.2437,
+    "canvasTopLeft": [
+     172.0,
+     682.4
+    ],
+    "filesForTheTap": [
+     "market/8e-basket-fish-1.png",
+     "market/8f-basket-fish-2.png",
+     "market/8d-basket-front.png"
+    ]
+   },
+   "lanternSpot": [
+    418,
+    866
+   ]
   },
   {
    "no": 27,
@@ -767,16 +1188,28 @@
    "animal": "Pufferfish",
    "prop": "bunch of balloons",
    "joke": "Sold as a balloon by mistake. Tap: puff!",
-   "layers": [
-    "prop",
-    "body"
-   ],
    "feet": [
-    1000,
-    695
+    886,
+    692
    ],
    "height": 150,
-   "width": 75
+   "width": 117,
+   "wiring": {
+    "files": [
+     "market/9b-pufferfish-body.png",
+     "market/9c-balloons-prop.png",
+     "market/9d-pufferfish-front-fin.png"
+    ],
+    "canvasScale": 0.2273,
+    "canvasTopLeft": [
+     736.0,
+     517.0
+    ]
+   },
+   "lanternSpot": [
+    964,
+    662
+   ]
   },
   {
    "no": 28,
@@ -785,16 +1218,28 @@
    "animal": "Fox",
    "prop": "sunglasses on his head",
    "joke": "He looks everywhere for them. They slide down onto his nose.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1040,
-    528
+    1019,
+    536
    ],
    "height": 160,
-   "width": 125
+   "width": 123,
+   "wiring": {
+    "files": [
+     "cafe/1b-fox-body-white-shirt.png",
+     "cafe/1c-sunglasses.png"
+    ],
+    "canvasScale": 0.227,
+    "canvasTopLeft": [
+     863.9,
+     355.8
+    ],
+    "tap": "The sunglasses (1c) slide onto his nose: 12 canvas px left and 106 down. After 2 seconds they are back on his head."
+   },
+   "lanternSpot": [
+    1052,
+    562
+   ]
   },
   {
    "no": 29,
@@ -803,16 +1248,32 @@
    "animal": "Bear",
    "prop": "swim ring",
    "joke": "It is stuck. He pulls his belly in, and it snaps back.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1158,
-    532
+    1140,
+    545
    ],
    "height": 150,
-   "width": 125
+   "width": 120,
+   "wiring": {
+    "files": [
+     "cafe/2a-bear-whole.png"
+    ],
+    "canvasScale": 0.2209,
+    "canvasTopLeft": [
+     994.2,
+     370.3
+    ],
+    "filesForTheTap": [
+     "cafe/2c-swim-ring.png",
+     "cafe/2b-bear-body.png",
+     "cafe/2d-swim-ring-front.png"
+    ],
+    "tap": "Draw 2c, then 2b, then 2d. He pulls: 2b gets 10 percent thinner, 2c and 2d go down 52 canvas px together. Pop! The ring snaps back up."
+   },
+   "lanternSpot": [
+    1220,
+    545
+   ]
   },
   {
    "no": 30,
@@ -821,16 +1282,28 @@
    "animal": "Turtle, the ice seller",
    "prop": "ice lolly",
    "joke": "His shell is the freezer. A cold puff, and a new lolly pops out.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1328,
-    582
+    1316,
+    574
    ],
    "height": 160,
-   "width": 145
+   "width": 118,
+   "wiring": {
+    "files": [
+     "cafe/3b-turtle-body.png",
+     "cafe/3c-ice-lolly.png"
+    ],
+    "canvasScale": 0.2198,
+    "canvasTopLeft": [
+     1173.4,
+     397.3
+    ],
+    "tap": "His lolly (3c) drops behind his shell. A small white puff, drawn by code, and a new 3c jumps out of the shell, over his head, into his hand."
+   },
+   "lanternSpot": [
+    1383,
+    580
+   ]
   },
   {
    "no": 31,
@@ -839,16 +1312,44 @@
    "animal": "Swan",
    "prop": "extra long bendy straw",
    "joke": "He drinks from her glass. He thinks she does not see.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1500,
-    562
+    1483,
+    548
    ],
    "height": 178,
-   "width": 108
+   "width": 102,
+   "coveredBy": "background/front-table-1.png",
+   "wiring": {
+    "files": [
+     "cafe/4b-swan-body.png"
+    ],
+    "canvasScale": 0.23,
+    "canvasTopLeft": [
+     1351.9,
+     354.8
+    ],
+    "straw": {
+     "file": "cafe/4d-long-straw.png",
+     "canvasScale": 0.23,
+     "canvasTopLeft": [
+      1351.9,
+      354.8
+     ]
+    },
+    "strawWhenSheTurnsAway": {
+     "file": "cafe/4e-longer-straw.png",
+     "canvasScale": 0.23,
+     "canvasTopLeft": [
+      1497.0,
+      305.0
+     ]
+    },
+    "tap": "Slurp: the straw (4d) shakes, 2 degrees left and right, four times."
+   },
+   "lanternSpot": [
+    1412,
+    548
+   ]
   },
   {
    "no": 32,
@@ -857,16 +1358,36 @@
    "animal": "Swan with a sun hat",
    "prop": "iced tea with a lemon slice",
    "joke": "She moves her glass away. The long straw follows.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1692,
-    562
+    1649,
+    534
    ],
-   "height": 178,
-   "width": 108
+   "height": 172,
+   "width": 134,
+   "coveredBy": "background/front-table-1.png",
+   "wiring": {
+    "files": [
+     "cafe/5a-hat-swan-whole.png"
+    ],
+    "canvasScale": 0.24,
+    "canvasTopLeft": [
+     1490.4,
+     342.7
+    ],
+    "flip": true,
+    "filesAfterTheCover": [
+     "cafe/5d-glass-and-wing.png"
+    ],
+    "canvasTopLeftTurnedAway": [
+     1528.8,
+     342.7
+    ],
+    "tap": "She turns away with her glass: the same picture without the mirror, at canvasTopLeftTurnedAway. 4d goes away, 4e comes: the straw follows over her hat into her glass. After 3 seconds she turns back."
+   },
+   "lanternSpot": [
+    1562,
+    534
+   ]
   },
   {
    "no": 33,
@@ -875,16 +1396,32 @@
    "animal": "Pelican",
    "prop": "three scoops of ice cream",
    "joke": "Gulp, all gone! Then it comes back with one more scoop.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1880,
-    640
+    1800,
+    622
    ],
-   "height": 200,
-   "width": 160
+   "height": 160,
+   "width": 139,
+   "wiring": {
+    "files": [
+     "cafe/6a-pelican-whole.png"
+    ],
+    "canvasScale": 0.2266,
+    "canvasTopLeft": [
+     1647.0,
+     439.1
+    ],
+    "filesForTheTap": [
+     "cafe/6b-pelican-body.png",
+     "cafe/6c-ice-cream.png",
+     "cafe/6d-one-more-scoop.png"
+    ],
+    "tap": "Gulp: 6b, and the cone (6c) flies into his beak and is gone. Then 6a is back with one more scoop (6d) on top. Every tap adds one scoop, 10 canvas px right and 88 up, up to three. Then start again."
+   },
+   "lanternSpot": [
+    1890,
+    622
+   ]
   },
   {
    "no": 34,
@@ -893,16 +1430,33 @@
    "animal": "Calico cat",
    "prop": "cherry sundae",
    "joke": "The cherry jumps off. She catches it on her nose.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    2012,
-    572
+    1904,
+    517
    ],
-   "height": 165,
-   "width": 108
+   "height": 154,
+   "width": 123,
+   "coveredBy": "background/front-table-2.png",
+   "wiring": {
+    "files": [
+     "cafe/7a-calico-cat-whole.png"
+    ],
+    "canvasScale": 0.23,
+    "canvasTopLeft": [
+     1762.0,
+     336.7
+    ],
+    "flip": true,
+    "filesForTheTap": [
+     "cafe/7d-calico-cat-no-cherry.png",
+     "cafe/7e-one-cherry.png"
+    ],
+    "tap": "Boing: 7d, and the cherry (7e) jumps up in a small arc and lands on her nose, 2 scene px left and 25 up. After 2 seconds it hops back."
+   },
+   "lanternSpot": [
+    1986,
+    517
+   ]
   },
   {
    "no": 35,
@@ -911,16 +1465,35 @@
    "animal": "Cream cat",
    "prop": "tall glass of pudding",
    "joke": "He pushes the glass to the edge, looking at you.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    2165,
-    572
+    2129,
+    517
    ],
-   "height": 165,
-   "width": 108
+   "height": 155,
+   "width": 115,
+   "coveredBy": "background/front-table-2.png",
+   "wiring": {
+    "files": [
+     "cafe/8b-cream-cat-body.png"
+    ],
+    "canvasScale": 0.22,
+    "canvasTopLeft": [
+     1981.6,
+     342.0
+    ],
+    "filesAfterTheCover": [
+     "cafe/8c-pudding-glass.png",
+     "cafe/8d-cream-cat-front-paws.png"
+    ],
+    "filesForTheTap": [
+     "cafe/8c-pudding-glass.png"
+    ],
+    "tap": "He looks at you and pushes: 8d is hidden, the glass (8c) slides 11 scene px left and 11 down to the edge of the table and leans over, 12 degrees around canvas point 480, 668. It never falls. After 2 seconds he pulls it back."
+   },
+   "lanternSpot": [
+    2052,
+    517
+   ]
   },
   {
    "no": 36,
@@ -928,17 +1501,31 @@
    "place": 4,
    "animal": "Zebra",
    "prop": "striped beach towel",
-   "joke": "Stripes on stripes. He rolls over, and you lose him again.",
-   "layers": [
-    "prop",
-    "body"
-   ],
+   "joke": "The towel turns into his stripes. Now where is the towel?",
    "feet": [
-    2232,
-    684
+    2236,
+    645
    ],
-   "height": 105,
-   "width": 140
+   "height": 160,
+   "width": 99,
+   "wiring": {
+    "files": [
+     "cafe/9a-zebra-whole.png"
+    ],
+    "canvasScale": 0.2133,
+    "canvasTopLeft": [
+     2095.2,
+     470.9
+    ],
+    "filesForTheTap": [
+     "cafe/9d-zebra-towel-same-stripes.png"
+    ],
+    "tap": "Stripes on stripes: 9a fades to 9d. The towel has his stripes now, and you lose it. Tap again: the towel is blue again."
+   },
+   "lanternSpot": [
+    2166,
+    645
+   ]
   },
   {
    "no": 37,
@@ -947,16 +1534,31 @@
    "animal": "Spotted seal",
    "prop": "beach ball",
    "joke": "It bounces off to a friend's head and comes back.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1592,
-    885
+    1575,
+    848
    ],
-   "height": 285,
-   "width": 185
+   "height": 188,
+   "width": 175,
+   "wiring": {
+    "files": [
+     "pier/1a-seal-whole.png"
+    ],
+    "canvasScale": 0.262,
+    "canvasTopLeft": [
+     1401.7,
+     638.9
+    ],
+    "filesForTheTap": [
+     "pier/1b-seal-body.png",
+     "pier/1c-beach-ball.png"
+    ],
+    "tap": "Boop: 1b, and the ball (1c) flies 237 scene px left and 13 down in a high arc, over the flamingo, bounces once on the head of the otter with the flower, and comes back. Then 1a again."
+   },
+   "lanternSpot": [
+    1468,
+    848
+   ]
   },
   {
    "no": 38,
@@ -965,16 +1567,32 @@
    "animal": "Otter",
    "prop": "his favorite stone",
    "joke": "He polishes it and shows you. He is very proud.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1306,
-    966
+    1604,
+    1076
    ],
-   "height": 160,
-   "width": 125
+   "height": 140,
+   "width": 123,
+   "wiring": {
+    "files": [
+     "pier/2a-otter-whole.png"
+    ],
+    "canvasScale": 0.218,
+    "canvasTopLeft": [
+     1465.5,
+     908.4
+    ],
+    "filesForTheTap": [
+     "pier/2c-favorite-stone.png",
+     "pier/2d-otter-front-paws.png",
+     "pier/2e-stone-shine.png"
+    ],
+    "tap": "Polish: the stone (2c, 1.05 times as big) turns 10 degrees left and right around canvas point 713, 486, three times, always under his paws (2d). Then he shows it: 2c grows to 1.3 times, and the shine (2e) pops up. After 2 seconds all three go away."
+   },
+   "lanternSpot": [
+    1686,
+    1076
+   ]
   },
   {
    "no": 39,
@@ -983,16 +1601,31 @@
    "animal": "Otter with a flower",
    "prop": "yellow starfish",
    "joke": "She throws it like a frisbee. It always comes back.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1446,
-    966
+    1319,
+    880
    ],
-   "height": 152,
-   "width": 115
+   "height": 140,
+   "width": 111,
+   "wiring": {
+    "files": [
+     "pier/3a-flower-otter-whole.png"
+    ],
+    "canvasScale": 0.212,
+    "canvasTopLeft": [
+     1168.1,
+     714.6
+    ],
+    "filesForTheTap": [
+     "pier/3b-flower-otter-body.png",
+     "pier/3c-yellow-starfish.png"
+    ],
+    "tap": "Frisbee: 3b, and the starfish (3c) flies one big round to the left over the water, 130 scene px wide and 110 high, turning all the time. After 1.5 seconds she catches it: 3a again."
+   },
+   "lanternSpot": [
+    1394,
+    880
+   ]
   },
   {
    "no": 40,
@@ -1001,16 +1634,30 @@
    "animal": "Basset hound",
    "prop": "fishing rod",
    "joke": "His hook pulls out the harbor's plug. See Pull the Plug.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    2070,
-    832
+    2117,
+    836
    ],
    "height": 175,
-   "width": 200
+   "width": 177,
+   "wiring": {
+    "files": [
+     "pier/4b-basset-no-rod.png",
+     "pier/4e-fishing-rod.png",
+     "pier/4f-basset-front-paw.png"
+    ],
+    "canvasScale": 0.2486,
+    "canvasTopLeft": [
+     1952.8,
+     636.9
+    ],
+    "flip": true,
+    "tap": "See pullThePlug."
+   },
+   "lanternSpot": [
+    2008,
+    836
+   ]
   },
   {
    "no": 41,
@@ -1019,16 +1666,27 @@
    "animal": "Golden puppy",
    "prop": "very long stick",
    "joke": "Too long for the gap. Bonk. Bonk. Then sideways!",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1802,
-    888
+    1793,
+    816
    ],
    "height": 108,
-   "width": 215
+   "width": 229,
+   "wiring": {
+    "files": [
+     "pier/5a-puppy-whole.png"
+    ],
+    "canvasScale": 0.2,
+    "canvasTopLeft": [
+     1660.0,
+     669.0
+    ],
+    "tap": "Bonk: he walks 25 scene px right until the stick hits the post, and hops back. Again: bonk. Then he turns sideways like a sheet of paper (30 percent wide), fits between the two posts, 120 px right and 22 up, looks at the sea, and comes back."
+   },
+   "lanternSpot": [
+    1928,
+    798
+   ]
   },
   {
    "no": 42,
@@ -1037,16 +1695,35 @@
    "animal": "Penguin in a deck chair",
    "prop": "straw hat on his face",
    "joke": "The hat flies up with every snore.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1965,
-    1272
+    1984,
+    1167
    ],
-   "height": 180,
-   "width": 160
+   "height": 132,
+   "width": 150,
+   "coveredBy": "background/front-boat-chair.png",
+   "wiring": {
+    "files": [
+     "pier/6d-nap-penguin-no-chair.png"
+    ],
+    "canvasScale": 0.27,
+    "canvasTopLeft": [
+     1802.4,
+     1003.6
+    ],
+    "filesAfterTheCover": [
+     "pier/6c-straw-hat.png"
+    ],
+    "filesForTheTap": [
+     "pier/6e-straw-hat-flying.png"
+    ],
+    "standsIn": "background/penguin-boat.png: moves up and down with the boat",
+    "tap": "Snore: the hat (6e, with its whole brim) goes up 150 canvas px, waits, and lands on his face again. Three snores, each one a little higher."
+   },
+   "lanternSpot": [
+    2079,
+    1167
+   ]
   },
   {
    "no": 43,
@@ -1055,16 +1732,31 @@
    "animal": "Penguin in a deck chair",
    "prop": "coconut drink",
    "joke": "Slurp! One long last sip. She never looks around.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    2165,
-    1282
+    2178,
+    1169
    ],
-   "height": 180,
-   "width": 160
+   "height": 100,
+   "width": 116,
+   "wiring": {
+    "files": [
+     "pier/7d-drink-penguin-no-chair.png",
+     "pier/7c-coconut-drink.png",
+     "pier/7e-drink-penguin-front-flipper.png"
+    ],
+    "canvasScale": 0.255,
+    "canvasTopLeft": [
+     1999.2,
+     1016.0
+    ],
+    "flip": true,
+    "standsIn": "background/penguin-boat.png: moves up and down with the boat",
+    "tap": "Slurp: only the drink (7c) goes to her beak: 22 scene px to the left and 11 down. 7e is hidden meanwhile. Then it comes back."
+   },
+   "lanternSpot": [
+    2256,
+    1169
+   ]
   },
   {
    "no": 44,
@@ -1073,16 +1765,37 @@
    "animal": "Narwhal",
    "prop": "swim rings on his horn",
    "joke": "Ring toss, and he is the pole. One more ring lands.",
-   "layers": [
-    "body",
-    "prop"
-   ],
    "feet": [
-    1890,
-    1066
+    1788,
+    1160
    ],
-   "height": 140,
-   "width": 185
+   "height": 190,
+   "width": 170,
+   "wiring": {
+    "files": [
+     "pier/8a-narwhal-whole.png"
+    ],
+    "canvasScale": 0.2493,
+    "canvasTopLeft": [
+     1619.1,
+     957.0
+    ],
+    "filesForTheTap": [
+     "pier/8d-one-more-ring.png",
+     "pier/8e-one-more-ring-front.png"
+    ],
+    "waterInFront": {
+     "file": "pier/8f-narwhal-water-front.png",
+     "x": 1710,
+     "y": 1130,
+     "use": "right after this guest. Hide it while the harbor is empty"
+    },
+    "tap": "One more ring falls from 300 canvas px above: 8d behind him, 8e in front of him, both together. They are painted where the ring lands."
+   },
+   "lanternSpot": [
+    1893,
+    1160
+   ]
   },
   {
    "no": 45,
@@ -1090,17 +1803,39 @@
    "place": 5,
    "animal": "Flamingo",
    "prop": "flamingo swim float",
-   "joke": "It looks just like her. Tap: they swap places.",
-   "layers": [
-    "prop",
-    "body"
-   ],
+   "joke": "It looks just like her. Tap: they swap places. The float hops onto her head.",
    "feet": [
-    1362,
-    796
+    1398,
+    792
    ],
-   "height": 150,
-   "width": 150
+   "height": 170,
+   "width": 105,
+   "wiring": {
+    "files": [
+     "pier/9a-flamingo-whole.png"
+    ],
+    "canvasScale": 0.231,
+    "canvasTopLeft": [
+     1245.6,
+     605.4
+    ],
+    "filesForTheTap": [
+     "pier/9b-flamingo-body.png",
+     "pier/9c-flamingo-float.png"
+    ],
+    "waterInFront": {
+     "file": "pier/9d-flamingo-water-front.png",
+     "x": 1376,
+     "y": 769,
+     "use": "right after this guest. Hide it while the harbor is empty"
+    },
+    "outlineB": "the thin dark line goes around the thin legs too",
+    "tap": "They swap places: the float (9c) hops onto her head (9b). Move 9c by 60, -420 canvas px and turn it 12 degrees counterclockwise around canvas point 640, 420. After two seconds she wears it again."
+   },
+   "lanternSpot": [
+    1470,
+    792
+   ]
   }
  ],
  "finds": [
@@ -1115,7 +1850,38 @@
     447,
     1455
    ],
-   "storyStep": 1
+   "storyStep": 1,
+   "size": [
+    48,
+    51
+   ],
+   "coveredBy": "background/front-flower-leaf.png",
+   "wiring": {
+    "files": [
+     "finds/01-feather-duster-pink.png"
+    ],
+    "canvasScale": 0.115,
+    "canvasTopLeft": [
+     364.8,
+     1416.3
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     417,
+     1425,
+     477,
+     1485
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/01-feather-duster-pink.png",
+    "cropOnTheCanvas": [
+     418,
+     111,
+     929,
+     783
+    ]
+   }
   },
   {
    "letter": "B",
@@ -1127,7 +1893,37 @@
    "spot": [
     421,
     909
-   ]
+   ],
+   "size": [
+    73,
+    73
+   ],
+   "wiring": {
+    "files": [
+     "finds/02b-sand-bucket-as-a-hat.png"
+    ],
+    "canvasScale": 0.2,
+    "canvasTopLeft": [
+     289.0,
+     823.4
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     381,
+     868,
+     461,
+     950
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/02-sand-bucket.png",
+    "cropOnTheCanvas": [
+     472,
+     203,
+     847,
+     677
+    ]
+   }
   },
   {
    "letter": "C",
@@ -1139,7 +1935,37 @@
    "spot": [
     1444,
     1255
-   ]
+   ],
+   "size": [
+    55,
+    67
+   ],
+   "wiring": {
+    "files": [
+     "finds/03-snow-globe.png"
+    ],
+    "canvasScale": 0.115,
+    "canvasTopLeft": [
+     1368.1,
+     1204.3
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1412,
+     1218,
+     1476,
+     1293
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/03-snow-globe.png",
+    "cropOnTheCanvas": [
+     413,
+     148,
+     907,
+     741
+    ]
+   }
   },
   {
    "letter": "D",
@@ -1152,7 +1978,37 @@
     300,
     426
    ],
-   "storyStep": 4
+   "storyStep": 4,
+   "size": [
+    56,
+    26
+   ],
+   "wiring": {
+    "files": [
+     "finds/04-lamp-plug-electric.png"
+    ],
+    "canvasScale": 0.108,
+    "canvasTopLeft": [
+     228.4,
+     378.7
+    ],
+    "draw": "right before guest 16, the capybara: his paws lie on the cord",
+    "tapArea": [
+     268,
+     396,
+     332,
+     456
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/04-lamp-plug-electric.png",
+    "cropOnTheCanvas": [
+     124,
+     313,
+     927,
+     567
+    ]
+   }
   },
   {
    "letter": "E",
@@ -1164,7 +2020,37 @@
    "spot": [
     120,
     334
-   ]
+   ],
+   "size": [
+    46,
+    43
+   ],
+   "wiring": {
+    "files": [
+     "finds/05-sand-dollar.png"
+    ],
+    "canvasScale": 0.108,
+    "canvasTopLeft": [
+     48.7,
+     286.1
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     90,
+     304,
+     150,
+     364
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/05-sand-dollar.png",
+    "cropOnTheCanvas": [
+     444,
+     236,
+     877,
+     644
+    ]
+   }
   },
   {
    "letter": "F",
@@ -1172,24 +2058,85 @@
    "place": 2,
    "name": "Message in a bottle",
    "hides": "In the sea, between the two rocks.",
-   "clue": "A letter for the sea.",
+   "clue": "Someone wrote a letter to the sea.",
    "spot": [
     911,
     327
-   ]
+   ],
+   "size": [
+    48,
+    43
+   ],
+   "wiring": {
+    "files": [
+     "finds/06b-bottle-in-the-water.png"
+    ],
+    "canvasScale": 0.105,
+    "canvasTopLeft": [
+     845.0,
+     287.6
+    ],
+    "draw": "after the background pictures, before all guests",
+    "inFront": "finds/06c-foam-in-front-of-the-bottle.png",
+    "tapArea": [
+     881,
+     297,
+     941,
+     357
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/06-message-in-a-bottle.png",
+    "cropOnTheCanvas": [
+     488,
+     142,
+     832,
+     738
+    ]
+   }
   },
   {
    "letter": "G",
    "id": "crank-handle",
    "place": 3,
-   "name": "Crank handle with a red knob",
+   "name": "Crank handle",
    "hides": "On the wooden plate on the house wall, like a window handle.",
    "clue": "It loves to go round and round.",
    "spot": [
     109,
     608
    ],
-   "storyStep": 2
+   "storyStep": 2,
+   "size": [
+    76,
+    35
+   ],
+   "wiring": {
+    "files": [
+     "finds/07-crank-handle.png"
+    ],
+    "canvasScale": 0.1,
+    "canvasTopLeft": [
+     43.0,
+     564.2
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     67,
+     578,
+     151,
+     638
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/07-crank-handle.png",
+    "cropOnTheCanvas": [
+     272,
+     260,
+     1047,
+     621
+    ]
+   }
   },
   {
    "letter": "H",
@@ -1201,7 +2148,38 @@
    "spot": [
     543,
     786
-   ]
+   ],
+   "size": [
+    39,
+    39
+   ],
+   "coveredBy": "background/front-ice-cubes.png",
+   "wiring": {
+    "files": [
+     "finds/08-blue-marble.png"
+    ],
+    "canvasScale": 0.11,
+    "canvasTopLeft": [
+     470.4,
+     737.6
+    ],
+    "draw": "right after background/front-ice-box.png, the cover of guest 19",
+    "tapArea": [
+     513,
+     756,
+     573,
+     816
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/08-blue-marble.png",
+    "cropOnTheCanvas": [
+     478,
+     259,
+     842,
+     622
+    ]
+   }
   },
   {
    "letter": "I",
@@ -1213,7 +2191,37 @@
    "spot": [
     303,
     643
-   ]
+   ],
+   "size": [
+    39,
+    50
+   ],
+   "wiring": {
+    "files": [
+     "finds/09-little-anchor.png"
+    ],
+    "canvasScale": 0.085,
+    "canvasTopLeft": [
+     246.9,
+     605.7
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     273,
+     613,
+     333,
+     673
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/09-little-anchor.png",
+    "cropOnTheCanvas": [
+     423,
+     142,
+     896,
+     739
+    ]
+   }
   },
   {
    "letter": "J",
@@ -1226,7 +2234,37 @@
     1832,
     304
    ],
-   "storyStep": 3
+   "storyStep": 3,
+   "size": [
+    30,
+    51
+   ],
+   "wiring": {
+    "files": [
+     "finds/10-light-bulb.png"
+    ],
+    "canvasScale": 0.11,
+    "canvasTopLeft": [
+     1759.4,
+     255.2
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1802,
+     274,
+     1862,
+     334
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/10-light-bulb.png",
+    "cropOnTheCanvas": [
+     518,
+     204,
+     802,
+     677
+    ]
+   }
   },
   {
    "letter": "K",
@@ -1238,7 +2276,37 @@
    "spot": [
     1994,
     152
-   ]
+   ],
+   "size": [
+    49,
+    47
+   ],
+   "wiring": {
+    "files": [
+     "finds/11-snorkel-mask.png"
+    ],
+    "canvasScale": 0.08,
+    "canvasTopLeft": [
+     1941.2,
+     116.8
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1964,
+     122,
+     2024,
+     182
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/11-snorkel-mask.png",
+    "cropOnTheCanvas": [
+     346,
+     140,
+     974,
+     740
+    ]
+   }
   },
   {
    "letter": "L",
@@ -1250,7 +2318,37 @@
    "spot": [
     1305,
     376
-   ]
+   ],
+   "size": [
+    29,
+    55
+   ],
+   "wiring": {
+    "files": [
+     "finds/12-sun-cream.png"
+    ],
+    "canvasScale": 0.11,
+    "canvasTopLeft": [
+     1232.4,
+     327.1
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1275,
+     344,
+     1335,
+     407
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/12-sun-cream.png",
+    "cropOnTheCanvas": [
+     522,
+     182,
+     799,
+     698
+    ]
+   }
   },
   {
    "letter": "M",
@@ -1262,7 +2360,37 @@
    "spot": [
     1941,
     834
-   ]
+   ],
+   "size": [
+    38,
+    50
+   ],
+   "wiring": {
+    "files": [
+     "finds/13-fishing-float.png"
+    ],
+    "canvasScale": 0.115,
+    "canvasTopLeft": [
+     1865.1,
+     784.4
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1911,
+     804,
+     1971,
+     864
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/13-fishing-float.png",
+    "cropOnTheCanvas": [
+     490,
+     206,
+     830,
+     656
+    ]
+   }
   },
   {
    "letter": "N",
@@ -1274,7 +2402,37 @@
    "spot": [
     2215,
     1020
-   ]
+   ],
+   "size": [
+    38,
+    63
+   ],
+   "wiring": {
+    "files": [
+     "finds/14-ship-bell.png"
+    ],
+    "canvasScale": 0.095,
+    "canvasTopLeft": [
+     2152.3,
+     977.7
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     2185,
+     984,
+     2245,
+     1055
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/14-ship-bell.png",
+    "cropOnTheCanvas": [
+     455,
+     101,
+     865,
+     780
+    ]
+   }
   },
   {
    "letter": "O",
@@ -1282,12 +2440,43 @@
    "place": 5,
    "name": "Gold coin",
    "hides": "On the sand. It shows only when the water is out.",
-   "clue": "It shines under the water.",
+   "clue": "Something shines under the water.",
    "spot": [
     1755,
     1218
    ],
-   "onlyWhenHarborIsEmpty": true
+   "onlyWhenHarborIsEmpty": true,
+   "size": [
+    45,
+    37
+   ],
+   "wiring": {
+    "files": [
+     "finds/15b-gold-coin-in-the-sand.png"
+    ],
+    "canvasScale": 0.12,
+    "canvasTopLeft": [
+     1675.8,
+     1169.2
+    ],
+    "draw": "on the sand, only while the harbor is empty",
+    "inFront": "finds/15c-sand-in-front-of-the-coin.png",
+    "tapArea": [
+     1725,
+     1188,
+     1785,
+     1248
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/15-gold-coin-with-wave.png",
+    "cropOnTheCanvas": [
+     465,
+     243,
+     855,
+     637
+    ]
+   }
   }
  ],
  "lookAlikes": [
@@ -1300,29 +2489,92 @@
    "spot": [
     684,
     1065
-   ]
+   ],
+   "size": [
+    51,
+    55
+   ],
+   "wiring": {
+    "files": [
+     "finds/16-blue-flower-pot.png"
+    ],
+    "canvasScale": 0.11,
+    "canvasTopLeft": [
+     611.4,
+     1016.5
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     654,
+     1034,
+     714,
+     1096
+    ]
+   }
   },
   {
    "id": "sand-cookie",
    "name": "Sand cookie",
    "looksLike": "sand-dollar",
    "place": 2,
-   "difference": "round and pale, but crumbly, with a flower pressed in",
+   "difference": "thick and crumbly, no holes",
    "spot": [
     629,
     380
-   ]
+   ],
+   "size": [
+    40,
+    35
+   ],
+   "wiring": {
+    "files": [
+     "finds/17-sand-cookie.png"
+    ],
+    "canvasScale": 0.088,
+    "canvasTopLeft": [
+     570.9,
+     340.9
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     599,
+     350,
+     659,
+     410
+    ]
+   }
   },
   {
-   "id": "toy-wind-up-key",
-   "name": "Toy wind-up key",
+   "id": "wind-up-key",
+   "name": "Wind-up key",
    "looksLike": "crank-handle",
    "place": 3,
-   "difference": "golden, but no red knob",
+   "difference": "golden too, but two loops and no red knob",
    "spot": [
     953,
     698
-   ]
+   ],
+   "size": [
+    44,
+    44
+   ],
+   "wiring": {
+    "files": [
+     "finds/18b-wind-up-key-on-a-nail.png"
+    ],
+    "canvasScale": 0.135,
+    "canvasTopLeft": [
+     873.4,
+     640.5
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     923,
+     668,
+     983,
+     728
+    ]
+   }
   },
   {
    "id": "yellow-pear",
@@ -1333,7 +2585,28 @@
    "spot": [
     1702,
     284
-   ]
+   ],
+   "size": [
+    29,
+    44
+   ],
+   "wiring": {
+    "files": [
+     "finds/19-yellow-pear.png"
+    ],
+    "canvasScale": 0.105,
+    "canvasTopLeft": [
+     1633.0,
+     238.2
+    ],
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     1672,
+     254,
+     1732,
+     314
+    ]
+   }
   },
   {
    "id": "mint-candy",
@@ -1344,57 +2617,28 @@
    "spot": [
     2222,
     787
-   ]
-  }
- ],
- "smallThings": [
-  {
-   "id": "power-post",
-   "name": "Power post with an empty socket",
-   "feet": [
-    238,
-    420
    ],
-   "height": 64,
-   "width": 34
-  },
-  {
-   "id": "cord",
-   "name": "Black cord from the lighthouse door to the plug under the capybara",
-   "path": [
-    [
-     384,
-     404
+   "size": [
+    55,
+    29
+   ],
+   "wiring": {
+    "files": [
+     "finds/20-mint-candy.png"
     ],
-    [
-     356,
-     424
+    "canvasScale": 0.095,
+    "canvasTopLeft": [
+     2159.3,
+     745.2
     ],
-    [
-     322,
-     416
-    ],
-    [
-     286,
-     430
-    ],
-    [
-     248,
-     420
-    ],
-    [
-     212,
-     430
-    ],
-    [
-     180,
-     420
-    ],
-    [
-     152,
-     412
+    "draw": "after the background pictures, before all guests",
+    "tapArea": [
+     2191,
+     757,
+     2253,
+     817
     ]
-   ]
+   }
   }
  ],
  "story": {
@@ -1414,7 +2658,7 @@
     "step": 2,
     "find": "crank-handle",
     "lampRoom": "clean, turns, still dark",
-    "gull": "puts the crank in and turns it",
+    "gull": "fits the crank on the lamp and turns it",
     "line": "Now the big lamp can turn."
    },
    {
@@ -1445,34 +2689,32 @@
   "waterInSeconds": 2,
   "staysEmptyUntilNextTap": true,
   "sitDownOnTheSand": [
-   "rowing boat 1",
-   "rowing boat 2",
    "narwhal",
    "flamingo"
   ],
   "boatOnTheWhale": {
-   "about": [
-    1880,
-    1100,
-    2250,
-    1310
+   "boat": [
+    1849,
+    1047,
+    2304,
+    1308
    ],
    "whale": [
     1790,
-    1290,
+    1278,
     2304,
-    1530
+    1506
    ]
   },
   "tapTheWhale": "he snores, the penguins' boat goes up and down",
   "surpriseSpot": [
-   1550,
+   1560,
    1350,
-   1780,
+   1790,
    1520
   ],
   "surprises": [
-   "Three small crabs at a tiny tea party",
+   "A crab has a tea party all by himself",
    "A flat fish asleep in a real bed",
    "A mountain of lost odd socks",
    "A bathtub, still full, with a fish in it",
@@ -1480,7 +2722,208 @@
    "A shrimp with a vacuum cleaner, caught cleaning"
   ],
   "surpriseRule": "One per pull, in this order, then start again.",
-  "hint": "The dog's rod shakes a little now and then. It shakes more when only the gold coin is left."
+  "hint": "The dog's rod shakes a little now and then. It shakes more when only the gold coin is left.",
+  "drain": [
+   2030,
+   1004
+  ],
+  "fishingLine": {
+   "drawnBy": "code",
+   "color": "#60381E",
+   "width": 2.4,
+   "from": "rodTip",
+   "waterIn": "straight down to 2030, 1000, with two small rings on the water",
+   "plugOut": "straight down to the top of the big plug"
+  },
+  "rodTip": [
+   2030.6,
+   664.3
+  ],
+  "bigPlug": {
+   "file": "plug/1d-big-plug.png",
+   "topCenter": [
+    2030.6,
+    770
+   ]
+  },
+  "rod": {
+   "file": "pier/4e-fishing-rod.png",
+   "turnsAround": {
+    "canvasPoint": [
+     692,
+     528
+    ],
+    "scenePoint": [
+     2108.9,
+     768.2
+    ]
+   },
+   "atRest": {
+    "tip": [
+     2030.6,
+     664.3
+    ]
+   },
+   "whenHePulls": {
+    "turn": "10 degrees, on the screen counterclockwise: the tip goes down",
+    "tip": [
+     2013.8,
+     679.4
+    ]
+   },
+   "whenThePlugComesOut": {
+    "turn": "8 degrees the other way: the tip jumps up, then back to rest",
+    "tip": [
+     2045.8,
+     654.3
+    ]
+   },
+   "note": "Turn only the rod. The body stays under it and the front paw (4f) on top. The line always starts at the tip."
+  },
+  "whale": {
+   "file": "plug/3b-whale-alone.png",
+   "canvasScale": 0.55,
+   "canvasTopLeft": [
+    1672,
+    1070
+   ],
+   "layer": "on the sand, under the water, behind the penguins' boat"
+  },
+  "surprisePictures": [
+   {
+    "surprise": "A crab has a tea party all by himself",
+    "files": [
+     "surprises/crab-tea-party.png"
+    ],
+    "canvasScale": 0.2145,
+    "canvasTopLeft": [
+     1533.4,
+     1343.8
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "He pours more tea: the picture tilts 3 degrees to the right and comes back."
+   },
+   {
+    "surprise": "A flat fish asleep in a real bed",
+    "files": [
+     "surprises/fish-in-bed.png"
+    ],
+    "canvasScale": 0.2045,
+    "canvasTopLeft": [
+     1540.0,
+     1352.1
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "He snores: the picture gets 3 percent lower and higher again, slowly, twice. The feet of the bed stay on the sand."
+   },
+   {
+    "surprise": "A mountain of lost odd socks",
+    "files": [
+     "surprises/lost-socks.png"
+    ],
+    "canvasScale": 0.227,
+    "canvasTopLeft": [
+     1525.2,
+     1324.3
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "The mountain wobbles 2 degrees left and right and stands still again."
+   },
+   {
+    "surprise": "A bathtub, still full, with a fish in it",
+    "files": [
+     "surprises/bathtub-fish.png"
+    ],
+    "canvasScale": 0.2045,
+    "canvasTopLeft": [
+     1540.0,
+     1350.3
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "The tub rocks 3 degrees left and right on its feet."
+   },
+   {
+    "surprise": "Five clams singing in a choir",
+    "files": [
+     "surprises/clam-choir.png"
+    ],
+    "canvasScale": 0.293,
+    "canvasTopLeft": [
+     1481.5,
+     1273.6
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "They sing: each clam hops 8 px, one after the other, from left to right. Then all five hop together.",
+    "clamBoxesOnTheCanvas": [
+     [
+      264,
+      518,
+      504,
+      764
+     ],
+     [
+      387,
+      275,
+      623,
+      526
+     ],
+     [
+      511,
+      494,
+      809,
+      804
+     ],
+     [
+      691,
+      286,
+      939,
+      526
+     ],
+     [
+      820,
+      525,
+      1057,
+      764
+     ]
+    ]
+   },
+   {
+    "surprise": "A shrimp with a vacuum cleaner, caught cleaning",
+    "files": [
+     "surprises/shrimp-vacuum.png"
+    ],
+    "canvasScale": 0.2045,
+    "canvasTopLeft": [
+     1526.0,
+     1339.3
+    ],
+    "draw": "on the sand, after the whale, before the guests, only while the harbor is empty",
+    "tap": "He vacuums: 14 px to the right and back, twice."
+   }
+  ],
+  "swirl": {
+   "file": "plug/water-swirl.png",
+   "canvas": [
+    880,
+    880
+   ],
+   "center": [
+    2030,
+    1004
+   ],
+   "width": 460,
+   "pressFlat": 0.42,
+   "order": "turn the round picture first, then press it flat to 42 percent height",
+   "layer": "right above the water, under everything else",
+   "mask": "show it only where background/harbor-water.png has pixels, so it never covers a post",
+   "whenThePlugComesOut": [
+    "0 to 0.3 seconds: it grows from nothing to full size",
+    "0.3 to 1.5 seconds: it turns 3 times, on the screen counterclockwise, so the white arms run into the hole. The water fades away",
+    "1.5 to 2 seconds: it shrinks into the drain"
+   ],
+   "whenTheWaterComesBack": "the same, backwards",
+   "meanwhile": "Hide the two small rings of the fishing line. The waterInFront pieces fade together with the water."
+  }
  },
  "ending": {
   "starts": "when the 15th find is in the tray",
@@ -1490,8 +2933,8 @@
    "The plug flies from the tray into the power post. Click. The lamp lights up.",
    "The sky turns soft evening blue.",
    "The beam sweeps once over the town, slowly. A small lantern pops up beside each guest it touches.",
-   "The tiny boat stops circling, sails out on the right and comes into the harbor. It softly bumps the two rowing boats.",
-   "The pup hops from boat to boat into the harbor master's arms.",
+   "The pup sees the light and waves. His boat sails out on the right and comes into the harbor. Now he is fast asleep in it. It softly bumps a rowing boat.",
+   "He wakes up and jumps from boat to boat into the harbor master's arms. His empty boat stays.",
    "The moth hugs the warm lamp.",
    "The capybara sits back down in his old spot. Click, dark. He moves over. Light again."
   ],
@@ -1507,41 +2950,283 @@
   ],
   "boatPath": [
    [
-    2304,
-    1090
+    2400,
+    1500
    ],
    [
-    2060,
-    1092
+    2050,
+    1470
    ],
    [
     1860,
-    1120
+    1405
    ],
    [
-    1795,
-    1205
+    1745,
+    1352
    ]
   ],
   "pupHops": [
    [
-    1795,
-    1190
+    1745,
+    1300
    ],
    [
-    1620,
-    1270
+    1592,
+    1228
    ],
    [
-    1440,
-    1160
+    1410,
+    1125
    ],
    [
-    1215,
-    1235
+    955,
+    1200
    ]
   ],
-  "after": "The harbor stays in evening light and every joke still works."
+  "after": "The harbor stays in evening light and every joke still works.",
+  "pictures": {
+   "boatWithSleepingPup": {
+    "files": [
+     "ending/pup-sleeping.png",
+     "ending/boat-foam.png"
+    ],
+    "canvasScale": 0.24,
+    "canvasPointOnThePath": [
+     620,
+     831
+    ],
+    "use": "from the right edge along boatPath, until the bump",
+    "seconds": 4,
+    "draw": "in front of the rowing boats and the narwhal, behind the guests on the dock"
+   },
+   "emptyBoat": {
+    "files": [
+     "ending/boat-empty.png",
+     "ending/boat-foam.png"
+    ],
+    "canvasScale": 0.24,
+    "canvasTopLeft": [
+     1596.2,
+     1152.6
+    ],
+    "use": "from his first jump on. It stays. It is the same boat, pixel for pixel, so just swap the picture",
+    "draw": "same place in the order"
+   },
+   "jump": {
+    "files": [
+     "ending/pup-jumping.png"
+    ],
+    "canvasScale": 0.165,
+    "canvasPointOnThePath": [
+     640,
+     757
+    ],
+    "use": "along pupHops, in soft arcs, about 110 px high",
+    "secondsPerHop": 0.5,
+    "draw": "in front of everything"
+   },
+   "hug": {
+    "files": [
+     "ending/harbor-master-hug.png"
+    ],
+    "canvasScale": 0.2997,
+    "canvasTopLeft": [
+     790.1,
+     1022.6
+    ],
+    "use": "replaces the jumping pup and both harbor master pictures. It stays. His feet do not move",
+    "draw": "at the harbor master's place in the order",
+    "tap": "He rocks the pup: the picture turns 3 degrees left and right around canvas point 627, 833."
+   },
+   "smallLantern": {
+    "file": "ending/small-lantern.png",
+    "height": 46,
+    "spot": "lanternSpot of each guest: the bottom middle of the lantern lands there",
+    "use": "step 4: when the beam touches a guest, his lantern pops up in 0.3 seconds, in front of everything. It stays",
+    "glow": "a soft warm circle around it, drawn by code, about 45 px"
+   }
+  },
+  "foam": "ending/boat-foam.png is see-through. Draw it right after the boat. Hide it while the harbor is empty."
  },
- "light": "One slow beam. Nothing flashes fast."
+ "light": "One slow beam. Nothing flashes fast.",
+ "pictures": [
+  {
+   "file": "background/background-empty-harbor.png",
+   "x": 0,
+   "y": 0,
+   "width": 2304,
+   "height": 1536,
+   "use": "always"
+  },
+  {
+   "file": "background/harbor-water.png",
+   "x": 0,
+   "y": 0,
+   "width": 2304,
+   "height": 1536,
+   "use": "hide when the plug is out"
+  },
+  {
+   "file": "background/front-ice-box.png",
+   "width": 391,
+   "height": 146,
+   "use": "covers guest 19",
+   "x": 390,
+   "y": 741
+  },
+  {
+   "file": "background/front-table-1.png",
+   "width": 162,
+   "height": 104,
+   "use": "covers guests 31 and 32",
+   "x": 1496,
+   "y": 467
+  },
+  {
+   "file": "background/front-table-2.png",
+   "width": 177,
+   "height": 106,
+   "use": "covers guests 34 and 35",
+   "x": 1953,
+   "y": 470
+  },
+  {
+   "file": "background/front-train-windows.png",
+   "width": 248,
+   "height": 169,
+   "use": "covers guests 2 and 3, the glass is open",
+   "x": 98,
+   "y": 1004
+  },
+  {
+   "file": "background/power-post.png",
+   "width": 52,
+   "height": 92,
+   "use": "always",
+   "x": 284,
+   "y": 342
+  },
+  {
+   "file": "background/cord-not-plugged-in.png",
+   "width": 117,
+   "height": 251,
+   "use": "start",
+   "x": 175,
+   "y": 191
+  },
+  {
+   "file": "background/cord-plugged-in.png",
+   "width": 164,
+   "height": 255,
+   "use": "ending, swap on the click",
+   "x": 175,
+   "y": 191
+  },
+  {
+   "file": "background/cafe-lights.png",
+   "width": 490,
+   "height": 154,
+   "use": "always; two holders are empty for the light bulb and the yellow pear",
+   "x": 1560,
+   "y": 176
+  },
+  {
+   "file": "background/penguin-boat.png",
+   "width": 455,
+   "height": 261,
+   "use": "always; moves up and down when the whale snores",
+   "x": 1849,
+   "y": 1047
+  },
+  {
+   "file": "background/lamp-1-dusty.png",
+   "width": 186,
+   "height": 132,
+   "use": "start",
+   "x": 204,
+   "y": 62
+  },
+  {
+   "file": "background/lamp-2-clean.png",
+   "width": 186,
+   "height": 132,
+   "use": "after the feather duster, also after the crank handle",
+   "x": 204,
+   "y": 62
+  },
+  {
+   "file": "background/lamp-3-new-bulb.png",
+   "width": 186,
+   "height": 132,
+   "use": "after the light bulb",
+   "x": 204,
+   "y": 62
+  },
+  {
+   "file": "background/lamp-4-lit.png",
+   "width": 186,
+   "height": 132,
+   "use": "ending",
+   "x": 204,
+   "y": 62
+  },
+  {
+   "file": "background/front-boat-chair.png",
+   "width": 94,
+   "height": 136,
+   "use": "covers guest 42, moves up and down with the boat",
+   "x": 1899,
+   "y": 1055
+  },
+  {
+   "file": "background/front-balcony-rail.png",
+   "width": 90,
+   "height": 59,
+   "use": "covers guest 10, the gull stands behind the rail",
+   "x": 330,
+   "y": 128
+  },
+  {
+   "file": "background/front-hill-rock.png",
+   "width": 118,
+   "height": 102,
+   "use": "covers guest 18, the prairie dog pops down behind it",
+   "x": 737,
+   "y": 320
+  },
+  {
+   "file": "background/front-roof-tip.png",
+   "width": 70,
+   "height": 40,
+   "use": "covers guest 16, the capybara lies behind the roof",
+   "x": 150,
+   "y": 409
+  },
+  {
+   "file": "background/front-flower-leaf.png",
+   "width": 50,
+   "height": 32,
+   "use": "covers the handle of the feather duster",
+   "x": 400,
+   "y": 1479
+  },
+  {
+   "file": "background/front-ice-cubes.png",
+   "width": 63,
+   "height": 17,
+   "use": "covers the lower edge of the blue marble",
+   "x": 512,
+   "y": 797
+  }
+ ],
+ "outline": {
+  "default": "on, until Sonny says no",
+  "what": "a thin dark line, drawn by code around the finished guest, never around single layers",
+  "color": "#4A2A14",
+  "guestsAndMainCharacters": 2,
+  "findsAndLookAlikes": 1,
+  "lostPupAtSea": 1.6,
+  "never": "around the front pictures 06c and 15c, the foam, the water pieces, the straws, the water swirl, the lanterns"
+ }
 }
