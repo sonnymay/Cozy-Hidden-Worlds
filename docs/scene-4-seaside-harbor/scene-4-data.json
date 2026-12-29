@@ -1111,10 +1111,7 @@
    "name": "Feather duster",
    "hides": "Stuck in the pink flowers by the track.",
    "clue": "One pink flower is not a flower.",
-   "spot": [
-    330,
-    1452
-   ],
+   "spot": [330, 1452],
    "storyStep": 1
   },
   {
@@ -1124,10 +1121,7 @@
    "name": "Sand bucket",
    "hides": "Upside down on the train's chimney.",
    "clue": "The train wears it like a hat.",
-   "spot": [
-    435,
-    930
-   ]
+   "spot": [421, 892]
   },
   {
    "letter": "C",
@@ -1136,10 +1130,7 @@
    "name": "Snow globe",
    "hides": "On a quay post, like a lamp.",
    "clue": "It always snows in here.",
-   "spot": [
-    1375,
-    1283
-   ]
+   "spot": [1446, 1250]
   },
   {
    "letter": "D",
@@ -1148,10 +1139,7 @@
    "name": "Lamp plug",
    "hides": "Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go.",
    "clue": "Follow the long cord.",
-   "spot": [
-    152,
-    410
-   ],
+   "spot": [290, 428],
    "storyStep": 4
   },
   {
@@ -1161,10 +1149,7 @@
    "name": "Sand dollar",
    "hides": "Set in the stone wall like a round stone.",
    "clue": "A flat star from the sea.",
-   "spot": [
-    640,
-    441
-   ]
+   "spot": [640, 441]
   },
   {
    "letter": "F",
@@ -1173,22 +1158,16 @@
    "name": "Message in a bottle",
    "hides": "Between the rocks at the shore.",
    "clue": "A letter for the sea.",
-   "spot": [
-    905,
-    318
-   ]
+   "spot": [985, 326]
   },
   {
    "letter": "G",
    "id": "crank-handle",
    "place": 3,
    "name": "Crank handle with a red knob",
-   "hides": "On the side of the fish scale, like its own handle.",
+   "hides": "On the little sign on the house wall, like its own handle.",
    "clue": "Turn me round and round.",
-   "spot": [
-    585,
-    640
-   ],
+   "spot": [83, 612],
    "storyStep": 2
   },
   {
@@ -1198,10 +1177,7 @@
    "name": "Blue marble",
    "hides": "On the ice, next to the fish.",
    "clue": "A tiny round sea in glass.",
-   "spot": [
-    556,
-    802
-   ]
+   "spot": [535, 792]
   },
   {
    "letter": "I",
@@ -1210,10 +1186,7 @@
    "name": "Little anchor",
    "hides": "On the stall post, used as a hook.",
    "clue": "It keeps a boat from leaving.",
-   "spot": [
-    312,
-    640
-   ]
+   "spot": [297, 640]
   },
   {
    "letter": "J",
@@ -1222,10 +1195,7 @@
    "name": "Light bulb",
    "hides": "In the string of café lights.",
    "clue": "One of the lights is too big.",
-   "spot": [
-    1822,
-    232
-   ],
+   "spot": [1832, 294],
    "storyStep": 3
   },
   {
@@ -1235,10 +1205,7 @@
    "name": "Snorkel mask",
    "hides": "On the green window shutter.",
    "clue": "You wear it to meet the fish.",
-   "spot": [
-    2030,
-    160
-   ]
+   "spot": [1994, 158]
   },
   {
    "letter": "L",
@@ -1247,10 +1214,7 @@
    "name": "Sun cream",
    "hides": "On the little shop's window sill.",
    "clue": "It goes on your nose at noon.",
-   "spot": [
-    1322,
-    405
-   ]
+   "spot": [1312, 388]
   },
   {
    "letter": "M",
@@ -1259,10 +1223,7 @@
    "name": "Fishing float",
    "hides": "On the rope, next to the life ring.",
    "clue": "It bobs up when a fish says hi.",
-   "spot": [
-    1985,
-    888
-   ]
+   "spot": [1945, 822]
   },
   {
    "letter": "N",
@@ -1271,10 +1232,7 @@
    "name": "Ship bell",
    "hides": "On top of the last pier post.",
    "clue": "Ding-ding, the boat is leaving!",
-   "spot": [
-    2250,
-    985
-   ]
+   "spot": [2216, 962]
   },
   {
    "letter": "O",
@@ -1283,10 +1241,7 @@
    "name": "Gold coin",
    "hides": "On the sand. It shows only when the water is out.",
    "clue": "It shines under the water.",
-   "spot": [
-    1748,
-    1232
-   ],
+   "spot": [1755, 1222],
    "onlyWhenHarborIsEmpty": true
   }
  ],

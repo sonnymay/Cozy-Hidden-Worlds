@@ -150,3 +150,23 @@ The [waiting room](../scenes/station-waiting-room/scene.js) adds these.
 | **A prize put down where it belongs** | On a find: `set`, a layer that appears when the prize gets home, instead of staying in the paws. |
 | **Something on a string** | On a guest: `hangs: [layer, …]`, which also stay in `layers`. The pink check then looks at the body without them. |
 | **Somebody else to watch** | On a find: `watch: [guest, …]`. The view makes room for them too, and keeps clear of the buttons at the top. |
+
+## A world that changes
+
+The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
+
+| Ability | Write this |
+| --- | --- |
+| **Come and go softly** | A step with `do: 'fade'` and `amount: [from, to]`. |
+| **What a move leaves behind** | On a move: `keep: [{layer, at, on}, …]`. The layer stays shown or hidden until another move says otherwise. The last word counts. |
+| **A guest with something new every tap** | On a character: `turns: [move, …]`, starting with its `tap`. |
+| **Only while something is there** | On a find or a toy: `needs`, a layer of the same piece. It cannot be tapped while that layer is hidden. |
+| **A find painted on the scene** | On a find: `taken: true`. Its layer disappears when it is found. |
+| **A line the first time** | On a toy: `line`. |
+| **Finds that move the story on** | `steps: [{find, piece, move, line}, …]`. They play in this order. A find that comes too early gets the line in `waits`. |
+| **An evening that stays** | `ending.dusk`: `at`, `for`, `color`, `lights: [{x, y, r, off}]`, one slow `beam` and a `lantern` for everyone it touches. `lantern: false` on a character leaves theirs out, and `[x, y]` puts it somewhere else. |
+| **Put a toy back first** | `ending.calm`, a toy whose `turns` go there and back. |
+| **Somebody speaks in the ending** | On a cue: `guest` and `line`. |
+| **A string that keeps its thickness** | On a tie: `thin: true`. |
+
+What an ending leaves behind with `keep` is still there after a reload.

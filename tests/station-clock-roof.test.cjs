@@ -129,7 +129,7 @@ test('the roof can slide down from under the buttons, and no world without a roo
   const g = await room(), top = () => g.run('goal={x:2170,y:-900,s:normal};constrain(goal);cam={...goal};viewOf(cam).top');
   assert.ok(Math.abs(top()+130)<.01,'there is some sky over the roof');
   assert.ok(g.run('goal={x:2170,y:-900,s:full};constrain(goal);viewOf(goal).top')>-.01,'the whole picture has none');
-  const others = json(g,'worlds.filter(w => w.sky).map(w => w.id)');
+  const others = json(g,'worlds.filter(w => w.sky && w.scene===3).map(w => w.id)');
   assert.deepEqual(others,['station-clock-roof','station'].sort((a,b)=>others.indexOf(a)-others.indexOf(b)),'the joined station has the roof too');
   const plain = await start({world: 'platform', width: 390, height: 556});
   assert.ok(plain.run('goal={x:2170,y:-900,s:normal};constrain(goal);viewOf(goal).top')>-.01);

@@ -87,6 +87,7 @@ function check({scenes, sets, worlds} = load()) {
         if (c.act) for (const layer of c.layers) {bad(!twice.has(layer), layer + ' belongs to two guests');twice.add(layer);}
         known(c.layers, c.id);
         bad(!c.tap || piece.moves[c.tap], c.id + ' has no move called ' + c.tap);
+        bad(!c.turns || c.turns.length && c.turns.every(move => piece.moves[move]), c.id + ' takes turns with a move that does not exist');
         for (const line of [...c.says, ...c.after||[]]) for (const part of Array.isArray(line) ? [line[0], line[2]] : [line]) short(part, 40, c.id + ' says "' + part + '", which');
       }
       for (const f of piece.finds) {
@@ -111,7 +112,9 @@ function check({scenes, sets, worlds} = load()) {
         } else bad(f.cut, f.id + ' needs a cut or a cover');
         for (const g of piece.finds) if (g !== f) bad(Math.hypot(f.x-g.x, f.y-g.y) > f.r+g.r, f.id + ' and ' + g.id + ' overlap');
       }
+      known([...piece.finds, ...piece.toys].flatMap(item => item.needs||[]), piece.id);
       for (const t of piece.toys) {
+        if (t.line) short(t.line, 36, t.id + ' line');
         bad(piece.moves[t.move], t.id + ' has no move called ' + t.move);
         bad(!t.relay || scene.relays?.[t.relay]?.moves.some(([id, move]) => id === piece.id && move === t.move), t.id + ' is not part of ' + t.relay);
         for (const guest of [t.calls||[]].flat()) bad(scene.pieces.some(p => p.id === guest && p.travels), t.id + ' calls ' + guest + ', which does not travel');
@@ -145,9 +148,9 @@ function check({scenes, sets, worlds} = load()) {
         known(wheels.map(w => w.layer), piece.id);
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
       }
-      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[]]) {
+      for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[], ...move.keep||[]]) {
         known(step.layers || [step.layer], name);
-        bad(step.at+step.for <= move.length, name + ' has a step that outlasts it');
+        bad(step.at+(step.for||0) <= move.length, name + ' has a step that outlasts it');
       }
       for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
       for (const frame of piece.frames||[]) {known(frame.layers, 'a frame');bad(frame.width > 0 && frame.height > 0, piece.id + ' has a frame without a size');}
@@ -172,6 +175,13 @@ function check({scenes, sets, worlds} = load()) {
     }
     bad(!scene.ending.call || scene.pieces.some(p => p.id === scene.ending.call && p.travels), 'the ending calls something that does not travel');
     for (const next of scene.ending.then||[]) bad(next.at >= 0 && scene.pieces.some(p => p.id === next.piece && p.moves[next.move]), 'the ending goes on with a move that does not exist');
+    for (const step of scene.steps||[]) {
+      bad(scene.pieces.some(p => p.finds.some(f => f.id === step.find)) && scene.pieces.some(p => p.id === step.piece && p.moves[step.move]), 'a step of the story needs a find and a move');
+      short(step.line, 36, step.find + ' line');short(scene.waits, 36, 'the line for an early find');
+    }
+    for (const cue of scene.ending.cues) if (cue.line) {bad(people.includes(cue.guest), 'nobody is called ' + cue.guest);short(cue.line, 36, 'a line of the ending');}
+    bad(!scene.ending.calm || scene.pieces.some(p => p.toys.some(t => t.id === scene.ending.calm && t.turns?.length % 2 === 0)), 'the ending puts back a toy that does not go there and back');
+    if (scene.ending.dusk) bad(sets[scene.small]?.layers.some(l => l.id === scene.ending.dusk.lantern.picture), 'the evening needs a picture of a lantern');
     for (const l of scene.lookalikes||[]) bad(!l.toy || scene.pieces.some(p => p.toys.some(t => t.id === l.toy)), 'a lookalike plays a toy that does not exist');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
     for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && [...relay.moves, ...relay.last ? [relay.last] : []].every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');

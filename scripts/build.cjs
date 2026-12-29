@@ -126,4 +126,11 @@ if (require.main === module) {
   fs.writeFileSync(path.join(root, 'dist', 'Waiting-Room-Test.html'), waiting);
   console.log('Wrote dist/Waiting-Room-Test.html (' + Buffer.byteLength(waiting) + ' bytes)');
 }
+
+// For Sonny's phone. One file with the whole fourth scene.
+if (require.main === module) {
+  const harbor = bundle('harbor');
+  fs.writeFileSync(path.join(root, 'dist', 'Seaside-Harbor.html'), harbor);
+  console.log('Wrote dist/Seaside-Harbor.html (' + Buffer.byteLength(harbor) + ' bytes)');
+}
 module.exports = { bundle };
