@@ -5,7 +5,6 @@ const path = require('node:path');
 const {check, load} = require('../scripts/check.cjs');
 const {bundle} = require('../scripts/build.cjs');
 const {start, replay} = require('./harness.cjs');
-const {names, edit} = require('./fixtures/harbor-finds.cjs');
 const root = path.resolve(__dirname,'..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const json = (g, code) => JSON.parse(g.run('JSON.stringify('+code+')'));
@@ -13,12 +12,13 @@ const plan = JSON.parse(read('docs/scene-4-seaside-harbor/scene-4-data.json'));
 const all = load(), scene = all.scenes.find(item => item.id==='harbor');
 const guests = scene.pieces.flatMap(piece => piece.characters), leads = ['pip','harbor-master','lost-pup'];
 
-// The shipped harbor, or one where every find has a borrowed picture.
-const harbor = async ({full, ...options} = {}) => {
+const names = plan.finds.map(find => find.id);
+
+const harbor = async (options = {}) => {
   // Some pictures share one place, so each one is nudged by a hair to tell them apart.
   const nudge = source => !source.includes("addLayers('harbor/floor'") ? source :
     source+"\nfor (const id in layerSets) if (id.startsWith('harbor/')) layerSets[id].layers.forEach((layer, i) => {layer.x += (i+1)/1024});";
-  const g = await start({world: 'harbor', width: 390, height: 664, edit: source => nudge(full ? edit(source) : source), ...options});
+  const g = await start({world: 'harbor', width: 390, height: 664, edit: source => nudge(source), ...options});
   g.run('endTour()');return g;
 };
 const saved = () => {const entries = new Map();return {getItem: k => entries.get(k) ?? null, setItem: (k, v) => entries.set(k,v)}};
@@ -51,7 +51,7 @@ test('the harbor passes every check, with the size, places and guests of the pla
 test('every line is one short sentence',() => {
   const {instructions, ...words} = scene.words;
   const lines = [...guests.flatMap(guest => [...guest.says,...guest.after||[]]),...scene.tasks.flatMap(task => [task.label,task.clue,task.tip]),...Object.values(words),
-    scene.waits,...scene.steps.map(step => step.line),...scene.ending.cues.flatMap(cue => cue.line||[]),...scene.postcard.text.split('\n'),scene.postcard.headline];
+    scene.waits,...scene.lookalikes.map(item => item.line),...scene.steps.map(step => step.line),...scene.ending.cues.flatMap(cue => cue.line||[]),...scene.postcard.text.split('\n'),scene.postcard.headline];
   for (const line of lines) assert.ok(line.length<=36,line);
 });
 
@@ -62,19 +62,37 @@ test('the outline is on the guests, the lead three and their props, and on no fi
   for (const piece of scene.pieces) for (const layer of all.sets[piece.layers].layers) assert.ok(fs.existsSync(path.join(root,layer.file)),layer.file);
 });
 
-test('only painted finds are in the game, and the notes list the rest',() => {
-  const here = scene.pieces.flatMap(piece => (piece.finds||[]).map(item => item.id)), notes = read('scenes/harbor/ASSETS.md');
-  assert.ok(here.includes('lamp-plug'));
-  for (const id of names) if (!here.includes(id)) assert.ok(notes.includes('`'+id+'`'),id+' is listed as pending');
-  assert.equal(plan.finds.length,names.length);
+test('every find and lookalike of the plan is painted, and only the found ones go away',async () => {
+  const finds = scene.pieces.flatMap(piece => (piece.finds||[]).map(item => ({...item, home: all.sets[piece.layers].layers})));
+  assert.deepEqual([...finds.map(item => item.id)].sort(),[...names].sort());
+  for (const item of finds) {
+    const layer = item.home.find(one => one.id===item.layer);
+    assert.ok(layer,item.id+' has a picture');
+    // A tap on the middle of the picture counts, and the ring goes around it.
+    assert.ok(Math.hypot(layer.x+layer.width/2-item.x,layer.y+layer.height/2-item.y)<item.r/2,item.id+' is where the picture is');
+    if (item.id!=='lamp-plug') assert.ok(all.sets['harbor/small'].layers.some(one => one.id===item.id),item.id+' has an icon');
+  }
+  const twins = plan.lookAlikes.map(item => item.id), g = await harbor();
+  assert.equal(scene.lookalikes.length,5);
+  for (const [i, id] of twins.entries()) {
+    const twin = scene.lookalikes[i], layer = all.sets['harbor/finds'].layers.find(one => one.id===id);
+    assert.ok(Math.abs(layer.x+layer.width/2-2*twin.x)<2 && Math.abs(layer.y+layer.height/2-2*twin.y)<2,id);
+    touch(g,twin.x,twin.y);wait(g,1);
+    assert.equal(g.run('journal.data.found.length'),0,id+' is not a find');
+    // It never moves, so the game paints it together with others. It is no find's layer.
+    assert.ok(layer.visible!==false && !finds.some(item => item.layer===id),id+' stays');
+  }
+  meet(g);touch(g,...placeOf(g,'ship-bell'));wait(g,3);
+  assert.ok(!drawn(g,'finds','ship-bell') && drawn(g,'finds','fishing-float'));
 });
 
-test('what ships today plays from the gull to the ending, and stays bright after a reload',async () => {
+test('the story plays from the gull to the ending, and stays bright after a reload',async () => {
   const storage = saved();
   let g = await harbor({storage});
   meet(g);
   assert.equal(g.run('state.stage'),2);
-  touch(g,...placeOf(g,'lamp-plug'));
+  plug(g);
+  for (const id of names) {touch(g,...placeOf(g,id));wait(g,1)}
   assert.ok(ends(g),'the last find starts the ending');
   wait(g,24);
   assert.equal(g.run('state.stage'),3);
@@ -108,7 +126,7 @@ test('pull the plug: out, in, a new surprise, and the line only once',async () =
 });
 
 test('all 15 finds: the lamp story keeps its order, and the coin needs an empty harbor',async () => {
-  const g = await harbor({full: true});
+  const g = await harbor();
   assert.equal(g.run('story.finds.length'),15);
   meet(g);
   touch(g,...placeOf(g,'gold-coin'));wait(g,.5);
@@ -137,16 +155,16 @@ test('all 15 finds: the lamp story keeps its order, and the coin needs an empty 
 
 test('the lamp jobs that were done stay done after a reload',async () => {
   const storage = saved();
-  let g = await harbor({full: true, storage});
+  let g = await harbor({storage});
   meet(g);
   for (const id of ['feather-duster','light-bulb']) {touch(g,...placeOf(g,id));wait(g,6)}
   assert.equal(lamp(g),'2');
-  g = await harbor({full: true, storage});g.frames(5);
+  g = await harbor({storage});g.frames(5);
   assert.equal(lamp(g),'2','the bulb still waits for the crank');
 });
 
 test('the lamp stays lit when the duster is found last of all',async () => {
-  const g = await harbor({full: true});
+  const g = await harbor();
   meet(g);plug(g);
   for (const id of [...names].reverse()) {touch(g,...placeOf(g,id));wait(g,.2)}
   assert.ok(ends(g));wait(g,24);
@@ -154,7 +172,7 @@ test('the lamp stays lit when the duster is found last of all',async () => {
 });
 
 test('without motion the whole story still works',async () => {
-  const g = await harbor({full: true, reduced: true});
+  const g = await harbor({reduced: true});
   meet(g);plug(g);
   assert.ok(!drawn(g,'water','harbor-water') && drawn(g,'below','whale'));
   for (const id of names) {touch(g,...placeOf(g,id));wait(g,1)}
