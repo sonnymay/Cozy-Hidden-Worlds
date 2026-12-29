@@ -6,12 +6,13 @@
 | All 45 guests and their moving pieces | Claude's master pack, painted by ChatGPT and Gemini, all checked |
 | Harbor master, lost pup | Claude's master pack |
 | Big plug, drain, whale, sea floor | The plug pack |
-| 14 finds and 5 lookalikes | Painted by Gemini, Tasks 054 and 055, in Claude’s fixed copies from the final pack (v12) |
+| 14 finds and 5 lookalikes | Painted by Gemini, Tasks 054 and 055, in Claude’s fixed copies from the final pack |
 | Lamp plug | Painted by Claude, final pack |
-| Pup asleep, pup jumping, empty boat, pup hug, crab at the tea party, lost socks | Task 056, `art/scene-4-ending` |
+| Pup asleep, pup jumping, empty boat, pup hug | Task 056, in Claude’s copies from the final pack (v13) |
+| The six surprises on the sand | Final pack (v13). The clams are Claude’s two-row choir, cut into five |
+| Water swirl, small lantern | Made by Claude from the harbor’s own art, final pack (v13) |
 | Foam at the boat | Claude, final pack |
-| Pip | The painted Pip of the Floating Market, `actors/pip.webp` |
-| Lantern | The harbor master's own lantern, made small |
+| Pip and her yellow suitcase | Final pack (v13), two pictures: the suitcase, and Pip on top |
 | Fishing line, rings on the water | Drawn in code |
 | `postcard.webp` | A picture of the finished ending, taken from the game |
 
@@ -21,10 +22,10 @@ Nothing was taken from anywhere else, and the originals were not changed. `layer
 
 It is painted into the pictures, so it costs nothing while playing.
 
-- 2 scene pixels wide, dark warm brown `#552F17`, about 95% solid, with a soft edge of about 1 pixel.
+- 2 scene pixels wide, 1.6 on the lost pup at sea, dark warm brown `#4A2A14`, about 95% solid, with a soft edge of about 1 pixel.
 - Around the outside of the guest and the things they hold. Also on Pip, the harbor master and the lost pup.
 - No line where two moving parts join. Things that fly off alone have their own.
-- No line on finds, on strings, or on light, air and seeds.
+- No line on finds (Sonny’s word; the final pack suggests 1 pixel), on the surprises, on strings, or on light, air and seeds.
 
 The octopus in the Fish Market keeps his chef hat, like the octopus in the station café.
 
@@ -42,6 +43,4 @@ The pictures in the world are in `art/finds/` (the coin is in `art/below/`, the 
 
 ## Still to paint
 
-**Surprises on the sand.** Flat fish in bed, bathtub with a fish, clam choir, shrimp with a vacuum cleaner. The tea party and the socks take turns until then.
-
-**Small things.** Pip with a yellow suitcase.
+Nothing. Everything in the plan is painted and in the game.

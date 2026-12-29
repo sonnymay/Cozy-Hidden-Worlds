@@ -5,16 +5,23 @@ addLayers('harbor/floor', {width: 4608, height: 3072, layers: [
 ]});
 addLayers('harbor/below', {width: 4608, height: 3072, layers: [
   {id: 'whale', file: 'scenes/harbor/art/below/whale.webp', x: 3581, y: 2372, width: 1027, height: 640, detail: 1, visible: false},
-  {id: 'tea-crab', file: 'scenes/harbor/art/below/tea-crab.webp', x: 3128, y: 2797, width: 213, height: 158, detail: 1, visible: false},
-  {id: 'tea-crab-2', file: 'scenes/harbor/art/below/tea-crab-2.webp', x: 3356, y: 2797, width: 213, height: 158, detail: 1, visible: false},
-  {id: 'tea-crab-3', file: 'scenes/harbor/art/below/tea-crab-3.webp', x: 3229, y: 2863, width: 243, height: 180, detail: 1, visible: false},
-  {id: 'socks', file: 'scenes/harbor/art/below/socks.webp', x: 3151, y: 2736, width: 399, height: 323, detail: 1, visible: false},
+  {id: 'tea-crab', file: 'scenes/harbor/art/below/tea-crab.webp', x: 3133, y: 2716, width: 434, height: 322, detail: 1, visible: false},
+  {id: 'bed', file: 'scenes/harbor/art/below/bed.webp', x: 3119, y: 2728, width: 462, height: 312, detail: 1, visible: false},
+  {id: 'socks', file: 'scenes/harbor/art/below/socks.webp', x: 3119, y: 2695, width: 461, height: 348, detail: 1, visible: false},
+  {id: 'tub', file: 'scenes/harbor/art/below/tub.webp', x: 3120, y: 2725, width: 460, height: 312, detail: 1, visible: false},
+  {id: 'clam-1', file: 'scenes/harbor/art/below/clam-1.webp', x: 3120, y: 2853, width: 138, height: 140, detail: 1, visible: false},
+  {id: 'clam-2', file: 'scenes/harbor/art/below/clam-2.webp', x: 3192, y: 2710, width: 135, height: 144, detail: 1, visible: false},
+  {id: 'clam-3', file: 'scenes/harbor/art/below/clam-3.webp', x: 3264, y: 2838, width: 172, height: 179, detail: 1, visible: false},
+  {id: 'clam-4', file: 'scenes/harbor/art/below/clam-4.webp', x: 3370, y: 2716, width: 142, height: 138, detail: 1, visible: false},
+  {id: 'clam-5', file: 'scenes/harbor/art/below/clam-5.webp', x: 3446, y: 2856, width: 135, height: 137, detail: 1, visible: false},
+  {id: 'shrimp', file: 'scenes/harbor/art/below/shrimp.webp', x: 3090, y: 2701, width: 465, height: 316, detail: 1, visible: false},
   {id: 'gold-coin', file: 'scenes/harbor/art/below/gold-coin.webp', x: 3463, y: 2395, width: 95, height: 80, detail: 1},
   {id: 'coin-sand', file: 'scenes/harbor/art/below/coin-sand.webp', x: 3453, y: 2464, width: 119, height: 20, detail: 1}
 ]});
 addLayers('harbor/water', {width: 4608, height: 3072, layers: [
   {id: 'harbor-water', file: 'scenes/harbor/art/water/harbor-water.webp', x: 1950, y: 1300, width: 2658, height: 1772, detail: 0.5},
-  {id: 'swirl', file: 'scenes/harbor/art/water/swirl.webp', x: 3988, y: 1980, width: 144, height: 56, detail: 0.5, visible: false}
+  {id: 'swirl', file: 'scenes/harbor/art/water/swirl.webp', x: 3600, y: 1548, width: 920, height: 920, detail: 0.5, visible: false},
+  {id: 'swirl-edge', file: 'scenes/harbor/art/water/swirl-edge.webp', x: 3592, y: 1800, width: 936, height: 416, detail: 0.5, visible: false}
 ]});
 addLayers('harbor/lamp', {width: 4608, height: 3072, layers: [
   {id: 'lamp-1', file: 'scenes/harbor/art/lamp/lamp-1.webp', x: 442, y: 134, width: 302, height: 216, detail: 0.5},
@@ -62,8 +69,8 @@ addLayers('harbor/gull', {width: 4608, height: 3072, layers: [
   {id: 'balcony-rail', file: 'scenes/harbor/art/gull/balcony-rail.webp', x: 660, y: 256, width: 180, height: 118, detail: 0.5}
 ]});
 addLayers('harbor/lost-pup', {width: 4608, height: 3072, layers: [
-  {id: 'pup-sails', file: 'scenes/harbor/art/lost-pup/pup-sails.webp', x: 2153, y: 182, width: 175, height: 176, detail: 1},
-  {id: 'pup-waves', file: 'scenes/harbor/art/lost-pup/pup-waves.webp', x: 2153, y: 182, width: 175, height: 176, detail: 1, visible: false}
+  {id: 'pup-sails', file: 'scenes/harbor/art/lost-pup/pup-sails.webp', x: 2154, y: 183, width: 173, height: 174, detail: 1},
+  {id: 'pup-waves', file: 'scenes/harbor/art/lost-pup/pup-waves.webp', x: 2154, y: 183, width: 173, height: 174, detail: 1, visible: false}
 ]});
 addLayers('harbor/kiwi-bird', {width: 4608, height: 3072, layers: [
   {id: 'kiwi-bird', file: 'scenes/harbor/art/kiwi-bird/kiwi-bird.webp', x: 1676, y: 169, width: 244, height: 377, detail: 1}
@@ -269,10 +276,11 @@ addLayers('harbor/tokay-gecko', {width: 4608, height: 3072, layers: [
 addLayers('harbor/harbor-master', {width: 4608, height: 3072, layers: [
   {id: 'master-lantern', file: 'scenes/harbor/art/harbor-master/master-lantern.webp', x: 2124, y: 2376, width: 88, height: 158, detail: 1},
   {id: 'harbor-master', file: 'scenes/harbor/art/harbor-master/harbor-master.webp', x: 1751, y: 2068, width: 458, height: 481, detail: 1},
-  {id: 'master-hug', file: 'scenes/harbor/art/harbor-master/master-hug.webp', x: 1762, y: 2068, width: 439, height: 482, detail: 1, visible: false}
+  {id: 'master-hug', file: 'scenes/harbor/art/harbor-master/master-hug.webp', x: 1756, y: 2068, width: 439, height: 482, detail: 1, visible: false}
 ]});
 addLayers('harbor/pip', {width: 4608, height: 3072, layers: [
-  {id: 'pip', file: 'scenes/harbor/art/pip/pip.webp', x: 1436, y: 2214, width: 311, height: 457, detail: 1}
+  {id: 'pip-case', file: 'scenes/harbor/art/pip/pip-case.webp', x: 1398, y: 2527, width: 129, height: 117, detail: 1},
+  {id: 'pip', file: 'scenes/harbor/art/pip/pip.webp', x: 1459, y: 2196, width: 304, height: 461, detail: 1}
 ]});
 addLayers('harbor/corgi', {width: 4608, height: 3072, layers: [
   {id: 'corgi', file: 'scenes/harbor/art/corgi/corgi.webp', x: 2127, y: 2538, width: 187, height: 272, detail: 1},
@@ -308,7 +316,7 @@ addLayers('harbor/flying-plug', {width: 4608, height: 3072, layers: [
   {id: 'plug-in-hand', file: 'scenes/harbor/art/flying-plug/plug-in-hand.webp', x: 485, y: 825, width: 171, height: 54, detail: 1, visible: false}
 ]});
 addLayers('harbor/small', {width: 4608, height: 3072, layers: [
-  {id: 'lantern', file: 'scenes/harbor/art/small/lantern.webp', x: 2017, y: 1932, width: 32, height: 62, detail: 1},
+  {id: 'lantern', file: 'scenes/harbor/art/small/lantern.webp', x: 0, y: 0, width: 158, height: 300, detail: 0.5},
   {id: 'feather-duster', file: 'scenes/harbor/art/small/feather-duster.webp', x: 0, y: 0, width: 100, height: 132, detail: 1},
   {id: 'sand-bucket', file: 'scenes/harbor/art/small/sand-bucket.webp', x: 0, y: 0, width: 103, height: 132, detail: 1},
   {id: 'snow-globe', file: 'scenes/harbor/art/small/snow-globe.webp', x: 0, y: 0, width: 110, height: 132, detail: 1},
