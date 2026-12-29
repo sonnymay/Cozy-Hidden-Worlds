@@ -1,0 +1,1338 @@
+{
+  "scene": 5,
+  "name": "Snowy Hill Village",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. Every spot and size is planned on the layout sketch and must be measured again on the finished background.",
+    "Player lines: one short sentence, 36 characters at most. Clues and thanks: 32 at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Sled Slope",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1130,
+          0
+        ],
+        [
+          1130,
+          430
+        ],
+        [
+          1062,
+          480
+        ],
+        [
+          1062,
+          533
+        ],
+        [
+          1400,
+          533
+        ],
+        [
+          1385,
+          1020
+        ],
+        [
+          1250,
+          1025
+        ],
+        [
+          1250,
+          1290
+        ],
+        [
+          800,
+          1290
+        ],
+        [
+          800,
+          690
+        ],
+        [
+          290,
+          500
+        ],
+        [
+          0,
+          500
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Snow Fort",
+      "outline": [
+        [
+          0,
+          510
+        ],
+        [
+          290,
+          510
+        ],
+        [
+          790,
+          700
+        ],
+        [
+          790,
+          1330
+        ],
+        [
+          700,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Cocoa Cabin",
+      "outline": [
+        [
+          1140,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          525
+        ],
+        [
+          1070,
+          525
+        ],
+        [
+          1070,
+          485
+        ],
+        [
+          1140,
+          435
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Mitten Hut",
+      "outline": [
+        [
+          1410,
+          535
+        ],
+        [
+          2304,
+          535
+        ],
+        [
+          2304,
+          1010
+        ],
+        [
+          1395,
+          1010
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Frozen Pond",
+      "outline": [
+        [
+          800,
+          1300
+        ],
+        [
+          1260,
+          1300
+        ],
+        [
+          1260,
+          1035
+        ],
+        [
+          1405,
+          1020
+        ],
+        [
+          2304,
+          1020
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          715,
+          1536
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "red mitten, yellow suitcase on a little sled",
+      "feet": [
+        735,
+        1290
+      ],
+      "height": 225,
+      "width": 177
+    },
+    {
+      "id": "snow-bunny",
+      "name": "Snow bunny",
+      "prop": "one red mitten",
+      "feet": [
+        1030,
+        1250
+      ],
+      "height": 560,
+      "width": 380
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "bear-cub",
+      "place": 1,
+      "animal": "Bear cub",
+      "prop": "the next snowball",
+      "joke": "He pushes with his nose. The snowball sticks to it. See Roll the Snowball.",
+      "feet": [
+        345,
+        305
+      ],
+      "height": 130,
+      "width": 150,
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "white-bunny",
+      "place": 1,
+      "animal": "White bunny",
+      "prop": "bag of popcorn",
+      "joke": "She throws one up and catches a snowflake instead. She likes it.",
+      "feet": [
+        690,
+        308
+      ],
+      "height": 125,
+      "width": 90,
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "grey-bunny",
+      "place": 1,
+      "animal": "Grey bunny",
+      "prop": "his own ears, over his eyes",
+      "joke": "He cannot look. He lifts one ear, peeks, and hides again.",
+      "feet": [
+        800,
+        316
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "raccoon",
+      "place": 1,
+      "animal": "Raccoon",
+      "prop": "little sled",
+      "joke": "The sled leaves without him. He slides after it on his bottom.",
+      "feet": [
+        945,
+        465
+      ],
+      "height": 145,
+      "width": 170,
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "fox-sled",
+      "place": 1,
+      "animal": "Fox on a sled",
+      "prop": "steering rope",
+      "joke": "He steers left. The sled goes right.",
+      "feet": [
+        1150,
+        645
+      ],
+      "height": 150,
+      "width": 170,
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "snow-leopard",
+      "place": 1,
+      "animal": "Snow leopard",
+      "prop": "his own long tail",
+      "joke": "He wears his tail as a scarf. Three times round, and he tips over.",
+      "feet": [
+        540,
+        205
+      ],
+      "height": 120,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 7,
+      "id": "reindeer",
+      "place": 1,
+      "animal": "Reindeer",
+      "prop": "four skis",
+      "joke": "He stops. The skis go on without him, then come back for him.",
+      "feet": [
+        965,
+        268
+      ],
+      "height": 165,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 8,
+      "id": "dachshund",
+      "place": 1,
+      "animal": "Dachshund",
+      "prop": "sled built for four",
+      "joke": "His front has arrived. His back is still coming.",
+      "feet": [
+        1310,
+        704
+      ],
+      "height": 95,
+      "width": 215,
+      "inTheSketch": false
+    },
+    {
+      "no": 9,
+      "id": "ibex",
+      "place": 1,
+      "animal": "Mountain goat",
+      "prop": "nothing at all",
+      "joke": "Nobody knows how he got up on that rock. Tap: now on one hoof.",
+      "feet": [
+        215,
+        480
+      ],
+      "height": 125,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 10,
+      "id": "red-panda-throw",
+      "place": 2,
+      "animal": "Red panda",
+      "prop": "a snowball",
+      "joke": "He throws it straight up. It lands on his own head.",
+      "feet": [
+        205,
+        790
+      ],
+      "height": 125,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "red-panda-peek",
+      "place": 2,
+      "animal": "Red panda in hiding",
+      "prop": "an empty cooking pot",
+      "joke": "He pops up with the pot as a helmet. It slides down over his eyes.",
+      "feet": [
+        505,
+        800
+      ],
+      "height": 115,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "fox-guard",
+      "place": 2,
+      "animal": "Fox at the gate",
+      "prop": "an icicle, like a guard",
+      "joke": "He salutes everybody. The end of his icicle falls off. He pretends it did not.",
+      "feet": [
+        365,
+        1065
+      ],
+      "height": 145,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "fox-paws",
+      "place": 2,
+      "animal": "Fox with cold paws",
+      "prop": "his warm breath",
+      "joke": "He blows on his paws. He blows a cloud so big that he is gone.",
+      "feet": [
+        480,
+        1165
+      ],
+      "height": 140,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "ermine",
+      "place": 2,
+      "animal": "White ermine",
+      "prop": "nothing you can see",
+      "joke": "White fur, white snow. You see two eyes and a black tail tip. Tap: he waves.",
+      "feet": [
+        600,
+        1130
+      ],
+      "height": 90,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 15,
+      "id": "mole",
+      "place": 2,
+      "animal": "Mole",
+      "prop": "tiny shovel",
+      "joke": "He digs under the wall, and always comes up in the wrong place.",
+      "feet": [
+        95,
+        1105
+      ],
+      "height": 90,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 16,
+      "id": "husky",
+      "place": 2,
+      "animal": "Husky",
+      "prop": "a very small snow dog",
+      "joke": "He sings to it. All the snow on the wall falls on his head.",
+      "feet": [
+        215,
+        1185
+      ],
+      "height": 140,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 17,
+      "id": "elephant-calf",
+      "place": 2,
+      "animal": "Baby elephant",
+      "prop": "a trunk full of snow",
+      "joke": "She breathes in the snow. Aah… choo! The wall has a new tower.",
+      "feet": [
+        130,
+        1395
+      ],
+      "height": 165,
+      "width": 160,
+      "inTheSketch": false
+    },
+    {
+      "no": 18,
+      "id": "hen",
+      "place": 2,
+      "animal": "Hen",
+      "prop": "a snowball in a nest",
+      "joke": "She waits for it to hatch. It gets smaller. She sits closer.",
+      "feet": [
+        425,
+        1330
+      ],
+      "height": 105,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 19,
+      "id": "cocoa-bear",
+      "place": 3,
+      "animal": "Brown bear, the cocoa maker",
+      "prop": "cup and marshmallows",
+      "joke": "One marshmallow. One more. One more. Where did the cocoa go?",
+      "feet": [
+        1535,
+        430
+      ],
+      "height": 155,
+      "width": 150,
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "otter-blue",
+      "place": 3,
+      "animal": "Otter with a blue scarf",
+      "prop": "red mug",
+      "joke": "Cheers! All his cocoa jumps into her mug.",
+      "feet": [
+        1865,
+        505
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "otter-pink",
+      "place": 3,
+      "animal": "Otter with a pink scarf",
+      "prop": "red mug, now very full",
+      "joke": "She looks up with a big cocoa moustache. So does he.",
+      "feet": [
+        2100,
+        505
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 22,
+      "id": "moose",
+      "place": 3,
+      "animal": "Moose",
+      "prop": "eight mugs on his antlers",
+      "joke": "He is the mug rack. He nods, and all the mugs swing.",
+      "feet": [
+        1283,
+        508
+      ],
+      "height": 185,
+      "width": 150,
+      "inTheSketch": false
+    },
+    {
+      "no": 23,
+      "id": "marmot",
+      "place": 3,
+      "animal": "Marmot",
+      "prop": "a mug as a bed",
+      "joke": "He wakes up, looks at the snow, and goes back in until spring.",
+      "feet": [
+        1665,
+        428
+      ],
+      "height": 85,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 24,
+      "id": "polar-bear",
+      "place": 3,
+      "animal": "Hot polar bear",
+      "prop": "two scarves in one paw",
+      "joke": "From the station café. He lies on the cold roof at last, and sighs.",
+      "feet": [
+        1395,
+        165
+      ],
+      "height": 125,
+      "width": 180,
+      "inTheSketch": false
+    },
+    {
+      "no": 25,
+      "id": "giraffe",
+      "place": 3,
+      "animal": "Giraffe",
+      "prop": "six scarves",
+      "joke": "One neck, six scarves. Tap: a seventh. His ears are still cold.",
+      "feet": [
+        2232,
+        515
+      ],
+      "height": 260,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 26,
+      "id": "frog",
+      "place": 3,
+      "animal": "Frog",
+      "prop": "a cup of cocoa",
+      "joke": "His cup is a hot bath. The marshmallow is his pillow.",
+      "feet": [
+        1983,
+        402
+      ],
+      "height": 65,
+      "width": 70,
+      "inTheSketch": false
+    },
+    {
+      "no": 27,
+      "id": "snowy-owl",
+      "place": 3,
+      "animal": "Snowy owl",
+      "prop": "very long scarf",
+      "joke": "Her head turns all the way round. The scarf goes with it.",
+      "feet": [
+        1890,
+        150
+      ],
+      "height": 95,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 28,
+      "id": "sheep",
+      "place": 4,
+      "animal": "Sheep, the knitter",
+      "prop": "needles, and her own wool",
+      "joke": "She knits with the wool she is wearing. A bald spot! She puts on a hat.",
+      "feet": [
+        1607,
+        955
+      ],
+      "height": 145,
+      "width": 135,
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "mouse",
+      "place": 4,
+      "animal": "Mouse",
+      "prop": "a house-size sock",
+      "joke": "He lives in the sock. His toes come out of the hole at the other end.",
+      "feet": [
+        2010,
+        965
+      ],
+      "height": 125,
+      "width": 190,
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "cat-boots",
+      "place": 4,
+      "animal": "Cat",
+      "prop": "four new boots",
+      "joke": "He walks as if the boots are full of water. Very high knees.",
+      "feet": [
+        1497,
+        985
+      ],
+      "height": 115,
+      "width": 84,
+      "inTheSketch": false
+    },
+    {
+      "no": 31,
+      "id": "octopus",
+      "place": 4,
+      "animal": "Octopus with a chef hat",
+      "prop": "eight mittens",
+      "joke": "He tries on all eight. One is left over. He counts again. The same hat as always.",
+      "feet": [
+        1848,
+        990
+      ],
+      "height": 125,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 32,
+      "id": "crocodile",
+      "place": 4,
+      "animal": "Crocodile",
+      "prop": "a sock on his long nose",
+      "joke": "He sneezes. The sock flies up and lands right back on.",
+      "feet": [
+        2208,
+        990
+      ],
+      "height": 120,
+      "width": 165,
+      "inTheSketch": false
+    },
+    {
+      "no": 33,
+      "id": "snake",
+      "place": 4,
+      "animal": "Snake",
+      "prop": "one very long sock",
+      "joke": "He bought one sock. All of him is in it.",
+      "feet": [
+        2010,
+        602
+      ],
+      "height": 60,
+      "width": 210,
+      "inTheSketch": false
+    },
+    {
+      "no": 34,
+      "id": "turtle",
+      "place": 4,
+      "animal": "Turtle",
+      "prop": "knitted shell cover",
+      "joke": "He looks like a teapot. He goes inside, and steam comes out.",
+      "feet": [
+        1737,
+        1000
+      ],
+      "height": 75,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 35,
+      "id": "bat",
+      "place": 4,
+      "animal": "Bat",
+      "prop": "two clothes pegs",
+      "joke": "He sleeps on the line like one more mitten. The mitten opens its eyes.",
+      "feet": [
+        1875,
+        775
+      ],
+      "height": 85,
+      "width": 60,
+      "inTheSketch": false
+    },
+    {
+      "no": 36,
+      "id": "flamingo",
+      "place": 4,
+      "animal": "Flamingo",
+      "prop": "one leg warmer",
+      "joke": "One warm leg. She changes legs. Now the other one is cold.",
+      "feet": [
+        1422,
+        980
+      ],
+      "height": 165,
+      "width": 65,
+      "inTheSketch": false
+    },
+    {
+      "no": 37,
+      "id": "penguin-blue",
+      "place": 5,
+      "animal": "Penguin in a blue hat",
+      "prop": "her flipper",
+      "joke": "He spins her around. He is the one who gets dizzy.",
+      "feet": [
+        1505,
+        1345
+      ],
+      "height": 145,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "penguin-red",
+      "place": 5,
+      "animal": "Penguin in a red hat",
+      "prop": "his flipper",
+      "joke": "She lets go to take a bow. He slides away, and comes back backwards.",
+      "feet": [
+        1625,
+        1345
+      ],
+      "height": 145,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "penguin-belly",
+      "place": 5,
+      "animal": "Penguin on his belly",
+      "prop": "a yellow scarf",
+      "joke": "He waves as he slides by. Poof, into the snow. Only feet.",
+      "feet": [
+        1905,
+        1425
+      ],
+      "height": 90,
+      "width": 210,
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "hedgehog-green",
+      "place": 5,
+      "animal": "Hedgehog with a green scarf",
+      "prop": "two corks",
+      "joke": "He wants to hug her. He puts corks on his spikes first. How polite.",
+      "feet": [
+        1885,
+        1200
+      ],
+      "height": 125,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "hedgehog-flower",
+      "place": 5,
+      "animal": "Hedgehog with a flower",
+      "prop": "a pink scarf",
+      "joke": "She spins so fast that she is a brown ball with a flower.",
+      "feet": [
+        2040,
+        1205
+      ],
+      "height": 125,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 42,
+      "id": "raccoon-hug",
+      "place": 5,
+      "animal": "Raccoon who loves the snow bunny",
+      "prop": "yellow scarf",
+      "joke": "He hugs the bunny with a run-up. It leaves a raccoon-shaped hole.",
+      "feet": [
+        1318,
+        1275
+      ],
+      "height": 140,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 43,
+      "id": "hippo",
+      "place": 5,
+      "animal": "Hippo",
+      "prop": "pink dance skirt",
+      "joke": "She lands as light as a feather. Everybody else bounces.",
+      "feet": [
+        1660,
+        1175
+      ],
+      "height": 170,
+      "width": 155,
+      "inTheSketch": false
+    },
+    {
+      "no": 44,
+      "id": "beaver",
+      "place": 5,
+      "animal": "Beaver, the ice cleaner",
+      "prop": "his flat tail as a mop",
+      "joke": "He cleans the ice until it shines. Then he sees his own footprints.",
+      "feet": [
+        1185,
+        1445
+      ],
+      "height": 120,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 45,
+      "id": "snow-monkey",
+      "place": 5,
+      "animal": "Snow monkey",
+      "prop": "hot wooden tub",
+      "joke": "Snow falls on his head. He puts a towel on top, and on the snow too.",
+      "feet": [
+        2222,
+        1385
+      ],
+      "height": 165,
+      "width": 125,
+      "inTheSketch": false
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "ear-muffs",
+      "place": 1,
+      "name": "Fluffy ear muffs",
+      "hides": "On the berry bush next to the bunnies. Two red pompoms between the red berries.",
+      "clue": "Two berries hold hands.",
+      "spot": [
+        605,
+        262
+      ],
+      "size": 58,
+      "storyStep": 1
+    },
+    {
+      "letter": "B",
+      "id": "snowshoe",
+      "place": 1,
+      "name": "Snowshoe",
+      "hides": "Under the snow on the ball’s track. The rolling snowball uncovers it.",
+      "clue": "The big ball rolls over it.",
+      "spot": [
+        705,
+        515
+      ],
+      "size": 62,
+      "thanksFrom": 6,
+      "thanks": "Big feet! No more sinking."
+    },
+    {
+      "letter": "C",
+      "id": "thermometer",
+      "place": 1,
+      "name": "Thermometer",
+      "hides": "In the row of red and white ski poles, like one more pole.",
+      "clue": "It knows how cold you are.",
+      "spot": [
+        1092,
+        395
+      ],
+      "size": 54,
+      "thanksFrom": 7,
+      "thanks": "Brr! I knew it."
+    },
+    {
+      "letter": "D",
+      "id": "domino",
+      "place": 2,
+      "name": "Domino",
+      "hides": "In the fort wall, as one more snow brick.",
+      "clue": "One snow brick has dots.",
+      "spot": [
+        130,
+        930
+      ],
+      "size": 52,
+      "thanksFrom": 11,
+      "thanks": "There it is! Your turn."
+    },
+    {
+      "letter": "E",
+      "id": "paper-crown",
+      "place": 2,
+      "name": "Paper crown",
+      "hides": "On top of the big tower, on one of the square teeth.",
+      "clue": "Wear it, and you are king.",
+      "spot": [
+        432,
+        592
+      ],
+      "size": 56,
+      "thanksFrom": 14,
+      "thanks": "Now you can see me!"
+    },
+    {
+      "letter": "F",
+      "id": "knitted-heart",
+      "place": 2,
+      "name": "Knitted heart",
+      "hides": "On the string of little flags, between two red ones.",
+      "clue": "One flag is full of love.",
+      "spot": [
+        560,
+        655
+      ],
+      "size": 46,
+      "storyStep": 4
+    },
+    {
+      "letter": "G",
+      "id": "cinnamon-stick",
+      "place": 3,
+      "name": "Cinnamon stick",
+      "hides": "In the log wall. Its round end looks like one more log.",
+      "clue": "One log smells like cake.",
+      "spot": [
+        1768,
+        345
+      ],
+      "size": 46,
+      "thanksFrom": 19,
+      "thanks": "Now it is real cocoa!"
+    },
+    {
+      "letter": "H",
+      "id": "whisk",
+      "place": 3,
+      "name": "Whisk",
+      "hides": "In the row of icicles under the cabin roof.",
+      "clue": "It makes milk fluffy.",
+      "spot": [
+        1965,
+        272
+      ],
+      "size": 56,
+      "thanksFrom": 21,
+      "thanks": "More foam! More moustache!"
+    },
+    {
+      "letter": "I",
+      "id": "hot-water-bottle",
+      "place": 3,
+      "name": "Hot-water bottle",
+      "hides": "On the shelf with the honey jars, standing up like a jar.",
+      "clue": "It gives your tummy a hug.",
+      "spot": [
+        1402,
+        345
+      ],
+      "size": 50,
+      "storyStep": 3
+    },
+    {
+      "letter": "J",
+      "id": "red-mitten",
+      "place": 4,
+      "name": "Red mitten",
+      "hides": "On the washing line. All the others hang in pairs.",
+      "clue": "One of us has no partner.",
+      "spot": [
+        1965,
+        738
+      ],
+      "size": 56,
+      "storyStep": 2
+    },
+    {
+      "letter": "K",
+      "id": "thimble",
+      "place": 4,
+      "name": "Thimble",
+      "hides": "On the end of the wooden drying pole, like a cap.",
+      "clue": "A tiny hat for one finger.",
+      "spot": [
+        2236,
+        655
+      ],
+      "size": 44,
+      "thanksFrom": 28,
+      "thanks": "No more ouch! Thank you."
+    },
+    {
+      "letter": "L",
+      "id": "tape-measure",
+      "place": 4,
+      "name": "Tape measure",
+      "hides": "In the yarn basket. A yellow roll between the yellow balls.",
+      "clue": "This yarn can count.",
+      "spot": [
+        1757,
+        850
+      ],
+      "size": 50,
+      "thanksFrom": 33,
+      "thanks": "How long am I? Very."
+    },
+    {
+      "letter": "M",
+      "id": "hand-mirror",
+      "place": 5,
+      "name": "Hand mirror",
+      "hides": "Flat on the ice, like a shiny spot.",
+      "clue": "One bit of ice looks back.",
+      "spot": [
+        1762,
+        1300
+      ],
+      "size": 54,
+      "thanksFrom": 43,
+      "thanks": "Oh! Who is that star?"
+    },
+    {
+      "letter": "N",
+      "id": "sausage-stick",
+      "place": 5,
+      "name": "Sausage on a stick",
+      "hides": "In the brown cattails at the edge of the pond.",
+      "clue": "One cattail tastes good.",
+      "spot": [
+        1035,
+        1392
+      ],
+      "size": 58,
+      "thanksFrom": 45,
+      "thanks": "Best bath snack ever."
+    },
+    {
+      "letter": "O",
+      "id": "record",
+      "place": 5,
+      "name": "Music record",
+      "hides": "On the ice, next to the round fishing holes.",
+      "clue": "One dark hole knows a song.",
+      "spot": [
+        2085,
+        1330
+      ],
+      "size": 54,
+      "thanksFrom": 40,
+      "thanks": "Our song! Shall we dance?"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "tennis-racket",
+      "name": "Tennis racket",
+      "looksLike": "snowshoe",
+      "place": 1,
+      "difference": "has a long handle, and the strings are straight",
+      "spot": [
+        345,
+        482
+      ],
+      "size": 60,
+      "lineFrom": 9,
+      "line": "Wrong foot. Wrong sport."
+    },
+    {
+      "id": "dice",
+      "name": "White dice",
+      "looksLike": "domino",
+      "place": 2,
+      "difference": "a square with one dot on each side you see",
+      "spot": [
+        660,
+        905
+      ],
+      "size": 46,
+      "lineFrom": 12,
+      "line": "Only one dot. I counted."
+    },
+    {
+      "id": "oven-mitt",
+      "name": "Red oven mitt",
+      "looksLike": "red-mitten",
+      "place": 3,
+      "difference": "long, quilted, with a loop to hang it on",
+      "spot": [
+        1690,
+        312
+      ],
+      "size": 54,
+      "lineFrom": 19,
+      "line": "Hot pots only, please!"
+    },
+    {
+      "id": "yellow-snail",
+      "name": "Yellow snail",
+      "looksLike": "tape-measure",
+      "place": 4,
+      "difference": "yellow and rolled up, but it has a face",
+      "spot": [
+        1560,
+        745
+      ],
+      "size": 48,
+      "lineFrom": 28,
+      "line": "Shh. He lives here."
+    },
+    {
+      "id": "licorice-wheel",
+      "name": "Licorice wheel",
+      "looksLike": "record",
+      "place": 5,
+      "difference": "a black spiral with a loose end, no hole in the middle",
+      "spot": [
+        1368,
+        1408
+      ],
+      "size": 50,
+      "lineFrom": 37,
+      "line": "You can eat that one!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Look! A big snow bunny!",
+      "Achoo! He is so cold!"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "ear-muffs",
+        "bunny": "Pip throws them up. They grow in the air and land on his ears.",
+        "line": "Now his ears are warm."
+      },
+      {
+        "step": 2,
+        "find": "red-mitten",
+        "bunny": "It grows onto his bare paw. He claps, and snow flies.",
+        "line": "Now both paws are warm."
+      },
+      {
+        "step": 3,
+        "find": "hot-water-bottle",
+        "bunny": "He holds it on his tummy and sighs. Then his nose wiggles.",
+        "line": "A warm tummy! But… achoo!"
+      },
+      {
+        "step": 4,
+        "find": "knitted-heart",
+        "bunny": "It lands on his chest and glows. He opens his arms wide.",
+        "line": "He only needed a hug!"
+      }
+    ],
+    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
+  },
+  "rollTheSnowball": {
+    "tap": [
+      "bear-cub",
+      "the small snowball",
+      "the track"
+    ],
+    "seconds": 5,
+    "path": [
+      {
+        "spot": [
+          425,
+          275
+        ],
+        "radius": 42
+      },
+      {
+        "spot": [
+          572,
+          427
+        ],
+        "radius": 82
+      },
+      {
+        "spot": [
+          850,
+          610
+        ],
+        "radius": 125
+      },
+      {
+        "spot": [
+          1010,
+          820
+        ],
+        "radius": 150
+      }
+    ],
+    "endings": [
+      {
+        "name": "A big snow bunny",
+        "what": "He pops up one ear at a time, and waves with both arms."
+      },
+      {
+        "name": "Somebody was in the way",
+        "what": "The bunny looks down. The raccoon and his sled pop out of its tummy. Both wave."
+      },
+      {
+        "name": "Upside down",
+        "what": "He lands on his ears and waves with a foot. Then he flips over."
+      },
+      {
+        "name": "Too many ears",
+        "what": "Four ears come up. He looks surprised, and pushes two back in."
+      },
+      {
+        "name": "Five little ones",
+        "what": "A row of five tiny snow bunnies hops out from behind him. They wave one after another."
+      },
+      {
+        "name": "Too sleepy",
+        "what": "The ball stops halfway. Two feet come out, and it walks the rest."
+      }
+    ],
+    "rule": "The first visit plays ending 1 by itself. Then one per tap, in this order from 2, and from the start again.",
+    "uncovers": "snowshoe"
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If a snowball is rolling, it arrives first.",
+      "The knitted heart flies from the tray to the snow bunny’s chest. It glows. He opens his arms.",
+      "Pip runs, jumps, and hugs his tummy.",
+      "The sky turns soft evening blue. Lights come on in the fort, the hut and the cabin, one after another.",
+      "One friend comes from each place to join the hug: the bear cub, the ermine, the hot polar bear, the mouse and the raccoon. A small lantern pops up beside everybody else.",
+      "The snow bunny folds his arms around them all. “Now everybody is warm.”",
+      "Big soft snowflakes fall, slowly.",
+      "His nose wiggles. Achoo! A soft puff of snow. Everybody in the village now has two little snow bunny ears."
+    ],
+    "lines": [
+      {
+        "withStep": 6,
+        "line": "Now everybody is warm."
+      }
+    ],
+    "after": "The village stays in evening light and every joke still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Squirrel fisher",
+        "feet": [
+          1484,
+          1165
+        ],
+        "height": 105,
+        "width": 85
+      },
+      {
+        "name": "Hamster peddler",
+        "feet": [
+          862,
+          1440
+        ],
+        "height": 150,
+        "width": 120
+      },
+      {
+        "name": "Dragon Egg 4",
+        "feet": [
+          285,
+          1320
+        ],
+        "height": 95,
+        "width": 120
+      }
+    ]
+  }
+}
