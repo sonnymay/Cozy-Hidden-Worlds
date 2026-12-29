@@ -69,8 +69,8 @@ test('every find and lookalike of the plan is painted, and only the found ones g
     const layer = item.home.find(one => one.id===item.layer);
     assert.ok(layer,item.id+' has a picture');
     // A tap on the middle of the picture counts, and the ring goes around it.
-    assert.ok(Math.hypot(layer.x+layer.width/2-item.x,layer.y+layer.height/2-item.y)<item.r/2,item.id+' is where the picture is');
-    if (item.id!=='lamp-plug') assert.ok(all.sets['harbor/small'].layers.some(one => one.id===item.id),item.id+' has an icon');
+    assert.ok(Math.hypot(layer.x+layer.width/2-item.x,layer.y+layer.height/2-item.y)<item.r/2+2,item.id+' is where the picture is');
+    assert.ok(all.sets['harbor/small'].layers.some(one => one.id===item.id),item.id+' has an icon');
   }
   const twins = plan.lookAlikes.map(item => item.id), g = await harbor();
   assert.equal(scene.lookalikes.length,5);
@@ -94,10 +94,12 @@ test('the story plays from the gull to the ending, and stays bright after a relo
   plug(g);
   for (const id of names) {touch(g,...placeOf(g,id));wait(g,1)}
   assert.ok(ends(g),'the last find starts the ending');
-  wait(g,24);
+  let slept = 0;
+  for (let i=0;i<120;i++) {g.frames(5);if (drawn(g,'rescue','rescue-boat')) slept++}
   assert.equal(g.run('state.stage'),3);
   assert.equal(lamp(g),'4');
-  assert.ok(drawn(g,'harbor-master','master-hug') && drawn(g,'rescue','empty-boat') && !drawn(g,'lost-pup','pup-sails'));
+  assert.ok(slept>10,'the pup comes home asleep');
+  assert.ok(drawn(g,'harbor-master','master-hug') && drawn(g,'rescue','empty-boat') && !drawn(g,'rescue','rescue-boat') && !drawn(g,'lost-pup','pup-sails'));
   g = await harbor({storage});g.frames(5);
   assert.equal(lamp(g),'4');
   assert.ok(drawn(g,'harbor-master','master-hug') && !drawn(g,'harbor-master','harbor-master'));

@@ -1111,7 +1111,10 @@
    "name": "Feather duster",
    "hides": "Stuck in the pink flowers by the track.",
    "clue": "One pink flower is not a flower.",
-   "spot": [330, 1452],
+   "spot": [
+    447,
+    1455
+   ],
    "storyStep": 1
   },
   {
@@ -1121,7 +1124,10 @@
    "name": "Sand bucket",
    "hides": "Upside down on the train's chimney.",
    "clue": "The train wears it like a hat.",
-   "spot": [421, 892]
+   "spot": [
+    421,
+    909
+   ]
   },
   {
    "letter": "C",
@@ -1130,16 +1136,22 @@
    "name": "Snow globe",
    "hides": "On a quay post, like a lamp.",
    "clue": "It always snows in here.",
-   "spot": [1446, 1250]
+   "spot": [
+    1444,
+    1255
+   ]
   },
   {
    "letter": "D",
    "id": "lamp-plug",
    "place": 2,
    "name": "Lamp plug",
-   "hides": "Its tip pokes out from under the capybara. Tap it, and he lifts up to let it go.",
+   "hides": "Next to the capybara. He lies on the cord. Tap it, and he lifts his paws.",
    "clue": "Follow the long cord.",
-   "spot": [290, 428],
+   "spot": [
+    300,
+    426
+   ],
    "storyStep": 4
   },
   {
@@ -1147,27 +1159,36 @@
    "id": "sand-dollar",
    "place": 2,
    "name": "Sand dollar",
-   "hides": "Set in the stone wall like a round stone.",
-   "clue": "A flat star from the sea.",
-   "spot": [640, 441]
+   "hides": "On the stone steps by the water, like a round stone.",
+   "clue": "No shop takes this dollar.",
+   "spot": [
+    120,
+    334
+   ]
   },
   {
    "letter": "F",
    "id": "message-in-a-bottle",
    "place": 2,
    "name": "Message in a bottle",
-   "hides": "Between the rocks at the shore.",
+   "hides": "In the sea, between the two rocks.",
    "clue": "A letter for the sea.",
-   "spot": [985, 326]
+   "spot": [
+    911,
+    327
+   ]
   },
   {
    "letter": "G",
    "id": "crank-handle",
    "place": 3,
    "name": "Crank handle with a red knob",
-   "hides": "On the little sign on the house wall, like its own handle.",
-   "clue": "Turn me round and round.",
-   "spot": [101, 607],
+   "hides": "On the wooden plate on the house wall, like a window handle.",
+   "clue": "It loves to go round and round.",
+   "spot": [
+    109,
+    608
+   ],
    "storyStep": 2
   },
   {
@@ -1175,9 +1196,12 @@
    "id": "blue-marble",
    "place": 3,
    "name": "Blue marble",
-   "hides": "On the ice, next to the fish.",
-   "clue": "A tiny round sea in glass.",
-   "spot": [535, 792]
+   "hides": "On the ice, like a blue ice cube.",
+   "clue": "One ice cube never melts.",
+   "spot": [
+    543,
+    786
+   ]
   },
   {
    "letter": "I",
@@ -1186,16 +1210,22 @@
    "name": "Little anchor",
    "hides": "On the stall post, used as a hook.",
    "clue": "It keeps a boat from leaving.",
-   "spot": [297, 640]
+   "spot": [
+    303,
+    643
+   ]
   },
   {
    "letter": "J",
    "id": "light-bulb",
    "place": 4,
    "name": "Light bulb",
-   "hides": "In the string of café lights.",
+   "hides": "In the string of café lights, in an empty holder.",
    "clue": "One of the lights is too big.",
-   "spot": [1832, 294],
+   "spot": [
+    1832,
+    304
+   ],
    "storyStep": 3
   },
   {
@@ -1205,7 +1235,10 @@
    "name": "Snorkel mask",
    "hides": "On the green window shutter.",
    "clue": "You wear it to meet the fish.",
-   "spot": [1994, 158]
+   "spot": [
+    1994,
+    152
+   ]
   },
   {
    "letter": "L",
@@ -1214,7 +1247,10 @@
    "name": "Sun cream",
    "hides": "On the little shop's window sill.",
    "clue": "It goes on your nose at noon.",
-   "spot": [1312, 388]
+   "spot": [
+    1305,
+    376
+   ]
   },
   {
    "letter": "M",
@@ -1223,16 +1259,22 @@
    "name": "Fishing float",
    "hides": "On the rope, next to the life ring.",
    "clue": "It bobs up when a fish says hi.",
-   "spot": [1945, 822]
+   "spot": [
+    1941,
+    834
+   ]
   },
   {
    "letter": "N",
    "id": "ship-bell",
    "place": 5,
    "name": "Ship bell",
-   "hides": "On top of the last pier post.",
+   "hides": "On the last pier post.",
    "clue": "Ding-ding, the boat is leaving!",
-   "spot": [2216, 962]
+   "spot": [
+    2215,
+    1020
+   ]
   },
   {
    "letter": "O",
@@ -1241,7 +1283,10 @@
    "name": "Gold coin",
    "hides": "On the sand. It shows only when the water is out.",
    "clue": "It shines under the water.",
-   "spot": [1755, 1222],
+   "spot": [
+    1755,
+    1218
+   ],
    "onlyWhenHarborIsEmpty": true
   }
  ],
@@ -1251,35 +1296,55 @@
    "name": "Blue flower pot",
    "looksLike": "sand-bucket",
    "place": 1,
-   "difference": "has soil in it, no handle"
+   "difference": "has soil in it, no handle",
+   "spot": [
+    684,
+    1065
+   ]
   },
   {
    "id": "sand-cookie",
    "name": "Sand cookie",
    "looksLike": "sand-dollar",
    "place": 2,
-   "difference": "round and pale, but crumbly, with a flower pressed in"
+   "difference": "round and pale, but crumbly, with a flower pressed in",
+   "spot": [
+    629,
+    380
+   ]
   },
   {
    "id": "toy-wind-up-key",
    "name": "Toy wind-up key",
    "looksLike": "crank-handle",
    "place": 3,
-   "difference": "golden, but no red knob"
+   "difference": "golden, but no red knob",
+   "spot": [
+    953,
+    698
+   ]
   },
   {
    "id": "yellow-pear",
    "name": "Yellow pear",
    "looksLike": "light-bulb",
    "place": 4,
-   "difference": "hangs in the same string, has a leaf"
+   "difference": "hangs in the same string, has a leaf",
+   "spot": [
+    1702,
+    284
+   ]
   },
   {
    "id": "mint-candy",
    "name": "Mint candy",
    "looksLike": "fishing-float",
    "place": 5,
-   "difference": "red and white, but flat and wrapped"
+   "difference": "red and white, but flat and wrapped",
+   "spot": [
+    2222,
+    787
+   ]
   }
  ],
  "smallThings": [
