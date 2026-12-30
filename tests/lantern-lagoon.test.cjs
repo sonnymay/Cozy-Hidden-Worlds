@@ -6,14 +6,14 @@ const {check, load} = require('../scripts/check.cjs');
 const {start} = require('./harness.cjs');
 const root = path.resolve(__dirname, '..');
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'docs/scene-11-lantern-lagoon/scene-11-data.json'), 'utf8'));
-const all = load(), scene = all.scenes.find(item => item.id === 'lantern-lagoon');
+const all = load(), scene = all.scenes.find(item => item.id === 'lagoon');
 const guests = scene.pieces.flatMap(piece => piece.characters), finds = scene.pieces.flatMap(piece => piece.finds || []), names = plan.finds.map(find => find.id);
 const json = (g, code) => JSON.parse(g.run('JSON.stringify(' + code + ')'));
 
 const open = async (options = {}) => {
-  const nudge = source => !source.includes("addLayers('lantern-lagoon/floor'") ? source :
-    source + "\nfor (const id in layerSets) if (id.startsWith('lantern-lagoon/')) layerSets[id].layers.forEach((layer, i) => {layer.x += (i+1)/1024});";
-  const g = await start({world: 'lantern-lagoon', width: 390, height: 664, edit: nudge, ...options});
+  const nudge = source => !source.includes("addLayers('lagoon/floor'") ? source :
+    source + "\nfor (const id in layerSets) if (id.startsWith('lagoon/')) layerSets[id].layers.forEach((layer, i) => {layer.x += (i+1)/1024});";
+  const g = await start({world: 'lagoon', width: 390, height: 664, edit: nudge, ...options});
   if (!options.tour) g.run('endTour()');
   return g;
 };
@@ -31,7 +31,7 @@ const collect = (g, list) => { for (const id of list) { touch(g, ...placeOf(g, i
 const tapWheel = g => touch(g, 820, 710);
 
 test('Lantern Lagoon passes every check, with the guests and finds of the plan', () => {
-  assert.deepEqual(check(all).problems.filter(text => /lantern-lagoon/i.test(text)), []);
+  assert.deepEqual(check(all).problems.filter(text => /lagoon/i.test(text)), []);
   assert.equal(scene.places.length, 5);
   assert.deepEqual([scene.size.width, scene.size.height, scene.scene], [2304, 1536, 11]);
   const crowd = guests.filter(g => !['pip', 'axolotl-pup', 'river-snail', 'duckling-floatie'].includes(g.id));
@@ -71,7 +71,7 @@ test('Lantern Lagoon fits every budget at the size of the whole station', () => 
 
 test('only Lantern Lagoon comes into memory, and it leaves again when the player does', async () => {
   const g = await open();
-  assert.equal(g.run('story.id'), 'lantern-lagoon');
+  assert.equal(g.run('story.id'), 'lagoon');
 });
 
 test('the Weeping Willow Waterwheel toy opens on arrival and cycles through 6 waterwheel scenes', async () => {
@@ -208,7 +208,7 @@ test('every guest tells a joke, and is back as before after it', async () => {
 });
 
 test('every art file exists and is recorded in ASSETS.md', () => {
-  const notes = fs.readFileSync(path.join(root, 'scenes/lantern-lagoon/ASSETS.md'), 'utf8');
+  const notes = fs.readFileSync(path.join(root, 'scenes/lagoon/ASSETS.md'), 'utf8');
   assert.ok(notes.includes('Where the art of Lantern Lagoon comes from') && notes.includes('Pictures that are still needed'), 'ASSETS.md exists');
   for (const name of [...scene.pieces.map(piece => piece.layers), scene.small]) {
     for (const layer of all.sets[name].layers) {

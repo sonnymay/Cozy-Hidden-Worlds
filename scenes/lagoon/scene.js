@@ -14,7 +14,7 @@ addScene((() => {
     id, name, x: 2*mid[0], y: 2*mid[1], r: 2*r, layers, feet: at(x,y), above: at(mid[0],y-height-4), below: at(x,y+8),
     face: [2*(x-height*.36),2*(y-height),height*1.44,height*1.44], says, wears: [...at(...top),0,Math.min(1.25,Math.max(.55,height/130))], ...more
   });
-  const piece = (id, place, characters, moves = {}, more = {}) => ({id, place, layers: 'lantern-lagoon/'+id, x: 0, y: 0, scale: .5, sharp: 2, characters, moves, ...more});
+  const piece = (id, place, characters, moves = {}, more = {}) => ({id, place, layers: 'lagoon/'+id, x: 0, y: 0, scale: .5, sharp: 2, characters, moves, ...more});
   const [landing, shallows, market, bower, reach] = [1, 2, 3, 4, 5];
 
   const jokes = {
@@ -138,12 +138,12 @@ addScene((() => {
   }
 
   return {
-    id: 'lantern-lagoon',
+    id: 'lagoon',
     preview: true,
     scene: 11,
     title: 'Lantern Lagoon',
     size: {width: 2304, height: 1536},
-    small: 'lantern-lagoon/small',
+    small: 'lagoon/small',
     arrival: {x: 820, y: 710, across: 1780, plays: {toy: 'weeping-willow-waterwheel', at: 0.8}},
     melody: 'scenes/breadbox-hotel/melody.mp3',
     words: {
@@ -207,7 +207,7 @@ addScene((() => {
       }
     },
     postcard: {
-      image: 'scenes/lantern-lagoon/postcard.webp',
+      image: 'scenes/lagoon/postcard.webp',
       alt: 'Pip and the little axolotl pup celebrate floating lanterns on Lantern Lagoon.',
       headline: 'Lanterns glow upon the river!',
       text: 'The lantern flotilla has sailed!\nThe peaceful lagoon glows warm with light.',
