@@ -1,10 +1,18 @@
 # Where the art of Firefly Glen comes from
 
-**No painted art is in the repo yet.** Every picture here is a clearly named stand-in drawn in code at the exact planned size, so Scene 6 can be built and tested before the final art arrives. Replace them one by one; none of the stand-ins may ship.
+**Real paintings are swapped into the repo.** The painted background, moon, Pip, little firefly, all 45 guests, 15 finds, and 5 lookalikes are final paintings. Remaining stand-ins awaiting painted files are the big jar, Pip's suitcase, and the unapproved optional easter eggs (Dragon Egg 5 and coat penguin).
 
 | Pictures | Source |
 | --- | --- |
-| Everything in `scenes/firefly-glen/` | Stand-ins, drawn in code (103 files) |
+| `scenes/firefly-glen/art/floor/glen.webp` | Background painting (ChatGPT) |
+| `scenes/firefly-glen/postcard.webp` | Postcard (from background painting) |
+| `scenes/firefly-glen/art/moon/moon.webp` | Moon painting (ChatGPT) |
+| `scenes/firefly-glen/art/pip/pip.webp` | Pip in firefly costume (ChatGPT) |
+| `scenes/firefly-glen/art/little-firefly/*` | Little firefly, lamps, and props (ChatGPT & Gemini) |
+| `scenes/firefly-glen/art/finds/*` | 15 finds + 5 lookalikes (Gemini) |
+| `scenes/firefly-glen/art/small/*` | 15 checklist icons (Gemini finds) |
+| 45 Guests (`scenes/firefly-glen/art/*/*`) | Gemini paintings (Moss Stage cleaned by Claude) |
+| Big jar, suitcase, egg 5, penguin | Stand-ins in code (5 files) |
 
 ## Pictures that are still needed
 
