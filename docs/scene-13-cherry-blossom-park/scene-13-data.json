@@ -1,0 +1,1431 @@
+{
+  "scene": 13,
+  "name": "Cherry Blossom Park",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Picnic Lawns",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          800,
+          0
+        ],
+        [
+          800,
+          750
+        ],
+        [
+          0,
+          750
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Pond Bridge",
+      "outline": [
+        [
+          0,
+          750
+        ],
+        [
+          800,
+          750
+        ],
+        [
+          800,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tea Stand",
+      "outline": [
+        [
+          800,
+          500
+        ],
+        [
+          1560,
+          500
+        ],
+        [
+          1560,
+          1536
+        ],
+        [
+          800,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Kite Hill",
+      "outline": [
+        [
+          1560,
+          680
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1560,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Blossom Arch Path",
+      "outline": [
+        [
+          800,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          800,
+          500
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "strawberry hood, cherry-blossom pink gardener sash, straw sun hat, yellow travel suitcase",
+      "feet": [
+        980,
+        1190
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "hana-shiba",
+      "name": "Hana the little shiba pup",
+      "prop": "cherry blossom flower crown, green furoshiki bandana, wooden dango skewer with triple mochi",
+      "feet": [
+        1120,
+        1160
+      ],
+      "height": 135,
+      "width": 120
+    }
+  ],
+  "teaPavilion": {
+    "name": "The Sakura Tea Pavilion",
+    "place": 3,
+    "spot": [
+      820,
+      710
+    ],
+    "width": 200,
+    "height": 220,
+    "arrival": {
+      "plays": 1,
+      "at": 0.8
+    }
+  },
+  "teaPavilionScenes": [
+    {
+      "scene": 1,
+      "name": "Shiba Dango Party",
+      "what": "Two shiba pups sharing warm tricolor hanami dango on a red picnic bench. Plays on arrival."
+    },
+    {
+      "scene": 2,
+      "name": "Baby Kestrel Kite",
+      "what": "A cheerful baby kestrel untangling a tiny carp streamer kite that flutters in the breeze."
+    },
+    {
+      "scene": 3,
+      "name": "Otter Matcha Whisk",
+      "what": "River otter tea master vigorously whisking a frothy green bowl of matcha tea."
+    },
+    {
+      "scene": 4,
+      "name": "Hedgehog Taiko Beat",
+      "what": "Hedgehog drummer enthusiastically beating a miniature wooden taiko drum with cherry sticks."
+    },
+    {
+      "scene": 5,
+      "name": "Tanuki Leaf Teapot",
+      "what": "Playful round tanuki balancing a wide cherry leaf on his head and turning into a steaming teapot."
+    },
+    {
+      "scene": 6,
+      "name": "Duckling Blossom Regatta",
+      "what": "Three ducklings paddling in a line under a pink floating cherry blossom umbrella."
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "red-panda-picnicker",
+      "place": 1,
+      "animal": "Red panda with picnic basket",
+      "prop": "woven picnic basket",
+      "joke": "He unpacks sweet rice balls and neatly sets them on a lotus leaf.",
+      "separatePieces": [
+        "basket open",
+        "rice ball set"
+      ],
+      "feet": [
+        310,
+        470
+      ],
+      "height": 145,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "chipmunk-sandwich-nibbler",
+      "place": 1,
+      "animal": "Chipmunk with strawberry sandwich",
+      "prop": "strawberry sandwich",
+      "joke": "He takes tiny rapid nibbles around the crust of his sandwich.",
+      "separatePieces": [
+        "sandwich nibble",
+        "cheek puff"
+      ],
+      "feet": [
+        210,
+        390
+      ],
+      "height": 120,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "dormouse-thermos",
+      "place": 1,
+      "animal": "Dormouse with warm thermos",
+      "prop": "miniature brass thermos",
+      "joke": "She unscrews the tiny cup lid and steams her whiskers with warm barley tea.",
+      "separatePieces": [
+        "lid unscrew",
+        "steam puff"
+      ],
+      "feet": [
+        460,
+        430
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "badger-mat-spreader",
+      "place": 1,
+      "animal": "Badger with picnic blanket",
+      "prop": "gingham blanket",
+      "joke": "He shakes out a gingham blanket with two snaps and smooths the wrinkles.",
+      "separatePieces": [
+        "blanket flap",
+        "hand smooth"
+      ],
+      "feet": [
+        180,
+        560
+      ],
+      "height": 170,
+      "width": 130,
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "hedgehog-fruit-skewers",
+      "place": 1,
+      "animal": "Hedgehog with fruit skewers",
+      "prop": "cherry and melon skewer",
+      "joke": "He rolls a round red cherry onto his quill and giggles.",
+      "separatePieces": [
+        "skewer dip",
+        "quill roll"
+      ],
+      "feet": [
+        580,
+        520
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "woodmouse-napkin-folder",
+      "place": 1,
+      "animal": "Wood mouse with cloth napkins",
+      "prop": "origami blossom napkin",
+      "joke": "She folds a pink paper napkin into a standing crane.",
+      "separatePieces": [
+        "paper crease",
+        "crane lift"
+      ],
+      "feet": [
+        390,
+        610
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 7,
+      "id": "robin-crumb-picker",
+      "place": 1,
+      "animal": "Robin on picnic hamper",
+      "prop": "wooden butter knife",
+      "joke": "She hops along the woven lid, tilting her head at butter cookie crumbs.",
+      "separatePieces": [
+        "hop turn",
+        "beak tap"
+      ],
+      "feet": [
+        660,
+        340
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 8,
+      "id": "harvestmouse-lemonade",
+      "place": 1,
+      "animal": "Harvest mouse on a cup",
+      "prop": "glass lemonade bottle",
+      "joke": "He balances on a glass straw, blowing tiny lemon bubbles.",
+      "separatePieces": [
+        "straw balance",
+        "bubble pop"
+      ],
+      "feet": [
+        240,
+        240
+      ],
+      "height": 110,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 9,
+      "id": "fieldmouse-camera",
+      "place": 1,
+      "animal": "Field mouse with a camera",
+      "prop": "wooden pinhole camera",
+      "joke": "She clicks the shutter, and a tiny paper photo rolls out.",
+      "separatePieces": [
+        "camera click",
+        "photo roll"
+      ],
+      "feet": [
+        520,
+        260
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 10,
+      "id": "otter-bridge-painter",
+      "place": 2,
+      "animal": "Otter bridge caretaker",
+      "prop": "red lacquer brush",
+      "joke": "He paints a fresh coat of cinnabar lacquer on the bridge post.",
+      "separatePieces": [
+        "brush stroke",
+        "post shine"
+      ],
+      "feet": [
+        320,
+        860
+      ],
+      "height": 145,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "carp-watcher-toad",
+      "place": 2,
+      "animal": "Toad watching koi fish",
+      "prop": "bamboo viewing tube",
+      "joke": "He peers down into the rippling water and croaks with joy.",
+      "separatePieces": [
+        "tube peek",
+        "throat puff"
+      ],
+      "feet": [
+        190,
+        980
+      ],
+      "height": 130,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "turtle-sunbather-bridge",
+      "place": 2,
+      "animal": "Pond turtle on a timber post",
+      "prop": "blossom sun hat",
+      "joke": "He stretches his neck out into the sun and wiggles his toes.",
+      "separatePieces": [
+        "neck stretch",
+        "toe wiggle"
+      ],
+      "feet": [
+        460,
+        930
+      ],
+      "height": 120,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "kingfisher-post-perch",
+      "place": 2,
+      "animal": "Kingfisher on a bridge lantern",
+      "prop": "brass fish whistle",
+      "joke": "He preens his bright turquoise chest feathers and twitches his tail.",
+      "separatePieces": [
+        "feather preen",
+        "tail flick"
+      ],
+      "feet": [
+        580,
+        820
+      ],
+      "height": 120,
+      "width": 90,
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "water-shrew-stick-sailor",
+      "place": 2,
+      "animal": "Water shrew with stick boats",
+      "prop": "cedar twig boat",
+      "joke": "He launches three twig boats and cheers as they float under the arch.",
+      "separatePieces": [
+        "boat launch",
+        "paw wave"
+      ],
+      "feet": [
+        250,
+        1140
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 15,
+      "id": "duckling-bread-beggar",
+      "place": 2,
+      "animal": "Duckling with a blossom leaf",
+      "prop": "green lotus paddle",
+      "joke": "He waddles up the wooden ramp, quacking for sesame seeds.",
+      "separatePieces": [
+        "ramp waddle",
+        "beak chatter"
+      ],
+      "feet": [
+        380,
+        1260
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 16,
+      "id": "treefrog-rail-snoozer",
+      "place": 2,
+      "animal": "Tree frog on bridge railing",
+      "prop": "leaf sleeping roll",
+      "joke": "He curls his suction toes around the curved wood and yawns.",
+      "separatePieces": [
+        "toe grip",
+        "yawn blink"
+      ],
+      "feet": [
+        120,
+        1310
+      ],
+      "height": 100,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 17,
+      "id": "dragonfly-bridge-guide",
+      "place": 2,
+      "animal": "Dragonfly hovering by bridge",
+      "prop": "silk petal ribbon",
+      "joke": "She darts left and right, leaving sparkling trails over the water.",
+      "separatePieces": [
+        "dart hover",
+        "wing flutter"
+      ],
+      "feet": [
+        620,
+        1210
+      ],
+      "height": 95,
+      "width": 75,
+      "inTheSketch": true
+    },
+    {
+      "no": 18,
+      "id": "snail-plank-crosser",
+      "place": 2,
+      "animal": "Garden snail on the handrail",
+      "prop": "painted blossom shell",
+      "joke": "He slides forward slowly, admiring the pink reflection in the pond.",
+      "separatePieces": [
+        "slide stretch",
+        "antenna sweep"
+      ],
+      "feet": [
+        480,
+        1420
+      ],
+      "height": 85,
+      "width": 70,
+      "inTheSketch": true
+    },
+    {
+      "no": 19,
+      "id": "badger-tea-master",
+      "place": 3,
+      "animal": "Badger tea master",
+      "prop": "bamboo matcha whisk",
+      "joke": "He whisks the green tea bowl into a mountain of creamy jade foam.",
+      "separatePieces": [
+        "whisk spin",
+        "foam rise"
+      ],
+      "feet": [
+        940,
+        860
+      ],
+      "height": 160,
+      "width": 125,
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "chipmunk-mochi-pumper",
+      "place": 3,
+      "animal": "Chipmunk pounding mochi",
+      "prop": "wooden rice mallet",
+      "joke": "He brings down the small mallet rhythmically with a cheerful squeak.",
+      "separatePieces": [
+        "mallet tap",
+        "rice bounce"
+      ],
+      "feet": [
+        1070,
+        780
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "red-panda-kettle-tender",
+      "place": 3,
+      "animal": "Red panda with iron kettle",
+      "prop": "brass fire bellows",
+      "joke": "He pumps the mini bellows and warms a heavy iron kettle.",
+      "separatePieces": [
+        "bellows squeeze",
+        "spark dance"
+      ],
+      "feet": [
+        1250,
+        840
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 22,
+      "id": "hedgehog-teacup-stacker",
+      "place": 3,
+      "animal": "Hedgehog balancing teacups",
+      "prop": "four ceramic bowls",
+      "joke": "He stacks four colorful cups on his quills and curtsies neatly.",
+      "separatePieces": [
+        "stack balance",
+        "quill wobble"
+      ],
+      "feet": [
+        880,
+        990
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 23,
+      "id": "dormouse-sugar-cube",
+      "place": 3,
+      "animal": "Dormouse with sugar cubes",
+      "prop": "tongs and rock sugar",
+      "joke": "She carefully balances two sparkling pink sugar crystals on a plate.",
+      "separatePieces": [
+        "tongs pinch",
+        "sugar stack"
+      ],
+      "feet": [
+        1380,
+        930
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 24,
+      "id": "fieldmouse-menu-chalker",
+      "place": 3,
+      "animal": "Field mouse with tea slate",
+      "prop": "slate board and chalk",
+      "joke": "She draws a smiling cherry blossom beside today's matcha price.",
+      "separatePieces": [
+        "chalk write",
+        "board flip"
+      ],
+      "feet": [
+        1010,
+        1080
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 25,
+      "id": "squirrel-dango-seller",
+      "place": 3,
+      "animal": "Squirrel serving dango",
+      "prop": "bamboo tray of dango",
+      "joke": "He presents a skewer with a theatrical flourish and a swishing tail.",
+      "separatePieces": [
+        "tray present",
+        "tail swirl"
+      ],
+      "feet": [
+        1190,
+        1040
+      ],
+      "height": 135,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 26,
+      "id": "sparrow-tea-sipper",
+      "place": 3,
+      "animal": "Sparrow tasting sweet tea",
+      "prop": "miniature porcelain bowl",
+      "joke": "She dips her beak into the cooled tea and shakes her feathers with bliss.",
+      "separatePieces": [
+        "beak sip",
+        "feather shake"
+      ],
+      "feet": [
+        1320,
+        1260
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 27,
+      "id": "canary-stand-singer",
+      "place": 3,
+      "animal": "Canary in wooden eaves",
+      "prop": "brass musical bell",
+      "joke": "He sings a melodic trill that echoes under the cedar awning.",
+      "separatePieces": [
+        "throat ruffle",
+        "bell tap"
+      ],
+      "feet": [
+        890,
+        620
+      ],
+      "height": 110,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 28,
+      "id": "hare-kite-flyer",
+      "place": 4,
+      "animal": "Grey hare running with kite",
+      "prop": "carp wind streamer",
+      "joke": "He dashes uphill with his ears pinned back, launching a red carp kite.",
+      "separatePieces": [
+        "dash leap",
+        "streamer lift"
+      ],
+      "feet": [
+        1710,
+        840
+      ],
+      "height": 160,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "flying-squirrel-glider",
+      "place": 4,
+      "animal": "Flying squirrel on hill crest",
+      "prop": "miniature petal kite",
+      "joke": "She spreads her gliding folds and catches a warm thermal gust.",
+      "separatePieces": [
+        "glide spread",
+        "gust dip"
+      ],
+      "feet": [
+        1840,
+        760
+      ],
+      "height": 130,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "hedgehog-spool-winder",
+      "place": 4,
+      "animal": "Hedgehog with wooden spool",
+      "prop": "cedar string reel",
+      "joke": "He turns the reel handle furiously as string whirs out into the sky.",
+      "separatePieces": [
+        "reel crank",
+        "string spin"
+      ],
+      "feet": [
+        1990,
+        890
+      ],
+      "height": 135,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 31,
+      "id": "shrew-ribbon-tailor",
+      "place": 4,
+      "animal": "Shrew tying kite ribbons",
+      "prop": "scissors and silk ribbon",
+      "joke": "She ties fluttering yellow bows along a kite tail with expert speed.",
+      "separatePieces": [
+        "ribbon snip",
+        "bow knot"
+      ],
+      "feet": [
+        1640,
+        980
+      ],
+      "height": 110,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 32,
+      "id": "woodchuck-wind-watcher",
+      "place": 4,
+      "animal": "Woodchuck holding a pinwheel",
+      "prop": "colorful paper pinwheel",
+      "joke": "He blows softly on the pinwheel, and all eight blades blur with color.",
+      "separatePieces": [
+        "pinwheel blow",
+        "blade whir"
+      ],
+      "feet": [
+        2140,
+        940
+      ],
+      "height": 155,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 33,
+      "id": "ferret-kite-rescuer",
+      "place": 4,
+      "animal": "Ferret untangling a kite",
+      "prop": "bamboo rescue pole",
+      "joke": "He climbs a sturdy pine branch to hook a runaway kite string.",
+      "separatePieces": [
+        "branch shimmy",
+        "pole hook"
+      ],
+      "feet": [
+        1780,
+        1120
+      ],
+      "height": 150,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 34,
+      "id": "mouse-paper-glider",
+      "place": 4,
+      "animal": "Wood mouse launching glider",
+      "prop": "folded cherry paper plane",
+      "joke": "He launches a folded plane that loops the loop over the picnic area.",
+      "separatePieces": [
+        "plane throw",
+        "loop glide"
+      ],
+      "feet": [
+        1920,
+        1190
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 35,
+      "id": "mole-hilltop-peeker",
+      "place": 4,
+      "animal": "Mole feeling the hill wind",
+      "prop": "aviator cap and goggles",
+      "joke": "He pushes up his aviator goggles and sniffs the fresh petal breeze.",
+      "separatePieces": [
+        "goggles push",
+        "sniff nod"
+      ],
+      "feet": [
+        2080,
+        1260
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 36,
+      "id": "kestrel-kite-coach",
+      "place": 4,
+      "animal": "Kestrel watching kites",
+      "prop": "whistle on ribbon",
+      "joke": "He gives a sharp whistle to signal the highest kite over the hill.",
+      "separatePieces": [
+        "whistle puff",
+        "wing flap"
+      ],
+      "feet": [
+        1660,
+        1340
+      ],
+      "height": 120,
+      "width": 90,
+      "inTheSketch": true
+    },
+    {
+      "no": 37,
+      "id": "deer-fawn-blossom-viewer",
+      "place": 5,
+      "animal": "Spotted fawn under blossoms",
+      "prop": "bell collar and blossom wreath",
+      "joke": "She gazes up at the pink arch, catching a falling petal on her nose.",
+      "separatePieces": [
+        "nose twitch",
+        "petal sneeze"
+      ],
+      "feet": [
+        1020,
+        240
+      ],
+      "height": 160,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "racoon-lantern-lighter",
+      "place": 5,
+      "animal": "Raccoon hanging lanterns",
+      "prop": "long cedar pole with candle",
+      "joke": "He hooks a paper lantern over a blooming branch and lights its wick.",
+      "separatePieces": [
+        "pole lift",
+        "lantern glow"
+      ],
+      "feet": [
+        1210,
+        180
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "possum-branch-hanger",
+      "place": 5,
+      "animal": "Baby possum hanging by tail",
+      "prop": "cherry blossom twig",
+      "joke": "He hangs upside down by his tail, swatting playfully at drifting petals.",
+      "separatePieces": [
+        "tail swing",
+        "paw swat"
+      ],
+      "feet": [
+        1440,
+        220
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "silkmoth-blossom-polisher",
+      "place": 5,
+      "animal": "White silk moth on petals",
+      "prop": "tiny velvet powder puff",
+      "joke": "She dusts sweet pollen off fresh cherry petals, leaving silver sparkles.",
+      "separatePieces": [
+        "puff pat",
+        "wing shimmer"
+      ],
+      "feet": [
+        1610,
+        160
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "caterpillar-leaf-curler",
+      "place": 5,
+      "animal": "Striped caterpillar in leaf",
+      "prop": "cozy cherry leaf hammock",
+      "joke": "He inches along a twig and tucks himself into a rolled leaf.",
+      "separatePieces": [
+        "inch curl",
+        "leaf snug"
+      ],
+      "feet": [
+        1790,
+        240
+      ],
+      "height": 95,
+      "width": 75,
+      "inTheSketch": true
+    },
+    {
+      "no": 42,
+      "id": "bushbaby-night-lantern",
+      "place": 5,
+      "animal": "Bushbaby with paper parasol",
+      "prop": "miniature pink paper parasol",
+      "joke": "She twirls the parasol over her shoulder, admiring the petals overhead.",
+      "separatePieces": [
+        "parasol spin",
+        "ear wiggle"
+      ],
+      "feet": [
+        1960,
+        190
+      ],
+      "height": 130,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 43,
+      "id": "owl-bough-botanist",
+      "place": 5,
+      "animal": "Owl recording blossoms",
+      "prop": "notebook and cherry twig quill",
+      "joke": "He inspects a cluster of five petals through round reading glasses.",
+      "separatePieces": [
+        "spectacles tap",
+        "quill write"
+      ],
+      "feet": [
+        2150,
+        230
+      ],
+      "height": 155,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 44,
+      "id": "fieldmouse-parasol",
+      "place": 5,
+      "animal": "Field mouse in floral kimono",
+      "prop": "paper parasol and fan",
+      "joke": "She takes delicate steps along the path, shielding her cheeks from petals.",
+      "separatePieces": [
+        "parasol tilt",
+        "fan flutter"
+      ],
+      "feet": [
+        1340,
+        360
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 45,
+      "id": "tree-frog-blossom-hopper",
+      "place": 5,
+      "animal": "Tree frog on flowering branch",
+      "prop": "blossom petal cape",
+      "joke": "He leaps between two flowering boughs, landing with a soft bounce.",
+      "separatePieces": [
+        "branch leap",
+        "leaf bounce"
+      ],
+      "feet": [
+        1850,
+        370
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "checkered-picnic-mat",
+      "place": 1,
+      "name": "Checkered picnic mat",
+      "hides": "Folded neatly beside the willow hamper on the picnic lawn.",
+      "clue": "Red and white gingham mat.",
+      "spot": [
+        240,
+        620
+      ],
+      "size": 52,
+      "thanksFrom": 2,
+      "thanks": "Warm spot for our picnic lunch!"
+    },
+    {
+      "letter": "B",
+      "id": "tricolor-hanami-dango",
+      "place": 1,
+      "name": "Tricolor hanami dango",
+      "hides": "Resting on a cedar tray beside the thermos.",
+      "clue": "Pink, white, and green sweets.",
+      "spot": [
+        490,
+        530
+      ],
+      "size": 48,
+      "thanksFrom": 0,
+      "thanks": "Sweet rice dumplings to share!"
+    },
+    {
+      "letter": "C",
+      "id": "woven-willow-lunchbox",
+      "place": 1,
+      "name": "Woven willow lunchbox",
+      "hides": "Tucked under the corner of the picnic blanket.",
+      "clue": "Wicker basket with ribbon.",
+      "spot": [
+        620,
+        410
+      ],
+      "size": 50,
+      "thanksFrom": 1,
+      "thanks": "Packed full of fresh berries!"
+    },
+    {
+      "letter": "D",
+      "id": "red-lacquer-bridge-peg",
+      "place": 2,
+      "name": "Red lacquer bridge peg",
+      "hides": "Set into the lower handrail support of the arched bridge.",
+      "clue": "Carved wooden rail cap.",
+      "spot": [
+        380,
+        1100
+      ],
+      "size": 46,
+      "thanksFrom": 10,
+      "thanks": "The bridge railing is secure!"
+    },
+    {
+      "letter": "E",
+      "id": "floating-paper-boat",
+      "place": 2,
+      "name": "Floating paper boat",
+      "hides": "Drifting between two floating lotus leaves by the bridge.",
+      "clue": "Folded boat drifting on pond.",
+      "spot": [
+        610,
+        1220
+      ],
+      "size": 44,
+      "thanksFrom": 14,
+      "thanks": "Sailing smoothly past reeds!"
+    },
+    {
+      "letter": "F",
+      "id": "bamboo-pond-scoop",
+      "place": 2,
+      "name": "Bamboo pond scoop",
+      "hides": "Leaning against the bridge timber piling.",
+      "clue": "Long pole with a small net.",
+      "spot": [
+        250,
+        1260
+      ],
+      "size": 48,
+      "thanksFrom": 13,
+      "thanks": "Now I can scoop fallen petals!"
+    },
+    {
+      "letter": "G",
+      "id": "bamboo-tea-whisk",
+      "place": 3,
+      "name": "Bamboo tea whisk",
+      "hides": "Resting on a ceramic saucer beside the matcha bowl.",
+      "clue": "Fine carved bamboo tines.",
+      "spot": [
+        990,
+        830
+      ],
+      "size": 46,
+      "thanksFrom": 0,
+      "thanks": "Frothy green tea ready!"
+    },
+    {
+      "letter": "H",
+      "id": "ceramic-cherry-teacup",
+      "place": 3,
+      "name": "Ceramic cherry teacup",
+      "hides": "Tucked on the cedar shelf beside the tea kettle.",
+      "clue": "Clay cup with pink petals.",
+      "spot": [
+        1210,
+        910
+      ],
+      "size": 44,
+      "thanksFrom": 19,
+      "thanks": "Warm tea warms my paws!"
+    },
+    {
+      "letter": "I",
+      "id": "cast-iron-tea-kettle",
+      "place": 3,
+      "name": "Cast-iron tea kettle",
+      "hides": "Resting on the charcoal stove hearth at the tea stand.",
+      "clue": "Heavy kettle with brass lid.",
+      "spot": [
+        1320,
+        1150
+      ],
+      "size": 54,
+      "thanksFrom": 21,
+      "thanks": "Water boiling for the tea!"
+    },
+    {
+      "letter": "J",
+      "id": "carp-streamer-koinobori",
+      "place": 4,
+      "name": "Carp streamer koinobori",
+      "hides": "Tucked into the tall grass at the crest of the hill.",
+      "clue": "Striped fabric fish banner.",
+      "spot": [
+        1790,
+        1160
+      ],
+      "size": 52,
+      "thanksFrom": 28,
+      "thanks": "Swimming high in the wind!"
+    },
+    {
+      "letter": "K",
+      "id": "painted-cherry-folding-fan",
+      "place": 4,
+      "name": "Painted cherry folding fan",
+      "hides": "Resting on a flat stone beside the pine bench.",
+      "clue": "Paper fan with painted tree.",
+      "spot": [
+        2060,
+        1010
+      ],
+      "size": 48,
+      "thanksFrom": 0,
+      "thanks": "A cooling breeze on the hill!"
+    },
+    {
+      "letter": "L",
+      "id": "wooden-kite-string-spool",
+      "place": 4,
+      "name": "Wooden kite string spool",
+      "hides": "Wedged beside a wooden kite reel box.",
+      "clue": "Spool of strong white twine.",
+      "spot": [
+        1930,
+        960
+      ],
+      "size": 46,
+      "thanksFrom": 30,
+      "thanks": "My kite can fly higher now!"
+    },
+    {
+      "letter": "M",
+      "id": "paper-cherry-lantern",
+      "place": 5,
+      "name": "Paper cherry lantern",
+      "hides": "Hanging from a low blooming cherry branch.",
+      "clue": "Round lantern with pink wash.",
+      "spot": [
+        1560,
+        310
+      ],
+      "size": 50,
+      "thanksFrom": 38,
+      "thanks": "Lighting the blossom path!"
+    },
+    {
+      "letter": "N",
+      "id": "wooden-clog-geta",
+      "place": 5,
+      "name": "Wooden clog geta",
+      "hides": "Resting near the stone lantern base by the path.",
+      "clue": "Wooden sandal with red strap.",
+      "spot": [
+        1720,
+        390
+      ],
+      "size": 44,
+      "thanksFrom": 37,
+      "thanks": "My lost festival sandal!"
+    },
+    {
+      "letter": "O",
+      "id": "golden-blossom-wind-chime",
+      "place": 5,
+      "name": "Golden blossom wind chime",
+      "hides": "Suspended beneath the highest wooden cherry arch.",
+      "clue": "Brass bell with paper tail.",
+      "spot": [
+        1240,
+        210
+      ],
+      "size": 46,
+      "thanksFrom": 0,
+      "thanks": "Ringing clear across the park!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "folded-paper-napkin",
+      "name": "Folded paper napkin",
+      "looksLike": "checkered-picnic-mat",
+      "place": 1,
+      "difference": "small triangular white napkin, no red checkered gingham pattern",
+      "spot": [
+        310,
+        680
+      ],
+      "size": 48,
+      "lineFrom": 4,
+      "line": "Just a paper napkin for lunch!"
+    },
+    {
+      "id": "drifting-pink-petal",
+      "name": "Drifting cherry petal",
+      "looksLike": "floating-paper-boat",
+      "place": 2,
+      "difference": "single curved pink flower petal, no folded origami boat hull",
+      "spot": [
+        520,
+        1340
+      ],
+      "size": 42,
+      "lineFrom": 15,
+      "line": "Only a floating blossom petal!"
+    },
+    {
+      "id": "ceramic-sauce-dish",
+      "name": "Ceramic soy sauce dish",
+      "looksLike": "ceramic-cherry-teacup",
+      "place": 3,
+      "difference": "shallow flat dipping dish, no deep cylindrical teacup walls",
+      "spot": [
+        1120,
+        860
+      ],
+      "size": 44,
+      "lineFrom": 25,
+      "line": "A soy dish, not a tea cup!"
+    },
+    {
+      "id": "flying-dry-leaf",
+      "name": "Swirling dry leaf",
+      "looksLike": "carp-streamer-koinobori",
+      "place": 4,
+      "difference": "pointed brown oak leaf, no colorful painted scales or cloth mouth ring",
+      "spot": [
+        2150,
+        1190
+      ],
+      "size": 46,
+      "lineFrom": 35,
+      "line": "A dry leaf swirling in wind!"
+    },
+    {
+      "id": "round-cherry-peach",
+      "name": "Ripe garden peach",
+      "looksLike": "paper-cherry-lantern",
+      "place": 5,
+      "difference": "fuzzy solid fruit on twig, no paper pleats or hanging lantern tassel",
+      "spot": [
+        1640,
+        240
+      ],
+      "size": 48,
+      "lineFrom": 39,
+      "line": "Just a ripe peach on a twig!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Spring blossoms fill the park.",
+      "A little shiba waits for tea."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "bamboo-tea-whisk",
+        "shiba": "Pip froths the sweet green matcha. Little Hana smiles: Sweet tea for our spring festival!",
+        "line": "Pip froths the sweet matcha."
+      },
+      {
+        "step": 2,
+        "find": "tricolor-hanami-dango",
+        "shiba": "Pip plates the warm rice dumplings. Little Hana wiggles: Sweet rice dumplings to share!",
+        "line": "Pip brings warm spring dango."
+      },
+      {
+        "step": 3,
+        "find": "painted-cherry-folding-fan",
+        "shiba": "Pip fans a cool spring breeze. Little Hana beams: A cooling breeze on the hill!",
+        "line": "Pip fans the cooling breeze."
+      },
+      {
+        "step": 4,
+        "find": "golden-blossom-wind-chime",
+        "shiba": "Pip hangs the golden chime beneath the wooden arch. The ending begins: Ringing clear across the park!",
+        "line": "Pip hangs the golden chime."
+      }
+    ],
+    "rule": "Every step line player reads: one short sentence, 32 characters at most."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the Sakura Tea Pavilion is playing a turn, it smoothly completes first.",
+      "Pip hangs the golden blossom wind chime beneath the blooming archway, and it chimes with three sweet silver tones.",
+      "A gentle spring gust sweeps through the park, and cherry blossom branches sway softly across all five places.",
+      "Thousands of delicate pink petals drift peacefully on the air, gliding over picnic blankets, the red bridge, and colorful kites.",
+      "Little Hana the shiba pup wiggles with joy, holding her tricolor dango skewer and waving her blossom flower crown.",
+      "Soft golden afternoon sunshine filters through the drifting petals, illuminating every park guest.",
+      "Every guest wears a cheerful cherry blossom flower pin as music chimes softly: 'Spring blossoms dance and glow!'",
+      "Pip and Hana wave happily to all the park friends under the shower of spring petals."
+    ],
+    "lines": [
+      {
+        "withStep": 7,
+        "line": "Spring blossoms dance and glow!"
+      }
+    ],
+    "after": "Cherry Blossom Park stays bathed in warm golden afternoon sunlight with gentle drifting petals, little Hana perches happily by the tea pavilion with her blossom crown, and every toy still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Sleepy Koala in a hollow cherry bough",
+        "feet": [
+          1620,
+          1310
+        ],
+        "height": 75,
+        "width": 60
+      },
+      {
+        "name": "Teacup Mouse curled in a blossom cup",
+        "feet": [
+          880,
+          1420
+        ],
+        "height": 90,
+        "width": 85
+      }
+    ]
+  }
+}
