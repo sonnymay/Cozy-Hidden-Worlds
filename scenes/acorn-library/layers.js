@@ -131,8 +131,8 @@ addLayers('acorn-library/stack-hedgehog', {width: 4608, height: 3072, layers: [
   {id: 'stack-hedgehog', file: 'scenes/acorn-library/art/stack-hedgehog/stack-hedgehog.webp', x: 2270, y: 1570, width: 260, height: 250, detail: 1}
 ]});
 addLayers('acorn-library/banister-otter', {width: 4608, height: 3072, layers: [
-  {id: 'banister-otter-shadow', file: 'scenes/acorn-library/art/banister-otter/shadow.webp', x: 2623, y: 1899, width: 195, height: 42, detail: 1},
-  {id: 'banister-otter', file: 'scenes/acorn-library/art/banister-otter/banister-otter.webp', x: 2605, y: 1656, width: 230, height: 264, detail: 1}
+  {id: 'banister-otter-shadow', file: 'scenes/acorn-library/art/banister-otter/shadow.webp', x: 2683, y: 1880, width: 195, height: 42, detail: 1},
+  {id: 'banister-otter', file: 'scenes/acorn-library/art/banister-otter/banister-otter.webp', x: 2665, y: 1656, width: 230, height: 264, detail: 1}
 ]});
 addLayers('acorn-library/step-snail', {width: 4608, height: 3072, layers: [
   {id: 'step-snail-shadow', file: 'scenes/acorn-library/art/step-snail/shadow.webp', x: 1819, y: 1273, width: 163, height: 35, detail: 1},

@@ -45,7 +45,7 @@ addScene((() => {
     ['mantel-robin', 'Robin on the mantel', hearth, [480,985], 82, ["Shh, quiet in the library!", "The fire crackled back!"], 'sway', 'nod'],
     ['book-mouse', 'Mouse', stairs, [1000,825], 118, ["Five books tall and steady!", "I peek through pages to see!"], 'hop', 'hop'],
     ['stack-hedgehog', 'Hedgehog', stairs, [1200,910], 125, ["Three books on my spikes!", "Whoop, a fourth landed!"], 'doze', 'squash'],
-    ['banister-otter', 'Otter', stairs, [1360,960], 132, ["Sliding down the banister!", "Made it to the bottom!"], 'walk', 'tip'],
+    ['banister-otter', 'Otter', stairs, [1390,960], 132, ["Sliding down the banister!", "Made it to the bottom!"], 'walk', 'tip'],
     ['step-snail', 'Snail', stairs, [950,645], 74, ["One stair step at a time!", "Every step is a mountain!"], 'sway', 'hide'],
     ['step-duckling', 'Duckling', stairs, [1280,780], 92, ["This giant book can glide!", "Down two steps we go!"], 'hop', 'spin'],
     ['trunk-woodpecker', 'Woodpecker', stairs, [980,575], 102, ["Tap the wooden stair peg!", "Pop! Two more came out!"], 'doze', 'slide'],
