@@ -1,0 +1,1470 @@
+{
+  "scene": 6,
+  "name": "Firefly Glen",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. Every spot and size is planned on the layout sketch and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Moss Stage",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          830,
+          0
+        ],
+        [
+          830,
+          760
+        ],
+        [
+          0,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Glow Meadow",
+      "outline": [
+        [
+          0,
+          760
+        ],
+        [
+          830,
+          760
+        ],
+        [
+          830,
+          1020
+        ],
+        [
+          895,
+          1130
+        ],
+        [
+          895,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Jar Clearing",
+      "outline": [
+        [
+          830,
+          0
+        ],
+        [
+          1405,
+          0
+        ],
+        [
+          1405,
+          1536
+        ],
+        [
+          895,
+          1536
+        ],
+        [
+          895,
+          1130
+        ],
+        [
+          830,
+          1020
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Hollow Log",
+      "outline": [
+        [
+          1405,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          810
+        ],
+        [
+          1405,
+          810
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lily Pond",
+      "outline": [
+        [
+          1405,
+          810
+        ],
+        [
+          2304,
+          810
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1405,
+          1536
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "paper firefly wings, two springy feelers, yellow suitcase",
+      "feet": [
+        930,
+        1000
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "little-firefly",
+      "name": "The little firefly",
+      "prop": "her own small lamp, dark",
+      "feet": [
+        1135,
+        765
+      ],
+      "height": 135,
+      "width": 125
+    }
+  ],
+  "bigJar": {
+    "feet": [
+      1135,
+      975
+    ],
+    "height": 205,
+    "width": 235,
+    "separatePieces": "back glass; front glass; lid"
+  },
+  "guests": [
+    {
+      "no": 1,
+      "id": "drum-frog",
+      "place": 1,
+      "animal": "Frog",
+      "prop": "two drumsticks",
+      "joke": "He drums on the drum, on the log, then on his own belly. The belly sounds best.",
+      "separatePieces": [
+        "two arms with sticks",
+        "drum"
+      ],
+      "feet": [
+        300,
+        398
+      ],
+      "height": 120,
+      "width": 165,
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "lute-fox",
+      "place": 1,
+      "animal": "Fox",
+      "prop": "little lute",
+      "joke": "A string goes boing. It ties itself into a bow on his ear.",
+      "separatePieces": [
+        "playing arm",
+        "string bow"
+      ],
+      "feet": [
+        482,
+        395
+      ],
+      "height": 150,
+      "width": 135,
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "flute-squirrel",
+      "place": 1,
+      "animal": "Squirrel",
+      "prop": "wooden flute",
+      "joke": "He blows as hard as he can. Soap bubbles come out.",
+      "separatePieces": [
+        "puffed cheeks face",
+        "tail",
+        "one bubble"
+      ],
+      "feet": [
+        695,
+        398
+      ],
+      "height": 125,
+      "width": 135,
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "clap-rabbit",
+      "place": 1,
+      "animal": "Grey rabbit",
+      "prop": "her clapping paws",
+      "joke": "She claps and claps. Then her ears clap too.",
+      "separatePieces": [
+        "two arms",
+        "two ears"
+      ],
+      "feet": [
+        235,
+        602
+      ],
+      "height": 125,
+      "width": 90,
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "bouncy-bear",
+      "place": 1,
+      "animal": "Brown bear",
+      "prop": "his mushroom seat",
+      "joke": "He claps, and his mushroom bounces him up and down like a spring.",
+      "separatePieces": [
+        "two arms",
+        "mushroom seat"
+      ],
+      "feet": [
+        395,
+        638
+      ],
+      "height": 145,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "light-raccoon",
+      "place": 1,
+      "animal": "Raccoon",
+      "prop": "lantern, as a stage light",
+      "joke": "He turns the stage light to the band. It always ends up on himself.",
+      "separatePieces": [
+        "arm with lantern",
+        "tail"
+      ],
+      "feet": [
+        555,
+        628
+      ],
+      "height": 130,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 7,
+      "id": "deep-bluebird",
+      "place": 1,
+      "animal": "Bluebird",
+      "prop": "nothing at all",
+      "joke": "He is so small. He sings one very deep note, and his mushroom shakes.",
+      "separatePieces": [
+        "open beak head",
+        "mushroom seat"
+      ],
+      "feet": [
+        690,
+        580
+      ],
+      "height": 85,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 8,
+      "id": "curtain-opossum",
+      "place": 1,
+      "animal": "Opossum",
+      "prop": "curtain of ivy",
+      "joke": "He hangs by his tail and opens the curtain. Then he is rolled up in it.",
+      "separatePieces": [
+        "tail",
+        "ivy curtain",
+        "rolled-up pose"
+      ],
+      "feet": [
+        62,
+        335
+      ],
+      "height": 140,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 9,
+      "id": "proud-worm",
+      "place": 1,
+      "animal": "Earthworm",
+      "prop": "tiny top hat",
+      "joke": "He pops up in the middle of the song. He thinks the clapping is for him.",
+      "separatePieces": [
+        "hat"
+      ],
+      "feet": [
+        585,
+        408
+      ],
+      "height": 72,
+      "width": 50,
+      "inTheSketch": false
+    },
+    {
+      "no": 10,
+      "id": "mother-deer",
+      "place": 2,
+      "animal": "Mother deer",
+      "prop": "her sleepy head",
+      "joke": "She nods off. Her head goes down, down… and up again. She was not asleep!",
+      "separatePieces": [
+        "head and neck",
+        "closed-eye and open-eye face"
+      ],
+      "feet": [
+        180,
+        985
+      ],
+      "height": 150,
+      "width": 225,
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "fawn",
+      "place": 2,
+      "animal": "Fawn",
+      "prop": "his mother’s side, as a pillow",
+      "joke": "He only plays asleep. One eye opens and looks at you. Shut again!",
+      "separatePieces": [
+        "head",
+        "one-eye-open face"
+      ],
+      "feet": [
+        395,
+        1005
+      ],
+      "height": 105,
+      "width": 165,
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "flying-mouse",
+      "place": 2,
+      "animal": "Mouse",
+      "prop": "big dandelion",
+      "joke": "He blows, and holds on too long. Up he goes. He floats back down.",
+      "separatePieces": [
+        "dandelion with one arm",
+        "two loose seeds"
+      ],
+      "feet": [
+        265,
+        1265
+      ],
+      "height": 125,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "little-mouse",
+      "place": 2,
+      "animal": "Little mouse",
+      "prop": "small dandelion",
+      "joke": "She blows and blows. Nothing! She turns away, and it all flies off.",
+      "separatePieces": [
+        "dandelion head",
+        "bare stalk",
+        "turned-away pose"
+      ],
+      "feet": [
+        420,
+        1290
+      ],
+      "height": 95,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "nose-hedgehog",
+      "place": 2,
+      "animal": "Hedgehog",
+      "prop": "a firefly on his nose",
+      "joke": "He looks at it with both eyes. He does not dare to breathe.",
+      "separatePieces": [
+        "cross-eyed face",
+        "two arms"
+      ],
+      "feet": [
+        655,
+        1290
+      ],
+      "height": 140,
+      "width": 140,
+      "inTheSketch": true
+    },
+    {
+      "no": 15,
+      "id": "lamp-badger",
+      "place": 2,
+      "animal": "Badger, the gardener",
+      "prop": "watering can",
+      "joke": "He waters a flower bud. It goes on like a lamp, right in his face.",
+      "separatePieces": [
+        "arm with can",
+        "bud closed",
+        "bud open"
+      ],
+      "feet": [
+        600,
+        975
+      ],
+      "height": 140,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 16,
+      "id": "bus-snail",
+      "place": 2,
+      "animal": "Snail",
+      "prop": "lantern on his shell",
+      "joke": "He is the night bus. Ding! One ladybug gets off. One gets on.",
+      "separatePieces": [
+        "lantern",
+        "two ladybugs"
+      ],
+      "feet": [
+        745,
+        1115
+      ],
+      "height": 88,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 17,
+      "id": "caterpillar",
+      "place": 2,
+      "animal": "Caterpillar",
+      "prop": "leaf blanket",
+      "joke": "He pulls the blanket up to his nose. Now his feet are cold. All of them.",
+      "separatePieces": [
+        "blanket",
+        "row of feet",
+        "head"
+      ],
+      "feet": [
+        120,
+        1425
+      ],
+      "height": 72,
+      "width": 195,
+      "inTheSketch": false
+    },
+    {
+      "no": 18,
+      "id": "moon-piglet",
+      "place": 2,
+      "animal": "Piglet",
+      "prop": "big net on a stick",
+      "joke": "He tries to catch the moon. He catches his own head.",
+      "separatePieces": [
+        "arms with net",
+        "net over head"
+      ],
+      "feet": [
+        775,
+        1465
+      ],
+      "height": 130,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 19,
+      "id": "jar-panda",
+      "place": 3,
+      "animal": "Panda",
+      "prop": "tower of empty jars",
+      "joke": "One more jar on top. The tower leans. He leans too.",
+      "separatePieces": [
+        "jar tower",
+        "one extra jar",
+        "two arms"
+      ],
+      "feet": [
+        1105,
+        1340
+      ],
+      "height": 185,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 20,
+      "id": "tarsier",
+      "place": 3,
+      "animal": "Tarsier",
+      "prop": "two very big eyes",
+      "joke": "He never blinks. Tap: he blinks. One eye first, then the other.",
+      "separatePieces": [
+        "left eyelid",
+        "right eyelid",
+        "tail"
+      ],
+      "feet": [
+        882,
+        335
+      ],
+      "height": 100,
+      "width": 82,
+      "inTheSketch": false
+    },
+    {
+      "no": 21,
+      "id": "jar-cat",
+      "place": 3,
+      "animal": "White cat",
+      "prop": "empty jar",
+      "joke": "She pours herself into the jar, all of her. Now it is a jar of milk with ears.",
+      "separatePieces": [
+        "jar front",
+        "jar back",
+        "cat inside the jar"
+      ],
+      "feet": [
+        1312,
+        1060
+      ],
+      "height": 120,
+      "width": 92,
+      "inTheSketch": false
+    },
+    {
+      "no": 22,
+      "id": "ladder-meerkat",
+      "place": 3,
+      "animal": "Meerkat, the lamp lighter",
+      "prop": "ladder",
+      "joke": "He climbs up to the lamp. The ladder walks away. It was a stick insect!",
+      "separatePieces": [
+        "ladder",
+        "ladder with legs and a face",
+        "hanging pose"
+      ],
+      "feet": [
+        900,
+        705
+      ],
+      "height": 170,
+      "width": 96,
+      "inTheSketch": false
+    },
+    {
+      "no": 23,
+      "id": "wheel-hamster",
+      "place": 3,
+      "animal": "Hamster",
+      "prop": "running wheel with a lamp",
+      "joke": "He runs, and the lamp goes on. He stops to look at it. Off again.",
+      "separatePieces": [
+        "wheel",
+        "running legs",
+        "lamp glow"
+      ],
+      "feet": [
+        1240,
+        1215
+      ],
+      "height": 112,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 24,
+      "id": "shadow-shrew",
+      "place": 3,
+      "animal": "Shrew",
+      "prop": "the smallest lantern",
+      "joke": "A giant shadow stands behind her! It is her own. They wave.",
+      "separatePieces": [
+        "arm with lantern",
+        "big soft shadow"
+      ],
+      "feet": [
+        1000,
+        1168
+      ],
+      "height": 75,
+      "width": 70,
+      "inTheSketch": false
+    },
+    {
+      "no": 25,
+      "id": "big-bear",
+      "place": 3,
+      "animal": "Big bear",
+      "prop": "something in his closed paws",
+      "joke": "He opens his paws. A firefly is asleep in there. He closes them, very softly.",
+      "separatePieces": [
+        "closed paws",
+        "open paws",
+        "sleeping firefly"
+      ],
+      "feet": [
+        1325,
+        800
+      ],
+      "height": 185,
+      "width": 165,
+      "inTheSketch": true
+    },
+    {
+      "no": 26,
+      "id": "wolf-cub",
+      "place": 3,
+      "animal": "Wolf cub",
+      "prop": "nothing at all",
+      "joke": "He howls at the moon. It comes out as “meow”. The white cat looks up.",
+      "separatePieces": [
+        "howling head",
+        "tail"
+      ],
+      "feet": [
+        1245,
+        1455
+      ],
+      "height": 130,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 27,
+      "id": "lantern-porcupine",
+      "place": 3,
+      "animal": "Porcupine",
+      "prop": "a paper lantern on every spike",
+      "joke": "She is the lantern tree. Her lights go on, one after another.",
+      "separatePieces": [
+        "six small lanterns",
+        "lantern glow"
+      ],
+      "feet": [
+        980,
+        1475
+      ],
+      "height": 138,
+      "width": 150,
+      "inTheSketch": false
+    },
+    {
+      "no": 28,
+      "id": "reading-owl",
+      "place": 4,
+      "animal": "Owl",
+      "prop": "bedtime book",
+      "joke": "She reads to everybody. She is the first one asleep.",
+      "separatePieces": [
+        "book with wings",
+        "closed-eye face"
+      ],
+      "feet": [
+        1762,
+        212
+      ],
+      "height": 145,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "pillow-chipmunk",
+      "place": 4,
+      "animal": "Chipmunk",
+      "prop": "pillow",
+      "joke": "She throws the pillow at her brother. She looks the other way and whistles.",
+      "separatePieces": [
+        "arm",
+        "pillow",
+        "whistling face"
+      ],
+      "feet": [
+        1652,
+        388
+      ],
+      "height": 80,
+      "width": 82,
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "duck-chipmunk",
+      "place": 4,
+      "animal": "Chipmunk, the brother",
+      "prop": "his blanket",
+      "joke": "He ducks! The pillow comes back from the wall and gets him.",
+      "separatePieces": [
+        "blanket",
+        "ducked pose",
+        "three feathers"
+      ],
+      "feet": [
+        1745,
+        420
+      ],
+      "height": 75,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 31,
+      "id": "lamp-raccoon",
+      "place": 4,
+      "animal": "Raccoon in a night cap",
+      "prop": "bedside lamp",
+      "joke": "Lamp off: too dark. Lamp on: too bright. He puts his cap over the lamp.",
+      "separatePieces": [
+        "arm",
+        "lamp",
+        "night cap"
+      ],
+      "feet": [
+        1612,
+        560
+      ],
+      "height": 130,
+      "width": 145,
+      "inTheSketch": true
+    },
+    {
+      "no": 32,
+      "id": "berry-bunny",
+      "place": 4,
+      "animal": "White bunny with a flower",
+      "prop": "strawberry",
+      "joke": "She holds it out to him. Closer… closer… and eats it herself.",
+      "separatePieces": [
+        "arm with strawberry",
+        "full-cheeks face"
+      ],
+      "feet": [
+        1800,
+        652
+      ],
+      "height": 125,
+      "width": 88,
+      "inTheSketch": true
+    },
+    {
+      "no": 33,
+      "id": "waiting-bunny",
+      "place": 4,
+      "animal": "White bunny with a napkin",
+      "prop": "big napkin",
+      "joke": "He shuts his eyes and opens his mouth. He waits. And waits.",
+      "separatePieces": [
+        "open-mouth head",
+        "napkin"
+      ],
+      "feet": [
+        1908,
+        656
+      ],
+      "height": 122,
+      "width": 88,
+      "inTheSketch": true
+    },
+    {
+      "no": 34,
+      "id": "woodpecker",
+      "place": 4,
+      "animal": "Woodpecker",
+      "prop": "little front door",
+      "joke": "He knocks. Nobody! He runs in and opens the door himself.",
+      "separatePieces": [
+        "door open",
+        "door shut",
+        "head"
+      ],
+      "feet": [
+        1962,
+        280
+      ],
+      "height": 98,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 35,
+      "id": "morning-bat",
+      "place": 4,
+      "animal": "Bat",
+      "prop": "cup of tea",
+      "joke": "For him it is morning. He stretches and drinks his tea upside down.",
+      "separatePieces": [
+        "two wings",
+        "cup"
+      ],
+      "feet": [
+        2100,
+        470
+      ],
+      "height": 90,
+      "width": 84,
+      "inTheSketch": false
+    },
+    {
+      "no": 36,
+      "id": "anteater",
+      "place": 4,
+      "animal": "Anteater",
+      "prop": "sleeping bag",
+      "joke": "He zips himself in. His nose does not fit. It gets its own night cap.",
+      "separatePieces": [
+        "sleeping bag",
+        "nose cap",
+        "head"
+      ],
+      "feet": [
+        2075,
+        745
+      ],
+      "height": 88,
+      "width": 205,
+      "inTheSketch": false
+    },
+    {
+      "no": 37,
+      "id": "bed-otter",
+      "place": 5,
+      "animal": "Otter",
+      "prop": "big leaf on his tummy",
+      "joke": "He is a bed. He breathes in, and the mouse goes up. Out, and she goes down.",
+      "separatePieces": [
+        "leaf",
+        "two paws",
+        "tail"
+      ],
+      "feet": [
+        1850,
+        1200
+      ],
+      "height": 118,
+      "width": 260,
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "baby-mouse",
+      "place": 5,
+      "animal": "Baby mouse",
+      "prop": "one otter whisker",
+      "joke": "She is almost asleep. She holds his whisker, so he cannot float away.",
+      "separatePieces": [
+        "arm",
+        "sleepy face"
+      ],
+      "feet": [
+        1890,
+        1084
+      ],
+      "height": 74,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "first-frog",
+      "place": 5,
+      "animal": "Frog on the stone",
+      "prop": "his big voice",
+      "joke": "He sings the first half of a song. Then he waits.",
+      "separatePieces": [
+        "throat, small and puffed",
+        "head"
+      ],
+      "feet": [
+        2100,
+        922
+      ],
+      "height": 110,
+      "width": 108,
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "second-frog",
+      "place": 5,
+      "animal": "Frog on the lily pad",
+      "prop": "her big voice",
+      "joke": "She sings the second half. It is from another song.",
+      "separatePieces": [
+        "throat, small and puffed",
+        "head"
+      ],
+      "feet": [
+        2010,
+        1368
+      ],
+      "height": 120,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "lamp-heron",
+      "place": 5,
+      "animal": "Heron",
+      "prop": "nothing at all",
+      "joke": "He stands so still that fireflies sit down on him. Then his nose tickles…",
+      "separatePieces": [
+        "head and neck",
+        "lifted leg"
+      ],
+      "feet": [
+        1545,
+        1225
+      ],
+      "height": 185,
+      "width": 84,
+      "inTheSketch": false
+    },
+    {
+      "no": 42,
+      "id": "axolotl",
+      "place": 5,
+      "animal": "Axolotl",
+      "prop": "bubble pipe",
+      "joke": "She blows a bubble, and she is inside it. Up, up… pop. Splash.",
+      "separatePieces": [
+        "big bubble",
+        "pipe arm"
+      ],
+      "feet": [
+        1475,
+        1410
+      ],
+      "height": 92,
+      "width": 108,
+      "inTheSketch": false
+    },
+    {
+      "no": 43,
+      "id": "sleeping-duck",
+      "place": 5,
+      "animal": "Duck in a night cap",
+      "prop": "his own wing, as a blanket",
+      "joke": "He swims in his sleep. He bumps into a stone and says sorry to it.",
+      "separatePieces": [
+        "head",
+        "wing"
+      ],
+      "feet": [
+        1690,
+        1035
+      ],
+      "height": 88,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 44,
+      "id": "manatee",
+      "place": 5,
+      "animal": "Manatee",
+      "prop": "lily pad",
+      "joke": "He comes up under a lily pad. He is sure nobody can see him.",
+      "separatePieces": [
+        "lily pad hat",
+        "two flippers"
+      ],
+      "feet": [
+        2205,
+        1310
+      ],
+      "height": 112,
+      "width": 155,
+      "inTheSketch": false
+    },
+    {
+      "no": 45,
+      "id": "boat-salamander",
+      "place": 5,
+      "animal": "Salamander",
+      "prop": "paper boat",
+      "joke": "He folds a paper boat and climbs in. It unfolds. He folds it again.",
+      "separatePieces": [
+        "boat",
+        "flat paper",
+        "two arms"
+      ],
+      "feet": [
+        1690,
+        1508
+      ],
+      "height": 98,
+      "width": 125,
+      "inTheSketch": false
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "shuttlecock",
+      "place": 1,
+      "name": "Shuttlecock",
+      "hides": "In the row of hanging bellflowers, like one more white bell.",
+      "clue": "It flies without wings.",
+      "spot": [
+        640,
+        185
+      ],
+      "size": 54,
+      "thanksFrom": 7,
+      "thanks": "Catch! No, you catch!"
+    },
+    {
+      "letter": "B",
+      "id": "microphone",
+      "place": 1,
+      "name": "Microphone",
+      "hides": "In the small round mushrooms at the front of the stage.",
+      "clue": "One mushroom loves to sing.",
+      "spot": [
+        792,
+        440
+      ],
+      "size": 52,
+      "thanksFrom": 1,
+      "thanks": "Louder! Even louder!"
+    },
+    {
+      "letter": "C",
+      "id": "paper-fan",
+      "place": 1,
+      "name": "Green paper fan",
+      "hides": "In the fern at the right of the stage, like one more leaf.",
+      "clue": "One leaf makes a breeze.",
+      "spot": [
+        790,
+        250
+      ],
+      "size": 58,
+      "thanksFrom": 2,
+      "thanks": "Phew! That was a hot song."
+    },
+    {
+      "letter": "D",
+      "id": "clown-nose",
+      "place": 2,
+      "name": "Red clown nose",
+      "hides": "In a row of ladybugs asleep on a big leaf.",
+      "clue": "One ladybug has no dots.",
+      "spot": [
+        520,
+        1130
+      ],
+      "size": 44,
+      "storyStep": 4
+    },
+    {
+      "letter": "E",
+      "id": "lollipop",
+      "place": 2,
+      "name": "Yellow lollipop",
+      "hides": "In the round glowing dandelions.",
+      "clue": "One dandelion tastes sweet.",
+      "spot": [
+        75,
+        1160
+      ],
+      "size": 56,
+      "thanksFrom": 17,
+      "thanks": "One lick. Then I sleep."
+    },
+    {
+      "letter": "F",
+      "id": "fried-egg",
+      "place": 2,
+      "name": "Fried egg",
+      "hides": "In the white daisies with yellow middles.",
+      "clue": "One daisy is breakfast.",
+      "spot": [
+        330,
+        1440
+      ],
+      "size": 54,
+      "thanksFrom": 15,
+      "thanks": "Breakfast at night? Yes!"
+    },
+    {
+      "letter": "G",
+      "id": "birthday-candle",
+      "place": 3,
+      "name": "Birthday candle",
+      "hides": "In the tall pink flowers, straight and striped.",
+      "clue": "One flower waits for a cake.",
+      "spot": [
+        935,
+        1262
+      ],
+      "size": 54,
+      "storyStep": 1
+    },
+    {
+      "letter": "H",
+      "id": "magnifying-glass",
+      "place": 3,
+      "name": "Magnifying glass",
+      "hides": "In the empty jars, with its round glass up.",
+      "clue": "It makes small things big.",
+      "spot": [
+        1190,
+        1055
+      ],
+      "size": 56,
+      "thanksFrom": 20,
+      "thanks": "My eyes can be even bigger!"
+    },
+    {
+      "letter": "I",
+      "id": "tambourine",
+      "place": 3,
+      "name": "Tambourine",
+      "hides": "In the round jar lids that lean on the stump.",
+      "clue": "One lid goes jingle.",
+      "spot": [
+        1076,
+        1108
+      ],
+      "size": 54,
+      "thanksFrom": 26,
+      "thanks": "Now the moon can dance!"
+    },
+    {
+      "letter": "J",
+      "id": "battery",
+      "place": 4,
+      "name": "Battery",
+      "hides": "In the pile of short logs, like one more round end.",
+      "clue": "One log is full of power.",
+      "spot": [
+        1465,
+        615
+      ],
+      "size": 50,
+      "storyStep": 2
+    },
+    {
+      "letter": "K",
+      "id": "pretzel",
+      "place": 4,
+      "name": "Pretzel",
+      "hides": "In the curly roots under the log.",
+      "clue": "One root is salty.",
+      "spot": [
+        1700,
+        640
+      ],
+      "size": 54,
+      "thanksFrom": 30,
+      "thanks": "Crunch! Sorry. Crunch!"
+    },
+    {
+      "letter": "L",
+      "id": "bow-tie",
+      "place": 4,
+      "name": "Orange bow tie",
+      "hides": "In the moths asleep on the bark. They fold their wings the same way.",
+      "clue": "One moth never flies.",
+      "spot": [
+        1905,
+        425
+      ],
+      "size": 52,
+      "thanksFrom": 28,
+      "thanks": "Now I look very clever."
+    },
+    {
+      "letter": "M",
+      "id": "mirror-ball",
+      "place": 5,
+      "name": "Mirror ball",
+      "hides": "In the round bubbles on the water.",
+      "clue": "One bubble loves to party.",
+      "spot": [
+        1590,
+        1330
+      ],
+      "size": 54,
+      "storyStep": 3
+    },
+    {
+      "letter": "N",
+      "id": "paint-palette",
+      "place": 5,
+      "name": "Green paint palette",
+      "hides": "In the lily pads. It has the same little gap.",
+      "clue": "One lily pad can paint.",
+      "spot": [
+        2215,
+        1075
+      ],
+      "size": 62,
+      "thanksFrom": 44,
+      "thanks": "Paint me with my new hat!"
+    },
+    {
+      "letter": "O",
+      "id": "cupcake",
+      "place": 5,
+      "name": "Pink cupcake",
+      "hides": "In the pink water lilies.",
+      "clue": "One water lily is a cake.",
+      "spot": [
+        1790,
+        1400
+      ],
+      "size": 56,
+      "thanksFrom": 38,
+      "thanks": "Too yummy to sleep!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "ice-cream",
+      "name": "Ice cream cone",
+      "looksLike": "microphone",
+      "place": 1,
+      "difference": "the same shape, but with a waffle cone and one drip",
+      "spot": [
+        150,
+        680
+      ],
+      "size": 52,
+      "lineFrom": 9,
+      "line": "Do not sing. Lick!"
+    },
+    {
+      "id": "tomato",
+      "name": "Little tomato",
+      "looksLike": "clown-nose",
+      "place": 2,
+      "difference": "red and round, but with a green star on top",
+      "spot": [
+        520,
+        1400
+      ],
+      "size": 44,
+      "lineFrom": 14,
+      "line": "That one is for salad."
+    },
+    {
+      "id": "bubble-wand",
+      "name": "Bubble wand",
+      "looksLike": "magnifying-glass",
+      "place": 3,
+      "difference": "round with a handle, but with no glass in it",
+      "spot": [
+        1370,
+        1290
+      ],
+      "size": 54,
+      "lineFrom": 23,
+      "line": "No glass. Just a hole!"
+    },
+    {
+      "id": "candy",
+      "name": "Orange candy",
+      "looksLike": "bow-tie",
+      "place": 4,
+      "difference": "twisted at both ends, with shiny paper",
+      "spot": [
+        2225,
+        560
+      ],
+      "size": 50,
+      "lineFrom": 32,
+      "line": "Do not wear it. Eat it!"
+    },
+    {
+      "id": "bath-puff",
+      "name": "Pink bath puff",
+      "looksLike": "cupcake",
+      "place": 5,
+      "difference": "a soft round net with a string, and no paper cup",
+      "spot": [
+        1860,
+        1500
+      ],
+      "size": 54,
+      "lineFrom": 37,
+      "line": "That one is for my bath."
+    }
+  ],
+  "story": {
+    "opening": [
+      "Look! The lights can draw!",
+      "Oh! One light is missing."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "birthday-candle",
+        "firefly": "She holds it up, very proud. She sighs happily, and her own breath blows it out.",
+        "line": "Pfff! Out it went."
+      },
+      {
+        "step": 2,
+        "find": "battery",
+        "firefly": "She hugs it. She gets the hiccups, and her lamp glows softly with every hic. Then it stops.",
+        "line": "Hic! It was on!"
+      },
+      {
+        "step": 3,
+        "find": "mirror-ball",
+        "firefly": "She sits on it and turns round. Soft dots of light dance over the whole glen.",
+        "line": "Pretty! But not her own."
+      },
+      {
+        "step": 4,
+        "find": "clown-nose",
+        "firefly": "Pip puts it on. Squeak! She giggles. She laughs out loud, and her lamp comes on.",
+        "line": "A giggle turned it on!"
+      }
+    ],
+    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
+  },
+  "lightPictures": {
+    "tap": [
+      "the big jar",
+      "the lid",
+      "the little firefly"
+    ],
+    "seconds": 6,
+    "sky": {
+      "left": 930,
+      "top": 60,
+      "right": 1390,
+      "bottom": 560
+    },
+    "pictures": [
+      {
+        "name": "A whale",
+        "what": "It swims across the sky and blows a fountain. Soft sparkles rain on everybody.",
+        "missingDot": "its eye"
+      },
+      {
+        "name": "A cat",
+        "what": "It stretches, then pushes the moon with one paw. The moon swings like a lamp.",
+        "missingDot": "the tip of its tail"
+      },
+      {
+        "name": "A bunny",
+        "what": "It waves at Pip. Pip waves back. They both bow, and both hoods fall over their eyes.",
+        "missingDot": "one ear tip"
+      },
+      {
+        "name": "A little train",
+        "what": "It puffs once around the sky. The last wagon is late, and runs after it.",
+        "missingDot": "one wheel"
+      },
+      {
+        "name": "Oh no, a mix-up",
+        "what": "Half of the lights draw a duck, half draw a fish. It quacks and swims off. Nobody knows what it was.",
+        "missingDot": "the middle"
+      },
+      {
+        "name": "A big sleepy bear",
+        "what": "It yawns. Then the whole glen yawns, one after another.",
+        "missingDot": "its nose"
+      }
+    ],
+    "rule": "The first visit plays picture 1 by itself. Then one per tap, in this order from 2, and from the start again. After the ending the little firefly fills the missing dot in every picture."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If a light picture is in the sky, it finishes first.",
+      "The clown nose flies from the tray to Pip’s face. Squeak!",
+      "The little firefly giggles. Then she laughs, and her lamp comes on, warm and gold.",
+      "All the fireflies fly up and draw a heart as big as the sky. One dot is missing.",
+      "She looks at Pip. She flies up and sits down in the gap. The heart beats, twice. “Now nobody is missing.”",
+      "Every jar in the glen opens. Mushrooms, flowers and lanterns light up, one place after another.",
+      "The heart comes apart, very slowly. One small light floats down onto every nose.",
+      "The little firefly is so happy that she shines like the sun. Everybody puts on sunglasses. In the middle of the night."
+    ],
+    "lines": [
+      {
+        "withStep": 5,
+        "line": "Now nobody is missing."
+      }
+    ],
+    "after": "The little firefly stays lit, the glen stays bright, and every joke still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Penguin in a long gray coat",
+        "feet": [
+          1690,
+          800
+        ],
+        "height": 120,
+        "width": 250
+      },
+      {
+        "name": "Dragon Egg 5",
+        "feet": [
+          1608,
+          205
+        ],
+        "height": 92,
+        "width": 78
+      }
+    ]
+  }
+}
