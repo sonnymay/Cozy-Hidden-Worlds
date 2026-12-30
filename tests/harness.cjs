@@ -20,7 +20,7 @@ function memory(value){
     read:()=>entries.has(slot)?{...JSON.parse(entries.get(slot)),...JSON.parse(entries.get(shared)||'{}')}:null};
 }
 async function start({width=1536, height=1024, reduced=false, offline=false,
-  storage={getItem:()=>null, setItem(){}}, world, fixedVolume=false, slow=null, edit=null}={}) {
+  storage={getItem:()=>null, setItem(){}}, world, seed, fixedVolume=false, slow=null, edit=null}={}) {
   // The builder's test corner is added the way npm run corner adds it.
   const scripts = world==='test-corner' ? shipped.toSpliced(-1,0,...corner.map(read)) : shipped;
   const ctx = new Proxy({}, {
@@ -56,8 +56,9 @@ async function start({width=1536, height=1024, reduced=false, offline=false,
     getElementById:id=>elements[id], createElement:dom,
     fonts:{load:async()=>{}}, addEventListener(){}
   };
+  const search = [world ? 'world='+world : '', seed !== undefined ? 'seed='+seed : ''].filter(Boolean).join('&');
   const sandbox = vm.createContext({
-    window:{localStorage:storage,location:{search:world?'?world='+world:''},devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
+    window:{localStorage:storage,location:{search:search?'?'+search:''},devicePixelRatio:1,addEventListener:(name,fn)=>{handlers[name]=fn;}},
     document, URLSearchParams, matchMedia:() => ({matches:reduced}), console, performance:{now:()=>time},
     Image: class {width=1536; height=1024; async decode(){await slow?.(this.src);}},
     Audio: class {level=1; get volume(){return fixedVolume?1:this.level;} set volume(v){this.level=v;} play(){return Promise.resolve();} pause(){}},
@@ -102,9 +103,10 @@ function collectHidden(game) {
   }
 }
 // Playing again always asks first.
-function replay(game) {
+function replay(game, seed) {
   game.ui.again.onclick();
   assert.equal(game.ui.ask.hidden,false);
+  if (seed !== undefined) game.run(`journal.data.seed = ${seed}`);
   game.ui.restart.onclick();
 }
 module.exports = {replay, start, targets, deliver, collectHidden, memory};

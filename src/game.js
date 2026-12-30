@@ -552,11 +552,14 @@ function back(recenter=delivered){
  if(recenter){goal=vast?{...goal}:{...middle,s:full};syncZoom();focus=-1}
  returnTo?.focus({preventScroll:true});
 }
-function reset(){
+function reset(nextSeed){
  exchangeView=null;exchangeReply=null;celebrated=false;
- clearFindHint();finds.reset();chats.reset();clued.clear();
- journal.update({stage:0,found:[],opened:[]});
- back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset();label();goal=home();constrain(goal);storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
+ clearFindHint();finds.reset();clued.clear();
+ const replaySeed = nextSeed !== undefined ? nextSeed : (journal.data.postcard ? (journal.data.replays || 0) + 1 : (journal.data.seed || 0));
+ const nextReplays = journal.data.postcard ? (journal.data.replays || 0) + 1 : (journal.data.replays || 0);
+ chats.reset(replaySeed);
+ journal.update({stage:0,found:[],opened:[],replays:nextReplays,seed:replaySeed});
+ back(true);delivered=false;state.stage=0;state.endingAt=-1;state.hint=0;state.hintLevel=0;world.reset(replaySeed);label();goal=home();constrain(goal);storyNote=null;clueShown='';toastUntil=0;statusNode.classList.remove('on','clue');note(65);
 }
 function toggleMotion(){
  if(paused)mixer.stopRoom();
@@ -731,7 +734,7 @@ async function init(){
  await Promise.all(Object.entries({...story.art,postcard:story.postcard.image}).map(async([k,src])=>{art[k]=await loadPicture(src)}));
  // Some browsers restrict local fonts under file URLs. The game can use fallback fonts.
  await Promise.allSettled([document.fonts.load('bold 40px Caveat'),document.fonts.load('bold 15px Nunito')]);
- world=story.build(art,{createCanvas,Path2D,loadPicture});
+ world=story.build(art,{createCanvas,Path2D,loadPicture,seed:journal.data.seed||0});
  const saved=journal.data;
  state.stage=saved.stage;
  delivered=state.stage===story.tasks.length;
@@ -741,7 +744,7 @@ async function init(){
  for(const id of saved.opened)world.openFind(story.finds.find(f=>f.id===id),true);
  for(const id of journal.data.secrets||[])world.openSurprise(surprises.find(s=>s.id===id),now,true);
  finds=createFinds(story.finds,world,findClue,journal);
- chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken});
+ chats=createChats(story.chats,{screen,size:()=>({width:W,height:H}),controls:controlAreas,spoken},journal.data.seed||0);
  resize();toggleMotion();label();listen();
  $('mat').style.backgroundImage='url('+story.art.source+')';showPhoto(story.postcard);showSouvenir();
  if(world.ready)await world.ready(viewOf(cam)); // A world in parts waits for its first view.
