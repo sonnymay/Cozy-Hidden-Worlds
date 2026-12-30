@@ -134,12 +134,18 @@ function addScene(written) {
   });
 }
 
-function buildScene(data, {images, tasks, characters, finds, toys, place, createCanvas, loadPicture}) {
+const seedHash = typeof globalThis.seedHash === 'function' ? globalThis.seedHash : function(seed, str) {
+  let h = (seed + 3) ^ 0x12345678;
+  for (let i = 0; i < (str || '').length; i++) h = Math.imul(h ^ str.charCodeAt(i), 2654435761);
+  return (h ^ (h >>> 16)) >>> 0;
+};
+
+function buildScene(data, {images, tasks, characters, finds, toys, place, createCanvas, loadPicture, seed = 0}) {
   const {PI, sin, cos, min, max, hypot, floor} = Math, {ease, clamp, arc} = sceneLife;
   const POP = .8, FLY = 1.65, HOME = 3.3; // A hidden prize: out it pops, off it flies, thank you.
   const playing = new Map(), collected = new Map(), hearts = [], taps = new Map(), called = new Map();
   const secrets = new Map(); // How often each secret was tapped, and when.
-  let still = false, now = 0, ended = false, endedAt = Infinity, wantParty = false, partyAt = -99;
+  let still = false, now = 0, ended = false, endedAt = Infinity, wantParty = false, partyAt = -99, liveSeed = seed;
   // Keep only the pixels the world shows. Artboards are painted larger. A piece
   // may ask to stay sharp when the player leans in close.
   function paint(piece, layer, image) {
@@ -250,7 +256,8 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   }
 
   // -- Guests ------------------------------------------------------------------
-  const crowd = new Map(characters.map((item, i) => [item.id,{...item, beat: i*1.37%7,
+  const crowd = new Map(characters.map((item, i) => [item.id,{...item,
+    beat: (i*1.37 + (liveSeed ? (seedHash(liveSeed, item.id)%70)/10 : 0)) % 7,
     feet: item.feet || item.below, tall: item.spring ?? (item.below[1]-item.above[1])/100, last: item.layers[item.layers.length-1]}]));
   const ownerOf = (piece, name) => piece.owners ? piece.owners.get(name) : (piece.owners = new Map(piece.characters.flatMap(item =>
     item.layers.map(layer => [layer,crowd.get(item.id)])))).get(name);
@@ -262,7 +269,12 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   function standing(id, [x, y] = [0,0]) {
     const who = crowd.get(id), {piece} = who, spot = whereabouts(piece), s = strolled(who);
     if (settled(who)) {x += who.later.to[0];y += who.later.to[1]}
-    return [spot.x-piece.x+who.x+(x+s.dx)*piece.scale,spot.y-piece.y+who.y+(y+s.dy)*piece.scale];
+    let [wx, wy] = [who.x, who.y];
+    if (liveSeed && who.spots && who.spots.length > 1) {
+      const [sx, sy] = who.spots[seedHash(liveSeed, who.id) % who.spots.length];
+      [wx, wy] = place(who.piece, [sx, sy]);
+    }
+    return [spot.x-piece.x+wx+(x+s.dx)*piece.scale,spot.y-piece.y+wy+(y+s.dy)*piece.scale];
   }
   const partyCenter = () => data.party ? scene.follow(data.party.look,0) : null;
   function cheering(who) {
@@ -613,7 +625,10 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   function next({id, turns, piece}) {
     const last = turned.get(id);
     if (last && now-playing.get(key(piece,last))<piece.moves[last].length) return null;
-    turned.set(id,turns[(turns.indexOf(last)+1)%turns.length]);
+    const isToy = (piece.toys||[]).some(t => t.id === id);
+    const offset = (!isToy && liveSeed) ? seedHash(liveSeed, id) % turns.length : 0;
+    const startIdx = last ? (turns.indexOf(last)+1)%turns.length : offset;
+    turned.set(id,turns[startIdx]);
     return turned.get(id);
   }
   // The story steps that finds bring. They play in order, so an early one waits.
@@ -791,9 +806,9 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     uncover(item, time) {if (item.by && !this.awake(item)) this.playToy(toys.find(toy => toy.id===item.by),time)},
     // What is said for a find that moves the story on, or that has to wait its turn.
     stepLine(id) {const i = story.findIndex(step => step.find===id);return i<0 ? undefined : i<told ? story[told-1].line : data.waits},
-    reset() {trip = null;told = 0;telling = -Infinity;turned.clear();playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
+    reset(newSeed) {if (newSeed !== undefined) liveSeed = newSeed; trip = null;told = 0;telling = -Infinity;turned.clear();playing.clear();beats.clear();secrets.clear();endedAt = Infinity;collected.clear();taps.clear();called.clear();hearts.length = landing.length = 0;ended = wantParty = false;partyAt = -99;},
     center: guest => crowd.has(guest[0]) ? standing(guest[0]) : [guest[1],guest[2]],
-    findCenter: item => [item.x,item.y],
+    findCenter: item => liveSeed && item.spots && item.spots.length > 1 ? place(item.piece, item.spots[seedHash(liveSeed, item.id) % item.spots.length]) : [item.x,item.y],
     startExchange(id, already) {
       collected.set(id,already ? -9 : now);
       tell(already);

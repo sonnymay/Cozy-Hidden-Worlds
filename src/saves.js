@@ -51,6 +51,16 @@ function openSave(story, others = []) {
   const older = kept && kept.invited === undefined;
   const loudness = (value, fallback, quieter) => value === undefined || !older ? level(value,fallback)
     : Math.min(100,Math.round(level(value,fallback*quieter)/quieter));
+function seedHash(seed, str) {
+  let h = (seed + 3) ^ 0x12345678;
+  for (let i = 0; i < (str || '').length; i++) h = Math.imul(h ^ str.charCodeAt(i), 2654435761);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+  const querySeed = typeof window !== 'undefined' && window.location?.search ?
+    Number(new URLSearchParams(window.location.search).get('seed')) : NaN;
+  const seed = Number.isInteger(saved?.seed) ? saved.seed : (Number.isInteger(querySeed) && querySeed >= 0 ? querySeed : 0);
+  const replays = Number.isInteger(saved?.replays) ? saved.replays : 0;
   const data = {
     stage: Number.isInteger(step) && step >= 0 && step <= last ? step : 0,
     found,
@@ -60,7 +70,9 @@ function openSave(story, others = []) {
     // Treasures on no list. Only worlds that have one save them.
     ...(story.surprises?.some(item => item.keep) && {secrets: story.surprises.map(item => item.id).filter(id =>
       Array.isArray(saved?.secrets) && saved.secrets.includes(id))}),
-    group: !!story.groupPhoto && (saved?.group === true || found.length === story.finds.length)
+    group: !!story.groupPhoto && (saved?.group === true || found.length === story.finds.length),
+    replays,
+    seed
   };
   const settings = {
     folded: kept?.folded === true,
@@ -72,7 +84,7 @@ function openSave(story, others = []) {
     room: loudness(kept?.room, 80, .6),
     effects: level(kept?.effects, 75)
   };
-  const pick = names => JSON.stringify(Object.fromEntries(names.map(name => [name,data[name]])));
+  const pick = names => JSON.stringify(Object.fromEntries(names.filter(name => (name !== 'replays' && name !== 'seed') || data[name] > 0).map(name => [name,data[name]])));
   const progressKeys = Object.keys(data), settingKeys = Object.keys(settings);
   Object.assign(data, settings);
 

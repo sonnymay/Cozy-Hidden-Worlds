@@ -1,12 +1,12 @@
 // Speech bubbles for any world. One bubble shows at a time. It follows the
 // speaker, avoids the controls, and can be followed by a neighbour's answer.
 // The scene supplies the words and the places they grow from.
-function createChats(chats, {screen, size, controls, spoken}) {
+function createChats(chats, {screen, size, controls, spoken}, initialSeed = 0) {
   const bubble = document.getElementById('bubble');
   const words = document.getElementById('bubbleText');
   const tail = document.getElementById('bubbleTail');
   const progress = new Map();
-  let current = null, answer = null, pending = null;
+  let current = null, answer = null, pending = null, seed = initialSeed;
 
   const readingTime = line => Math.max(2.2, 1.3 + line.length*.052);
   const visible = ([x, y]) => {
@@ -19,7 +19,11 @@ function createChats(chats, {screen, size, controls, spoken}) {
     const {more = [], after} = chats[id];
     const lines = [opening, ...(afterStory && after ? after : more)];
     const last = progress.get(id);
-    const index = last?.opening===opening ? (last.index+1)%lines.length : 0;
+    let startOffset = 0;
+    if (seed && lines.length > 1) {
+      startOffset = Math.abs(seedHash(seed, id)) % lines.length;
+    }
+    const index = last?.opening===opening ? (last.index+1)%lines.length : startOffset;
     progress.set(id,{opening,index});
     const line = lines[index];
     return Array.isArray(line) ? line : [line];
@@ -109,6 +113,12 @@ function createChats(chats, {screen, size, controls, spoken}) {
       if (current) place();
     },
     hush,
-    reset() {hush();progress.clear();}
+    reset(newSeed) {
+      hush();
+      progress.clear();
+      if (newSeed !== undefined) seed = newSeed;
+    },
+    setSeed(s) { seed = s; progress.clear(); },
+    get seed() { return seed; }
   };
 }
