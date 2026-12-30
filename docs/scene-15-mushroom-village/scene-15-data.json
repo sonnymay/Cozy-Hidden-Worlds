@@ -1,0 +1,1649 @@
+{
+  "scene": 15,
+  "name": "Mushroom Village",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline.",
+    "Dragon eggs: ZERO in Scene 15 (all 7 placed by Scene 9, Sonny's hard rule preserved)."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Cap Bakery Lane",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          780,
+          0
+        ],
+        [
+          780,
+          760
+        ],
+        [
+          0,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Snail Post Office",
+      "outline": [
+        [
+          0,
+          760
+        ],
+        [
+          780,
+          760
+        ],
+        [
+          780,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Lantern Market",
+      "outline": [
+        [
+          780,
+          480
+        ],
+        [
+          1540,
+          480
+        ],
+        [
+          1540,
+          1536
+        ],
+        [
+          780,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Frog Pond",
+      "outline": [
+        [
+          1540,
+          760
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1540,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Mushroom Rooftops",
+      "outline": [
+        [
+          780,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          780,
+          480
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "strawberry hood, warm leaf-pattern knit sweater, acorn canteen, yellow travel suitcase",
+      "feet": [
+        980,
+        1190
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "sprout-mouse",
+      "name": "Sprout the little harvest mouse",
+      "prop": "red-freckled acorn beret, green leaf apron, polished copper watering can",
+      "feet": [
+        1160,
+        1160
+      ],
+      "height": 125,
+      "width": 110
+    }
+  ],
+  "postChime": {
+    "name": "The Snail Shell Post Chime",
+    "spot": [
+      420,
+      920
+    ],
+    "size": [
+      220,
+      240
+    ],
+    "description": "A carved cedar post tower hung with brass bells and a giant spiraled snail-shell mail chute. Tapping bobs pebble weights and opens shell doors to cycle 6 delivery scenes."
+  },
+  "postChimeScenes": [
+    {
+      "no": 1,
+      "id": "scene-snail-parcel",
+      "name": "Snail Express Delivery",
+      "description": "Plump garden snail rolling a parcel tied with ribbon grass (plays on arrival)."
+    },
+    {
+      "no": 2,
+      "id": "scene-frog-boat",
+      "name": "Frog Mailboat Paddle",
+      "description": "Little frog paddling a walnut shell mailboat with postage stamp sail."
+    },
+    {
+      "no": 3,
+      "id": "scene-beetle-scroll",
+      "name": "Beetle Letter Carrier",
+      "description": "Iridescent beetle carrying rolled scroll sealed with red berry wax."
+    },
+    {
+      "no": 4,
+      "id": "scene-mouse-glider",
+      "name": "Mouse Glider Launch",
+      "description": "Wood mouse in aviator goggles gliding on dried maple leaf with mail sacks."
+    },
+    {
+      "no": 5,
+      "id": "scene-moth-horn",
+      "name": "Moth Spore Express",
+      "description": "Fuzzy silk moth fluttering down with miniature silver post horn."
+    },
+    {
+      "no": 6,
+      "id": "scene-hedgehog-buns",
+      "name": "Hedgehog Baker Post",
+      "description": "Hedgehog baker delivering fresh warm snail-roll buns in woven basket."
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "hedgehog-baker",
+      "place": 1,
+      "animal": "Hedgehog baker with wooden peel",
+      "prop": "wooden bread peel with warm poppyseed roll",
+      "joke": "He slides a fresh round loaf out of the oven with a proud flourish.",
+      "separatePieces": [
+        "peel",
+        "bread-loaf",
+        "chef-hat"
+      ],
+      "feet": [
+        310,
+        470
+      ],
+      "height": 145,
+      "width": 130,
+      "inTheSketch": false,
+      "says": [
+        "Fresh mushroom rolls are ready!",
+        "Warm oven smells like hazelnut!"
+      ]
+    },
+    {
+      "no": 2,
+      "id": "badger-acorns",
+      "place": 1,
+      "animal": "Badger carrying acorn sack",
+      "prop": "heavy burlap sack of roasted acorns",
+      "joke": "He sets down his acorn sack and pats his tummy with a deep chuckle.",
+      "separatePieces": [
+        "sack",
+        "acorns",
+        "vest"
+      ],
+      "feet": [
+        210,
+        390
+      ],
+      "height": 160,
+      "width": 140,
+      "inTheSketch": false,
+      "says": [
+        "Ground acorn flour smells sweet!",
+        "Three more sacks for the mill!"
+      ]
+    },
+    {
+      "no": 3,
+      "id": "dormouse-pretzel-twister",
+      "place": 1,
+      "animal": "Dormouse twisting pretzels",
+      "prop": "long strand of sweet berry dough",
+      "joke": "She flips the dough into a perfect loop and sprinkles cinnamon sugar.",
+      "separatePieces": [
+        "dough",
+        "sugar-bowl"
+      ],
+      "feet": [
+        460,
+        430
+      ],
+      "height": 105,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "Twisting tiny pretzel loops!",
+        "Sweet cinnamon on every twist!"
+      ]
+    },
+    {
+      "no": 4,
+      "id": "chipmunk-flour-sifter",
+      "place": 1,
+      "animal": "Chipmunk sifting flour",
+      "prop": "woven willow flour sieve",
+      "joke": "He shakes the sieve until a puff of white flour dusts his striped tail.",
+      "separatePieces": [
+        "sieve",
+        "flour-dust"
+      ],
+      "feet": [
+        180,
+        560
+      ],
+      "height": 120,
+      "width": 100,
+      "inTheSketch": false,
+      "says": [
+        "Sifting flour soft as snow!",
+        "Achoo! Flour on my nose!"
+      ]
+    },
+    {
+      "no": 5,
+      "id": "woodmouse-honey-pot",
+      "place": 1,
+      "animal": "Wood mouse with honey pot",
+      "prop": "clay honey jar and wooden dipper",
+      "joke": "She drizzles amber clover honey across a warm crusty bun.",
+      "separatePieces": [
+        "pot",
+        "dipper",
+        "honey-drip"
+      ],
+      "feet": [
+        580,
+        520
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false,
+      "says": [
+        "Sweet clover honey for buns!",
+        "Golden honey drips so slow!"
+      ]
+    },
+    {
+      "no": 6,
+      "id": "robin-pastry-pecker",
+      "place": 1,
+      "animal": "Robin on rolling pin",
+      "prop": "carved birch rolling pin",
+      "joke": "She hops along the rolling pin and pecks a stray poppy seed.",
+      "separatePieces": [
+        "pin",
+        "wings"
+      ],
+      "feet": [
+        390,
+        610
+      ],
+      "height": 110,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "I watch for tasty crumbs!",
+        "Chirp! Best bakery in the wood!"
+      ]
+    },
+    {
+      "no": 7,
+      "id": "otter-dough-kneader",
+      "place": 1,
+      "animal": "River otter kneading dough",
+      "prop": "large wooden dough trough",
+      "joke": "He rhythmicly folds and kneads the soft dough with both paws.",
+      "separatePieces": [
+        "trough",
+        "dough"
+      ],
+      "feet": [
+        480,
+        670
+      ],
+      "height": 140,
+      "width": 120,
+      "inTheSketch": false,
+      "says": [
+        "Punch and roll the warm dough!",
+        "Good bread takes strong paws!"
+      ]
+    },
+    {
+      "no": 8,
+      "id": "shrew-berry-tart-stacker",
+      "place": 1,
+      "animal": "Shrew stacking tarts",
+      "prop": "wooden paddle with blackberry tarts",
+      "joke": "He balances a precarious stack of five glistening purple tarts.",
+      "separatePieces": [
+        "tarts",
+        "paddle"
+      ],
+      "feet": [
+        620,
+        420
+      ],
+      "height": 105,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "Five berry tarts high, steady!",
+        "Blackberry glaze shines bright!"
+      ]
+    },
+    {
+      "no": 9,
+      "id": "skunk-baker-apron",
+      "place": 1,
+      "animal": "Skunk in gingham apron",
+      "prop": "cooling rack of seed cookies",
+      "joke": "He wafts the warm steam toward his nose and wiggles his ears happily.",
+      "separatePieces": [
+        "rack",
+        "cookies",
+        "apron"
+      ],
+      "feet": [
+        260,
+        680
+      ],
+      "height": 135,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Smells like toasted hazelnuts!",
+        "Fresh cookies cooling fast!"
+      ]
+    },
+    {
+      "no": 10,
+      "id": "frog-postman",
+      "place": 2,
+      "animal": "Frog postman with mail satchel",
+      "prop": "leather mail satchel and brass bell",
+      "joke": "He hops once and rings his handbell with a cheerful ribbit chime.",
+      "separatePieces": [
+        "satchel",
+        "bell",
+        "cap"
+      ],
+      "feet": [
+        340,
+        890
+      ],
+      "height": 130,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Special delivery for Pip!",
+        "Mail pouch full of happy news!"
+      ]
+    },
+    {
+      "no": 11,
+      "id": "snail-house-plant",
+      "place": 2,
+      "animal": "Snail with a house plant",
+      "prop": "tiny potted maidenhair fern on shell",
+      "joke": "He glides forward smoothly, fern fronds swaying gently in the breeze.",
+      "separatePieces": [
+        "shell",
+        "plant",
+        "fern"
+      ],
+      "feet": [
+        540,
+        840
+      ],
+      "height": 100,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "My fern loves moving house!",
+        "Slow and steady delivers best!"
+      ]
+    },
+    {
+      "no": 12,
+      "id": "mole-stamp-canceler",
+      "place": 2,
+      "animal": "Mole stamping letters",
+      "prop": "wooden hand stamp and red ink pad",
+      "joke": "He taps the ink pad and stamps an envelope with a crisp thud.",
+      "separatePieces": [
+        "stamp",
+        "pad",
+        "envelope"
+      ],
+      "feet": [
+        240,
+        980
+      ],
+      "height": 125,
+      "width": 105,
+      "inTheSketch": false,
+      "says": [
+        "Thump! One more letter sent!",
+        "Red ink marks the morning mail!"
+      ]
+    },
+    {
+      "no": 13,
+      "id": "chipmunk-letter-sorter",
+      "place": 2,
+      "animal": "Chipmunk sorting letters",
+      "prop": "pigeonhole shelf and parcel stacks",
+      "joke": "He quickly slots envelopes into wooden slots with lightning paws.",
+      "separatePieces": [
+        "shelf",
+        "parcels"
+      ],
+      "feet": [
+        460,
+        1040
+      ],
+      "height": 120,
+      "width": 100,
+      "inTheSketch": false,
+      "says": [
+        "Parcel for the bakery lane!",
+        "Letters organized by cap number!"
+      ]
+    },
+    {
+      "no": 14,
+      "id": "woodchuck-parcel-tier",
+      "place": 2,
+      "animal": "Woodchuck tying parcels",
+      "prop": "spool of natural jute twine",
+      "joke": "He cuts a piece of twine with his teeth and ties a neat bow knot.",
+      "separatePieces": [
+        "twine",
+        "parcel"
+      ],
+      "feet": [
+        180,
+        1120
+      ],
+      "height": 150,
+      "width": 125,
+      "inTheSketch": false,
+      "says": [
+        "Double knots keep letters safe!",
+        "Wrapped snug in brown parchment!"
+      ]
+    },
+    {
+      "no": 15,
+      "id": "grey-squirrel-pouch",
+      "place": 2,
+      "animal": "Grey squirrel filling envelopes",
+      "prop": "quill pen and blueberry inkpot",
+      "joke": "She signs the postage label with a flourish of her bushy grey tail.",
+      "separatePieces": [
+        "quill",
+        "inkpot"
+      ],
+      "feet": [
+        620,
+        1080
+      ],
+      "height": 130,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Sealed with blueberry wax!",
+        "Best wishes from the treetops!"
+      ]
+    },
+    {
+      "no": 16,
+      "id": "dormouse-mail-scale",
+      "place": 2,
+      "animal": "Dormouse at brass scale",
+      "prop": "hanging brass balance scale",
+      "joke": "She drops an acorn weight into one pan and watches it level out.",
+      "separatePieces": [
+        "scale",
+        "weights"
+      ],
+      "feet": [
+        310,
+        1220
+      ],
+      "height": 105,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "Exactly one acorn heavy!",
+        "Balanced just right for mail!"
+      ]
+    },
+    {
+      "no": 17,
+      "id": "fieldmouse-wax-melter",
+      "place": 2,
+      "animal": "Field mouse melting wax",
+      "prop": "tiny brass melting ladle over tea candle",
+      "joke": "He pours a drop of crimson sealing wax onto an envelope flap.",
+      "separatePieces": [
+        "ladle",
+        "candle",
+        "wax"
+      ],
+      "feet": [
+        510,
+        1280
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false,
+      "says": [
+        "Warm red wax for royal mail!",
+        "Stamp it before the wax cools!"
+      ]
+    },
+    {
+      "no": 18,
+      "id": "pigeon-post-perch",
+      "place": 2,
+      "animal": "Carrier pigeon on roost",
+      "prop": "brass scroll tube on ankle",
+      "joke": "She bobs her iridescent neck, fluffs white feathers, and coos.",
+      "separatePieces": [
+        "tube",
+        "wings"
+      ],
+      "feet": [
+        680,
+        940
+      ],
+      "height": 120,
+      "width": 105,
+      "inTheSketch": false,
+      "says": [
+        "Coo! Ready for morning flight!",
+        "Air mail flies above the caps!"
+      ]
+    },
+    {
+      "no": 19,
+      "id": "mole-gardener",
+      "place": 3,
+      "animal": "Mole gardener with trowel",
+      "prop": "brass hand trowel and moss planter",
+      "joke": "He turns over rich black compost, finding a plump friendly earthworm.",
+      "separatePieces": [
+        "trowel",
+        "planter",
+        "worm"
+      ],
+      "feet": [
+        890,
+        860
+      ],
+      "height": 125,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Rich moss soil feeds my bulbs!",
+        "Every little sprout loves care!"
+      ]
+    },
+    {
+      "no": 20,
+      "id": "rabbit-berries",
+      "place": 3,
+      "animal": "Rabbit with berry basket",
+      "prop": "split-ash basket of wild blueberries",
+      "joke": "She selects the plumpest indigo berry and pops it into her mouth.",
+      "separatePieces": [
+        "basket",
+        "berries"
+      ],
+      "feet": [
+        1120,
+        840
+      ],
+      "height": 140,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Wild dewberries fresh picked!",
+        "Sweet and juicy morning treats!"
+      ]
+    },
+    {
+      "no": 21,
+      "id": "fieldmouse-pumpkin-cart",
+      "place": 3,
+      "animal": "Field mouse with pumpkin cart",
+      "prop": "two-wheeled wooden cart with mini pumpkins",
+      "joke": "He leans into the harness, pulling his orange pumpkins with a grin.",
+      "separatePieces": [
+        "cart",
+        "pumpkins",
+        "harness"
+      ],
+      "feet": [
+        1340,
+        890
+      ],
+      "height": 110,
+      "width": 120,
+      "inTheSketch": false,
+      "says": [
+        "Mini pumpkins rolling home!",
+        "Ripe harvest from market lane!"
+      ]
+    },
+    {
+      "no": 22,
+      "id": "raccoon-lantern-lighter",
+      "place": 3,
+      "animal": "Raccoon trimming lanterns",
+      "prop": "brass wick trimmer and oil can",
+      "joke": "He polishes the glass chimney until the warm yellow flame gleams.",
+      "separatePieces": [
+        "trimmer",
+        "lantern",
+        "chimney"
+      ],
+      "feet": [
+        840,
+        1020
+      ],
+      "height": 145,
+      "width": 125,
+      "inTheSketch": false,
+      "says": [
+        "Trimming the market wicks!",
+        "A clean wick burns brightest!"
+      ]
+    },
+    {
+      "no": 23,
+      "id": "hedgehog-spore-spice",
+      "place": 3,
+      "animal": "Hedgehog grinding spices",
+      "prop": "stone mortar and pestle",
+      "joke": "He crushes dried golden chanterelles into fragrant yellow powder.",
+      "separatePieces": [
+        "mortar",
+        "pestle",
+        "spice"
+      ],
+      "feet": [
+        1030,
+        1060
+      ],
+      "height": 125,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Spiced mushroom tea is brewing!",
+        "A pinch of golden spore dust!"
+      ]
+    },
+    {
+      "no": 24,
+      "id": "beaver-mushroom-carver",
+      "place": 3,
+      "animal": "Beaver carving stools",
+      "prop": "drawknife and birch stool",
+      "joke": "He planes a curved mushroom-shaped stool, sending cedar curls flying.",
+      "separatePieces": [
+        "stool",
+        "drawknife",
+        "shavings"
+      ],
+      "feet": [
+        1280,
+        1040
+      ],
+      "height": 150,
+      "width": 130,
+      "inTheSketch": false,
+      "says": [
+        "Birch stools smoothed with sand!",
+        "Sturdy seats under the caps!"
+      ]
+    },
+    {
+      "no": 25,
+      "id": "toad-market-inspector",
+      "place": 3,
+      "animal": "Toad inspecting mushrooms",
+      "prop": "brass magnifying loupe and ledger",
+      "joke": "He inspects a speckled cap, nodding his chin with solemn approval.",
+      "separatePieces": [
+        "loupe",
+        "ledger"
+      ],
+      "feet": [
+        910,
+        1260
+      ],
+      "height": 130,
+      "width": 125,
+      "inTheSketch": false,
+      "says": [
+        "Prime chanterelle specimen!",
+        "First-grade caps for the market!"
+      ]
+    },
+    {
+      "no": 26,
+      "id": "ferret-ribbon-merchant",
+      "place": 3,
+      "animal": "Ferret with ribbon spools",
+      "prop": "wooden rack of colorful dyed ribbons",
+      "joke": "He unrolls an emerald silk ribbon and measures it along his arm.",
+      "separatePieces": [
+        "rack",
+        "ribbon"
+      ],
+      "feet": [
+        1120,
+        1310
+      ],
+      "height": 145,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Ribbons dyed in berry juice!",
+        "Silk ribbons for woven wreaths!"
+      ]
+    },
+    {
+      "no": 27,
+      "id": "harvestmouse-thimble-merchant",
+      "place": 3,
+      "animal": "Harvest mouse selling cups",
+      "prop": "felt-lined case of polished acorn thimbles",
+      "joke": "She holds up a gleaming brass thimble like a tiny shiny goblet.",
+      "separatePieces": [
+        "case",
+        "thimble"
+      ],
+      "feet": [
+        1320,
+        1280
+      ],
+      "height": 105,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "Polished thimbles for tea!",
+        "Tiny acorn cups hold dew!"
+      ]
+    },
+    {
+      "no": 28,
+      "id": "bullfrog-pad-sitter",
+      "place": 4,
+      "animal": "Bullfrog on waterlily pad",
+      "prop": "broad green waterlily pad with yellow blossom",
+      "joke": "He puffs his mottled throat sac and gives a resonant bass croak.",
+      "separatePieces": [
+        "pad",
+        "throat",
+        "flower"
+      ],
+      "feet": [
+        1640,
+        890
+      ],
+      "height": 140,
+      "width": 135,
+      "inTheSketch": false,
+      "says": [
+        "Ribbit! The water is calm.",
+        "Cool green pads make fine seats!"
+      ]
+    },
+    {
+      "no": 29,
+      "id": "newt-reed-painter",
+      "place": 4,
+      "animal": "Spotted newt painting reeds",
+      "prop": "tiny paint palette and camel-hair brush",
+      "joke": "He paints an orange stripe along a cattail stalk with delicate dabs.",
+      "separatePieces": [
+        "palette",
+        "brush",
+        "easel"
+      ],
+      "feet": [
+        1840,
+        840
+      ],
+      "height": 115,
+      "width": 100,
+      "inTheSketch": false,
+      "says": [
+        "Painting reeds in amber sun!",
+        "Orange and green blend so well!"
+      ]
+    },
+    {
+      "no": 30,
+      "id": "dragonfly-dew-sipper",
+      "place": 4,
+      "animal": "Dragonfly sipping dew",
+      "prop": "glassy crystal dewdrop on grass stem",
+      "joke": "Her iridescent wings shimmer with rainbow light as she sips dew.",
+      "separatePieces": [
+        "wings",
+        "dewdrop"
+      ],
+      "feet": [
+        2060,
+        860
+      ],
+      "height": 110,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Sweet morning dew on moss!",
+        "Wings catch the emerald light!"
+      ]
+    },
+    {
+      "no": 31,
+      "id": "turtle-sunbather",
+      "place": 4,
+      "animal": "Box turtle on river rock",
+      "prop": "smooth sun-warmed granite boulder",
+      "joke": "She stretches her neck slowly into the warm sunbeam and closes her eyes.",
+      "separatePieces": [
+        "rock",
+        "shell"
+      ],
+      "feet": [
+        1680,
+        1060
+      ],
+      "height": 120,
+      "width": 130,
+      "inTheSketch": false,
+      "says": [
+        "Warm rock feels so relaxing!",
+        "No hurry by the lily pond!"
+      ]
+    },
+    {
+      "no": 32,
+      "id": "water-shrew-diver",
+      "place": 4,
+      "animal": "Water shrew diving for pebbles",
+      "prop": "smooth river stone dripping water",
+      "joke": "He shakes droplets from his velvety waterproof fur and grins.",
+      "separatePieces": [
+        "pebble",
+        "droplets"
+      ],
+      "feet": [
+        1880,
+        1020
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false,
+      "says": [
+        "Splash! Diving for river glass!",
+        "Sparkly pebbles at the bottom!"
+      ]
+    },
+    {
+      "no": 33,
+      "id": "tree-frog-flute",
+      "place": 4,
+      "animal": "Tree frog playing reed pipe",
+      "prop": "hollow river reed flute",
+      "joke": "He plays three high trilling notes, swaying on a bent cattail stalk.",
+      "separatePieces": [
+        "flute",
+        "notes"
+      ],
+      "feet": [
+        2120,
+        1050
+      ],
+      "height": 115,
+      "width": 95,
+      "inTheSketch": false,
+      "says": [
+        "A soft tune for lily flowers!",
+        "Music ripples over the pond!"
+      ]
+    },
+    {
+      "no": 34,
+      "id": "duckling-waterlily-ride",
+      "place": 4,
+      "animal": "Duckling in lily blossom",
+      "prop": "white waterlily petal cup",
+      "joke": "He dips his bill in the pond and splashes his tiny downy wings.",
+      "separatePieces": [
+        "blossom",
+        "splashes"
+      ],
+      "feet": [
+        1660,
+        1260
+      ],
+      "height": 110,
+      "width": 105,
+      "inTheSketch": false,
+      "says": [
+        "Floating like a little boat!",
+        "Soft white petals keep me dry!"
+      ]
+    },
+    {
+      "no": 35,
+      "id": "crayfish-pebble-collector",
+      "place": 4,
+      "animal": "Crayfish stacking pebbles",
+      "prop": "cairn of shiny river pebbles",
+      "joke": "She clicks her blue claws and sets a translucent quartz stone on top.",
+      "separatePieces": [
+        "claws",
+        "pebbles"
+      ],
+      "feet": [
+        1860,
+        1280
+      ],
+      "height": 95,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Stacking shiny green stones!",
+        "Click-clack goes my stone tower!"
+      ]
+    },
+    {
+      "no": 36,
+      "id": "kingfisher-reeds",
+      "place": 4,
+      "animal": "Kingfisher on reed stem",
+      "prop": "cattail reed with brown velvet spike",
+      "joke": "He bobs his sapphire-and-orange crest, watching pond reflections.",
+      "separatePieces": [
+        "crest",
+        "reed"
+      ],
+      "feet": [
+        2080,
+        1240
+      ],
+      "height": 135,
+      "width": 105,
+      "inTheSketch": false,
+      "says": [
+        "Watching ripple rings spread!",
+        "Blue feathers glow by the water!"
+      ]
+    },
+    {
+      "no": 37,
+      "id": "owl-lantern",
+      "place": 5,
+      "animal": "Owl with a bronze lantern",
+      "prop": "warm bronze lantern with amber glass",
+      "joke": "He raises his glowing lamp and tilts his feathered head wisely.",
+      "separatePieces": [
+        "lantern",
+        "wings",
+        "glow"
+      ],
+      "feet": [
+        890,
+        240
+      ],
+      "height": 155,
+      "width": 130,
+      "inTheSketch": false,
+      "says": [
+        "I watch over the starry caps!",
+        "Golden lamps guide night flyers!"
+      ]
+    },
+    {
+      "no": 38,
+      "id": "bat-tiny-lantern",
+      "place": 5,
+      "animal": "Bat hanging with tiny lantern",
+      "prop": "miniature glow-bug lantern",
+      "joke": "She hangs upside down by tiny claws and swings her lantern back and forth.",
+      "separatePieces": [
+        "lantern",
+        "wings"
+      ],
+      "feet": [
+        1120,
+        260
+      ],
+      "height": 115,
+      "width": 100,
+      "inTheSketch": false,
+      "says": [
+        "Cozy view from up high!",
+        "Stars are brighter upside down!"
+      ]
+    },
+    {
+      "no": 39,
+      "id": "flying-squirrel-glider",
+      "place": 5,
+      "animal": "Flying squirrel on cap edge",
+      "prop": "leather goggles and dried leaf winglet",
+      "joke": "He spreads his furry gliding flaps and tests the gentle updraft.",
+      "separatePieces": [
+        "goggles",
+        "winglet"
+      ],
+      "feet": [
+        1360,
+        220
+      ],
+      "height": 125,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Gliding cap to cap on breeze!",
+        "Rooftop breezes carry me far!"
+      ]
+    },
+    {
+      "no": 40,
+      "id": "grey-squirrel-chimney-sweep",
+      "place": 5,
+      "animal": "Grey squirrel sweeping flue",
+      "prop": "round bristle brush on birch pole",
+      "joke": "She twists the brush inside the clay flue and pulls out a cedar cone.",
+      "separatePieces": [
+        "brush",
+        "flue",
+        "cone"
+      ],
+      "feet": [
+        1620,
+        210
+      ],
+      "height": 130,
+      "width": 110,
+      "inTheSketch": false,
+      "says": [
+        "Sweeping sweet cedar smoke!",
+        "Tidy chimneys draw warm air!"
+      ]
+    },
+    {
+      "no": 41,
+      "id": "woodmouse-weather-vane",
+      "place": 5,
+      "animal": "Wood mouse at pinecone vane",
+      "prop": "spinning wooden arrow and pinecone vane",
+      "joke": "He spins the little arrow to check which way the forest wind blows.",
+      "separatePieces": [
+        "vane",
+        "arrow"
+      ],
+      "feet": [
+        1820,
+        250
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false,
+      "says": [
+        "A gentle breeze from the west!",
+        "Pinecone scales say sunny skies!"
+      ]
+    },
+    {
+      "no": 42,
+      "id": "dormouse-hammock-sleeper",
+      "place": 5,
+      "animal": "Dormouse in cap hammock",
+      "prop": "woven spider-silk hammock with lichen pillow",
+      "joke": "She yawns, pulls a soft velvet leaf over her ears, and swings gently.",
+      "separatePieces": [
+        "hammock",
+        "pillow",
+        "leaf"
+      ],
+      "feet": [
+        2040,
+        230
+      ],
+      "height": 100,
+      "width": 120,
+      "inTheSketch": false,
+      "says": [
+        "Swinging between two caps!",
+        "Best nap spot in the village!"
+      ]
+    },
+    {
+      "no": 43,
+      "id": "chipmunk-stargazer",
+      "place": 5,
+      "animal": "Chipmunk with star spyglass",
+      "prop": "miniature brass astronomical spyglass",
+      "joke": "He adjusts the brass focus ring and points toward the crescent moon.",
+      "separatePieces": [
+        "spyglass",
+        "tripod"
+      ],
+      "feet": [
+        1540,
+        410
+      ],
+      "height": 120,
+      "width": 100,
+      "inTheSketch": false,
+      "says": [
+        "The North Star shines bright!",
+        "Counting bright star clusters!"
+      ]
+    },
+    {
+      "no": 44,
+      "id": "possum-cap-climber",
+      "place": 5,
+      "animal": "Possum hanging by tail",
+      "prop": "prehensile tail coiled around mushroom stem",
+      "joke": "He wiggles upside down, dangling like a happy furry fruit.",
+      "separatePieces": [
+        "tail",
+        "stem"
+      ],
+      "feet": [
+        1780,
+        440
+      ],
+      "height": 130,
+      "width": 115,
+      "inTheSketch": false,
+      "says": [
+        "Holding tight with my tail!",
+        "Rooftop climbing is so easy!"
+      ]
+    },
+    {
+      "no": 45,
+      "id": "canary-dormer-singer",
+      "place": 5,
+      "animal": "Yellow canary on dormer perch",
+      "prop": "carved cedar dormer window railing",
+      "joke": "He ruffles bright buttercup feathers and whistles an evening lullaby.",
+      "separatePieces": [
+        "railing",
+        "wings"
+      ],
+      "feet": [
+        2010,
+        430
+      ],
+      "height": 110,
+      "width": 90,
+      "inTheSketch": false,
+      "says": [
+        "Singing evening melodies!",
+        "Sunset paints the mushroom caps!"
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "golden-mushroom-key",
+      "place": 1,
+      "name": "Golden mushroom key",
+      "hides": "Hanging from the copper oven door latch behind the flour barrels.",
+      "clue": "Which key unlocks the oven?",
+      "spot": [
+        240,
+        520
+      ],
+      "size": 46,
+      "storyStep": 3,
+      "thanksFrom": 1,
+      "thanks": "Unlocks the warm bread oven!"
+    },
+    {
+      "letter": "B",
+      "id": "flour-dusted-whisk",
+      "place": 1,
+      "name": "Flour-dusted whisk",
+      "hides": "Tucked in the earthenware mixing crock beside the dough table.",
+      "clue": "Who holds a floury whisk?",
+      "spot": [
+        420,
+        560
+      ],
+      "size": 52,
+      "storyStep": null,
+      "thanksFrom": 7,
+      "thanks": "Whips the sweet cream!"
+    },
+    {
+      "letter": "C",
+      "id": "clover-honey-dipper",
+      "place": 1,
+      "name": "Clover honey dipper",
+      "hides": "Rested across the glazed ceramic clover pot on the bakery shelf.",
+      "clue": "Who seeks the honey dipper?",
+      "spot": [
+        640,
+        480
+      ],
+      "size": 48,
+      "storyStep": null,
+      "thanksFrom": 5,
+      "thanks": "Drizzles clover sweetness!"
+    },
+    {
+      "letter": "D",
+      "id": "round-leaf-glasses",
+      "place": 2,
+      "name": "Round leaf glasses",
+      "hides": "Resting on the open mail ledger on the sorting counter.",
+      "clue": "Who lost their leaf glasses?",
+      "spot": [
+        380,
+        1020
+      ],
+      "size": 46,
+      "storyStep": null,
+      "thanksFrom": 13,
+      "thanks": "Now I can read every stamp!"
+    },
+    {
+      "letter": "E",
+      "id": "wax-seal-stamp",
+      "place": 2,
+      "name": "Wax seal stamp",
+      "hides": "Sitting in the carved wooden groove of the letter stamping desk.",
+      "clue": "Where is the post seal stamp?",
+      "spot": [
+        210,
+        1060
+      ],
+      "size": 46,
+      "storyStep": null,
+      "thanksFrom": 12,
+      "thanks": "Seals the royal letters!"
+    },
+    {
+      "letter": "F",
+      "id": "miniature-post-horn",
+      "place": 2,
+      "name": "Miniature post horn",
+      "hides": "Hanging from the cedar coat hook beside the pigeon roosts.",
+      "clue": "Who sounds the post horn?",
+      "spot": [
+        610,
+        990
+      ],
+      "size": 48,
+      "storyStep": null,
+      "thanksFrom": 10,
+      "thanks": "Plays a merry arrival call!"
+    },
+    {
+      "letter": "G",
+      "id": "striped-seed-packet",
+      "place": 3,
+      "name": "Striped seed packet",
+      "hides": "Tucked between stacked seed trays on the gardener's wheelbarrow.",
+      "clue": "Who has the striped seeds?",
+      "spot": [
+        960,
+        920
+      ],
+      "size": 48,
+      "storyStep": 1,
+      "thanksFrom": 19,
+      "thanks": "Magic seeds for glow-caps!"
+    },
+    {
+      "letter": "H",
+      "id": "terracotta-pot-sprout",
+      "place": 3,
+      "name": "Terracotta pot sprout",
+      "hides": "Sitting on the moss-covered stone bench under the market awning.",
+      "clue": "Where is the tiny pot sprout?",
+      "spot": [
+        1210,
+        910
+      ],
+      "size": 52,
+      "storyStep": 2,
+      "thanksFrom": 20,
+      "thanks": "Grows sweet moss mushrooms!"
+    },
+    {
+      "letter": "I",
+      "id": "woven-market-basket",
+      "place": 3,
+      "name": "Woven market basket",
+      "hides": "Hanging from the awning strut over the dried berry display.",
+      "clue": "Who carries the reed basket?",
+      "spot": [
+        1080,
+        1140
+      ],
+      "size": 52,
+      "storyStep": null,
+      "thanksFrom": 26,
+      "thanks": "Holds sweet ripe berries!"
+    },
+    {
+      "letter": "J",
+      "id": "carved-driftwood-boat",
+      "place": 4,
+      "name": "Carved driftwood boat",
+      "hides": "Moored to a cattail reed stem beside the waterlily blossom.",
+      "clue": "Where is the walnut boat?",
+      "spot": [
+        1740,
+        960
+      ],
+      "size": 54,
+      "storyStep": null,
+      "thanksFrom": 34,
+      "thanks": "Sails across the lily pads!"
+    },
+    {
+      "letter": "K",
+      "id": "polished-river-pebble",
+      "place": 4,
+      "name": "Polished river pebble",
+      "hides": "Gleaming on a flat river rock just above the clear waterline.",
+      "clue": "Who holds the jade pebble?",
+      "spot": [
+        1940,
+        980
+      ],
+      "size": 46,
+      "storyStep": null,
+      "thanksFrom": 32,
+      "thanks": "Skips across still water!"
+    },
+    {
+      "letter": "L",
+      "id": "mother-of-pearl-shell",
+      "place": 4,
+      "name": "Mother-of-pearl shell",
+      "hides": "Resting half-buried in green river gravel beside the mossy dock.",
+      "clue": "Where is the shiny shell?",
+      "spot": [
+        1780,
+        1180
+      ],
+      "size": 48,
+      "storyStep": null,
+      "thanksFrom": 35,
+      "thanks": "Catches the moonlight!"
+    },
+    {
+      "letter": "M",
+      "id": "crescent-moon-lantern",
+      "place": 5,
+      "name": "Crescent-moon lantern",
+      "hides": "Suspended from the carved bracket of the highest rooftop dormer.",
+      "clue": "Who holds the moon lantern?",
+      "spot": [
+        1020,
+        190
+      ],
+      "size": 50,
+      "storyStep": 4,
+      "thanksFrom": 37,
+      "thanks": "Lights the village from above!"
+    },
+    {
+      "letter": "N",
+      "id": "brass-star-telescope",
+      "place": 5,
+      "name": "Brass star telescope",
+      "hides": "Mounted on the polished cedar parapet overlooking the valley.",
+      "clue": "Where is the starry spyglass?",
+      "spot": [
+        1680,
+        310
+      ],
+      "size": 48,
+      "storyStep": null,
+      "thanksFrom": 43,
+      "thanks": "Spies the evening star!"
+    },
+    {
+      "letter": "O",
+      "id": "knitted-spore-cap",
+      "place": 5,
+      "name": "Knitted spore cap",
+      "hides": "Draped over the chimney flue cowl beside the swinging hammock.",
+      "clue": "Who knitted a spore cap?",
+      "spot": [
+        1940,
+        330
+      ],
+      "size": 48,
+      "storyStep": null,
+      "thanksFrom": 42,
+      "thanks": "Warm cap for chilly nights!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "carved-wooden-spatula",
+      "name": "Carved wooden spatula",
+      "looksLike": "flour-dusted-whisk",
+      "place": 1,
+      "difference": "flat rectangular wooden blade with no looped wire whisk head",
+      "spot": [
+        340,
+        480
+      ],
+      "size": 44,
+      "lineFrom": 1,
+      "line": "A flat paddle, not a whisk!"
+    },
+    {
+      "id": "curled-ribbon-spool",
+      "name": "Curled ribbon spool",
+      "looksLike": "miniature-post-horn",
+      "place": 2,
+      "difference": "spiral coil of paper packing ribbon with no flared brass horn bell",
+      "spot": [
+        510,
+        1120
+      ],
+      "size": 42,
+      "lineFrom": 14,
+      "line": "Just a curled paper ribbon!"
+    },
+    {
+      "id": "painted-clay-shingle",
+      "name": "Painted clay shingle",
+      "looksLike": "striped-seed-packet",
+      "place": 3,
+      "difference": "striped terracotta roof tile without paper seed packet folds or seed label",
+      "spot": [
+        1240,
+        1120
+      ],
+      "size": 46,
+      "lineFrom": 24,
+      "line": "A roof tile, not seeds!"
+    },
+    {
+      "id": "floating-willow-leaf",
+      "name": "Floating willow leaf",
+      "looksLike": "carved-driftwood-boat",
+      "place": 4,
+      "difference": "pointed green willow leaf without hollow walnut hull or mast toothpick",
+      "spot": [
+        1860,
+        1180
+      ],
+      "size": 48,
+      "lineFrom": 31,
+      "line": "A leaf, not a walnut boat!"
+    },
+    {
+      "id": "glowing-acorn-pendant",
+      "name": "Glowing acorn pendant",
+      "looksLike": "crescent-moon-lantern",
+      "place": 5,
+      "difference": "oval amber acorn ornament without curved crescent moon brass frame",
+      "spot": [
+        1460,
+        310
+      ],
+      "size": 46,
+      "lineFrom": 39,
+      "line": "An acorn lamp, not the moon!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Tiny lights glow beneath giant caps.",
+      "A little mouse tends the village."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "striped-seed-packet",
+        "mouse": "Pip pours glowing spore seeds into Sprout's paws. Sprout beams: Magic seeds to light the dark!",
+        "line": "Pip plants magic glow-seeds."
+      },
+      {
+        "step": 2,
+        "find": "terracotta-pot-sprout",
+        "mouse": "Sprout waters the pot with copper droplets. A luminous green cap pops up: A glow-cap has sprouted!",
+        "line": "A glowing mushroom sprouts!"
+      },
+      {
+        "step": 3,
+        "find": "golden-mushroom-key",
+        "mouse": "Pip unlocks the high post lantern tower. Sprout gasps: The village spore beacon is open!",
+        "line": "Pip unlocks the spore tower."
+      },
+      {
+        "step": 4,
+        "find": "crescent-moon-lantern",
+        "mouse": "Pip and Sprout raise the crescent lantern together. The ending begins: Glow-caps dance and shine!",
+        "line": "Sprout raises the moon lamp."
+      }
+    ],
+    "rule": "Every step line player reads: one short sentence, 32 characters at most."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the Snail Shell Post Chime is playing a delivery turn, it smoothly completes first.",
+      "Pip and Sprout hoist the crescent-moon spore lantern to the top of the cedar village mast.",
+      "Brilliant bioluminescent spores swirl gently like stardust down from the giant mushroom caps.",
+      "Warm amber window lanterns click on across Cap Bakery Lane, Snail Post Office, and the Rooftops.",
+      "Sprout the little harvest mouse dances with his copper watering can as frogs and hedgehogs cheer.",
+      "Soft amber dusk descends across the village, illuminating all forty-five cozy animal friends.",
+      "Every guest wears a glowing spore blossom pin as gentle melody swells: 'Glow-caps dance and shine!'",
+      "Pip and Sprout wave happily from the mossy village square under the magical green-and-gold canopy glow."
+    ],
+    "lines": [
+      {
+        "withStep": 7,
+        "line": "Glow-caps dance and shine!"
+      }
+    ],
+    "after": "Mushroom Village stays bathed in soft green-and-amber spore glow, fireflies hover gently over the pond, little Sprout rests happily with his watering can, and every toy still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out. Zero dragon eggs (all 7 placed by Scene 9).",
+    "items": [
+      {
+        "name": "Sleepy Glow-worm coiled in acorn cap",
+        "feet": [
+          680,
+          680
+        ],
+        "height": 50,
+        "width": 60
+      },
+      {
+        "name": "Velvet caterpillar asleep under bracket shelf",
+        "feet": [
+          1620,
+          940
+        ],
+        "height": 55,
+        "width": 70
+      }
+    ]
+  }
+}
