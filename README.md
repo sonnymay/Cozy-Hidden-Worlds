@@ -44,8 +44,8 @@ Sound, motion and the lessons you have seen are shared by every world. Each worl
 | What you want to do | Controls |
 | --- | --- |
 | Find an object or talk to a guest | Tap or click |
-| Get a breakfast hint | Tap the tag or bulb, or press **H** for a written clue. Ask again to bring the target into view inside a gold ring. With motion off the view changes instantly and the ring stays still. |
-| Get a Little finds hint | Tap an item picture once for a clue, then again for a gold ring. Five finds start with a riddle, and the next tap gives the clue. The game explains the second tap only the first time. Guests may help while you look for those five. The hint tells you what to open if the prize is still hidden. Finding the item returns you to your previous view unless you moved it yourself. |
+| Get a breakfast hint | Tap the luggage tag for a written clue. Ask again for a gold ring. With motion off, the view changes instantly and the ring stays still. The bulb and **H** also help with breakfast when no Little finds clue is active. |
+| Get a Little finds hint | Tap an item picture for a clue. Five finds give a riddle first, and guests can help. For the next hint, tap the same picture, use the bulb or press **H**. The bulb and **H** work even with the list folded. The last hint shows a gold ring and tells you what to open. Collecting the item restores your previous view unless you moved it yourself. |
 | Hide or show the item pictures | Tap the **Little finds** counter. You can still collect items with the pictures hidden. |
 | Move around | Drag the picture to take over a hint pan. On wide phones, turn sideways to move the tag and buttons to the sides of the hotel. |
 | Play | Tap things in the painting that are not guests. Some do something silly. |
