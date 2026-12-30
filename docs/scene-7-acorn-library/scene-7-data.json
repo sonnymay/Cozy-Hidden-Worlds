@@ -1,0 +1,1467 @@
+{
+  "scene": 7,
+  "name": "Acorn Library",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Fireplace Corner",
+      "outline": [
+        [
+          0,
+          760
+        ],
+        [
+          820,
+          760
+        ],
+        [
+          820,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Spiral Stairs",
+      "outline": [
+        [
+          820,
+          480
+        ],
+        [
+          1484,
+          480
+        ],
+        [
+          1484,
+          1536
+        ],
+        [
+          820,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "The Owl's Desk",
+      "outline": [
+        [
+          1484,
+          760
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1484,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Window Nooks",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1080,
+          0
+        ],
+        [
+          1080,
+          480
+        ],
+        [
+          820,
+          480
+        ],
+        [
+          820,
+          760
+        ],
+        [
+          0,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "The Book Loft",
+      "outline": [
+        [
+          1080,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          1484,
+          760
+        ],
+        [
+          1484,
+          480
+        ],
+        [
+          1080,
+          480
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "tiny brass spectacles pushed up on her strawberry hood, green book satchel, yellow suitcase",
+      "feet": [
+        955,
+        1340
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "little-owlet",
+      "name": "The little owlet",
+      "prop": "his own small blank hardcover book",
+      "feet": [
+        1290,
+        1240
+      ],
+      "height": 135,
+      "width": 115
+    }
+  ],
+  "bigBook": {
+    "feet": [
+      1160,
+      1365
+    ],
+    "height": 185,
+    "width": 240,
+    "separatePieces": "carved lectern; closed book; open book; turning page"
+  },
+  "guests": [
+    {
+      "no": 1,
+      "id": "armchair-fox",
+      "place": 1,
+      "animal": "Fox in a reading chair",
+      "prop": "thick mystery book",
+      "joke": "He reads a scary part and pulls his tail right over his eyes.",
+      "separatePieces": [
+        "tail",
+        "book",
+        "peek-eyes face"
+      ],
+      "feet": [
+        460,
+        1120
+      ],
+      "height": 155,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 2,
+      "id": "knitting-sheep",
+      "place": 1,
+      "animal": "Sheep in a rocking chair",
+      "prop": "book and knitting",
+      "joke": "She knits without looking and knits the bookmark right into her scarf.",
+      "separatePieces": [
+        "two arms with needles",
+        "scarf with bookmark"
+      ],
+      "feet": [
+        660,
+        1140
+      ],
+      "height": 155,
+      "width": 135,
+      "inTheSketch": false
+    },
+    {
+      "no": 3,
+      "id": "hearth-cat",
+      "place": 1,
+      "animal": "Ginger cat",
+      "prop": "open book on the rug",
+      "joke": "She lies flat on the open book so nobody else can turn the page.",
+      "separatePieces": [
+        "tail",
+        "front paws",
+        "smug face"
+      ],
+      "feet": [
+        340,
+        1340
+      ],
+      "height": 95,
+      "width": 165,
+      "inTheSketch": false
+    },
+    {
+      "no": 4,
+      "id": "fire-tortoise",
+      "place": 1,
+      "animal": "Tortoise",
+      "prop": "tiny brass poker",
+      "joke": "He warms his shell by the fire until a little puff of steam rises off it.",
+      "separatePieces": [
+        "head",
+        "arm with poker",
+        "steam puff"
+      ],
+      "feet": [
+        210,
+        1245
+      ],
+      "height": 98,
+      "width": 135,
+      "inTheSketch": false
+    },
+    {
+      "no": 5,
+      "id": "mantel-dormouse",
+      "place": 1,
+      "animal": "Dormouse",
+      "prop": "teacup on the mantel",
+      "joke": "She climbs into her warm teacup and only her ears poke out.",
+      "separatePieces": [
+        "teacup front",
+        "tucked-in pose"
+      ],
+      "feet": [
+        260,
+        915
+      ],
+      "height": 78,
+      "width": 72,
+      "inTheSketch": false
+    },
+    {
+      "no": 6,
+      "id": "footstool-corgi",
+      "place": 1,
+      "animal": "Corgi",
+      "prop": "tall stack of cushions",
+      "joke": "He puffs up his cushion so hard that he bounces right off the footstool.",
+      "separatePieces": [
+        "two paws",
+        "bouncing cushion"
+      ],
+      "feet": [
+        530,
+        1375
+      ],
+      "height": 120,
+      "width": 140,
+      "inTheSketch": false
+    },
+    {
+      "no": 7,
+      "id": "tea-rabbit",
+      "place": 1,
+      "animal": "Cream rabbit",
+      "prop": "teapot and saucer",
+      "joke": "She pours tea while reading and fills the saucer instead of the cup.",
+      "separatePieces": [
+        "arm with teapot",
+        "tea stream",
+        "full saucer"
+      ],
+      "feet": [
+        725,
+        1335
+      ],
+      "height": 135,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 8,
+      "id": "ember-newt",
+      "place": 1,
+      "animal": "Red newt",
+      "prop": "marshmallow on a twig",
+      "joke": "He toasts his marshmallow by the hearth and accidentally toasts his own nose tip.",
+      "separatePieces": [
+        "arm with twig",
+        "toasted nose face"
+      ],
+      "feet": [
+        115,
+        1410
+      ],
+      "height": 86,
+      "width": 98,
+      "inTheSketch": false
+    },
+    {
+      "no": 9,
+      "id": "mantel-robin",
+      "place": 1,
+      "animal": "Robin on the mantel",
+      "prop": "nothing at all",
+      "joke": "She tries to shush the crackling fire, and the fire pops right back.",
+      "separatePieces": [
+        "wing",
+        "shushing head",
+        "fire spark"
+      ],
+      "feet": [
+        405,
+        895
+      ],
+      "height": 82,
+      "width": 78,
+      "inTheSketch": false
+    },
+    {
+      "no": 10,
+      "id": "book-mouse",
+      "place": 2,
+      "animal": "Mouse",
+      "prop": "tower of five big books",
+      "joke": "The stack is taller than he is. He peeks out between two pages to steer.",
+      "separatePieces": [
+        "book tower",
+        "peeking head"
+      ],
+      "feet": [
+        1010,
+        820
+      ],
+      "height": 118,
+      "width": 92,
+      "inTheSketch": false
+    },
+    {
+      "no": 11,
+      "id": "stack-hedgehog",
+      "place": 2,
+      "animal": "Hedgehog",
+      "prop": "book stack on his back",
+      "joke": "He carries three books on his spikes. One slips, and a fourth lands right on top.",
+      "separatePieces": [
+        "book stack",
+        "falling extra book",
+        "head"
+      ],
+      "feet": [
+        1270,
+        775
+      ],
+      "height": 125,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 12,
+      "id": "banister-otter",
+      "place": 2,
+      "animal": "Otter",
+      "prop": "nothing at all",
+      "joke": "He slides down the oak banister, tries to look serious, and wobbles at the bottom.",
+      "separatePieces": [
+        "tail",
+        "sliding pose"
+      ],
+      "feet": [
+        1135,
+        650
+      ],
+      "height": 132,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 13,
+      "id": "step-snail",
+      "place": 2,
+      "animal": "Snail",
+      "prop": "tiny book on his shell",
+      "joke": "He climbs one stair step with giant effort and cheers as if it were a mountain.",
+      "separatePieces": [
+        "tiny flag",
+        "cheering head"
+      ],
+      "feet": [
+        915,
+        690
+      ],
+      "height": 74,
+      "width": 96,
+      "inTheSketch": false
+    },
+    {
+      "no": 14,
+      "id": "step-duckling",
+      "place": 2,
+      "animal": "Duckling",
+      "prop": "oversized picture book",
+      "joke": "The book opens wider than her wings and lifts her down two steps like a glider.",
+      "separatePieces": [
+        "open book",
+        "two wings"
+      ],
+      "feet": [
+        1360,
+        620
+      ],
+      "height": 92,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 15,
+      "id": "trunk-woodpecker",
+      "place": 2,
+      "animal": "Woodpecker",
+      "prop": "little wooden stair peg",
+      "joke": "He taps a loose stair peg back in, and two other pegs pop out like a game.",
+      "separatePieces": [
+        "head",
+        "two loose pegs"
+      ],
+      "feet": [
+        965,
+        575
+      ],
+      "height": 102,
+      "width": 86,
+      "inTheSketch": false
+    },
+    {
+      "no": 16,
+      "id": "scroll-raccoon",
+      "place": 2,
+      "animal": "Raccoon",
+      "prop": "armful of scrolls",
+      "joke": "One scroll unrolls all the way down the steps like a tiny red carpet.",
+      "separatePieces": [
+        "unrolling scroll",
+        "two arms"
+      ],
+      "feet": [
+        1405,
+        975
+      ],
+      "height": 138,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 17,
+      "id": "landing-frog",
+      "place": 2,
+      "animal": "Frog",
+      "prop": "three library cards",
+      "joke": "He hops two steps at a time and drops his cards like green confetti.",
+      "separatePieces": [
+        "two arms",
+        "three cards"
+      ],
+      "feet": [
+        885,
+        1020
+      ],
+      "height": 104,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 18,
+      "id": "carpet-pug",
+      "place": 2,
+      "animal": "Pug",
+      "prop": "little reading cushion",
+      "joke": "He waits at the bottom step for storytime and wags so hard his whole body wiggles.",
+      "separatePieces": [
+        "tail",
+        "wiggling body"
+      ],
+      "feet": [
+        1385,
+        1465
+      ],
+      "height": 118,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 19,
+      "id": "librarian-owl",
+      "place": 3,
+      "animal": "Owl librarian",
+      "prop": "spectacles on a chain",
+      "joke": "She raises one wing to shush the room, then lets out a tiny hoot herself.",
+      "separatePieces": [
+        "wing",
+        "spectacles",
+        "surprised face"
+      ],
+      "feet": [
+        1845,
+        1095
+      ],
+      "height": 175,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 20,
+      "id": "stamp-badger",
+      "place": 3,
+      "animal": "Badger",
+      "prop": "wooden ink stamp",
+      "joke": "He stamps a book, the desk, and then his own paw. He checks the date on his paw.",
+      "separatePieces": [
+        "stamping arm",
+        "stamped paw",
+        "head"
+      ],
+      "feet": [
+        2055,
+        1140
+      ],
+      "height": 155,
+      "width": 135,
+      "inTheSketch": false
+    },
+    {
+      "no": 21,
+      "id": "drawer-chipmunk",
+      "place": 3,
+      "animal": "Chipmunk",
+      "prop": "card catalog drawer",
+      "joke": "She pulls out a catalog drawer and three acorns roll out instead of cards.",
+      "separatePieces": [
+        "drawer",
+        "three acorns",
+        "two arms"
+      ],
+      "feet": [
+        2215,
+        975
+      ],
+      "height": 96,
+      "width": 88,
+      "inTheSketch": false
+    },
+    {
+      "no": 22,
+      "id": "return-beaver",
+      "place": 3,
+      "animal": "Beaver",
+      "prop": "slightly chewed book",
+      "joke": "He hides the tooth-marked corner behind his flat tail and smiles very innocently.",
+      "separatePieces": [
+        "arm with book",
+        "tail",
+        "innocent face"
+      ],
+      "feet": [
+        1615,
+        1275
+      ],
+      "height": 145,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 23,
+      "id": "line-turtle",
+      "place": 3,
+      "animal": "Baby turtle",
+      "prop": "tiny return slip",
+      "joke": "He reaches up on tiptoes over the desk so only his little hat shows.",
+      "separatePieces": [
+        "hat",
+        "reaching arms"
+      ],
+      "feet": [
+        1780,
+        1285
+      ],
+      "height": 82,
+      "width": 78,
+      "inTheSketch": false
+    },
+    {
+      "no": 24,
+      "id": "ink-platypus",
+      "place": 3,
+      "animal": "Platypus",
+      "prop": "blotting roller",
+      "joke": "He rolls the blotter over a page and leaves a neat row of tiny duck footprints.",
+      "separatePieces": [
+        "arm with roller",
+        "footprint strip"
+      ],
+      "feet": [
+        1945,
+        1345
+      ],
+      "height": 122,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 25,
+      "id": "whisper-mole",
+      "place": 3,
+      "animal": "Mole",
+      "prop": "rolled-up book list",
+      "joke": "He leans way over the desk to read the small picture sign and bumps his nose on it.",
+      "separatePieces": [
+        "head",
+        "list",
+        "wiggling sign"
+      ],
+      "feet": [
+        1575,
+        1020
+      ],
+      "height": 112,
+      "width": 102,
+      "inTheSketch": false
+    },
+    {
+      "no": 26,
+      "id": "basket-cat",
+      "place": 3,
+      "animal": "Tuxedo cat",
+      "prop": "book-return basket",
+      "joke": "She curls up inside the return basket and pops up whenever a book drops in.",
+      "separatePieces": [
+        "basket front",
+        "popping head",
+        "tail"
+      ],
+      "feet": [
+        1655,
+        1465
+      ],
+      "height": 115,
+      "width": 135,
+      "inTheSketch": false
+    },
+    {
+      "no": 27,
+      "id": "band-koala",
+      "place": 3,
+      "animal": "Koala",
+      "prop": "rubber band ball",
+      "joke": "He slips a rubber band around a book, and the book springs open like a jack-in-the-box.",
+      "separatePieces": [
+        "book",
+        "two arms",
+        "rubber band"
+      ],
+      "feet": [
+        2185,
+        1375
+      ],
+      "height": 140,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 28,
+      "id": "sleepy-bear-cub",
+      "place": 4,
+      "animal": "Bear cub",
+      "prop": "big open book",
+      "joke": "He sleeps face-down on his book. He wakes up with a neat page crease across his cheek.",
+      "separatePieces": [
+        "head",
+        "creased cheek face",
+        "breathing tummy"
+      ],
+      "feet": [
+        330,
+        415
+      ],
+      "height": 145,
+      "width": 175,
+      "inTheSketch": false
+    },
+    {
+      "no": 29,
+      "id": "sunbeam-red-panda",
+      "place": 4,
+      "animal": "Red panda",
+      "prop": "striped blanket",
+      "joke": "She chases a moving patch of sun across the window seat until she rolls onto the floor.",
+      "separatePieces": [
+        "blanket",
+        "rolling pose",
+        "tail"
+      ],
+      "feet": [
+        615,
+        365
+      ],
+      "height": 132,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 30,
+      "id": "sill-bluebird",
+      "place": 4,
+      "animal": "Bluebird",
+      "prop": "open window latch",
+      "joke": "She peeks in from outside the round window and reads over the bear cub’s shoulder.",
+      "separatePieces": [
+        "two wings",
+        "leaning head"
+      ],
+      "feet": [
+        175,
+        295
+      ],
+      "height": 84,
+      "width": 82,
+      "inTheSketch": false
+    },
+    {
+      "no": 31,
+      "id": "perch-chameleon",
+      "place": 4,
+      "animal": "Chameleon",
+      "prop": "hanging ivy vine",
+      "joke": "He changes color to match every book cover on the sill, one after another.",
+      "separatePieces": [
+        "green body",
+        "red body",
+        "blue body"
+      ],
+      "feet": [
+        885,
+        245
+      ],
+      "height": 86,
+      "width": 112,
+      "inTheSketch": false
+    },
+    {
+      "no": 32,
+      "id": "nook-fawn",
+      "place": 4,
+      "animal": "Fawn",
+      "prop": "open leaf book",
+      "joke": "A real oak leaf drifts through the window and lands right on the matching page.",
+      "separatePieces": [
+        "book",
+        "drifting leaf",
+        "head"
+      ],
+      "feet": [
+        525,
+        640
+      ],
+      "height": 155,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 33,
+      "id": "cushion-hamster",
+      "place": 4,
+      "animal": "Hamster",
+      "prop": "sunflower seed snack",
+      "joke": "He hides giant puffy cheeks full of snacks whenever the owl librarian looks up.",
+      "separatePieces": [
+        "puffed cheeks face",
+        "two paws"
+      ],
+      "feet": [
+        140,
+        620
+      ],
+      "height": 92,
+      "width": 86,
+      "inTheSketch": false
+    },
+    {
+      "no": 34,
+      "id": "sill-pigeon",
+      "place": 4,
+      "animal": "Pigeon",
+      "prop": "tiny knit scarf",
+      "joke": "He nods along to the breeze outside until he nods right into a potted fern.",
+      "separatePieces": [
+        "head",
+        "fern fronds"
+      ],
+      "feet": [
+        740,
+        560
+      ],
+      "height": 98,
+      "width": 92,
+      "inTheSketch": false
+    },
+    {
+      "no": 35,
+      "id": "curtain-ferret",
+      "place": 4,
+      "animal": "Ferret",
+      "prop": "window tassel cord",
+      "joke": "He swings on the curtain tie-back and wraps himself up like a fuzzy parcel.",
+      "separatePieces": [
+        "cord",
+        "wrapped pose",
+        "tail"
+      ],
+      "feet": [
+        980,
+        395
+      ],
+      "height": 128,
+      "width": 88,
+      "inTheSketch": false
+    },
+    {
+      "no": 36,
+      "id": "bench-capybara",
+      "place": 4,
+      "animal": "Capybara",
+      "prop": "open book on his head",
+      "joke": "He balances a book on his flat head as a sunshade and never blinks once.",
+      "separatePieces": [
+        "book on head",
+        "ears"
+      ],
+      "feet": [
+        315,
+        695
+      ],
+      "height": 135,
+      "width": 165,
+      "inTheSketch": false
+    },
+    {
+      "no": 37,
+      "id": "cart-squirrel",
+      "place": 5,
+      "animal": "Squirrel",
+      "prop": "wooden book cart",
+      "joke": "He pushes his book cart down the loft rail, hops on the back, and coasts past the shelf.",
+      "separatePieces": [
+        "cart with wheels",
+        "tail",
+        "coasting pose"
+      ],
+      "feet": [
+        1610,
+        445
+      ],
+      "height": 142,
+      "width": 185,
+      "inTheSketch": false
+    },
+    {
+      "no": 38,
+      "id": "rafter-bat",
+      "place": 5,
+      "animal": "Bat",
+      "prop": "small leather book",
+      "joke": "She hangs upside down from the rafter and turns her book right-side up, then back again.",
+      "separatePieces": [
+        "wings",
+        "turning book",
+        "head"
+      ],
+      "feet": [
+        1945,
+        225
+      ],
+      "height": 108,
+      "width": 96,
+      "inTheSketch": false
+    },
+    {
+      "no": 39,
+      "id": "ladder-lemur",
+      "place": 5,
+      "animal": "Ring-tailed lemur",
+      "prop": "rolling wooden ladder",
+      "joke": "He reaches for the top book and pushes off so hard the ladder rolls to the other end.",
+      "separatePieces": [
+        "ladder",
+        "tail",
+        "reaching arm"
+      ],
+      "feet": [
+        1315,
+        395
+      ],
+      "height": 165,
+      "width": 112,
+      "inTheSketch": false
+    },
+    {
+      "no": 40,
+      "id": "shelf-sloth",
+      "place": 5,
+      "animal": "Sloth",
+      "prop": "one very thin booklet",
+      "joke": "He turns one page so slowly that a tiny spider weaves a thread between his fingers.",
+      "separatePieces": [
+        "turning arm",
+        "book page",
+        "tiny spider"
+      ],
+      "feet": [
+        2165,
+        365
+      ],
+      "height": 135,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 41,
+      "id": "rafter-spider",
+      "place": 5,
+      "animal": "Friendly spider",
+      "prop": "silk thread and tiny book",
+      "joke": "She drops down on a silk thread, reads one line upside down, and zips right back up.",
+      "separatePieces": [
+        "silk thread",
+        "tiny book"
+      ],
+      "feet": [
+        1460,
+        195
+      ],
+      "height": 72,
+      "width": 70,
+      "inTheSketch": false
+    },
+    {
+      "no": 42,
+      "id": "loft-giraffe",
+      "place": 5,
+      "animal": "Baby giraffe",
+      "prop": "nothing at all",
+      "joke": "He pokes his head straight up through the loft railing to browse the highest shelf.",
+      "separatePieces": [
+        "long neck and head",
+        "ears"
+      ],
+      "feet": [
+        2210,
+        685
+      ],
+      "height": 190,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 43,
+      "id": "dust-skunk",
+      "place": 5,
+      "animal": "Skunk",
+      "prop": "big fluffy tail",
+      "joke": "She dusts the top shelf with her striped tail and sneezes a tiny cloud of shelf dust.",
+      "separatePieces": [
+        "tail",
+        "dust puff",
+        "sneeze face"
+      ],
+      "feet": [
+        1780,
+        640
+      ],
+      "height": 128,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 44,
+      "id": "balance-weasel",
+      "place": 5,
+      "animal": "Weasel",
+      "prop": "tall wobbly book pile",
+      "joke": "He tries to slide one book from the bottom of the stack, and the whole pile dances.",
+      "separatePieces": [
+        "book stack",
+        "pulling arm"
+      ],
+      "feet": [
+        1575,
+        690
+      ],
+      "height": 130,
+      "width": 96,
+      "inTheSketch": false
+    },
+    {
+      "no": 45,
+      "id": "lamp-moth",
+      "place": 5,
+      "animal": "Luna moth",
+      "prop": "tiny hanging acorn lamp",
+      "joke": "She flutters onto the loft lamp and shines a spotlight straight onto the book she wants.",
+      "separatePieces": [
+        "two wings",
+        "lamp glow"
+      ],
+      "feet": [
+        1165,
+        220
+      ],
+      "height": 86,
+      "width": 104,
+      "inTheSketch": false
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "plaid-cushion",
+      "place": 1,
+      "name": "Plaid cushion",
+      "hides": "Between the folded wool blankets on the armchair.",
+      "clue": "One square blanket is puffy.",
+      "spot": [
+        580,
+        1235
+      ],
+      "size": 58,
+      "storyStep": 4
+    },
+    {
+      "letter": "B",
+      "id": "gingerbread-man",
+      "place": 1,
+      "name": "Gingerbread man",
+      "hides": "On the stone hearth, matching the warm brown bricks.",
+      "clue": "One little brick smells sweet.",
+      "spot": [
+        195,
+        1120
+      ],
+      "size": 52,
+      "thanksFrom": 8,
+      "thanks": "That beats my marshmallow!"
+    },
+    {
+      "letter": "C",
+      "id": "spinning-top",
+      "place": 1,
+      "name": "Spinning top",
+      "hides": "On the stone mantel, between the carved wooden acorns.",
+      "clue": "One acorn loves to twirl.",
+      "spot": [
+        350,
+        935
+      ],
+      "size": 50,
+      "thanksFrom": 6,
+      "thanks": "Watch it spin across the rug!"
+    },
+    {
+      "letter": "D",
+      "id": "brass-hourglass",
+      "place": 2,
+      "name": "Brass hourglass",
+      "hides": "Between the turned wooden balusters on the spiral rail.",
+      "clue": "One rail post counts the sand.",
+      "spot": [
+        1075,
+        725
+      ],
+      "size": 54,
+      "storyStep": 2
+    },
+    {
+      "letter": "E",
+      "id": "paper-airplane",
+      "place": 2,
+      "name": "Paper airplane",
+      "hides": "Tucked into a row of open white pages on a step cubby.",
+      "clue": "One folded page wants to fly.",
+      "spot": [
+        1330,
+        865
+      ],
+      "size": 56,
+      "thanksFrom": 14,
+      "thanks": "Now we can glide together!"
+    },
+    {
+      "letter": "F",
+      "id": "wooden-yoyo",
+      "place": 2,
+      "name": "Wooden yo-yo",
+      "hides": "Resting against the curved oak knot holes on the trunk.",
+      "clue": "One wood knot climbs a string.",
+      "spot": [
+        1185,
+        560
+      ],
+      "size": 50,
+      "thanksFrom": 12,
+      "thanks": "Up and down just like me!"
+    },
+    {
+      "letter": "G",
+      "id": "reading-glasses",
+      "place": 3,
+      "name": "Reading glasses",
+      "hides": "Resting on the curved brass handles of the card catalog.",
+      "clue": "Two shiny loops help you read.",
+      "spot": [
+        2160,
+        1065
+      ],
+      "size": 56,
+      "storyStep": 1
+    },
+    {
+      "letter": "H",
+      "id": "blue-inkpot",
+      "place": 3,
+      "name": "Blue inkpot",
+      "hides": "In the row of small round glass paperweights on the desk.",
+      "clue": "One little bottle holds ink.",
+      "spot": [
+        1730,
+        1145
+      ],
+      "size": 50,
+      "thanksFrom": 24,
+      "thanks": "Time for fresh blue prints!"
+    },
+    {
+      "letter": "I",
+      "id": "pink-eraser",
+      "place": 3,
+      "name": "Pink eraser",
+      "hides": "In a neat stack of slim coral bookmarks on the counter.",
+      "clue": "One pink bar rubs out slips.",
+      "spot": [
+        1945,
+        1195
+      ],
+      "size": 50,
+      "thanksFrom": 22,
+      "thanks": "Maybe this hides tooth marks!"
+    },
+    {
+      "letter": "J",
+      "id": "green-apple",
+      "place": 4,
+      "name": "Green apple",
+      "hides": "In the hanging leafy ivy right beside the round window.",
+      "clue": "One round leaf is crunchy.",
+      "spot": [
+        215,
+        210
+      ],
+      "size": 52,
+      "thanksFrom": 33,
+      "thanks": "My cheeks have plenty of room!"
+    },
+    {
+      "letter": "K",
+      "id": "origami-frog",
+      "place": 4,
+      "name": "Origami frog",
+      "hides": "Among the green potted fern leaves on the window sill.",
+      "clue": "One folded leaf can hop.",
+      "spot": [
+        780,
+        470
+      ],
+      "size": 50,
+      "thanksFrom": 31,
+      "thanks": "Even I cannot fold like that!"
+    },
+    {
+      "letter": "L",
+      "id": "wooden-ruler",
+      "place": 4,
+      "name": "Wooden ruler",
+      "hides": "Along the flat oak window frame, matching the wood trim.",
+      "clue": "One strip of wood has marks.",
+      "spot": [
+        465,
+        290
+      ],
+      "size": 60,
+      "thanksFrom": 36,
+      "thanks": "My book is level to the inch."
+    },
+    {
+      "letter": "M",
+      "id": "red-crayon",
+      "place": 5,
+      "name": "Red crayon",
+      "hides": "Tucked upright between the narrow red book spines on the top shelf.",
+      "clue": "One slim red spine can draw.",
+      "spot": [
+        1835,
+        345
+      ],
+      "size": 54,
+      "storyStep": 3
+    },
+    {
+      "letter": "N",
+      "id": "brass-telescope",
+      "place": 5,
+      "name": "Brass telescope",
+      "hides": "Lying along the brass rolling-ladder rail across the loft.",
+      "clue": "One brass tube sees far away.",
+      "spot": [
+        1435,
+        315
+      ],
+      "size": 58,
+      "thanksFrom": 42,
+      "thanks": "Now I see the highest shelf!"
+    },
+    {
+      "letter": "O",
+      "id": "tassel-bookmark",
+      "place": 5,
+      "name": "Tassel bookmark",
+      "hides": "Hanging from a loft rafter among the golden oak leaves.",
+      "clue": "One silky tail saves your spot.",
+      "spot": [
+        2095,
+        195
+      ],
+      "size": 54,
+      "thanksFrom": 38,
+      "thanks": "Now I never lose my chapter!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "acorn-finial",
+      "name": "Acorn finial",
+      "looksLike": "spinning-top",
+      "place": 1,
+      "difference": "same plump wood shape, but fixed flat to a chair post with no spinning tip",
+      "spot": [
+        520,
+        1020
+      ],
+      "size": 50,
+      "lineFrom": 1,
+      "line": "That knob stays on my chair!"
+    },
+    {
+      "id": "paper-hat",
+      "name": "Folded paper hat",
+      "looksLike": "paper-airplane",
+      "place": 2,
+      "difference": "white folded triangle, but open underneath to wear on a head",
+      "spot": [
+        935,
+        865
+      ],
+      "size": 54,
+      "lineFrom": 10,
+      "line": "That triangle is my tiny hat!"
+    },
+    {
+      "id": "pink-soap",
+      "name": "Pink soap bar",
+      "looksLike": "pink-eraser",
+      "place": 3,
+      "difference": "same pink rectangle, but rounded at the edges with tiny bubbles",
+      "spot": [
+        2120,
+        1265
+      ],
+      "size": 50,
+      "lineFrom": 20,
+      "line": "That only washes inky paws!"
+    },
+    {
+      "id": "green-yarn",
+      "name": "Green yarn ball",
+      "looksLike": "green-apple",
+      "place": 4,
+      "difference": "round and green, but fuzzy with criss-cross wool strands and no stem",
+      "spot": [
+        415,
+        535
+      ],
+      "size": 52,
+      "lineFrom": 29,
+      "line": "Too fuzzy for a crunchy bite!"
+    },
+    {
+      "id": "red-pepper",
+      "name": "Red pepper",
+      "looksLike": "red-crayon",
+      "place": 5,
+      "difference": "slim and bright red, but curved with a green stem and no wrapper",
+      "spot": [
+        1710,
+        520
+      ],
+      "size": 52,
+      "lineFrom": 37,
+      "line": "Way too spicy for drawing!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Look, a big pop-up book!",
+      "Oh, his own book is blank."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "reading-glasses",
+        "owlet": "He puts them on to search for tiny hidden words, and they slide right down his beak.",
+        "line": "Not even glasses find a word."
+      },
+      {
+        "step": 2,
+        "find": "brass-hourglass",
+        "owlet": "He flips it and waits patiently for a story to grow on its own while the sand runs out.",
+        "line": "Waiting will not fill a page."
+      },
+      {
+        "step": 3,
+        "find": "red-crayon",
+        "owlet": "He draws a tiny red owlet all by itself on the blank page and sighs softly.",
+        "line": "One little owlet looks lonely."
+      },
+      {
+        "step": 4,
+        "find": "plaid-cushion",
+        "owlet": "Pip sets it down beside him, sits close, and draws a bunny next to his owlet, and both spring up as a pop-up.",
+        "line": "Stories are best with a friend!"
+      }
+    ],
+    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
+  },
+  "popUpScenes": {
+    "tap": [
+      "the big pop-up book",
+      "the carved lectern",
+      "the little owlet"
+    ],
+    "seconds": 6,
+    "stage": {
+      "left": 970,
+      "top": 920,
+      "right": 1350,
+      "bottom": 1260
+    },
+    "scenes": [
+      {
+        "name": "A paper pirate ship",
+        "what": "Folded blue waves rock back and forth while a tiny paper octopus waves a scarf from the mast.",
+        "emptySpot": "the crow's nest"
+      },
+      {
+        "name": "A paper castle",
+        "what": "A tiny shy paper dragon peeks from the tower and puffs a floating paper heart.",
+        "emptySpot": "the balcony seat"
+      },
+      {
+        "name": "A paper rocket",
+        "what": "Accordion springs launch it up until it gently bumps a hanging oak leaf and floats back on a parachute.",
+        "emptySpot": "the second porthole"
+      },
+      {
+        "name": "A paper jungle",
+        "what": "A folded paper giraffe stretches straight up out of the pages to nibble a real oak leaf above the stairs.",
+        "emptySpot": "the picnic blanket"
+      },
+      {
+        "name": "Oh no, a stuck page",
+        "what": "Two spreads stick together: half a teacup, half a steam engine. It whistles and puffs paper steam.",
+        "emptySpot": "the driver's bench"
+      },
+      {
+        "name": "A paper mouse band",
+        "what": "Five tiny paper mice pop up on tabs, play tiny trumpets, and take a crooked bow.",
+        "emptySpot": "the conductor's stool"
+      }
+    ],
+    "rule": "The first visit plays scene 1 by itself. Then one per tap, in this order from 2, and from the start again. After the ending, paper Pip and the little owlet sit side-by-side in the empty spot in every scene."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If a pop-up is open on the big book, its pages close gently first.",
+      "The plaid cushion flies from the tray and lands right beside the little owlet.",
+      "Pip hops onto the cushion, borrows the red crayon, and draws a tiny bunny in a strawberry hood beside the owlet’s drawing.",
+      "Pop! The little owlet’s own book opens wide, and a glowing paper pop-up of the whole Acorn Library springs up into the air.",
+      "Warm golden storytime lamps and hearth glow bloom across the oak tree, one place after another.",
+      "One friend from each place gathers around the lectern to listen: the fox, the mouse, the badger, the bear cub, and the bat. “Now every page has a friend.”",
+      "Soft paper stars and golden oak leaves float gently down from the rafters.",
+      "Everybody opens a tiny matching pop-up book of their own, and a tiny paper Pip waves from every single one."
+    ],
+    "lines": [
+      {
+        "withStep": 6,
+        "line": "Now every page has a friend."
+      }
+    ],
+    "after": "The library stays in warm golden storytime light, Pip sits beside the little owlet, and every joke still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Dragon Egg 6",
+        "feet": [
+          475,
+          195
+        ],
+        "height": 92,
+        "width": 78
+      }
+    ]
+  }
+}
