@@ -75,14 +75,14 @@ test('second taps are explained once, also after a reload and a replay',async()=
   assert.match(g.ui.status.textContent,/Tap again for a clue\.$/);
   g.ui.findItems.children[4].onclick();
   assert.match(g.ui.status.textContent,/Tap again to see it\.$/);
-  g.ui.hint.onclick();
+  g.ui.tag.onclick();
   assert.match(g.ui.status.textContent,/Ask again/);
   const quiet=()=>{
     for(const n of [4,4,3]){
       g.ui.findItems.children[n].onclick();
       assert.doesNotMatch(g.ui.status.textContent,/again/);
     }
-    g.ui.hint.onclick();
+    g.ui.tag.onclick();
     assert.doesNotMatch(g.ui.status.textContent,/again/);
   };
   g=await start({storage,reduced:true});

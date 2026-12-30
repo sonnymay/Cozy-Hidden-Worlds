@@ -9,6 +9,62 @@ function turn(g,width,height){
   g.frames(2);
 }
 
+test('before breakfast the bulb and H follow a riddle even with the pictures folded',async()=>{
+  const g=await start({width:390,height:736,reduced:true,offline:true});
+  const {findNext,findItems,findToggle,hint,status}=g.ui;
+  findNext.onclick();
+  findItems.children[4].onclick();
+  assert.match(status.textContent,/rolled under a snack/);
+  findToggle.onclick();
+  hint.onclick({type:'click'});
+  assert.match(status.textContent,/under the fruit in the attic/);
+  assert.equal(g.run('state.findHint'),null);
+  g.handlers.keydown({key:'h'});
+  assert.equal(status.textContent,'Open the fruit basket.');
+  assert.equal(g.run('state.findHint?.item.id'),'yarn');
+  assert.ok(findItems.hidden);
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
+  const {x,y}=g.run('screen(...world.findCenter(state.findHint.item))');
+  g.tap(x,y);
+  assert.deepEqual(Array.from(g.run('journal.data.found')),['yarn']);
+  hint.onclick();
+  assert.match(status.textContent,/Pip is reading/);
+  assert.equal(g.run('state.stage'),0);
+});
+
+test('the tag can switch straight back to the next breakfast hint from a find ring',async()=>{
+  const g=await start();
+  g.tap(...targets[0]);
+  g.ui.hint.onclick();
+  assert.match(g.ui.status.textContent,/Try the jars/);
+  g.ui.findItems.children[1].onclick();
+  g.ui.findNext.onclick();
+  g.ui.hint.onclick();
+  g.frames(30);
+  assert.equal(g.run('state.findHint?.item.id'),'camera');
+  g.ui.tag.onclick();
+  assert.equal(g.run('state.findHint'),null);
+  assert.ok(g.run('state.hint')>0);
+  g.frames(30);
+  const {x,y}=g.run('screen(story.tasks[1].x,story.tasks[1].y)');
+  g.tap(x,y);
+  assert.equal(g.run('state.stage'),2);
+  assert.equal(g.ui.findCount.textContent,'0 / 15');
+});
+
+test('H follows the latest picture and returns to the story after Escape',async()=>{
+  const g=await start();
+  const press=key=>g.handlers.keydown({key});
+  g.ui.findItems.children[0].onclick();
+  g.ui.findItems.children[2].onclick();
+  press('H');
+  assert.equal(g.run('state.findHint?.item.id'),'teddy');
+  press('Escape');
+  press('h');
+  assert.match(g.ui.status.textContent,/Pip is reading/);
+  assert.equal(g.run('state.findHint'),null);
+});
+
 test('turning a phone keeps the breakfast ring on screen and tappable',async()=>{
   for(const reduced of [false,true]){
     const g=await start({width:480,height:320,reduced,storage:memory('{"stage":2}')});

@@ -264,21 +264,17 @@ function reveal(){
  showClue();
  chord([69,72]);
 }
-function hint(){
+function hint(source){
  exchangeView=null;
  if(inEnding())return;
  mixer.endInvite(); // The first-visit question shares the upper clue space.
- if(delivered){
-  // The story is done, so help with whatever is still hidden.
-  const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
-  if(item)findClue(item,false);else message(words.allFound+' '+words.allThanks,3.6);
-  return;
- }
- let target=story.tasks[state.stage];
- // The last step may be the finds themselves.
- if(target.all){
+ const target=story.tasks[state.stage];
+ // The bulb and H follow the chosen picture. The tag asks about the story,
+ // whose last step in some worlds is the hunt itself.
+ if(delivered || target.all || (lastClue && source!=='tag')){
   const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
   if(item)findClue(item,false);
+  else if(delivered)message(words.allFound+' '+words.allThanks,3.6);
   return;
  }
  clearFindHint(true);state.hintLevel++;
@@ -653,7 +649,9 @@ function listen(){
  }
  $('motion').onclick=()=>{paused=!paused;toggleMotion();journal.update({paused})};
  for(const id of ['tag','tools','finds'])$(id).addEventListener('pointerdown',endTour);
- $('zoom').onclick=zoom;$('tag').onclick=()=>delivered?postcard():hint();$('hint').onclick=hint;
+ $('zoom').onclick=zoom;
+ $('tag').onclick=()=>delivered?postcard():hint('tag');
+ $('hint').onclick=()=>hint();
  // A clue can appear under the finger that just solved the last one. Only a tap
  // that starts on the clue may close it. Assistive clicks have no detail count.
  let onClue=false;

@@ -187,6 +187,16 @@ function check({scenes, sets, worlds} = load()) {
     if (scene.ending.dusk) bad(sets[scene.small]?.layers.some(l => l.id === scene.ending.dusk.lantern.picture), 'the evening needs a picture of a lantern');
     if (scene.ending.dusk && !scene.ending.dusk.beam) bad(scene.ending.dusk.lantern.from?.length === 2 && scene.ending.dusk.lantern.for > 0 && scene.ending.dusk.lantern.at >= 0, 'an evening without a beam needs from, at and for on its lantern');
     if (scene.ending.wear) bad(sets[scene.small]?.layers.some(l => l.id === scene.ending.wear.picture) && scene.ending.wear.size > 0 && scene.ending.wear.at >= 0, 'what everybody wears needs a small picture, a size and a time');
+    if (scene.lights) {
+      bad(sets[scene.small]?.layers.some(l => l.id === scene.lights.picture) && scene.lights.size > 0 && scene.lights.from?.length === 2, 'light pictures need a small dot picture, a size and a start point');
+      for (const [id, show] of Object.entries(scene.lights.shows||{})) {
+        const [part, name] = id.split('/'), move = scene.pieces.find(p => p.id === part)?.moves?.[name];
+        bad(!!move, 'light picture ' + id + ' needs a move that exists');
+        bad(show.dots?.length > 0 && show.dots.every(dot => dot[0] >= 0 && dot[0] <= W && dot[1] >= 0 && dot[1] <= H), 'light picture ' + id + ' needs dots inside the world');
+        bad(!show.missing || (show.missing.length === 2 && show.missing[0] >= 0 && show.missing[0] <= W && show.missing[1] >= 0 && show.missing[1] <= H), 'light picture ' + id + ' has a missing dot outside the world');
+        bad(show.at >= 0 && show.draw >= 1 && show.leave >= 1 && (!move || show.at+show.draw+(show.hold||0)+(show.act||0)+show.leave <= move.length+1e-6), 'light picture ' + id + ' needs smooth timing inside its move');
+      }
+    }
     if (scene.arrival?.plays) bad(scene.pieces.some(p => p.toys.some(t => t.id === scene.arrival.plays.toy)) && scene.arrival.plays.at >= 0, 'the arrival plays a toy that does not exist');
     for (const l of scene.lookalikes||[]) bad(!l.toy || scene.pieces.some(p => p.toys.some(t => t.id === l.toy)), 'a lookalike plays a toy that does not exist');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
