@@ -1,40 +1,36 @@
 # Where the art of the Snowy Hill Village comes from
 
-**Only the background is painted.** All other pictures here are stand-ins: flat shapes with a name on, drawn in code. They are replaced one by one, and none of them may ship.
-
 | Pictures | Source |
 | --- | --- |
-| Background | Painted by ChatGPT, from the branch `art/scene-5-background` |
-| Everything else | Stand-ins, drawn in code |
+| Background and its four front pieces | Painted by ChatGPT, front pieces cut out by Claude, final pack |
+| All 45 guests and their moving pieces | Final pack, painted by Gemini and ChatGPT, all checked and fixed by Claude |
+| Snow bunny, his faces, ears, arms and warm things | Final pack |
+| Pip, and her suitcase on a little sled | Final pack, two pictures |
+| 15 finds and 5 lookalikes | Final pack |
+| Snowball, clouds and the pictures of the six endings | Final pack |
+| Dragon Egg 4 and its snowball | Final pack |
+| Hamster peddler and squirrel fisher | Final pack. They have no words and are on no list. Each is one piece and can be taken out |
+| Big snowflakes in the ending | Drawn in code |
+| `postcard.webp` | A picture of the finished ending, taken from the game |
 
-## Pictures that are still needed
+The final pack is `scene5-ready-FINAL.zip`. Nothing was taken from anywhere else. The pictures were only cut to size, and `layers.js` was made together with them. Every place, size and joke is in [the data of the pack](../../docs/scene-5-snowy-hill-village/scene-5-data.json).
 
-PNG with a see-through or plain pink background, no line around it, no letters. The code already has a place for each one. Sizes are in world pixels; paint at least twice as large.
+## The line around the guests
 
-| Picture | Width × height |
-| --- | --- |
-| **45 guests**, with their moving parts as separate pieces | in the plan data |
-| **15 finds and 5 lookalikes** | in the plan data |
-| **Snow bunny:** body, whole behind the head and arms | 350 × 310 |
-| Head with a happy face | 250 × 200 |
-| Sneezing face and sleepy face, to lay over the head | 150 × 80 |
-| Left ear and right ear | 62 × 180 |
-| Two extra ears | 56 × 170 |
-| Left arm with a red mitten, right arm with a bare paw | 70 × 150 |
-| Two arms that reach around his friends, both with a red mitten | 190 × 64 |
-| Upside down, on his ears, waving a foot | 350 × 540 |
-| One tiny snow bunny | 62 × 96 |
-| **At his size:** ear muffs, right red mitten, hot-water bottle, knitted heart | 250 × 60, 84 × 80, 90 × 110, 96 × 90 |
-| **Pip**, whole, with one red mitten | 160 × 225 |
-| Yellow suitcase on a little sled | 150 × 120 |
-| **Snowball**, one round picture | 380 × 380 |
-| Two feet under the snowball | 200 × 60 |
-| Soft snow cloud, and a small sneeze puff | 480 × 440, 200 × 110 |
-| **Hugging, seen from the back or side:** Pip, bear cub, ermine, polar bear, mouse, raccoon | 160 × 205, 120 × 130, 80 × 90, 130 × 140, 70 × 80, 100 × 130 |
-| Raccoon on his sled, looking out of the snow tummy | 170 × 120 |
-| **Dragon Egg 4** | 60 × 72, painted large |
-| The egg as a snowball, with some orange showing, and the snow crumbs it leaves | 58 × 58, 58 × 58, 58 × 24 |
-| A pair of little snow bunny ears | 60 × 54 |
-| Small lantern | 26 × 50 |
+It is painted into the pictures, so it costs nothing while playing.
 
-Snowflakes are drawn in code. The postcard is taken from the finished ending.
+- 2 scene pixels wide, dark warm brown `#552F17`, about 95% solid, with a soft edge of about 1 pixel.
+- Around the outside of the guest and the things they hold. Also on Pip, the hamster, the squirrel, the snowball and the friends in the hug.
+- No line where two moving parts join. Things that fly off alone have their own.
+- No line on the big snow bunny. He has his own thick painted one, and the pack says 0 for him.
+- No line on finds and lookalikes, and none on strings, steam, snow and light.
+
+The octopus wears the same chef hat as in the other worlds.
+
+## To swap a picture
+
+The pictures are in `art/<piece>/`, the bigger icons for the list in `art/small/`. Replace the file and keep its size and its middle in the same place. For a find, replace both. Its words, place and tap circle are in [scene.js](scene.js).
+
+## Still to paint
+
+Nothing.

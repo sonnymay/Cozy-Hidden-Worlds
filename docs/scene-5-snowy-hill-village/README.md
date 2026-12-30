@@ -1,8 +1,8 @@
 # Scene 5 · Snowy Hill Village
 
-**A plan for Sonny’s approval. Nothing is painted and nothing is built.** Spoiler warning: this page says where everything hides.
+**This is the plan. Sonny approved it, and the scene is built in [scenes/snowy-hill](../../scenes/snowy-hill/ASSETS.md).** Spoiler warning: this page says where everything hides.
 
-It follows the plan of [Scene 4](../scene-4-seaside-harbor/README.md). [scene-5-data.json](scene-5-data.json) holds the same plan with every spot and size, for the painter and the builder. The layout comes from [the sketch Sonny picked](https://github.com/sonnymay/Cozy-Hidden-Worlds/blob/dbcf1ec/scene5-sketches/sketch-snowy.png).
+It follows the plan of [Scene 4](../scene-4-seaside-harbor/README.md). [scene-5-data.json](scene-5-data.json) holds the data of the final art pack, with every spot, size and joke. Where the two differ, the data is right. The layout comes from [the sketch Sonny picked](https://github.com/sonnymay/Cozy-Hidden-Worlds/blob/dbcf1ec/scene5-sketches/sketch-snowy.png).
 
 ## The idea in one breath
 

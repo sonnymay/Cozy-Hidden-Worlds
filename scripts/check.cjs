@@ -152,7 +152,7 @@ function check({scenes, sets, worlds} = load()) {
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
       }
       for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[], ...move.keep||[]]) {
-        known(step.layers || [step.layer], name);
+        known([...step.layers || [step.layer], ...[step.with||[], step.without||[]].flat()], name);
         bad(step.at+(step.for||0) <= move.length, name + ' has a step that outlasts it');
       }
       for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
