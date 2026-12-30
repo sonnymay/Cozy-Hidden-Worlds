@@ -1,10 +1,20 @@
 # Where the art of Acorn Library comes from
 
-**No painted art is in the repo yet.** Every picture here is a clearly named stand-in drawn in code at the exact planned size, so Scene 7 can be built and tested before the final art arrives. Replace them one by one; none of the stand-ins may ship.
+**Real paintings are swapped into the repo.** The painted background, postcard, Pip, little owlet, all 45 guests, 15 finds, and 5 lookalikes are final paintings. Remaining stand-ins awaiting painted files are the carved lectern and big pop-up book, Pip's suitcase and crayon prop, little owlet's cushion/accessories, and the optional Dragon Egg 6 easter egg.
 
 | Pictures | Source |
 | --- | --- |
-| Everything in `scenes/acorn-library/` | Stand-ins, drawn in code (126 files) |
+| `scenes/acorn-library/art/floor/library.webp` | Background painting (ChatGPT) |
+| `scenes/acorn-library/postcard.webp` | Postcard (from background painting) |
+| `scenes/acorn-library/art/pip/pip.webp` | Pip reading with spectacles on hood (ChatGPT) |
+| `scenes/acorn-library/art/pip/pip-draw.webp` | Pip sitting and drawing beside owlet (ChatGPT) |
+| `scenes/acorn-library/art/little-owlet/owlet-body.webp` | Little owlet with cinnamon feathers (ChatGPT) |
+| `scenes/acorn-library/art/little-owlet/owlet-book-blank.webp` | Little owlet blank book (ChatGPT) |
+| `scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp` | Little owlet book with drawing (ChatGPT) |
+| `scenes/acorn-library/art/finds/*` | 15 finds + 5 lookalikes (Gemini) |
+| `scenes/acorn-library/art/small/*` | 15 checklist icons (Gemini finds) |
+| 45 Guests (`scenes/acorn-library/art/*/*`) | Gemini paintings (Places 1 to 5) |
+| Big book, lectern, cushion, props, egg 6 | Stand-ins in code (27 files) |
 
 ## Pictures that are still needed
 
