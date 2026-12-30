@@ -612,7 +612,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   // The next of their turns, or null while the last one still plays.
   function next({id, turns, piece}) {
     const last = turned.get(id);
-    if (last && now-playing.get(key(piece,last))<piece.moves[last].length) return null;
+    if (last && !(still && data.lights?.shows?.[key(piece,last)]) && now-playing.get(key(piece,last))<piece.moves[last].length) return null;
     turned.set(id,turns[(turns.indexOf(last)+1)%turns.length]);
     return turned.get(id);
   }
@@ -649,7 +649,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
   // The ending may turn the day into a blue evening that stays. A beam goes round
   // once, slowly, and everyone it touches gets a small lantern. Without a beam the
   // lanterns come on by themselves, first the ones near `from`.
-  const {dusk} = data.ending, glow = dusk && halo();
+  const {dusk} = data.ending, lights = data.lights, glow = (dusk || lights) && halo();
   function halo() {
     const picture = createCanvas(128,128), c = picture.getContext('2d'), light = c.createRadialGradient(64,64,0,64,64,64);
     for (const [at, a] of [[0,.9],[.25,.5],[.6,.14],[1,0]]) light.addColorStop(at,'rgba(255,214,130,'+a+')');
@@ -683,6 +683,104 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     c.restore();
     const {picture} = small.get(dusk.lantern.picture);
     for (const [x, y, k] of lit) {const h = dusk.lantern.size*k, w = h*picture.width/picture.height;c.drawImage(picture,x-w/2,y-h,w,h)}
+  }
+
+  // -- Light pictures ---------------------------------------------------------
+  // One painted dot draws a whole picture in the sky, with one missing spot
+  // until the ending fills it. Without motion, the latest picture stays still.
+  const lightSpan = show => show.at+show.draw+(show.hold||0)+(show.act||0)+show.leave;
+  function lightActive() {
+    if (!lights) return null;
+    let best = null;
+    for (const [id, show] of Object.entries(lights.shows)) {
+      const start = playing.get(id);
+      if (start===undefined) continue;
+      const age = now-start;
+      if (age<0) continue;
+      if (!still && (age<show.at || age>=lightSpan(show))) continue;
+      if (still && (show.ending ? age>=lightSpan(show) : endedAt<Infinity && start<endedAt)) continue;
+      if (!best || start>best.start) best = {id, show, start, age};
+    }
+    return best;
+  }
+  const lightBusy = () => !!lights && !still && Object.entries(lights.shows).some(([id, show]) => {
+    if (show.ending) return false;
+    const start = playing.get(id);
+    return start!==undefined && now-start>=0 && now-start<lightSpan(show);
+  });
+  function dotShift(kind, x, y, group, v, cx, cy, i) {
+    if (kind==='swim') {
+      if (group===1) return [(x-cx)*.4*v+16*sin(3*PI*v+i),-70*arc(v)+26*v*v];
+      return [76*sin(PI*v)-20*v,12*sin(2*PI*v+(x-cx)*.018)];
+    }
+    if (kind==='stretch') {
+      if (group===1) return [64*arc(v),-16*arc(v)];
+      return [0,-26*arc(v)*max(0,1-Math.abs(x-cx)/130)];
+    }
+    if (kind==='wave') {
+      if (group===1) return [18*sin(4*PI*v)*arc(v),-14*arc(v)];
+      return [0,20*arc(v)];
+    }
+    if (kind==='puff') {
+      if (group===1) {const lv = clamp(v*1.18-.18);return [80*sin(2*PI*lv)-34*(1-v)*arc(v),-18*sin(4*PI*lv)-10*Math.abs(sin(6*PI*v))]}
+      return [80*sin(2*PI*v),-18*sin(4*PI*v)];
+    }
+    if (kind==='mix') return group===1 ? [54*v,14*sin(4*PI*v+i*.2)] : [0,-16*Math.abs(sin(3*PI*v))];
+    if (kind==='yawn') return group===1 ? [(x-cx)*.25*arc(v),(y>cy ? 26 : -16)*arc(v)] : [0,-8*arc(v)];
+    if (kind==='beat') {const k = .09*Math.pow(max(0,sin(2*PI*v)),2);return [(x-cx)*k,(y-cy)*k]}
+    return [0,0];
+  }
+  function lightPicture(c) {
+    const active = lightActive();
+    if (!active) return;
+    const {show, age} = active, {picture} = small.get(lights.picture), size = lights.size, haloR = lights.glow || size*1.8;
+    const [fx, fy] = lights.from, bump = lights.bump, dots = show.dots;
+    const filled = !!show.missing && (endedAt<Infinity || (show.fillAt!==undefined && age>=show.fillAt));
+    const paintDot = (x, y, a, extra = 1) => {
+      if (!(a>.005)) return;
+      const r = haloR*extra, s = size*extra;
+      c.save();c.globalCompositeOperation = 'lighter';c.globalAlpha = a*.75;c.drawImage(glow,x-r,y-r,2*r,2*r);c.restore();
+      c.save();c.globalAlpha = a;c.drawImage(picture,x-s/2,y-s/2,s,s);c.restore();
+    };
+    if (still) {
+      for (const [x, y] of dots) paintDot(x,y,1);
+      if (filled) paintDot(show.missing[0],show.missing[1],1,1.15);
+      return;
+    }
+    const t0 = show.at, t1 = t0+show.draw, t2 = t1+(show.hold||0), t3 = t2+(show.act||0);
+    const cx = dots.reduce((sum, p) => sum+p[0],0)/dots.length, cy = dots.reduce((sum, p) => sum+p[1],0)/dots.length;
+    const v = show.act ? clamp((age-t2)/show.act) : 0;
+    const w = age>t3 ? ease((age-t3)/show.leave) : 0;
+    const aIn = ease((age-t0)/max(1,show.draw*.75)), aOut = age>t3 ? 1-ease((age-t3)/show.leave) : 1;
+    const list = filled ? [...dots,[show.missing[0],show.missing[1],9]] : dots;
+    const noses = show.scatter ? characters.map(item => {const [gx, gy] = standing(item.id);return [gx,gy-item.r*.5]}) : null;
+    for (let i = 0; i<list.length; i++) {
+      const [tx, ty, group = 0] = list[i], isGap = group===9;
+      let x = tx, y = ty, a = min(aIn,aOut);
+      if (isGap && show.fillAt!==undefined) {
+        const [bx, by] = bump || [fx,fy], u = ease((age-show.fillAt)/1);
+        a = min(u,aOut);
+        if (u<1) {x = bx+(tx-bx)*u;y = by+(ty-by)*u-40*arc(u)}
+      } else if (age<t1) {
+        const start = t0+show.draw*.35*(i/max(1,list.length-1)), u = ease((age-start)/max(.2,show.draw*.65));
+        x = fx+(tx-fx)*u;y = fy+(ty-fy)*u-45*arc(u);a = min(a,u);
+      }
+      if (age>=t1 && age<t3 && !(isGap && show.fillAt!==undefined && age<show.fillAt+1)) {
+        const [dx, dy] = age>=t2 ? dotShift(show.motion,tx,ty,group,v,cx,cy,i) : [0,0];
+        x = tx+dx+2.5*sin(2*now+i);y = ty+dy+2.5*cos(1.7*now+i);
+      } else if (age>=t3) {
+        if (noses) {
+          const [nx, ny] = noses[i%noses.length];
+          x = tx+(nx-tx)*w+14*sin(3*w+i);y = ty+(ny-ty)*w-24*arc(w);
+        } else if (i===0 && bump) {
+          const p = w<.5 ? [tx,ty,bump[0],bump[1],w*2] : [bump[0],bump[1],fx,fy,(w-.5)*2];
+          x = p[0]+(p[2]-p[0])*p[4];y = p[1]+(p[3]-p[1])*p[4]-22*arc(p[4]);
+        } else {
+          x = tx+(fx-tx)*w;y = ty+(fy-ty)*w-30*arc(w);
+        }
+      }
+      paintDot(x,y,a,isGap ? 1.15 : 1);
+    }
   }
 
   // -- Dressed up -------------------------------------------------------------
@@ -736,6 +834,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
       for (const ground of [true,false]) for (const piece of pieces) drawPiece(c,piece,view,ground);
       flying(c);rolling(c);
       if (dusk) evening(c);
+      if (lights) lightPicture(c);
       for (const h of hearts) {
         const v = (now-h.start)/1.3;
         if (v>0 && v<1) heart(c,h.x+7*sin(5*v+h.r),h.y-70*v,h.r*Math.min(1,5*v),1-v*v);
@@ -770,7 +869,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
       if (toy.look) trip = {start: now, look: toy.look, length: toy.look[toy.look.length-1].at};
     },
     toyActive: id => {const toy = data.pieces.flatMap(piece => (piece.toys||[]).map(item => ({...item,piece}))).find(item => item.id===id);
-      return now-playing.get(key(toy.piece,toy.move))<toy.piece.moves[toy.move].length},
+      return (toy.turns||[toy.move]).some(move => now-playing.get(key(toy.piece,move))<toy.piece.moves[move].length)},
     // One more tap on something that pretends. True when its treasure comes out.
     openSurprise(item, time, already) {
       now = time;
@@ -808,7 +907,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     exchangeStage(id) {
       if (!collected.has(id)) return 'waiting';
       const {cover} = finds.find(item => item.id===id), age = now-collected.get(id);
-      if (!cover) return age<1.5 ? 'thanks' : 'done';
+      if (!cover) return age<1.5 || (collected.size===finds.length && lightBusy()) ? 'thanks' : 'done';
       const thanks = cover.stays ? .9 : FLY+.25, end = cover.stays ? 2.5 : HOME;
       return still || age>=end ? 'done' : age>=thanks ? 'thanks' : 'playing';
     },
