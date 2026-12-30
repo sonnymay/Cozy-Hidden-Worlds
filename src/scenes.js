@@ -459,11 +459,16 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     }
     return on;
   }
-  // Is this stretch {at, for} of a move going on right now?
-  const during = (piece, move, item) => {const age = now-playing.get(key(piece,move));return age>=item.at && age<item.at+item.for};
+  // Is this stretch {at, for} of a move going on right now? One that goes `with` some
+  // layers needs one of them to have come, and `without` needs none of them.
+  const came = (piece, names) => [names].flat().some(name => kept(piece,name));
+  const during = (piece, move, item) => {
+    const age = now-playing.get(key(piece,move));
+    return age>=item.at && age<item.at+item.for && (!item.with || came(piece,item.with)) && !(item.without && came(piece,item.without));
+  };
   function shown(piece, layer) {
     // A move may put anything away, even an open lid.
-    for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && during(piece,move,item))) return false;
+    for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && !(still && item.turning) && during(piece,move,item))) return false;
     if (piece.finds.some(item => item.taken && item.layer===layer.id && collected.has(item.id))) return false;
     // What the ending leaves behind.
     if (now-endedAt>=piece.lasting?.[layer.id]) return true;
@@ -479,11 +484,8 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     const secret = secretOf(piece,layer.id), who = ownerOf(piece,layer.id);
     if (secret) return secretNow(secret).show===layer.id;
     if (settled(who)) return who.later.layers.includes(layer.id);
-    for (const [move, {show = [], hide = []}] of Object.entries(piece.moves)) {
-      const age = now-playing.get(key(piece,move));
-      if (hide.some(item => item.layer===layer.id && age>=item.at && age<item.at+item.for)) return false;
-      if (show.some(item => item.layer===layer.id && !(still && item.turning) && age>=item.at && age<item.at+item.for)) return true;
-    }
+    for (const [move, {show = []}] of Object.entries(piece.moves))
+      if (show.some(item => item.layer===layer.id && !(still && item.turning) && during(piece,move,item))) return true;
     return kept(piece,layer.id) ?? (layer.visible!==false && !(piece.hidden||[]).includes(layer.id));
   }
   // The small things a guest does again and again without being asked. They make
@@ -577,6 +579,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
       }
       if (who?.last===layer.id) held(c,who);
       c.restore();
+      if (wear && who?.wears && now-endedAt>=wear.at && topmost(piece,who,layer)) dressed(c,piece,who);
       const lid = coverOf(piece,layer.id);
       if (lid?.cover.stays && lid.cover.open===layer.id) peek(c,finds.find(item => item.id===lid.id));
     }
@@ -644,7 +647,8 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
 
   // -- Evening ----------------------------------------------------------------
   // The ending may turn the day into a blue evening that stays. A beam goes round
-  // once, slowly, and everyone it touches gets a small lantern.
+  // once, slowly, and everyone it touches gets a small lantern. Without a beam the
+  // lanterns come on by themselves, first the ones near `from`.
   const {dusk} = data.ending, glow = dusk && halo();
   function halo() {
     const picture = createCanvas(128,128), c = picture.getContext('2d'), light = c.createRadialGradient(64,64,0,64,64,64);
@@ -657,17 +661,18 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     if (!(level>0)) return;
     const shine = (x, y, r, a) => {c.globalAlpha = a;c.drawImage(glow,x-r,y-r,2*r,2*r)};
     c.save();c.globalCompositeOperation = 'multiply';c.globalAlpha = level;c.fillStyle = dusk.color;c.fillRect(0,-(data.sky?.height||0)-1,W,H+(data.sky?.height||0)+2);
-    const lit = [];
+    const lit = [], spread = beam || dusk.lantern;
     for (const item of characters) {
       if (item.lantern===false) continue;
       const [x, y] = item.lantern ? place(item.piece,item.lantern) : [item.x+item.r*.8,place(item.piece,item.feet||item.below)[1]-4];
-      const angle = Math.atan2(y-beam.y,x-beam.x), u = clamp((age-beam.at-beam.for*(angle-beam.from)/(beam.to-beam.from))/.5);
+      const far = beam ? (Math.atan2(y-beam.y,x-beam.x)-beam.from)/(beam.to-beam.from) : hypot(x-spread.from[0],y-spread.from[1])/hypot(W,H);
+      const u = clamp((age-spread.at-spread.for*far)/.5);
       if (u>0) lit.push([x,y,1+2.2*(u-1)**3+1.2*(u-1)**2]);
     }
     c.globalCompositeOperation = 'lighter';
-    for (const {x, y, r, off = []} of dusk.lights) if (!off.some(item => age>=item.at && age<item.at+item.for)) shine(x,y,r*(still ? 1 : 1+.03*sin(1.7*now+x)),level);
+    for (const {x, y, r, at = dusk.at, off = []} of dusk.lights) if (!off.some(item => age>=item.at && age<item.at+item.for)) shine(x,y,r*(still ? 1 : 1+.03*sin(1.7*now+x)),ease((age-at)/dusk.for));
     for (const [x, y, k] of lit) shine(x,y-dusk.lantern.size*.4,(dusk.lantern.glow||dusk.lantern.size*2.3)*k,.75);
-    const v = (age-beam.at)/beam.for;
+    const v = beam ? (age-beam.at)/beam.for : 0;
     if (v>0 && v<1 && !still) {
       const angle = beam.from+(beam.to-beam.from)*v, light = c.createLinearGradient(0,0,beam.length,0);
       light.addColorStop(0,'rgba(255,226,150,.42)');light.addColorStop(.55,'rgba(255,226,150,.2)');light.addColorStop(1,'rgba(255,232,160,0)');
@@ -679,6 +684,21 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     const {picture} = small.get(dusk.lantern.picture);
     for (const [x, y, k] of lit) {const h = dusk.lantern.size*k, w = h*picture.width/picture.height;c.drawImage(picture,x-w/2,y-h,w,h)}
   }
+
+  // -- Dressed up -------------------------------------------------------------
+  // The ending may put the same small thing on every head, and it stays there. It
+  // goes along with the first of the guest's layers that is there right now. A tap
+  // on that guest takes it off again.
+  const {wear} = data.ending;
+  function dressed(c, piece, who) {
+    const off = taps.get(who.id)>=endedAt+wear.at ? now-taps.get(who.id) : 0;
+    const u = Math.min(clamp((now-endedAt-wear.at-(still ? 0 : who.beat%.5))/.45),off && still ? 0 : 1-off/.3), [x, y, turn = 0, size = 1] = who.wears;
+    if (!(u>0)) return;
+    const {picture} = small.get(wear.picture), h = wear.size*size*(1+2.7*(u-1)**3+1.7*(u-1)**2), w = h*picture.width/picture.height;
+    c.save();steps(c,motions(piece,who.layers.find(id => shown(piece,piece.layers.find(layer => layer.id===id)))));
+    c.translate(x,y);c.rotate(turn);c.drawImage(picture,-w/2,-h,w,h);c.restore();
+  }
+  const topmost = (piece, who, layer) => piece.layers.filter(item => who.layers.includes(item.id) && shown(piece,item)).pop()===layer;
 
   let trip = null; // Something far away that a toy has started, and is worth following.
   const landing = []; // Prizes in the air, and who is waiting for them.
@@ -829,13 +849,13 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     // of their swing (-1 or 1), or a move part of the way through. With whole, the
     // name of the body's layer, the guest at rest moves the way the body does.
     portrait(c, id, {swing = 0, move = null, at = 0, whole = null} = {}) {
-      const who = crowd.get(id), piece = pieces.find(item => item.id===who.piece.id), kept = [now,still,new Map(playing)];
+      const who = crowd.get(id), piece = pieces.find(item => item.id===who.piece.id), before = [now,still,new Map(playing)];
       still = false;playing.clear();
       if (move) {now = 0;playing.set(key(piece,move),-at)}
       const only = move==='habit' ? who.habit.steps : move ? piece.moves[move].steps : []; // A habit is checked like a move.
       for (const layer of piece.layers) {
         if (move && (piece.moves[move]?.hide||[]).some(item => item.layer===layer.id && during(piece,move,item))) continue;
-        if (!who.layers.includes(layer.id) || !(shown(piece,layer) || only.some(step => step.layers.includes(layer.id) && layer.visible!==false))) continue;
+        if (!who.layers.includes(layer.id) || !(shown(piece,layer) || only.some(step => step.layers.includes(layer.id) && layer.visible!==false && kept(piece,layer.id)!==false))) continue;
         const like = whole || layer.id;
         c.save();
         for (const step of only) {
@@ -849,7 +869,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
         drawLayer(c,layer,bend && !whole ? bend.swing*1.5*(swing+(swing ? bend.side||0 : 0)) : 0);
         c.restore();
       }
-      now = kept[0];still = kept[1];playing.clear();for (const [k, v] of kept[2]) playing.set(k,v);
+      now = before[0];still = before[1];playing.clear();for (const [k, v] of before[2]) playing.set(k,v);
     },
     icon(c, id, x, y, size) {
       const find = finds.find(item => item.id===id), item = find || characters.find(guest => guest.id===id);

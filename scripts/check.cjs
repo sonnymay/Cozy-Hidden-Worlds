@@ -152,7 +152,7 @@ function check({scenes, sets, worlds} = load()) {
         for (const task of scene.tasks) bad(!piece.characters.some(c => c.id === task.find), task.find + ' is part of the story but travels');
       }
       for (const [name, move] of Object.entries(piece.moves)) for (const step of [...move.steps, ...move.show||[], ...move.hide||[], ...move.keep||[]]) {
-        known(step.layers || [step.layer], name);
+        known([...step.layers || [step.layer], ...[step.with||[], step.without||[]].flat()], name);
         bad(step.at+(step.for||0) <= move.length, name + ' has a step that outlasts it');
       }
       for (const t of piece.toys) bad(!t.turns || t.turns[0] === t.move && t.turns.every(move => piece.moves[move]), t.id + ' takes turns with a move that does not exist');
@@ -185,6 +185,9 @@ function check({scenes, sets, worlds} = load()) {
     for (const cue of scene.ending.cues) if (cue.line) {bad(people.includes(cue.guest), 'nobody is called ' + cue.guest);short(cue.line, 36, 'a line of the ending');}
     bad(!scene.ending.calm || scene.pieces.some(p => p.toys.some(t => t.id === scene.ending.calm && t.turns?.length % 2 === 0)), 'the ending puts back a toy that does not go there and back');
     if (scene.ending.dusk) bad(sets[scene.small]?.layers.some(l => l.id === scene.ending.dusk.lantern.picture), 'the evening needs a picture of a lantern');
+    if (scene.ending.dusk && !scene.ending.dusk.beam) bad(scene.ending.dusk.lantern.from?.length === 2 && scene.ending.dusk.lantern.for > 0 && scene.ending.dusk.lantern.at >= 0, 'an evening without a beam needs from, at and for on its lantern');
+    if (scene.ending.wear) bad(sets[scene.small]?.layers.some(l => l.id === scene.ending.wear.picture) && scene.ending.wear.size > 0 && scene.ending.wear.at >= 0, 'what everybody wears needs a small picture, a size and a time');
+    if (scene.arrival?.plays) bad(scene.pieces.some(p => p.toys.some(t => t.id === scene.arrival.plays.toy)) && scene.arrival.plays.at >= 0, 'the arrival plays a toy that does not exist');
     for (const l of scene.lookalikes||[]) bad(!l.toy || scene.pieces.some(p => p.toys.some(t => t.id === l.toy)), 'a lookalike plays a toy that does not exist');
     if (scene.party) bad(scene.party.look?.length && scene.party.duration > 4, 'the party needs a camera path and more than 4 seconds');
     for (const [name, relay] of Object.entries(scene.relays||{})) bad(relay.every > 0 && [...relay.moves, ...relay.last ? [relay.last] : []].every(([id, move]) => scene.pieces.some(p => p.id === id && p.moves[move])), name + ' passes on a move that does not exist');

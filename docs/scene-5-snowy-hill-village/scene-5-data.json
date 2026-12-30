@@ -1,1338 +1,4573 @@
 {
-  "scene": 5,
-  "name": "Snowy Hill Village",
-  "size": {
-    "width": 2304,
-    "height": 1536
-  },
-  "notes": [
-    "A plan. Nothing is painted. Every spot and size is planned on the layout sketch and must be measured again on the finished background.",
-    "Player lines: one short sentence, 36 characters at most. Clues and thanks: 32 at most.",
-    "joke is for the team only, never shown in the game.",
-    "feet = the middle of the feet. spot = the middle of the thing."
-  ],
-  "places": [
-    {
-      "id": 1,
-      "name": "Sled Slope",
-      "outline": [
-        [
-          0,
-          0
-        ],
-        [
-          1130,
-          0
-        ],
-        [
-          1130,
-          430
-        ],
-        [
-          1062,
-          480
-        ],
-        [
-          1062,
-          533
-        ],
-        [
-          1400,
-          533
-        ],
-        [
-          1385,
-          1020
-        ],
-        [
-          1250,
-          1025
-        ],
-        [
-          1250,
-          1290
-        ],
-        [
-          800,
-          1290
-        ],
-        [
-          800,
-          690
-        ],
-        [
-          290,
-          500
-        ],
-        [
-          0,
-          500
-        ]
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Snow Fort",
-      "outline": [
-        [
-          0,
-          510
-        ],
-        [
-          290,
-          510
-        ],
-        [
-          790,
-          700
-        ],
-        [
-          790,
-          1330
-        ],
-        [
-          700,
-          1536
-        ],
-        [
-          0,
-          1536
-        ]
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Cocoa Cabin",
-      "outline": [
-        [
-          1140,
-          0
-        ],
-        [
-          2304,
-          0
-        ],
-        [
-          2304,
-          525
-        ],
-        [
-          1070,
-          525
-        ],
-        [
-          1070,
-          485
-        ],
-        [
-          1140,
-          435
-        ]
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Mitten Hut",
-      "outline": [
-        [
-          1410,
-          535
-        ],
-        [
-          2304,
-          535
-        ],
-        [
-          2304,
-          1010
-        ],
-        [
-          1395,
-          1010
-        ]
-      ]
-    },
-    {
-      "id": 5,
-      "name": "Frozen Pond",
-      "outline": [
-        [
-          800,
-          1300
-        ],
-        [
-          1260,
-          1300
-        ],
-        [
-          1260,
-          1035
-        ],
-        [
-          1405,
-          1020
-        ],
-        [
-          2304,
-          1020
-        ],
-        [
-          2304,
-          1536
-        ],
-        [
-          715,
-          1536
-        ]
-      ]
-    }
-  ],
-  "mainCharacters": [
-    {
-      "id": "pip",
-      "name": "Pip",
-      "prop": "red mitten, yellow suitcase on a little sled",
-      "feet": [
-        735,
-        1290
-      ],
-      "height": 225,
-      "width": 177
-    },
-    {
-      "id": "snow-bunny",
-      "name": "Snow bunny",
-      "prop": "one red mitten",
-      "feet": [
-        1030,
-        1250
-      ],
-      "height": 560,
-      "width": 380
-    }
-  ],
-  "guests": [
-    {
-      "no": 1,
-      "id": "bear-cub",
-      "place": 1,
-      "animal": "Bear cub",
-      "prop": "the next snowball",
-      "joke": "He pushes with his nose. The snowball sticks to it. See Roll the Snowball.",
-      "feet": [
-        345,
-        305
-      ],
-      "height": 130,
-      "width": 150,
-      "inTheSketch": true
-    },
-    {
-      "no": 2,
-      "id": "white-bunny",
-      "place": 1,
-      "animal": "White bunny",
-      "prop": "bag of popcorn",
-      "joke": "She throws one up and catches a snowflake instead. She likes it.",
-      "feet": [
-        690,
-        308
-      ],
-      "height": 125,
-      "width": 90,
-      "inTheSketch": true
-    },
-    {
-      "no": 3,
-      "id": "grey-bunny",
-      "place": 1,
-      "animal": "Grey bunny",
-      "prop": "his own ears, over his eyes",
-      "joke": "He cannot look. He lifts one ear, peeks, and hides again.",
-      "feet": [
-        800,
-        316
-      ],
-      "height": 115,
-      "width": 85,
-      "inTheSketch": true
-    },
-    {
-      "no": 4,
-      "id": "raccoon",
-      "place": 1,
-      "animal": "Raccoon",
-      "prop": "little sled",
-      "joke": "The sled leaves without him. He slides after it on his bottom.",
-      "feet": [
-        945,
-        465
-      ],
-      "height": 145,
-      "width": 170,
-      "inTheSketch": true
-    },
-    {
-      "no": 5,
-      "id": "fox-sled",
-      "place": 1,
-      "animal": "Fox on a sled",
-      "prop": "steering rope",
-      "joke": "He steers left. The sled goes right.",
-      "feet": [
-        1150,
-        645
-      ],
-      "height": 150,
-      "width": 170,
-      "inTheSketch": true
-    },
-    {
-      "no": 6,
-      "id": "snow-leopard",
-      "place": 1,
-      "animal": "Snow leopard",
-      "prop": "his own long tail",
-      "joke": "He wears his tail as a scarf. Three times round, and he tips over.",
-      "feet": [
-        540,
-        205
-      ],
-      "height": 120,
-      "width": 130,
-      "inTheSketch": false
-    },
-    {
-      "no": 7,
-      "id": "reindeer",
-      "place": 1,
-      "animal": "Reindeer",
-      "prop": "four skis",
-      "joke": "He stops. The skis go on without him, then come back for him.",
-      "feet": [
-        965,
-        268
-      ],
-      "height": 165,
-      "width": 130,
-      "inTheSketch": false
-    },
-    {
-      "no": 8,
-      "id": "dachshund",
-      "place": 1,
-      "animal": "Dachshund",
-      "prop": "sled built for four",
-      "joke": "His front has arrived. His back is still coming.",
-      "feet": [
-        1310,
-        704
-      ],
-      "height": 95,
-      "width": 215,
-      "inTheSketch": false
-    },
-    {
-      "no": 9,
-      "id": "ibex",
-      "place": 1,
-      "animal": "Mountain goat",
-      "prop": "nothing at all",
-      "joke": "Nobody knows how he got up on that rock. Tap: now on one hoof.",
-      "feet": [
-        215,
-        480
-      ],
-      "height": 125,
-      "width": 100,
-      "inTheSketch": false
-    },
-    {
-      "no": 10,
-      "id": "red-panda-throw",
-      "place": 2,
-      "animal": "Red panda",
-      "prop": "a snowball",
-      "joke": "He throws it straight up. It lands on his own head.",
-      "feet": [
-        205,
-        790
-      ],
-      "height": 125,
-      "width": 120,
-      "inTheSketch": true
-    },
-    {
-      "no": 11,
-      "id": "red-panda-peek",
-      "place": 2,
-      "animal": "Red panda in hiding",
-      "prop": "an empty cooking pot",
-      "joke": "He pops up with the pot as a helmet. It slides down over his eyes.",
-      "feet": [
-        505,
-        800
-      ],
-      "height": 115,
-      "width": 105,
-      "inTheSketch": true
-    },
-    {
-      "no": 12,
-      "id": "fox-guard",
-      "place": 2,
-      "animal": "Fox at the gate",
-      "prop": "an icicle, like a guard",
-      "joke": "He salutes everybody. The end of his icicle falls off. He pretends it did not.",
-      "feet": [
-        365,
-        1065
-      ],
-      "height": 145,
-      "width": 105,
-      "inTheSketch": true
-    },
-    {
-      "no": 13,
-      "id": "fox-paws",
-      "place": 2,
-      "animal": "Fox with cold paws",
-      "prop": "his warm breath",
-      "joke": "He blows on his paws. He blows a cloud so big that he is gone.",
-      "feet": [
-        480,
-        1165
-      ],
-      "height": 140,
-      "width": 100,
-      "inTheSketch": true
-    },
-    {
-      "no": 14,
-      "id": "ermine",
-      "place": 2,
-      "animal": "White ermine",
-      "prop": "nothing you can see",
-      "joke": "White fur, white snow. You see two eyes and a black tail tip. Tap: he waves.",
-      "feet": [
-        600,
-        1130
-      ],
-      "height": 90,
-      "width": 90,
-      "inTheSketch": false
-    },
-    {
-      "no": 15,
-      "id": "mole",
-      "place": 2,
-      "animal": "Mole",
-      "prop": "tiny shovel",
-      "joke": "He digs under the wall, and always comes up in the wrong place.",
-      "feet": [
-        95,
-        1105
-      ],
-      "height": 90,
-      "width": 100,
-      "inTheSketch": false
-    },
-    {
-      "no": 16,
-      "id": "husky",
-      "place": 2,
-      "animal": "Husky",
-      "prop": "a very small snow dog",
-      "joke": "He sings to it. All the snow on the wall falls on his head.",
-      "feet": [
-        215,
-        1185
-      ],
-      "height": 140,
-      "width": 120,
-      "inTheSketch": false
-    },
-    {
-      "no": 17,
-      "id": "elephant-calf",
-      "place": 2,
-      "animal": "Baby elephant",
-      "prop": "a trunk full of snow",
-      "joke": "She breathes in the snow. Aah… choo! The wall has a new tower.",
-      "feet": [
-        130,
-        1395
-      ],
-      "height": 165,
-      "width": 160,
-      "inTheSketch": false
-    },
-    {
-      "no": 18,
-      "id": "hen",
-      "place": 2,
-      "animal": "Hen",
-      "prop": "a snowball in a nest",
-      "joke": "She waits for it to hatch. It gets smaller. She sits closer.",
-      "feet": [
-        425,
-        1330
-      ],
-      "height": 105,
-      "width": 100,
-      "inTheSketch": false
-    },
-    {
-      "no": 19,
-      "id": "cocoa-bear",
-      "place": 3,
-      "animal": "Brown bear, the cocoa maker",
-      "prop": "cup and marshmallows",
-      "joke": "One marshmallow. One more. One more. Where did the cocoa go?",
-      "feet": [
-        1535,
-        430
-      ],
-      "height": 155,
-      "width": 150,
-      "inTheSketch": true
-    },
-    {
-      "no": 20,
-      "id": "otter-blue",
-      "place": 3,
-      "animal": "Otter with a blue scarf",
-      "prop": "red mug",
-      "joke": "Cheers! All his cocoa jumps into her mug.",
-      "feet": [
-        1865,
-        505
-      ],
-      "height": 145,
-      "width": 110,
-      "inTheSketch": true
-    },
-    {
-      "no": 21,
-      "id": "otter-pink",
-      "place": 3,
-      "animal": "Otter with a pink scarf",
-      "prop": "red mug, now very full",
-      "joke": "She looks up with a big cocoa moustache. So does he.",
-      "feet": [
-        2100,
-        505
-      ],
-      "height": 145,
-      "width": 110,
-      "inTheSketch": true
-    },
-    {
-      "no": 22,
-      "id": "moose",
-      "place": 3,
-      "animal": "Moose",
-      "prop": "eight mugs on his antlers",
-      "joke": "He is the mug rack. He nods, and all the mugs swing.",
-      "feet": [
-        1283,
-        508
-      ],
-      "height": 185,
-      "width": 150,
-      "inTheSketch": false
-    },
-    {
-      "no": 23,
-      "id": "marmot",
-      "place": 3,
-      "animal": "Marmot",
-      "prop": "a mug as a bed",
-      "joke": "He wakes up, looks at the snow, and goes back in until spring.",
-      "feet": [
-        1665,
-        428
-      ],
-      "height": 85,
-      "width": 80,
-      "inTheSketch": false
-    },
-    {
-      "no": 24,
-      "id": "polar-bear",
-      "place": 3,
-      "animal": "Hot polar bear",
-      "prop": "two scarves in one paw",
-      "joke": "From the station café. He lies on the cold roof at last, and sighs.",
-      "feet": [
-        1395,
-        165
-      ],
-      "height": 125,
-      "width": 180,
-      "inTheSketch": false
-    },
-    {
-      "no": 25,
-      "id": "giraffe",
-      "place": 3,
-      "animal": "Giraffe",
-      "prop": "six scarves",
-      "joke": "One neck, six scarves. Tap: a seventh. His ears are still cold.",
-      "feet": [
-        2232,
-        515
-      ],
-      "height": 260,
-      "width": 100,
-      "inTheSketch": false
-    },
-    {
-      "no": 26,
-      "id": "frog",
-      "place": 3,
-      "animal": "Frog",
-      "prop": "a cup of cocoa",
-      "joke": "His cup is a hot bath. The marshmallow is his pillow.",
-      "feet": [
-        1983,
-        402
-      ],
-      "height": 65,
-      "width": 70,
-      "inTheSketch": false
-    },
-    {
-      "no": 27,
-      "id": "snowy-owl",
-      "place": 3,
-      "animal": "Snowy owl",
-      "prop": "very long scarf",
-      "joke": "Her head turns all the way round. The scarf goes with it.",
-      "feet": [
-        1890,
-        150
-      ],
-      "height": 95,
-      "width": 80,
-      "inTheSketch": false
-    },
-    {
-      "no": 28,
-      "id": "sheep",
-      "place": 4,
-      "animal": "Sheep, the knitter",
-      "prop": "needles, and her own wool",
-      "joke": "She knits with the wool she is wearing. A bald spot! She puts on a hat.",
-      "feet": [
-        1607,
-        955
-      ],
-      "height": 145,
-      "width": 135,
-      "inTheSketch": true
-    },
-    {
-      "no": 29,
-      "id": "mouse",
-      "place": 4,
-      "animal": "Mouse",
-      "prop": "a house-size sock",
-      "joke": "He lives in the sock. His toes come out of the hole at the other end.",
-      "feet": [
-        2010,
-        965
-      ],
-      "height": 125,
-      "width": 190,
-      "inTheSketch": true
-    },
-    {
-      "no": 30,
-      "id": "cat-boots",
-      "place": 4,
-      "animal": "Cat",
-      "prop": "four new boots",
-      "joke": "He walks as if the boots are full of water. Very high knees.",
-      "feet": [
-        1497,
-        985
-      ],
-      "height": 115,
-      "width": 84,
-      "inTheSketch": false
-    },
-    {
-      "no": 31,
-      "id": "octopus",
-      "place": 4,
-      "animal": "Octopus with a chef hat",
-      "prop": "eight mittens",
-      "joke": "He tries on all eight. One is left over. He counts again. The same hat as always.",
-      "feet": [
-        1848,
-        990
-      ],
-      "height": 125,
-      "width": 105,
-      "inTheSketch": false
-    },
-    {
-      "no": 32,
-      "id": "crocodile",
-      "place": 4,
-      "animal": "Crocodile",
-      "prop": "a sock on his long nose",
-      "joke": "He sneezes. The sock flies up and lands right back on.",
-      "feet": [
-        2208,
-        990
-      ],
-      "height": 120,
-      "width": 165,
-      "inTheSketch": false
-    },
-    {
-      "no": 33,
-      "id": "snake",
-      "place": 4,
-      "animal": "Snake",
-      "prop": "one very long sock",
-      "joke": "He bought one sock. All of him is in it.",
-      "feet": [
-        2010,
-        602
-      ],
-      "height": 60,
-      "width": 210,
-      "inTheSketch": false
-    },
-    {
-      "no": 34,
-      "id": "turtle",
-      "place": 4,
-      "animal": "Turtle",
-      "prop": "knitted shell cover",
-      "joke": "He looks like a teapot. He goes inside, and steam comes out.",
-      "feet": [
-        1737,
-        1000
-      ],
-      "height": 75,
-      "width": 100,
-      "inTheSketch": false
-    },
-    {
-      "no": 35,
-      "id": "bat",
-      "place": 4,
-      "animal": "Bat",
-      "prop": "two clothes pegs",
-      "joke": "He sleeps on the line like one more mitten. The mitten opens its eyes.",
-      "feet": [
-        1875,
-        775
-      ],
-      "height": 85,
-      "width": 60,
-      "inTheSketch": false
-    },
-    {
-      "no": 36,
-      "id": "flamingo",
-      "place": 4,
-      "animal": "Flamingo",
-      "prop": "one leg warmer",
-      "joke": "One warm leg. She changes legs. Now the other one is cold.",
-      "feet": [
-        1422,
-        980
-      ],
-      "height": 165,
-      "width": 65,
-      "inTheSketch": false
-    },
-    {
-      "no": 37,
-      "id": "penguin-blue",
-      "place": 5,
-      "animal": "Penguin in a blue hat",
-      "prop": "her flipper",
-      "joke": "He spins her around. He is the one who gets dizzy.",
-      "feet": [
-        1505,
-        1345
-      ],
-      "height": 145,
-      "width": 105,
-      "inTheSketch": true
-    },
-    {
-      "no": 38,
-      "id": "penguin-red",
-      "place": 5,
-      "animal": "Penguin in a red hat",
-      "prop": "his flipper",
-      "joke": "She lets go to take a bow. He slides away, and comes back backwards.",
-      "feet": [
-        1625,
-        1345
-      ],
-      "height": 145,
-      "width": 105,
-      "inTheSketch": true
-    },
-    {
-      "no": 39,
-      "id": "penguin-belly",
-      "place": 5,
-      "animal": "Penguin on his belly",
-      "prop": "a yellow scarf",
-      "joke": "He waves as he slides by. Poof, into the snow. Only feet.",
-      "feet": [
-        1905,
-        1425
-      ],
-      "height": 90,
-      "width": 210,
-      "inTheSketch": true
-    },
-    {
-      "no": 40,
-      "id": "hedgehog-green",
-      "place": 5,
-      "animal": "Hedgehog with a green scarf",
-      "prop": "two corks",
-      "joke": "He wants to hug her. He puts corks on his spikes first. How polite.",
-      "feet": [
-        1885,
-        1200
-      ],
-      "height": 125,
-      "width": 115,
-      "inTheSketch": true
-    },
-    {
-      "no": 41,
-      "id": "hedgehog-flower",
-      "place": 5,
-      "animal": "Hedgehog with a flower",
-      "prop": "a pink scarf",
-      "joke": "She spins so fast that she is a brown ball with a flower.",
-      "feet": [
-        2040,
-        1205
-      ],
-      "height": 125,
-      "width": 115,
-      "inTheSketch": true
-    },
-    {
-      "no": 42,
-      "id": "raccoon-hug",
-      "place": 5,
-      "animal": "Raccoon who loves the snow bunny",
-      "prop": "yellow scarf",
-      "joke": "He hugs the bunny with a run-up. It leaves a raccoon-shaped hole.",
-      "feet": [
-        1318,
-        1275
-      ],
-      "height": 140,
-      "width": 105,
-      "inTheSketch": true
-    },
-    {
-      "no": 43,
-      "id": "hippo",
-      "place": 5,
-      "animal": "Hippo",
-      "prop": "pink dance skirt",
-      "joke": "She lands as light as a feather. Everybody else bounces.",
-      "feet": [
-        1660,
-        1175
-      ],
-      "height": 170,
-      "width": 155,
-      "inTheSketch": false
-    },
-    {
-      "no": 44,
-      "id": "beaver",
-      "place": 5,
-      "animal": "Beaver, the ice cleaner",
-      "prop": "his flat tail as a mop",
-      "joke": "He cleans the ice until it shines. Then he sees his own footprints.",
-      "feet": [
-        1185,
-        1445
-      ],
-      "height": 120,
-      "width": 125,
-      "inTheSketch": false
-    },
-    {
-      "no": 45,
-      "id": "snow-monkey",
-      "place": 5,
-      "animal": "Snow monkey",
-      "prop": "hot wooden tub",
-      "joke": "Snow falls on his head. He puts a towel on top, and on the snow too.",
-      "feet": [
-        2222,
-        1385
-      ],
-      "height": 165,
-      "width": 125,
-      "inTheSketch": false
-    }
-  ],
-  "finds": [
-    {
-      "letter": "A",
-      "id": "ear-muffs",
-      "place": 1,
-      "name": "Fluffy ear muffs",
-      "hides": "On the berry bush next to the bunnies. Two red pompoms between the red berries.",
-      "clue": "Two berries hold hands.",
-      "spot": [
-        605,
-        262
-      ],
-      "size": 58,
-      "storyStep": 1
-    },
-    {
-      "letter": "B",
-      "id": "snowshoe",
-      "place": 1,
-      "name": "Snowshoe",
-      "hides": "Under the snow on the ball’s track. The rolling snowball uncovers it.",
-      "clue": "The big ball rolls over it.",
-      "spot": [
-        705,
-        515
-      ],
-      "size": 62,
-      "thanksFrom": 6,
-      "thanks": "Big feet! No more sinking."
-    },
-    {
-      "letter": "C",
-      "id": "thermometer",
-      "place": 1,
-      "name": "Thermometer",
-      "hides": "In the row of red and white ski poles, like one more pole.",
-      "clue": "It knows how cold you are.",
-      "spot": [
-        1092,
-        395
-      ],
-      "size": 54,
-      "thanksFrom": 7,
-      "thanks": "Brr! I knew it."
-    },
-    {
-      "letter": "D",
-      "id": "domino",
-      "place": 2,
-      "name": "Domino",
-      "hides": "In the fort wall, as one more snow brick.",
-      "clue": "One snow brick has dots.",
-      "spot": [
-        130,
-        930
-      ],
-      "size": 52,
-      "thanksFrom": 11,
-      "thanks": "There it is! Your turn."
-    },
-    {
-      "letter": "E",
-      "id": "paper-crown",
-      "place": 2,
-      "name": "Paper crown",
-      "hides": "On top of the big tower, on one of the square teeth.",
-      "clue": "Wear it, and you are king.",
-      "spot": [
-        432,
-        592
-      ],
-      "size": 56,
-      "thanksFrom": 14,
-      "thanks": "Now you can see me!"
-    },
-    {
-      "letter": "F",
-      "id": "knitted-heart",
-      "place": 2,
-      "name": "Knitted heart",
-      "hides": "On the string of little flags, between two red ones.",
-      "clue": "One flag is full of love.",
-      "spot": [
-        560,
-        655
-      ],
-      "size": 46,
-      "storyStep": 4
-    },
-    {
-      "letter": "G",
-      "id": "cinnamon-stick",
-      "place": 3,
-      "name": "Cinnamon stick",
-      "hides": "In the log wall. Its round end looks like one more log.",
-      "clue": "One log smells like cake.",
-      "spot": [
-        1768,
-        345
-      ],
-      "size": 46,
-      "thanksFrom": 19,
-      "thanks": "Now it is real cocoa!"
-    },
-    {
-      "letter": "H",
-      "id": "whisk",
-      "place": 3,
-      "name": "Whisk",
-      "hides": "In the row of icicles under the cabin roof.",
-      "clue": "It makes milk fluffy.",
-      "spot": [
-        1965,
-        272
-      ],
-      "size": 56,
-      "thanksFrom": 21,
-      "thanks": "More foam! More moustache!"
-    },
-    {
-      "letter": "I",
-      "id": "hot-water-bottle",
-      "place": 3,
-      "name": "Hot-water bottle",
-      "hides": "On the shelf with the honey jars, standing up like a jar.",
-      "clue": "It gives your tummy a hug.",
-      "spot": [
-        1402,
-        345
-      ],
-      "size": 50,
-      "storyStep": 3
-    },
-    {
-      "letter": "J",
-      "id": "red-mitten",
-      "place": 4,
-      "name": "Red mitten",
-      "hides": "On the washing line. All the others hang in pairs.",
-      "clue": "One of us has no partner.",
-      "spot": [
-        1965,
-        738
-      ],
-      "size": 56,
-      "storyStep": 2
-    },
-    {
-      "letter": "K",
-      "id": "thimble",
-      "place": 4,
-      "name": "Thimble",
-      "hides": "On the end of the wooden drying pole, like a cap.",
-      "clue": "A tiny hat for one finger.",
-      "spot": [
-        2236,
-        655
-      ],
-      "size": 44,
-      "thanksFrom": 28,
-      "thanks": "No more ouch! Thank you."
-    },
-    {
-      "letter": "L",
-      "id": "tape-measure",
-      "place": 4,
-      "name": "Tape measure",
-      "hides": "In the yarn basket. A yellow roll between the yellow balls.",
-      "clue": "This yarn can count.",
-      "spot": [
-        1757,
-        850
-      ],
-      "size": 50,
-      "thanksFrom": 33,
-      "thanks": "How long am I? Very."
-    },
-    {
-      "letter": "M",
-      "id": "hand-mirror",
-      "place": 5,
-      "name": "Hand mirror",
-      "hides": "Flat on the ice, like a shiny spot.",
-      "clue": "One bit of ice looks back.",
-      "spot": [
-        1762,
-        1300
-      ],
-      "size": 54,
-      "thanksFrom": 43,
-      "thanks": "Oh! Who is that star?"
-    },
-    {
-      "letter": "N",
-      "id": "sausage-stick",
-      "place": 5,
-      "name": "Sausage on a stick",
-      "hides": "In the brown cattails at the edge of the pond.",
-      "clue": "One cattail tastes good.",
-      "spot": [
-        1035,
-        1392
-      ],
-      "size": 58,
-      "thanksFrom": 45,
-      "thanks": "Best bath snack ever."
-    },
-    {
-      "letter": "O",
-      "id": "record",
-      "place": 5,
-      "name": "Music record",
-      "hides": "On the ice, next to the round fishing holes.",
-      "clue": "One dark hole knows a song.",
-      "spot": [
-        2085,
-        1330
-      ],
-      "size": 54,
-      "thanksFrom": 40,
-      "thanks": "Our song! Shall we dance?"
-    }
-  ],
-  "lookAlikes": [
-    {
-      "id": "tennis-racket",
-      "name": "Tennis racket",
-      "looksLike": "snowshoe",
-      "place": 1,
-      "difference": "has a long handle, and the strings are straight",
-      "spot": [
-        345,
-        482
-      ],
-      "size": 60,
-      "lineFrom": 9,
-      "line": "Wrong foot. Wrong sport."
-    },
-    {
-      "id": "dice",
-      "name": "White dice",
-      "looksLike": "domino",
-      "place": 2,
-      "difference": "a square with one dot on each side you see",
-      "spot": [
-        660,
-        905
-      ],
-      "size": 46,
-      "lineFrom": 12,
-      "line": "Only one dot. I counted."
-    },
-    {
-      "id": "oven-mitt",
-      "name": "Red oven mitt",
-      "looksLike": "red-mitten",
-      "place": 3,
-      "difference": "long, quilted, with a loop to hang it on",
-      "spot": [
-        1690,
-        312
-      ],
-      "size": 54,
-      "lineFrom": 19,
-      "line": "Hot pots only, please!"
-    },
-    {
-      "id": "yellow-snail",
-      "name": "Yellow snail",
-      "looksLike": "tape-measure",
-      "place": 4,
-      "difference": "yellow and rolled up, but it has a face",
-      "spot": [
-        1560,
-        745
-      ],
-      "size": 48,
-      "lineFrom": 28,
-      "line": "Shh. He lives here."
-    },
-    {
-      "id": "licorice-wheel",
-      "name": "Licorice wheel",
-      "looksLike": "record",
-      "place": 5,
-      "difference": "a black spiral with a loose end, no hole in the middle",
-      "spot": [
-        1368,
-        1408
-      ],
-      "size": 50,
-      "lineFrom": 37,
-      "line": "You can eat that one!"
-    }
-  ],
-  "story": {
-    "opening": [
-      "Look! A big snow bunny!",
-      "Achoo! He is so cold!"
+ "scene": 5,
+ "name": "Snowy Hill Village",
+ "size": [
+  2304,
+  1536
+ ],
+ "status": "Complete. Everything for Scene 5 is in this zip and ready to wire: the background, all 45 guests, 15 finds, 5 look-alikes, Pip, the snow bunny, Dragon Egg 4, the hamster peddler, the squirrel fisher and all pieces for the snowball roll and the ending.",
+ "decidedBySonny": {
+  "date": "December 29",
+  "story": "The story of the cold snow bunny is approved.",
+  "eggs": "Egg 3 stays for the harbor. Egg 4 goes in Snowy Hill Village.",
+  "hiddenExtras": "The hamster peddler and the squirrel fisher are both in Scene 5."
+ },
+ "notes": [
+  "Every file name starts with its folder in scene-5-ready.zip.",
+  "Guests and finds share one 1320 x 880 canvas on pink #FF00FF. The background files, the steam and the extras (not heap-of-snow) are see-through or have no pink.",
+  "canvasScale = size of the whole canvas in the scene. canvasTopLeft = where the top left corner of the canvas lands.",
+  "flip true = mirror the canvas left to right first. A move to the left or right in tap is meant as painted, so mirror it too.",
+  "turn = degrees, counter-clockwise.",
+  "files = draw order, back to front. drawOrder = the whole scene, back to front.",
+  "Player lines: one short sentence, 36 characters at most. Clues and thanks: 32 at most.",
+  "joke and tap are for the team only, never shown in the game.",
+  "If a tap hits a find and a guest at the same time, the find wins.",
+  "The purple mitten of the octopus is on purpose: the find is the only red mitten in the Mitten Hut."
+ ],
+ "outline": {
+  "decided": "Sonny said yes on December 28: style B, from Scene 4 on",
+  "what": "a thin dark line, drawn by code around the finished guest with everything he holds: one line around all his files together",
+  "color": "#552F17",
+  "guestsAndMainCharacters": 2,
+  "snowBunny": 0,
+  "findsAndLookAlikes": 0,
+  "unit": "scene pixels",
+  "duringATap": "a piece that moves away from him keeps its own line; a piece in front of his own body gets no line",
+  "fishingLine": "The squirrel's fishing line (2g) gets no line from the game. He, his rod and his backpack get one line together.",
+  "alsoWithLine": "the cold fox's breath cloud and the elephant's snow: they are white on white snow",
+  "snowBunnyNote": "The big snow bunny has his own thicker line in the picture, so the game adds none. The five little ones, the rolling ball and its feet do get the 2 px line.",
+  "never": "around finds, look-alikes, steam, snowflake, footprints, cocoa drops, foam moustache, heaps of snow, the new tower, the raccoon-shaped hole, front pieces, the snow cloud, the sneeze puff, the crumbs, the lanterns, the snowball that hides Egg 4"
+ },
+ "places": [
+  {
+   "id": 1,
+   "name": "Sled Slope",
+   "outline": [
+    [
+     0,
+     0
     ],
-    "steps": [
-      {
-        "step": 1,
-        "find": "ear-muffs",
-        "bunny": "Pip throws them up. They grow in the air and land on his ears.",
-        "line": "Now his ears are warm."
-      },
-      {
-        "step": 2,
-        "find": "red-mitten",
-        "bunny": "It grows onto his bare paw. He claps, and snow flies.",
-        "line": "Now both paws are warm."
-      },
-      {
-        "step": 3,
-        "find": "hot-water-bottle",
-        "bunny": "He holds it on his tummy and sighs. Then his nose wiggles.",
-        "line": "A warm tummy! But… achoo!"
-      },
-      {
-        "step": 4,
-        "find": "knitted-heart",
-        "bunny": "It lands on his chest and glows. He opens his arms wide.",
-        "line": "He only needed a hug!"
-      }
+    [
+     1135,
+     0
     ],
-    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
-  },
-  "rollTheSnowball": {
-    "tap": [
-      "bear-cub",
-      "the small snowball",
-      "the track"
+    [
+     1160,
+     250
     ],
-    "seconds": 5,
-    "path": [
-      {
-        "spot": [
-          425,
-          275
-        ],
-        "radius": 42
-      },
-      {
-        "spot": [
-          572,
-          427
-        ],
-        "radius": 82
-      },
-      {
-        "spot": [
-          850,
-          610
-        ],
-        "radius": 125
-      },
-      {
-        "spot": [
-          1010,
-          820
-        ],
-        "radius": 150
-      }
+    [
+     1175,
+     400
     ],
-    "endings": [
-      {
-        "name": "A big snow bunny",
-        "what": "He pops up one ear at a time, and waves with both arms."
-      },
-      {
-        "name": "Somebody was in the way",
-        "what": "The bunny looks down. The raccoon and his sled pop out of its tummy. Both wave."
-      },
-      {
-        "name": "Upside down",
-        "what": "He lands on his ears and waves with a foot. Then he flips over."
-      },
-      {
-        "name": "Too many ears",
-        "what": "Four ears come up. He looks surprised, and pushes two back in."
-      },
-      {
-        "name": "Five little ones",
-        "what": "A row of five tiny snow bunnies hops out from behind him. They wave one after another."
-      },
-      {
-        "name": "Too sleepy",
-        "what": "The ball stops halfway. Two feet come out, and it walks the rest."
-      }
+    [
+     1175,
+     528
     ],
-    "rule": "The first visit plays ending 1 by itself. Then one per tap, in this order from 2, and from the start again.",
-    "uncovers": "snowshoe"
-  },
-  "ending": {
-    "starts": "when the 15th find is in the tray",
-    "about": "18 seconds",
-    "steps": [
-      "If a snowball is rolling, it arrives first.",
-      "The knitted heart flies from the tray to the snow bunny’s chest. It glows. He opens his arms.",
-      "Pip runs, jumps, and hugs his tummy.",
-      "The sky turns soft evening blue. Lights come on in the fort, the hut and the cabin, one after another.",
-      "One friend comes from each place to join the hug: the bear cub, the ermine, the hot polar bear, the mouse and the raccoon. A small lantern pops up beside everybody else.",
-      "The snow bunny folds his arms around them all. “Now everybody is warm.”",
-      "Big soft snowflakes fall, slowly.",
-      "His nose wiggles. Achoo! A soft puff of snow. Everybody in the village now has two little snow bunny ears."
+    [
+     1412,
+     562
     ],
-    "lines": [
-      {
-        "withStep": 6,
-        "line": "Now everybody is warm."
-      }
+    [
+     1402,
+     720
     ],
-    "after": "The village stays in evening light and every joke still works."
-  },
-  "hiddenExtras": {
-    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
-    "items": [
-      {
-        "name": "Squirrel fisher",
-        "feet": [
-          1484,
-          1165
-        ],
-        "height": 105,
-        "width": 85
-      },
-      {
-        "name": "Hamster peddler",
-        "feet": [
-          862,
-          1440
-        ],
-        "height": 150,
-        "width": 120
-      },
-      {
-        "name": "Dragon Egg 4",
-        "feet": [
-          285,
-          1320
-        ],
-        "height": 95,
-        "width": 120
-      }
+    [
+     1320,
+     870
+    ],
+    [
+     1328,
+     1008
+    ],
+    [
+     1242,
+     1100
+    ],
+    [
+     1242,
+     1292
+    ],
+    [
+     835,
+     1292
+    ],
+    [
+     835,
+     1000
+    ],
+    [
+     828,
+     805
+    ],
+    [
+     645,
+     592
+    ],
+    [
+     440,
+     572
+    ],
+    [
+     0,
+     572
     ]
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Snow Fort",
+   "outline": [
+    [
+     0,
+     574
+    ],
+    [
+     440,
+     574
+    ],
+    [
+     643,
+     596
+    ],
+    [
+     824,
+     808
+    ],
+    [
+     832,
+     1000
+    ],
+    [
+     832,
+     1330
+    ],
+    [
+     870,
+     1400
+    ],
+    [
+     800,
+     1536
+    ],
+    [
+     0,
+     1536
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Cocoa Cabin",
+   "outline": [
+    [
+     1140,
+     0
+    ],
+    [
+     2304,
+     0
+    ],
+    [
+     2304,
+     572
+    ],
+    [
+     2140,
+     568
+    ],
+    [
+     2118,
+     541
+    ],
+    [
+     1960,
+     520
+    ],
+    [
+     1900,
+     524
+    ],
+    [
+     1780,
+     480
+    ],
+    [
+     1700,
+     520
+    ],
+    [
+     1415,
+     552
+    ],
+    [
+     1180,
+     526
+    ],
+    [
+     1180,
+     400
+    ],
+    [
+     1165,
+     250
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Mitten Hut",
+   "outline": [
+    [
+     1415,
+     565
+    ],
+    [
+     1700,
+     526
+    ],
+    [
+     1780,
+     484
+    ],
+    [
+     1900,
+     528
+    ],
+    [
+     1960,
+     524
+    ],
+    [
+     2116,
+     545
+    ],
+    [
+     2138,
+     572
+    ],
+    [
+     2304,
+     576
+    ],
+    [
+     2304,
+     1014
+    ],
+    [
+     1480,
+     1016
+    ],
+    [
+     1332,
+     1008
+    ],
+    [
+     1325,
+     872
+    ],
+    [
+     1406,
+     724
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Frozen Pond",
+   "outline": [
+    [
+     1246,
+     1104
+    ],
+    [
+     1332,
+     1012
+    ],
+    [
+     1480,
+     1018
+    ],
+    [
+     2304,
+     1016
+    ],
+    [
+     2304,
+     1536
+    ],
+    [
+     805,
+     1536
+    ],
+    [
+     875,
+     1400
+    ],
+    [
+     845,
+     1296
+    ],
+    [
+     1246,
+     1296
+    ]
+   ]
   }
+ ],
+ "background": {
+  "file": "background/background-snowy-village.png",
+  "at": [
+   0,
+   0
+  ],
+  "frontPieces": [
+   {
+    "file": "background/front-fort-wall.png",
+    "topLeft": [
+     65,
+     760
+    ]
+   },
+   {
+    "file": "background/front-counter.png",
+    "topLeft": [
+     1378,
+     416
+    ]
+   },
+   {
+    "file": "background/front-hut-chimney.png",
+    "topLeft": [
+     2135,
+     500
+    ]
+   },
+   {
+    "file": "background/front-basket.png",
+    "topLeft": [
+     1693,
+     859
+    ]
+   }
+  ],
+  "changedByClaude": [
+   "washing line: the yellow pair is gone, its left peg stays, so the red mitten and the bat fit",
+   "two broken white lines on the blue mittens are clean now",
+   "one honey jar is gone, the hot-water bottle stands there",
+   "nine round log ends have clean wood rings, the scribbles looked like letters"
+  ]
+ },
+ "drawOrder": [
+  "finds and look-alikes, not the domino",
+  "background/front-basket.png",
+  "polar-bear",
+  "snow-leopard",
+  "snowy-owl",
+  "reindeer",
+  "mountain-goat",
+  "bear-cub",
+  "white-bunny",
+  "grey-bunny",
+  "cocoa-bear",
+  "background/front-counter.png",
+  "marmot",
+  "blue-otter",
+  "pink-otter",
+  "cocoa-frog",
+  "raccoon",
+  "moose",
+  "giraffe",
+  "background/front-hut-chimney.png",
+  "snake",
+  "sled-fox",
+  "dachshund",
+  "bat",
+  "red-panda-snowball",
+  "red-panda-pot",
+  "background/front-fort-wall.png",
+  "domino",
+  "mouse",
+  "sheep",
+  "flamingo",
+  "octopus",
+  "crocodile",
+  "turtle",
+  "cat-boots",
+  "ermine",
+  "guard-fox",
+  "mole",
+  "dragon-egg-4",
+  "squirrel-fisher",
+  "hen",
+  "husky",
+  "hippo",
+  "hedgehog-green",
+  "hedgehog-flower",
+  "snow-bunny",
+  "raccoon-hug",
+  "pip",
+  "penguin-red",
+  "penguin-blue",
+  "cold-fox",
+  "baby-elephant",
+  "snow-monkey",
+  "beaver",
+  "penguin-belly",
+  "hamster-peddler"
+ ],
+ "mainCharacters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "prop": "red mitten with one white snowflake, her yellow suitcase on a little sled",
+   "feet": [
+    742,
+    1290
+   ],
+   "height": 224,
+   "width": 154,
+   "widthWithTheSled": 289,
+   "painted": true,
+   "wiring": {
+    "files": [
+     "main/pip-sled.png",
+     "main/pip-body.png"
+    ],
+    "canvasScale": 0.2841,
+    "canvasTopLeft": [
+     504.8,
+     1053.6
+    ],
+    "oneLineAroundBoth": 2,
+    "wholePicture": "main/pip-in-the-snow.png",
+    "tap": "She hops twice, 12 px high, and waves her mitten. The sled stays in the snow. The suitcase is part of the sled.",
+    "hug": {
+     "file": "main/pip-hugging.png",
+     "canvasScale": 0.2841,
+     "canvasTopLeft": [
+      847.4,
+      958.5
+     ],
+     "line": 2,
+     "layer": "in front of the snow bunny's body, ear muffs and heart, behind his two holding arms",
+     "sled": "main/pip-sled.png stays where it is"
+    }
+   }
+  },
+  {
+   "id": "snow-bunny",
+   "name": "Snow bunny",
+   "prop": "one red mitten with one white snowflake, his other paw is bare until step 2",
+   "feet": [
+    1030,
+    1250
+   ],
+   "height": 560,
+   "width": 445,
+   "painted": true,
+   "wiring": {
+    "files": [
+     "main/snow-bunny-ear-left.png",
+     "main/snow-bunny-ear-right.png",
+     "main/snow-bunny-arm-left.png",
+     "main/snow-bunny-arm-right.png",
+     "main/snow-bunny-body.png"
+    ],
+    "canvasScale": 0.7071,
+    "canvasTopLeft": [
+     583.8,
+     658.2
+    ],
+    "line": 0,
+    "wholePicture": "main/snow-bunny-waving.png",
+    "allPiecesBackToFront": [
+     "main/snow-bunny-ear-left.png",
+     "main/snow-bunny-ear-right.png",
+     "main/snow-bunny-arm-left.png",
+     "main/snow-bunny-second-mitten.png",
+     "main/snow-bunny-arm-right.png",
+     "main/snow-bunny-body.png",
+     "main/snow-bunny-ear-muffs.png",
+     "main/snow-bunny-bottle.png",
+     "main/snow-bunny-holding-arm-left.png",
+     "main/snow-bunny-holding-arm-right.png",
+     "main/snow-bunny-heart.png"
+    ],
+    "note": "All pieces share one canvas, one scale and one top left corner. Only turn them, never move them.",
+    "faces": {
+     "smile": "main/snow-bunny-body.png",
+     "worried": "main/snow-bunny-body-worried.png",
+     "laughing": "main/snow-bunny-body-laughing.png",
+     "sneezing": "main/snow-bunny-body-sneeze.png",
+     "sleepy": "main/snow-bunny-body-sleepy.png",
+     "how": "All five are the same body with another face. Show one of the five."
+    },
+    "sneeze": {
+     "face": "main/snow-bunny-body-sneeze.png",
+     "puff": {
+      "file": "ending/15-sneeze-puff.png",
+      "canvasScale": 0.3,
+      "canvasTopLeft": [
+       942.8,
+       782.0
+      ],
+      "line": 0,
+      "turn": -10,
+      "turnAroundOnTheCanvas": [
+       364,
+       440
+      ],
+      "how": "It comes out of his mouth, from 40 to 100 percent in 0.3 seconds, in front of everything. Then it gets thin."
+     },
+     "seconds": 1,
+     "when": [
+      "the opening line: Achoo! He is so cold!",
+      "after step 3: A warm tummy! But… achoo!",
+      "the last sneeze of the ending"
+     ],
+     "how": "Use this body instead of the other one. His ears turn 8 degrees out, the ear muffs hop 8 px. Then his normal face comes back."
+    },
+    "turnAroundOnTheCanvas": {
+     "ear-left": [
+      630.0,
+      239.0
+     ],
+     "ear-right": [
+      749.0,
+      247.0
+     ],
+     "arm-left": [
+      486.0,
+      510.0
+     ],
+     "arm-right": [
+      777.0,
+      518.0
+     ],
+     "holding-arm-left": [
+      478.0,
+      510.0
+     ],
+     "holding-arm-right": [
+      784.0,
+      510.0
+     ]
+    },
+    "testedTurns": {
+     "ears": "8 degrees left and right",
+     "armsThatWave": "14 degrees up and down",
+     "armsThatHold": "6 degrees out"
+    },
+    "secondMitten": "It turns together with arm-left, around the same point.",
+    "idle": "He breathes: 1 percent taller and back, around his feet. Now and then one ear turns 8 degrees.",
+    "tap": "Nose boop: he leans 5 degrees to you around his feet and gets 3 percent bigger. Then he waves with the arm that is free.",
+    "looks": [
+     {
+      "when": "the scene opens",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-arm-left.png",
+       "main/snow-bunny-arm-right.png",
+       "main/snow-bunny-body.png"
+      ],
+      "what": "He waves three times. Achoo! (see sneeze). Then he is cold: show cold.png alone for 3 seconds. It shivers by code, 2 px left and right. Then he waves again.",
+      "coldPicture": "main/snow-bunny-cold.png"
+     },
+     {
+      "when": "after step 1, ear muffs",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-arm-left.png",
+       "main/snow-bunny-arm-right.png",
+       "main/snow-bunny-body.png",
+       "main/snow-bunny-ear-muffs.png"
+      ],
+      "what": "The ear muffs fit on cold.png too, right on top of it. With ear muffs on, his arms rest 10 degrees further out, so the paws stay in sight."
+     },
+     {
+      "when": "after step 2, second mitten",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-arm-left.png",
+       "main/snow-bunny-second-mitten.png",
+       "main/snow-bunny-arm-right.png",
+       "main/snow-bunny-body.png",
+       "main/snow-bunny-ear-muffs.png"
+      ],
+      "what": "He claps with the laughing face. From now on cold.png is not used any more."
+     },
+     {
+      "when": "after step 3, hot-water bottle",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-arm-right.png",
+       "main/snow-bunny-body.png",
+       "main/snow-bunny-ear-muffs.png",
+       "main/snow-bunny-bottle.png",
+       "main/snow-bunny-holding-arm-left.png"
+      ],
+      "what": "One arm holds the bottle, the other one still waves. Hide arm-left and second-mitten. For his sneeze see sneeze."
+     },
+     {
+      "when": "step 4, the hug",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-body-laughing.png",
+       "main/snow-bunny-ear-muffs.png",
+       "main/snow-bunny-heart.png",
+       "main/pip-hugging.png",
+       "main/snow-bunny-holding-arm-left.png",
+       "main/snow-bunny-holding-arm-right.png"
+      ],
+      "what": "Both arms turn 6 degrees out, so Pip's face stays free. No bottle during the hug: Pip is his hot-water bottle now."
+     },
+     {
+      "when": "after the ending, for good",
+      "files": [
+       "main/snow-bunny-ear-left.png",
+       "main/snow-bunny-ear-right.png",
+       "main/snow-bunny-body-laughing.png",
+       "main/snow-bunny-ear-muffs.png",
+       "main/snow-bunny-bottle.png",
+       "main/snow-bunny-holding-arm-left.png",
+       "main/snow-bunny-holding-arm-right.png",
+       "main/snow-bunny-heart.png"
+      ],
+      "wholePicture": "main/snow-bunny-warm-and-happy.png",
+      "what": "Warm and happy. When he waves, use arm-right instead of holding-arm-right."
+     }
+    ]
+   }
+  }
+ ],
+ "guests": [
+  {
+   "no": 1,
+   "id": "bear-cub",
+   "place": 1,
+   "animal": "Bear cub",
+   "prop": "the next snowball",
+   "joke": "He pushes with his nose. The snowball sticks to it. See Roll the Snowball.",
+   "feet": [
+    372,
+    300
+   ],
+   "height": 130,
+   "width": 150,
+   "boxInTheScene": [
+    297.0,
+    170.0,
+    447.0,
+    300.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/1c-snowball.png",
+     "slope/1b-bear-cub-body.png"
+    ],
+    "canvasScale": 0.205,
+    "canvasTopLeft": [
+     236.8,
+     145.0
+    ],
+    "tap": "He starts Roll the Snowball: the ball (1c) rolls away along the path and grows. See rollTheSnowball. After 5 seconds a new small ball pops up at his nose."
+   },
+   "ending": "comes to the hug, see ending: groupHug. No lantern."
+  },
+  {
+   "no": 2,
+   "id": "white-bunny",
+   "place": 1,
+   "animal": "White bunny",
+   "prop": "bag of popcorn",
+   "joke": "She throws one up and catches a snowflake instead. She likes it.",
+   "feet": [
+    766,
+    350
+   ],
+   "height": 125,
+   "width": 86,
+   "boxInTheScene": [
+    723.0,
+    225.0,
+    809.0,
+    350.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/2e-white-bunny-holding.png",
+     "slope/2c-popcorn-bag.png",
+     "slope/2d-white-bunny-front-paws.png"
+    ],
+    "canvasScale": 0.171,
+    "canvasTopLeft": [
+     652.9,
+     212.5
+    ],
+    "tap": "One popcorn (in 2c, cut box 806, 420, 862, 476) jumps up 150 canvas px and falls back. A snowflake floats down and lands on her nose. She hops.",
+    "filesForTheTap": [
+     "slope/2c-popcorn-bag.png",
+     "extras/snowflake.png"
+    ],
+    "inTheScene": {
+     "snowflakeMiddle": [
+      766,
+      287
+     ],
+     "snowflakeScale": 0.26
+    }
+   },
+   "lanternSpot": [
+    708,
+    354
+   ]
+  },
+  {
+   "no": 3,
+   "id": "grey-bunny",
+   "place": 1,
+   "animal": "Grey bunny",
+   "prop": "his own ears, over his eyes",
+   "joke": "He cannot look. He lifts one ear, peeks, and hides again.",
+   "feet": [
+    840,
+    364
+   ],
+   "height": 120,
+   "width": 91,
+   "boxInTheScene": [
+    795.0,
+    244.0,
+    886.0,
+    364.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/3b-grey-bunny-body.png",
+     "slope/3c-floppy-ear.png"
+    ],
+    "canvasScale": 0.16,
+    "canvasTopLeft": [
+     734.5,
+     231.7
+    ],
+    "flip": true,
+    "tap": "The ear (3c) turns 48 degrees to the left around canvas point 745, 120. He peeks for 1 second. Then the ear falls back over his eye.",
+    "filesForTheTap": [
+     "slope/3c-floppy-ear.png"
+    ]
+   },
+   "lanternSpot": [
+    899,
+    368
+   ]
+  },
+  {
+   "no": 4,
+   "id": "raccoon",
+   "place": 1,
+   "animal": "Raccoon",
+   "prop": "little sled",
+   "joke": "The sled leaves without him. He slides after it on his bottom.",
+   "feet": [
+    905,
+    512
+   ],
+   "height": 145,
+   "width": 125,
+   "boxInTheScene": [
+    845.0,
+    367.0,
+    970.0,
+    512.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/4c-little-sled.png",
+     "slope/4b-raccoon-body.png"
+    ],
+    "canvasScale": 0.205,
+    "canvasTopLeft": [
+     772.5,
+     349.6
+    ],
+    "tap": "The sled (4c) slides 430 canvas px to the right and 150 down, alone. Half a second later he (4b) slides after it on his bottom. Then both go back up.",
+    "filesForTheTap": [
+     "slope/4c-little-sled.png",
+     "slope/4b-raccoon-body.png"
+    ]
+   },
+   "lanternSpot": [
+    980,
+    516
+   ]
+  },
+  {
+   "no": 5,
+   "id": "sled-fox",
+   "place": 1,
+   "animal": "Fox on a sled",
+   "prop": "steering rope",
+   "joke": "He steers left. The sled goes right.",
+   "feet": [
+    1150,
+    645
+   ],
+   "height": 150,
+   "width": 157,
+   "boxInTheScene": [
+    1077.0,
+    495.0,
+    1234.0,
+    645.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/5c-steering-sled.png",
+     "slope/5b-fox-body.png",
+     "slope/5d-sled-rope-front.png"
+    ],
+    "canvasScale": 0.213,
+    "canvasTopLeft": [
+     1015.2,
+     476.3
+    ],
+    "tap": "He and the rope (5b, 5d) lean 6 degrees to the left. The sled (5c) turns 6 degrees the other way, and all of them slide 160 canvas px to the right. Then back.",
+    "filesForTheTap": [
+     "slope/5c-steering-sled.png",
+     "slope/5b-fox-body.png",
+     "slope/5d-sled-rope-front.png"
+    ]
+   },
+   "lanternSpot": [
+    1065,
+    652
+   ]
+  },
+  {
+   "no": 6,
+   "id": "snow-leopard",
+   "place": 1,
+   "animal": "Snow leopard",
+   "prop": "his own long tail",
+   "joke": "He wears his tail as a scarf. Three times round, and he tips over.",
+   "feet": [
+    505,
+    212
+   ],
+   "height": 120,
+   "width": 93,
+   "boxInTheScene": [
+    459.0,
+    92.0,
+    552.0,
+    212.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/6a-snow-leopard-whole.png"
+    ],
+    "canvasScale": 0.164,
+    "canvasTopLeft": [
+     396.9,
+     78.7
+    ],
+    "tap": "Show 6b and 6c: his tail goes around him one more time. Then he tips over to the right, 84 degrees around canvas point 660, 700, and stands up again.",
+    "filesForTheTap": [
+     "slope/6b-snow-leopard-body.png",
+     "slope/6c-tail-one-more-round.png"
+    ]
+   },
+   "lanternSpot": [
+    443,
+    216
+   ]
+  },
+  {
+   "no": 7,
+   "id": "reindeer",
+   "place": 1,
+   "animal": "Reindeer",
+   "prop": "four skis",
+   "joke": "He stops. The skis go on without him, then come back for him.",
+   "feet": [
+    985,
+    268
+   ],
+   "height": 165,
+   "width": 131,
+   "boxInTheScene": [
+    919.0,
+    103.0,
+    1051.0,
+    268.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/7c-four-skis.png",
+     "slope/7b-reindeer-body.png",
+     "slope/7d-ski-straps-front.png"
+    ],
+    "canvasScale": 0.211,
+    "canvasTopLeft": [
+     843.9,
+     92.9
+    ],
+    "tap": "The skis (7c, 7d) go on without him, 420 canvas px to the left. He (7b) stands in the snow and looks after them. Then they come back under his hooves.",
+    "filesForTheTap": [
+     "slope/7c-four-skis.png",
+     "slope/7b-reindeer-body.png",
+     "slope/7d-ski-straps-front.png"
+    ]
+   },
+   "lanternSpot": [
+    1066,
+    270
+   ]
+  },
+  {
+   "no": 8,
+   "id": "dachshund",
+   "place": 1,
+   "animal": "Dachshund",
+   "prop": "sled built for four",
+   "joke": "His front has arrived. His back is still coming.",
+   "feet": [
+    1290,
+    705
+   ],
+   "height": 93,
+   "width": 215,
+   "boxInTheScene": [
+    1198.0,
+    612.0,
+    1413.0,
+    705.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/8c-long-sled.png",
+     "slope/8b-dachshund-body.png",
+     "slope/8d-sled-pegs-front.png"
+    ],
+    "canvasScale": 0.1805,
+    "canvasTopLeft": [
+     1186.7,
+     574.5
+    ],
+    "tap": "All three files stretch to 116 percent from the right end: his nose is there, his back is not. Then the back snaps after it, and he slides home."
+   },
+   "lanternSpot": [
+    1183,
+    709
+   ]
+  },
+  {
+   "no": 9,
+   "id": "mountain-goat",
+   "place": 1,
+   "animal": "Mountain goat",
+   "prop": "nothing at all",
+   "joke": "Nobody knows how he got up on that rock. Tap: now on one hoof.",
+   "feet": [
+    802,
+    268
+   ],
+   "height": 210,
+   "width": 113,
+   "boxInTheScene": [
+    745.0,
+    59.0,
+    858.0,
+    268.0
+   ],
+   "wiring": {
+    "files": [
+     "slope/9c-tall-rock.png",
+     "slope/9b-mountain-goat-body.png"
+    ],
+    "canvasScale": 0.275,
+    "canvasTopLeft": [
+     620.4,
+     42.5
+    ],
+    "flip": true,
+    "tap": "He (9b) hops up 70 canvas px and lands on one hoof: 14 px higher, leaning 15 degrees to the left around canvas point 612, 345. Then he stands again. The rock never moves.",
+    "filesForTheTap": [
+     "slope/9b-mountain-goat-body.png"
+    ]
+   },
+   "lanternSpot": [
+    858,
+    228
+   ]
+  },
+  {
+   "no": 10,
+   "id": "red-panda-snowball",
+   "place": 2,
+   "animal": "Red panda",
+   "prop": "a snowball",
+   "joke": "He throws it straight up. It lands on his own head.",
+   "feet": [
+    205,
+    822
+   ],
+   "height": 143,
+   "width": 94,
+   "boxInTheScene": [
+    160.0,
+    680.0,
+    254.0,
+    822.0
+   ],
+   "coveredBy": "background/front-fort-wall.png",
+   "wiring": {
+    "files": [
+     "fort/1b-red-panda-body.png",
+     "fort/1c-snowball.png",
+     "fort/1d-red-panda-front-paw.png"
+    ],
+    "canvasScale": 0.19,
+    "canvasTopLeft": [
+     69.1,
+     666.8
+    ],
+    "tap": "The ball (1c) flies up 380 canvas px and falls on his own head: 66 canvas px lower than at rest, 112 percent wide, 74 percent high. Hide his paw (1d) meanwhile. Then he has a new ball.",
+    "filesForTheTap": [
+     "fort/1b-red-panda-body.png",
+     "fort/1c-snowball.png"
+    ]
+   },
+   "lanternSpot": [
+    262,
+    770
+   ]
+  },
+  {
+   "no": 11,
+   "id": "red-panda-pot",
+   "place": 2,
+   "animal": "Red panda in hiding",
+   "prop": "an empty cooking pot",
+   "joke": "He pops up with the pot as a helmet. It slides down over his eyes.",
+   "feet": [
+    507,
+    848
+   ],
+   "height": 126,
+   "width": 110,
+   "boxInTheScene": [
+    446.0,
+    722.0,
+    556.0,
+    848.0
+   ],
+   "coveredBy": "background/front-fort-wall.png",
+   "wiring": {
+    "files": [
+     "fort/2c-cooking-pot.png",
+     "fort/2b-pot-panda-body.png",
+     "fort/2d-cooking-pot-front.png"
+    ],
+    "canvasScale": 0.176,
+    "canvasTopLeft": [
+     378.8,
+     707.7
+    ],
+    "tap": "He pops up 140 canvas px. The pot (2c and 2d together) slides 118 canvas px down over his eyes. He pushes it up again and goes back down.",
+    "filesForTheTap": [
+     "fort/2c-cooking-pot.png",
+     "fort/2b-pot-panda-body.png",
+     "fort/2d-cooking-pot-front.png"
+    ]
+   },
+   "lanternSpot": [
+    572,
+    776
+   ]
+  },
+  {
+   "no": 12,
+   "id": "guard-fox",
+   "place": 2,
+   "animal": "Fox at the gate",
+   "prop": "an icicle, like a guard",
+   "joke": "He salutes everybody. The end of his icicle falls off. He pretends it did not.",
+   "feet": [
+    365,
+    1066
+   ],
+   "height": 145,
+   "width": 113,
+   "boxInTheScene": [
+    316.0,
+    921.0,
+    428.0,
+    1066.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/3c-icicle-spear.png",
+     "fort/3b-guard-fox-body.png"
+    ],
+    "canvasScale": 0.206,
+    "canvasTopLeft": [
+     241.4,
+     902.6
+    ],
+    "tap": "A small bow. Then the tip falls off: use 3d instead of 3c, and 3e falls to his feet, turned 78 degrees. He looks straight ahead. After 2 seconds the icicle is whole again.",
+    "filesForTheTap": [
+     "fort/3d-icicle-without-tip.png",
+     "fort/3b-guard-fox-body.png",
+     "fort/3e-icicle-tip.png"
+    ]
+   },
+   "lanternSpot": [
+    432,
+    1070
+   ]
+  },
+  {
+   "no": 13,
+   "id": "cold-fox",
+   "place": 2,
+   "animal": "Fox with cold paws",
+   "prop": "his warm breath",
+   "joke": "He blows on his paws. He blows a cloud so big that he is gone.",
+   "feet": [
+    460,
+    1320
+   ],
+   "height": 141,
+   "width": 145,
+   "boxInTheScene": [
+    408.0,
+    1180.0,
+    553.0,
+    1320.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/4b-cold-fox-body.png",
+     "fort/4c-breath-cloud.png"
+    ],
+    "canvasScale": 0.2,
+    "canvasTopLeft": [
+     348.0,
+     1161.8
+    ],
+    "tap": "The cloud (4c) grows to 350 percent around canvas point 904, 381, turns 150 degrees to the right, and moves 280 canvas px left and 45 down, until he is gone. Then it gets thin and he is there again.",
+    "filesForTheTap": [
+     "fort/4b-cold-fox-body.png",
+     "fort/4c-breath-cloud.png"
+    ]
+   },
+   "lanternSpot": [
+    553,
+    1340
+   ]
+  },
+  {
+   "no": 14,
+   "id": "ermine",
+   "place": 2,
+   "animal": "White ermine",
+   "prop": "nothing you can see",
+   "joke": "White fur, white snow. You see two eyes and a black tail tip. Tap: he waves.",
+   "feet": [
+    775,
+    1055
+   ],
+   "height": 90,
+   "width": 79,
+   "boxInTheScene": [
+    739.0,
+    965.0,
+    818.0,
+    1055.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/5c-waving-paw.png",
+     "fort/5b-ermine-body.png"
+    ],
+    "canvasScale": 0.131,
+    "canvasTopLeft": [
+     696.5,
+     951.0
+    ],
+    "tap": "He waves: the arm (5c, behind the body) turns 14 degrees up and down around canvas point 758, 452, three times.",
+    "filesForTheTap": [
+     "fort/5c-waving-paw.png",
+     "fort/5b-ermine-body.png"
+    ]
+   },
+   "ending": "comes to the hug, see ending: groupHug. No lantern."
+  },
+  {
+   "no": 15,
+   "id": "mole",
+   "place": 2,
+   "animal": "Mole",
+   "prop": "tiny shovel",
+   "joke": "He digs under the wall, and always comes up in the wrong place.",
+   "feet": [
+    120,
+    1114
+   ],
+   "height": 90,
+   "width": 56,
+   "boxInTheScene": [
+    92.0,
+    1024.0,
+    148.0,
+    1114.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/6b-mole-body.png",
+     "fort/6c-tiny-shovel.png",
+     "fort/6d-mole-front-hands.png"
+    ],
+    "canvasScale": 0.147,
+    "canvasTopLeft": [
+     22.9,
+     1000.8
+    ],
+    "tap": "He sinks into the snow behind a heap of snow. Then he comes up in the wrong place: 6e with a heap in front, at the gate. He looks around, and goes back.",
+    "filesForTheTap": [
+     "fort/6e-mole-upper-half.png",
+     "extras/heap-of-snow.png"
+    ],
+    "inTheScene": {
+     "heapAtHisOldPlace": [
+      120,
+      1106
+     ],
+     "wrongPlace": {
+      "file": "fort/6e-mole-upper-half.png",
+      "canvasScale": 0.147,
+      "canvasTopLeft": [
+       381.0,
+       1046.7
+      ],
+      "heapInFront": [
+       478,
+       1128
+      ]
+     }
+    }
+   },
+   "lanternSpot": [
+    161,
+    1118
+   ]
+  },
+  {
+   "no": 16,
+   "id": "husky",
+   "place": 2,
+   "animal": "Husky",
+   "prop": "a very small snow dog",
+   "joke": "He sings to it. All the snow on the wall falls on his head.",
+   "feet": [
+    531,
+    1170
+   ],
+   "height": 141,
+   "width": 178,
+   "boxInTheScene": [
+    478.0,
+    1029.0,
+    656.0,
+    1170.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/7b-husky-body.png",
+     "fort/7c-snow-dog.png"
+    ],
+    "canvasScale": 0.19,
+    "canvasTopLeft": [
+     453.2,
+     1015.1
+    ],
+    "tap": "He sings: his head goes up, 4 degrees. A heap of snow falls from the wall onto his head. He shakes it off. The little snow dog hops.",
+    "filesForTheTap": [
+     "extras/heap-of-snow.png"
+    ],
+    "inTheScene": {
+     "heapOnHisHead": [
+      555.0,
+      1034.0
+     ],
+     "heapScale": 0.145
+    }
+   },
+   "lanternSpot": [
+    670,
+    1174
+   ]
+  },
+  {
+   "no": 17,
+   "id": "baby-elephant",
+   "place": 2,
+   "animal": "Baby elephant",
+   "prop": "a trunk full of snow",
+   "joke": "She breathes in the snow. Aah… choo! The wall has a new tower.",
+   "feet": [
+    318,
+    1326
+   ],
+   "height": 165,
+   "width": 154,
+   "boxInTheScene": [
+    250.0,
+    1161.0,
+    405.0,
+    1326.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/8b-elephant-body.png",
+     "fort/8c-trunk-snow.png"
+    ],
+    "canvasScale": 0.234,
+    "canvasTopLeft": [
+     172.9,
+     1140.7
+    ],
+    "tap": "She leans back 4 degrees. Achoo! The snow (8c) flies up to the right and gets thin. The fort has a new tower: extras/new-snow-tower.png on the left round tower. The next tap takes it away again.",
+    "filesForTheTap": [
+     "fort/8b-elephant-body.png",
+     "fort/8c-trunk-snow.png",
+     "extras/new-snow-tower.png"
+    ],
+    "inTheScene": {
+     "newTowerMiddle": [
+      82,
+      700
+     ],
+     "newTowerScale": 0.5
+    }
+   },
+   "lanternSpot": [
+    419,
+    1346
+   ]
+  },
+  {
+   "no": 18,
+   "id": "hen",
+   "place": 2,
+   "animal": "Hen",
+   "prop": "a snowball in a nest",
+   "joke": "She waits for it to hatch. It gets smaller. She sits closer.",
+   "feet": [
+    402,
+    1166
+   ],
+   "height": 105,
+   "width": 108,
+   "boxInTheScene": [
+    348.0,
+    1061.0,
+    456.0,
+    1166.0
+   ],
+   "wiring": {
+    "files": [
+     "fort/9b-hen-body.png",
+     "fort/9c-nest-snowball.png",
+     "fort/9d-nest-front-straws.png"
+    ],
+    "canvasScale": 0.175,
+    "canvasTopLeft": [
+     286.5,
+     1036.5
+    ],
+    "flip": true,
+    "tap": "The snowball (9c) gets smaller with every tap: 88, 77, 66 percent around canvas point 750, 620. She sits down 10 canvas px lower. The fourth tap: a new big one.",
+    "filesForTheTap": [
+     "fort/9b-hen-body.png",
+     "fort/9c-nest-snowball.png",
+     "fort/9d-nest-front-straws.png"
+    ]
+   },
+   "lanternSpot": [
+    333,
+    1170
+   ]
+  },
+  {
+   "no": 19,
+   "id": "cocoa-bear",
+   "place": 3,
+   "animal": "Brown bear, the cocoa maker",
+   "prop": "cup and marshmallows",
+   "joke": "One marshmallow. One more. One more. Where did the cocoa go?",
+   "feet": [
+    1575,
+    474
+   ],
+   "height": 202,
+   "width": 92,
+   "boxInTheScene": [
+    1536.0,
+    272.0,
+    1628.0,
+    474.0
+   ],
+   "coveredBy": "background/front-counter.png",
+   "wiring": {
+    "files": [
+     "cabin/1e-cocoa-bear-holding.png",
+     "cabin/1c-marshmallow-mug.png",
+     "cabin/1d-cocoa-bear-front-paws.png"
+    ],
+    "canvasScale": 0.25,
+    "canvasTopLeft": [
+     1418.2,
+     263.0
+    ],
+    "tap": "One more marshmallow (1f) drops onto the tower, 46 canvas px above the top one. Then another. At three the tower wobbles 3 degrees, and he looks for the cocoa.",
+    "filesForTheTap": [
+     "cabin/1f-one-marshmallow.png"
+    ]
+   },
+   "lanternSpot": [
+    1512,
+    436
+   ]
+  },
+  {
+   "no": 20,
+   "id": "blue-otter",
+   "place": 3,
+   "animal": "Otter with a blue scarf",
+   "prop": "red mug",
+   "joke": "Cheers! All his cocoa jumps into her mug.",
+   "feet": [
+    1893,
+    488
+   ],
+   "height": 141,
+   "width": 141,
+   "boxInTheScene": [
+    1833.0,
+    347.0,
+    1975.0,
+    488.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/2a-blue-otter-whole.png"
+    ],
+    "canvasScale": 0.235,
+    "canvasTopLeft": [
+     1748.7,
+     306.3
+    ],
+    "flip": true,
+    "steamOnTop": "cabin/2d-steam.png",
+    "tap": "Cheers! He leans 8 degrees to her. The cocoa jumps over the table into her mug: extras/cocoa-drops.png in a small arc.",
+    "filesForTheTap": [
+     "extras/cocoa-drops.png"
+    ],
+    "inTheScene": {
+     "dropsMiddle": [
+      1998,
+      350
+     ],
+     "dropsScale": 0.62
+    }
+   },
+   "lanternSpot": [
+    1838,
+    546
+   ]
+  },
+  {
+   "no": 21,
+   "id": "pink-otter",
+   "place": 3,
+   "animal": "Otter with a pink scarf",
+   "prop": "red mug, now very full",
+   "joke": "She looks up with a big cocoa moustache. So does he.",
+   "feet": [
+    2102,
+    488
+   ],
+   "height": 145,
+   "width": 122,
+   "boxInTheScene": [
+    2050.0,
+    343.0,
+    2172.0,
+    488.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/3e-pink-otter-holding.png",
+     "cabin/3c-full-cocoa-mug.png",
+     "cabin/3d-pink-otter-front-paws.png"
+    ],
+    "canvasScale": 0.222,
+    "canvasTopLeft": [
+     1959.9,
+     312.6
+    ],
+    "tap": "She looks up, 4 degrees. Now he has a foam moustache too: draw 3f over the blue otter for 2 seconds.",
+    "filesForTheTap": [
+     "cabin/3f-foam-moustache.png"
+    ]
+   },
+   "lanternSpot": [
+    2166,
+    560
+   ]
+  },
+  {
+   "no": 22,
+   "id": "moose",
+   "place": 3,
+   "animal": "Moose",
+   "prop": "eight mugs on his antlers",
+   "joke": "He is the mug rack. He nods, and all the mugs swing.",
+   "feet": [
+    1268,
+    522
+   ],
+   "height": 185,
+   "width": 180,
+   "boxInTheScene": [
+    1159.0,
+    337.0,
+    1339.0,
+    522.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/4b-moose-body.png",
+     "cabin/4c-mugs-on-strings.png",
+     "cabin/4d-antler-tips-front.png"
+    ],
+    "canvasScale": 0.233,
+    "canvasTopLeft": [
+     1096.2,
+     327.0
+    ],
+    "tap": "He nods. All 8 mugs swing 14 degrees left and right, each one around its own point: mugBoxesOnTheCanvas and hangsFrom."
+   },
+   "mugBoxesOnTheCanvas": [
+    [
+     412,
+     79,
+     499,
+     206
+    ],
+    [
+     740,
+     113,
+     833,
+     228
+    ],
+    [
+     954,
+     132,
+     1043,
+     263
+    ],
+    [
+     497,
+     143,
+     581,
+     254
+    ],
+    [
+     271,
+     145,
+     364,
+     281
+    ],
+    [
+     878,
+     204,
+     967,
+     336
+    ],
+    [
+     357,
+     230,
+     448,
+     369
+    ],
+    [
+     787,
+     284,
+     877,
+     396
+    ]
+   ],
+   "hangsFrom": [
+    [
+     420,
+     80
+    ],
+    [
+     820,
+     114
+    ],
+    [
+     986,
+     133
+    ],
+    [
+     518,
+     144
+    ],
+    [
+     334,
+     147
+    ],
+    [
+     919,
+     204
+    ],
+    [
+     416,
+     231
+    ],
+    [
+     846,
+     285
+    ]
+   ],
+   "lanternSpot": [
+    1339,
+    526
+   ]
+  },
+  {
+   "no": 23,
+   "id": "marmot",
+   "place": 3,
+   "animal": "Marmot",
+   "prop": "a mug as a bed",
+   "joke": "He wakes up, looks at the snow, and goes back in until spring.",
+   "feet": [
+    1666,
+    434
+   ],
+   "height": 87,
+   "width": 80,
+   "boxInTheScene": [
+    1626.0,
+    347.0,
+    1706.0,
+    434.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/5c-mug-bed.png",
+     "cabin/5e-marmot-for-the-mug.png",
+     "cabin/5d-mug-bed-front.png",
+     "cabin/5f-marmot-front-paws.png"
+    ],
+    "canvasScale": 0.123,
+    "canvasTopLeft": [
+     1580.3,
+     336.6
+    ],
+    "tap": "He goes back in: 5e moves 135 canvas px down, his paws (5f) stay on the rim. After 2 seconds he comes up. Never move him up from the rest place."
+   },
+   "lanternSpot": [
+    1722,
+    436
+   ]
+  },
+  {
+   "no": 24,
+   "id": "polar-bear",
+   "place": 3,
+   "animal": "Hot polar bear",
+   "prop": "two scarves in one paw",
+   "joke": "From the station café. He lies on the cold roof at last, and sighs.",
+   "feet": [
+    1392,
+    176
+   ],
+   "height": 74,
+   "width": 180,
+   "boxInTheScene": [
+    1279.0,
+    116.0,
+    1458.0,
+    191.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/6c-two-scarves.png",
+     "cabin/6b-polar-bear-body.png"
+    ],
+    "canvasScale": 0.17,
+    "canvasTopLeft": [
+     1257.8,
+     65.3
+    ],
+    "turn": 24,
+    "turnAroundInTheScene": [
+     1392,
+     176
+    ],
+    "tap": "He sighs: a small breath cloud (fort/4c) comes out of his mouth and gets thin. His body goes up and down 4 canvas px.",
+    "filesForTheTap": [
+     "fort/4c-breath-cloud.png"
+    ]
+   },
+   "ending": "comes to the hug, see ending: groupHug. No lantern."
+  },
+  {
+   "no": 25,
+   "id": "giraffe",
+   "place": 3,
+   "animal": "Giraffe",
+   "prop": "six scarves",
+   "joke": "One neck, six scarves. Tap: a seventh. His ears are still cold.",
+   "feet": [
+    2226,
+    552
+   ],
+   "height": 250,
+   "width": 133,
+   "boxInTheScene": [
+    2149.0,
+    302.0,
+    2282.0,
+    552.0
+   ],
+   "coveredBy": "background/front-hut-chimney.png",
+   "wiring": {
+    "files": [
+     "cabin/7c-six-scarves.png",
+     "cabin/7b-giraffe-body.png",
+     "cabin/7d-six-scarves-front.png"
+    ],
+    "canvasScale": 0.325,
+    "canvasTopLeft": [
+     1992.0,
+     284.2
+    ],
+    "tap": "A seventh scarf (7e) drops onto the six, 44 canvas px higher than it is painted, and covers his mouth. After 2 seconds it is gone.",
+    "filesForTheTap": [
+     "cabin/7e-seventh-scarf.png"
+    ]
+   },
+   "lanternSpot": [
+    2288,
+    560
+   ]
+  },
+  {
+   "no": 26,
+   "id": "cocoa-frog",
+   "place": 3,
+   "animal": "Frog",
+   "prop": "a cup of cocoa",
+   "joke": "His cup is a hot bath. The marshmallow is his pillow.",
+   "feet": [
+    2003,
+    444
+   ],
+   "height": 64,
+   "width": 77,
+   "boxInTheScene": [
+    1967.0,
+    380.0,
+    2044.0,
+    444.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/8c-cocoa-bath-cup.png",
+     "cabin/8e-frog-for-the-cup.png",
+     "cabin/8d-cup-front.png",
+     "cabin/8f-frog-front-hands.png"
+    ],
+    "canvasScale": 0.105,
+    "canvasTopLeft": [
+     1932.3,
+     360.5
+    ],
+    "steamOnTop": "cabin/8g-steam.png",
+    "tap": "He dives: hide his hands (8f), use 8h instead of 8d, and move 8e 150 canvas px down. Three bubbles. Then he comes up again.",
+    "filesForTheTap": [
+     "cabin/8h-cup-front-for-the-dive.png"
+    ]
+   },
+   "lanternSpot": [
+    1956,
+    446
+   ]
+  },
+  {
+   "no": 27,
+   "id": "snowy-owl",
+   "place": 3,
+   "animal": "Snowy owl",
+   "prop": "very long scarf",
+   "joke": "Her head turns all the way round. The scarf goes with it.",
+   "feet": [
+    1998,
+    236
+   ],
+   "height": 91,
+   "width": 139,
+   "boxInTheScene": [
+    1967.0,
+    145.0,
+    2106.0,
+    236.0
+   ],
+   "wiring": {
+    "files": [
+     "cabin/9c-long-scarf.png",
+     "cabin/9b-snowy-owl-body.png",
+     "cabin/9d-long-scarf-front.png"
+    ],
+    "canvasScale": 0.13,
+    "canvasTopLeft": [
+     1948.9,
+     130.4
+    ],
+    "tap": "Her head (9e) turns once all the way round, around canvas point 420, 284. Draw it over 9b and under 9d. The two long ends of the scarf wave.",
+    "filesForTheTap": [
+     "cabin/9e-owl-head.png"
+    ]
+   },
+   "lanternSpot": [
+    1950,
+    238
+   ]
+  },
+  {
+   "no": 28,
+   "id": "sheep",
+   "place": 4,
+   "animal": "Sheep, the knitter",
+   "prop": "needles, and her own wool",
+   "joke": "She knits with the wool she is wearing. A bald spot! She puts on a hat.",
+   "feet": [
+    1600,
+    962
+   ],
+   "height": 145,
+   "width": 116,
+   "boxInTheScene": [
+    1546.0,
+    817.0,
+    1662.0,
+    962.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/1a-sheep-whole.png"
+    ],
+    "canvasScale": 0.185,
+    "canvasTopLeft": [
+     1481.9,
+     806.6
+    ],
+    "tap": "Click, click: she knits. Then show 1b. The hat (1d) hops 310 canvas px left and 56 down and covers her bald spot. After 2 seconds she knits again.",
+    "filesForTheTap": [
+     "hut/1b-sheep-body.png",
+     "hut/1d-knitted-hat.png"
+    ]
+   },
+   "lanternSpot": [
+    1686,
+    960
+   ]
+  },
+  {
+   "no": 29,
+   "id": "mouse",
+   "place": 4,
+   "animal": "Mouse",
+   "prop": "a house-size sock",
+   "joke": "He lives in the sock. His toes come out of the hole at the other end.",
+   "feet": [
+    2012,
+    960
+   ],
+   "height": 83,
+   "width": 216,
+   "boxInTheScene": [
+    1901.0,
+    877.0,
+    2117.0,
+    960.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/2c-giant-sock.png",
+     "hut/2d-mouse-head.png",
+     "hut/2e-giant-sock-front.png",
+     "hut/2f-mouse-toes.png"
+    ],
+    "canvasScale": 0.186,
+    "canvasTopLeft": [
+     1886.4,
+     836.9
+    ],
+    "tap": "He goes into his sock: 2d moves 330 canvas px to the right, behind 2e. Only his toes (2f) wiggle at the other end. Then he looks out again."
+   },
+   "ending": "comes to the hug, see ending: groupHug. No lantern."
+  },
+  {
+   "no": 30,
+   "id": "cat-boots",
+   "place": 4,
+   "animal": "Cat",
+   "prop": "four new boots",
+   "joke": "He walks as if the boots are full of water. Very high knees.",
+   "feet": [
+    1494,
+    1012
+   ],
+   "height": 111,
+   "width": 134,
+   "boxInTheScene": [
+    1436.0,
+    902.0,
+    1570.0,
+    1012.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/3a-cat-whole.png"
+    ],
+    "canvasScale": 0.158,
+    "canvasTopLeft": [
+     1399.2,
+     887.2
+    ],
+    "tap": "He jumps out of his boots: 3b goes up 170 canvas px, the four boots (3c, in front) stay in the snow. He lands in them again.",
+    "filesForTheTap": [
+     "hut/3b-cat-body.png",
+     "hut/3c-four-boots.png"
+    ]
+   },
+   "lanternSpot": [
+    1594,
+    1013
+   ]
+  },
+  {
+   "no": 31,
+   "id": "octopus",
+   "place": 4,
+   "animal": "Octopus with a chef hat",
+   "prop": "eight mittens",
+   "joke": "He tries on all eight. One is left over. He counts again. The same hat as always.",
+   "feet": [
+    1850,
+    1002
+   ],
+   "height": 125,
+   "width": 135,
+   "boxInTheScene": [
+    1782.0,
+    877.0,
+    1917.0,
+    1002.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/4e-octopus-without-mittens.png",
+     "hut/4c-eight-mittens.png"
+    ],
+    "canvasScale": 0.171,
+    "canvasTopLeft": [
+     1736.9,
+     864.3
+    ],
+    "tap": "The eight mittens wave one after the other, 10 degrees each: mittenBoxesOnTheCanvas. Then one more mitten pops up in front of him: the yellow one again, 328 canvas px right and 150 down. He counts again."
+   },
+   "mittenBoxesOnTheCanvas": [
+    [
+     356,
+     210,
+     479,
+     369
+    ],
+    [
+     842,
+     214,
+     970,
+     369
+    ],
+    [
+     269,
+     363,
+     403,
+     513
+    ],
+    [
+     916,
+     371,
+     1053,
+     517
+    ],
+    [
+     262,
+     545,
+     411,
+     674
+    ],
+    [
+     904,
+     547,
+     1057,
+     678
+    ],
+    [
+     399,
+     696,
+     538,
+     809
+    ],
+    [
+     778,
+     698,
+     919,
+     809
+    ]
+   ],
+   "lanternSpot": [
+    1923,
+    1018
+   ]
+  },
+  {
+   "no": 32,
+   "id": "crocodile",
+   "place": 4,
+   "animal": "Crocodile",
+   "prop": "a sock on his long nose",
+   "joke": "He sneezes. The sock flies up and lands right back on.",
+   "feet": [
+    2220,
+    1006
+   ],
+   "height": 120,
+   "width": 167,
+   "boxInTheScene": [
+    2135.0,
+    886.0,
+    2302.0,
+    1006.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/5b-crocodile-body.png",
+     "hut/5c-nose-sock.png"
+    ],
+    "canvasScale": 0.162,
+    "canvasTopLeft": [
+     2108.2,
+     873.2
+    ],
+    "tap": "He leans back 4 degrees. Achoo! The sock (5c) flies up 330 canvas px, turns once, and lands on his nose again."
+   },
+   "lanternSpot": [
+    2132,
+    1010
+   ]
+  },
+  {
+   "no": 33,
+   "id": "snake",
+   "place": 4,
+   "animal": "Snake",
+   "prop": "one very long sock",
+   "joke": "He bought one sock. All of him is in it.",
+   "feet": [
+    2012,
+    606
+   ],
+   "height": 95,
+   "width": 96,
+   "boxInTheScene": [
+    1961.0,
+    511.0,
+    2058.0,
+    606.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/6c-long-sock.png",
+     "hut/6d-snake-head.png",
+     "hut/6e-long-sock-front.png"
+    ],
+    "canvasScale": 0.131,
+    "canvasTopLeft": [
+     1921.0,
+     500.5
+    ],
+    "tap": "He goes down into his sock: 6d moves 62 canvas px down and 12 left, behind 6e. Only his eyes look out. Then he comes up. Never further down."
+   },
+   "lanternSpot": [
+    2074,
+    606
+   ]
+  },
+  {
+   "no": 34,
+   "id": "turtle",
+   "place": 4,
+   "animal": "Turtle",
+   "prop": "knitted shell cover",
+   "joke": "He looks like a teapot. He goes inside, and steam comes out.",
+   "feet": [
+    1737,
+    1010
+   ],
+   "height": 86,
+   "width": 101,
+   "boxInTheScene": [
+    1685.0,
+    924.0,
+    1786.0,
+    1010.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/7a-turtle-whole.png"
+    ],
+    "canvasScale": 0.155,
+    "canvasTopLeft": [
+     1633.1,
+     896.7
+    ],
+    "steamOnTop": "hut/7d-steam.png",
+    "tap": "He goes inside: hide 7a and show only the cover (7c), 100 canvas px lower, like a teapot on the snow. The steam (7d) gets 170 percent big. Then he stands up again.",
+    "filesForTheTap": [
+     "hut/7c-knitted-teapot-cover.png"
+    ]
+   },
+   "lanternSpot": [
+    1654,
+    1008
+   ]
+  },
+  {
+   "no": 35,
+   "id": "bat",
+   "place": 4,
+   "animal": "Bat",
+   "prop": "two clothes pegs",
+   "joke": "He sleeps on the line like one more mitten. The mitten opens its eyes.",
+   "feet": [
+    1919,
+    783
+   ],
+   "height": 113,
+   "width": 54,
+   "boxInTheScene": [
+    1893.0,
+    670.0,
+    1946.0,
+    783.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/8a-bat-whole.png"
+    ],
+    "canvasScale": 0.152,
+    "canvasTopLeft": [
+     1819.0,
+     659.9
+    ],
+    "tap": "The mitten opens its eyes: 8d for 2 seconds. He swings 6 degrees around canvas point 664, 110.",
+    "filesForTheTap": [
+     "hut/8d-bat-awake.png"
+    ]
+   },
+   "lanternSpot": [
+    1857,
+    736
+   ]
+  },
+  {
+   "no": 36,
+   "id": "flamingo",
+   "place": 4,
+   "animal": "Flamingo",
+   "prop": "one leg warmer",
+   "joke": "One warm leg. She changes legs. Now the other one is cold.",
+   "feet": [
+    1392,
+    980
+   ],
+   "height": 165,
+   "width": 90,
+   "boxInTheScene": [
+    1356.0,
+    815.0,
+    1446.0,
+    980.0
+   ],
+   "wiring": {
+    "files": [
+     "hut/9a-flamingo-whole.png"
+    ],
+    "canvasScale": 0.212,
+    "canvasTopLeft": [
+     1256.3,
+     803.2
+    ],
+    "tap": "She hops up, turns around in the air (9b, mirrored) and lands on the other leg, next to her leg warmer (9c), which stays where it was. After 2 seconds she hops back into it.",
+    "filesForTheTap": [
+     "hut/9b-flamingo-body.png",
+     "hut/9c-leg-warmer.png"
+    ]
+   },
+   "lanternSpot": [
+    1353,
+    984
+   ]
+  },
+  {
+   "no": 37,
+   "id": "penguin-blue",
+   "place": 5,
+   "animal": "Penguin in a blue hat",
+   "prop": "her flipper",
+   "joke": "He spins her around. He is the one who gets dizzy.",
+   "feet": [
+    1622,
+    1312
+   ],
+   "height": 145,
+   "width": 106,
+   "boxInTheScene": [
+    1583.0,
+    1168.0,
+    1689.0,
+    1312.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/1b-blue-penguin-body.png",
+     "pond/1c-blue-penguin-flipper.png"
+    ],
+    "canvasScale": 0.188,
+    "canvasTopLeft": [
+     1512.0,
+     1157.1
+    ],
+    "tap": "He spins her: she turns around twice (mirror her). Then he is the one who is dizzy: he leans 13 degrees left and right on his skate."
+   },
+   "lanternSpot": [
+    1568,
+    1316
+   ]
+  },
+  {
+   "no": 38,
+   "id": "penguin-red",
+   "place": 5,
+   "animal": "Penguin in a red hat",
+   "prop": "his flipper",
+   "joke": "She lets go to take a bow. He slides away, and comes back backwards.",
+   "feet": [
+    1756,
+    1308
+   ],
+   "height": 141,
+   "width": 110,
+   "boxInTheScene": [
+    1685.0,
+    1168.0,
+    1795.0,
+    1308.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/2b-red-penguin-body.png",
+     "pond/2c-red-penguin-flipper.png"
+    ],
+    "canvasScale": 0.188,
+    "canvasTopLeft": [
+     1617.3,
+     1155.0
+    ],
+    "flip": true,
+    "tap": "She lets go and bows, 20 degrees. He slides 420 canvas px to the left, and comes back backwards (mirrored)."
+   },
+   "lanternSpot": [
+    1681,
+    1312
+   ]
+  },
+  {
+   "no": 39,
+   "id": "penguin-belly",
+   "place": 5,
+   "animal": "Penguin on his belly",
+   "prop": "a yellow scarf",
+   "joke": "He waves as he slides by. Poof, into the snow. Only feet.",
+   "feet": [
+    1742,
+    1478
+   ],
+   "height": 136,
+   "width": 210,
+   "boxInTheScene": [
+    1628.0,
+    1343.0,
+    1838.0,
+    1478.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/3a-belly-penguin-whole.png"
+    ],
+    "canvasScale": 0.226,
+    "canvasTopLeft": [
+     1584.1,
+     1312.3
+    ],
+    "tap": "He slides to the left and into the snow. Poof! Hide him and show 3d with a heap of snow in front, at the shore. The feet wiggle. Then he slides back.",
+    "filesForTheTap": [
+     "pond/3d-only-feet.png",
+     "extras/heap-of-snow.png"
+    ],
+    "inTheScene": {
+     "onlyFeet": {
+      "file": "pond/3d-only-feet.png",
+      "canvasScale": 0.226,
+      "canvasTopLeft": [
+       1490.8,
+       1392.4
+      ],
+      "heapInFront": [
+       1640,
+       1502
+      ]
+     }
+    }
+   },
+   "lanternSpot": [
+    1625,
+    1482
+   ]
+  },
+  {
+   "no": 40,
+   "id": "hedgehog-green",
+   "place": 5,
+   "animal": "Hedgehog with a green scarf",
+   "prop": "two corks",
+   "joke": "He wants to hug her. He puts corks on his spikes first. How polite.",
+   "feet": [
+    1886,
+    1200
+   ],
+   "height": 125,
+   "width": 89,
+   "boxInTheScene": [
+    1842.0,
+    1075.0,
+    1931.0,
+    1200.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/4a-cork-hedgehog-whole.png"
+    ],
+    "canvasScale": 0.175,
+    "canvasTopLeft": [
+     1772.6,
+     1060.5
+    ],
+    "flip": true,
+    "tap": "The two corks (4c) hop off, 120 canvas px up, and plop back on, one after the other. Draw 4b, then 4c.",
+    "filesForTheTap": [
+     "pond/4b-cork-hedgehog-body.png",
+     "pond/4c-two-corks.png"
+    ]
+   },
+   "lanternSpot": [
+    1829,
+    1204
+   ]
+  },
+  {
+   "no": 41,
+   "id": "hedgehog-flower",
+   "place": 5,
+   "animal": "Hedgehog with a flower",
+   "prop": "a pink scarf",
+   "joke": "She spins so fast that she is a brown ball with a flower.",
+   "feet": [
+    1996,
+    1204
+   ],
+   "height": 125,
+   "width": 97,
+   "boxInTheScene": [
+    1948.0,
+    1079.0,
+    2045.0,
+    1204.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/5a-flower-hedgehog-whole.png"
+    ],
+    "canvasScale": 0.176,
+    "canvasTopLeft": [
+     1880.7,
+     1064.3
+    ],
+    "tap": "She spins: the picture gets narrow (15 percent) and wide again around canvas x 660, mirrored every half turn, five turns in 1.5 seconds."
+   },
+   "lanternSpot": [
+    2056,
+    1211
+   ]
+  },
+  {
+   "no": 42,
+   "id": "raccoon-hug",
+   "place": 5,
+   "animal": "Raccoon who loves the snow bunny",
+   "prop": "yellow scarf",
+   "joke": "He hugs the bunny with a run-up. It leaves a raccoon-shaped hole.",
+   "feet": [
+    1296,
+    1262
+   ],
+   "height": 140,
+   "width": 108,
+   "boxInTheScene": [
+    1240.0,
+    1122.0,
+    1348.0,
+    1262.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/6a-raccoon-whole.png"
+    ],
+    "canvasScale": 0.2,
+    "canvasTopLeft": [
+     1152.5,
+     1102.8
+    ],
+    "tap": "He runs to the snow bunny and hugs him. When he goes back, a raccoon-shaped hole (6d) stays in the snow bunny for 2 seconds.",
+    "filesForTheTap": [
+     "pond/6d-raccoon-shaped-hole.png"
+    ],
+    "inTheScene": {
+     "holeMiddle": [
+      1120,
+      1165
+     ],
+     "holeScale": 0.18,
+     "drawTheHole": "right after the snow bunny's body, before his arms"
+    }
+   },
+   "ending": "comes to the hug, see ending: groupHug. No lantern."
+  },
+  {
+   "no": 43,
+   "id": "hippo",
+   "place": 5,
+   "animal": "Hippo",
+   "prop": "red skating dress",
+   "joke": "She lands as light as a feather. Everybody else bounces.",
+   "feet": [
+    1668,
+    1184
+   ],
+   "height": 170,
+   "width": 131,
+   "boxInTheScene": [
+    1591.0,
+    1014.0,
+    1722.0,
+    1184.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/7a-hippo-whole-red-dress.png"
+    ],
+    "canvasScale": 0.2205,
+    "canvasTopLeft": [
+     1508.4,
+     1000.5
+    ],
+    "tap": "She jumps 120 canvas px, slowly, and lands without a sound. Then everybody else on the ice hops 8 scene px."
+   },
+   "lanternSpot": [
+    1588,
+    1188
+   ]
+  },
+  {
+   "no": 44,
+   "id": "beaver",
+   "place": 5,
+   "animal": "Beaver, the ice cleaner",
+   "prop": "his flat tail as a mop",
+   "joke": "He cleans the ice until it shines. Then he sees his own footprints.",
+   "feet": [
+    1156,
+    1412
+   ],
+   "height": 120,
+   "width": 142,
+   "boxInTheScene": [
+    1088.0,
+    1292.0,
+    1229.0,
+    1412.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/8c-beaver-mop-tail.png",
+     "pond/8b-beaver-body.png"
+    ],
+    "canvasScale": 0.16,
+    "canvasTopLeft": [
+     1053.6,
+     1282.2
+    ],
+    "tap": "The tail (8c) mops: 12 degrees left and right around canvas point 843, 611. He goes 330 canvas px to the left. Then he sees his own footprints behind him: extras/footprints.png.",
+    "filesForTheTap": [
+     "extras/footprints.png"
+    ],
+    "inTheScene": {
+     "footprintsMiddle": [
+      1196,
+      1420
+     ],
+     "footprintsScale": 0.75
+    }
+   },
+   "lanternSpot": [
+    1084,
+    1419
+   ]
+  },
+  {
+   "no": 45,
+   "id": "snow-monkey",
+   "place": 5,
+   "animal": "Snow monkey",
+   "prop": "hot wooden tub",
+   "joke": "Snow falls on his head. He puts a towel on top, and on the snow too.",
+   "feet": [
+    2196,
+    1372
+   ],
+   "height": 165,
+   "width": 153,
+   "boxInTheScene": [
+    2120.0,
+    1207.0,
+    2273.0,
+    1372.0
+   ],
+   "wiring": {
+    "files": [
+     "pond/9a-snow-monkey-in-his-tub.png",
+     "pond/9d-lump-of-snow.png"
+    ],
+    "canvasScale": 0.237,
+    "canvasTopLeft": [
+     2039.8,
+     1185.2
+    ],
+    "steamOnTop": "pond/9e-steam.png",
+    "tap": "The lump of snow (9d) slides off to the right. A new one falls from above and lands on the towel."
+   },
+   "lanternSpot": [
+    2110,
+    1376
+   ]
+  }
+ ],
+ "finds": [
+  {
+   "letter": "A",
+   "id": "ear-muffs",
+   "place": 1,
+   "name": "Fluffy ear muffs",
+   "hides": "On the berry bush next to the bunnies. Two red pompoms between the red berries.",
+   "clue": "Two berries hold hands.",
+   "spot": [
+    622.0,
+    262.0
+   ],
+   "size": [
+    58.0,
+    52.0
+   ],
+   "storyStep": 1,
+   "wiring": {
+    "files": [
+     "finds/01-ear-muffs.png"
+    ],
+    "canvasScale": 0.094,
+    "canvasTopLeft": [
+     560.0,
+     220.7
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     585,
+     225,
+     658,
+     298
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/01-ear-muffs.png",
+    "cropOnTheCanvas": [
+     345,
+     158,
+     975,
+     721
+    ]
+   }
+  },
+  {
+   "letter": "B",
+   "id": "snowshoe",
+   "place": 1,
+   "name": "Snowshoe",
+   "hides": "Under the snow on the ball’s track. The rolling snowball uncovers it.",
+   "clue": "The big ball rolls over it.",
+   "spot": [
+    700.0,
+    520.0
+   ],
+   "size": [
+    43.0,
+    62.0
+   ],
+   "thanksFrom": 6,
+   "thanks": "Big feet! No more sinking.",
+   "wiring": {
+    "files": [
+     "finds/02-snowshoe.png"
+    ],
+    "canvasScale": 0.0887,
+    "canvasTopLeft": [
+     641.4,
+     481.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     662,
+     482,
+     737,
+     557
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/02-snowshoe.png",
+    "cropOnTheCanvas": [
+     413,
+     85,
+     909,
+     795
+    ]
+   }
+  },
+  {
+   "letter": "C",
+   "id": "thermometer",
+   "place": 1,
+   "name": "Thermometer",
+   "hides": "In the row of red and white ski poles, like one more pole.",
+   "clue": "It knows how cold you are.",
+   "spot": [
+    1068.0,
+    420.0
+   ],
+   "size": [
+    20.0,
+    55.0
+   ],
+   "thanksFrom": 7,
+   "thanks": "Brr! I knew it.",
+   "wiring": {
+    "files": [
+     "finds/03-thermometer.png"
+    ],
+    "canvasScale": 0.0755,
+    "canvasTopLeft": [
+     1018.2,
+     386.8
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1033,
+     385,
+     1102,
+     454
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/03-thermometer.png",
+    "cropOnTheCanvas": [
+     522,
+     70,
+     797,
+     810
+    ]
+   }
+  },
+  {
+   "letter": "D",
+   "id": "domino",
+   "place": 2,
+   "name": "Domino",
+   "hides": "In the fort wall, as one more snow brick.",
+   "clue": "One snow brick has dots.",
+   "spot": [
+    213.0,
+    889.0
+   ],
+   "size": [
+    67.0,
+    58.0
+   ],
+   "thanksFrom": 11,
+   "thanks": "There it is! Your turn.",
+   "wiring": {
+    "files": [
+     "finds/04-domino.png"
+    ],
+    "canvasScale": 0.0815,
+    "canvasTopLeft": [
+     159.2,
+     852.6
+    ],
+    "turn": 20,
+    "turnAroundOnTheCanvas": [
+     660.0,
+     446.0
+    ],
+    "draw": "right after background/front-fort-wall.png",
+    "tapArea": [
+     172,
+     848,
+     253,
+     929
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/04-domino.png",
+    "cropOnTheCanvas": [
+     310,
+     189,
+     1010,
+     704
+    ]
+   }
+  },
+  {
+   "letter": "E",
+   "id": "paper-crown",
+   "place": 2,
+   "name": "Paper crown",
+   "hides": "On top of the big tower, on one of the square teeth.",
+   "clue": "Wear it, and you are king.",
+   "spot": [
+    456.0,
+    588.0
+   ],
+   "size": [
+    56.0,
+    42.0
+   ],
+   "thanksFrom": 14,
+   "thanks": "Now you can see me!",
+   "wiring": {
+    "files": [
+     "finds/05-paper-crown.png"
+    ],
+    "canvasScale": 0.0855,
+    "canvasTopLeft": [
+     399.5,
+     550.3
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     420,
+     552,
+     491,
+     623
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/05-paper-crown.png",
+    "cropOnTheCanvas": [
+     327,
+     189,
+     994,
+     692
+    ]
+   }
+  },
+  {
+   "letter": "F",
+   "id": "knitted-heart",
+   "place": 2,
+   "name": "Knitted heart",
+   "hides": "On the string of little flags, between two red ones.",
+   "clue": "One flag is full of love.",
+   "spot": [
+    320.0,
+    718.0
+   ],
+   "size": [
+    46.0,
+    38.0
+   ],
+   "storyStep": 4,
+   "wiring": {
+    "files": [
+     "finds/06-knitted-heart.png"
+    ],
+    "canvasScale": 0.071,
+    "canvasTopLeft": [
+     273.6,
+     686.5
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     290,
+     687,
+     350,
+     748
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/06-knitted-heart.png",
+    "cropOnTheCanvas": [
+     330,
+     169,
+     990,
+     718
+    ]
+   }
+  },
+  {
+   "letter": "G",
+   "id": "cinnamon-stick",
+   "place": 3,
+   "name": "Cinnamon stick",
+   "hides": "In the log wall. Its round end looks like one more log.",
+   "clue": "One log smells like cake.",
+   "spot": [
+    1766.0,
+    372.0
+   ],
+   "size": [
+    46.0,
+    43.0
+   ],
+   "thanksFrom": 19,
+   "thanks": "Now it is real cocoa!",
+   "wiring": {
+    "files": [
+     "finds/07-cinnamon-stick.png"
+    ],
+    "canvasScale": 0.0775,
+    "canvasTopLeft": [
+     1714.8,
+     337.9
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1735,
+     341,
+     1796,
+     402
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/07-cinnamon-stick.png",
+    "cropOnTheCanvas": [
+     356,
+     159,
+     964,
+     721
+    ]
+   }
+  },
+  {
+   "letter": "H",
+   "id": "whisk",
+   "place": 3,
+   "name": "Whisk",
+   "hides": "In the row of icicles under the cabin roof.",
+   "clue": "It makes milk fluffy.",
+   "spot": [
+    1966.0,
+    298.0
+   ],
+   "size": [
+    17.0,
+    59.0
+   ],
+   "thanksFrom": 21,
+   "thanks": "More foam! More moustache!",
+   "wiring": {
+    "files": [
+     "finds/08-whisk.png"
+    ],
+    "canvasScale": 0.0745,
+    "canvasTopLeft": [
+     1916.8,
+     265.2
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1929,
+     261,
+     2002,
+     334
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/08-whisk.png",
+    "cropOnTheCanvas": [
+     537,
+     38,
+     783,
+     842
+    ]
+   }
+  },
+  {
+   "letter": "I",
+   "id": "hot-water-bottle",
+   "place": 3,
+   "name": "Hot-water bottle",
+   "hides": "On the shelf with the honey jars, standing up like a jar.",
+   "clue": "It gives your tummy a hug.",
+   "spot": [
+    1421.0,
+    300.0
+   ],
+   "size": [
+    29.0,
+    49.0
+   ],
+   "storyStep": 3,
+   "wiring": {
+    "files": [
+     "finds/09-hot-water-bottle.png"
+    ],
+    "canvasScale": 0.0755,
+    "canvasTopLeft": [
+     1371.2,
+     266.8
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1389,
+     268,
+     1452,
+     331
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/09-hot-water-bottle.png",
+    "cropOnTheCanvas": [
+     464,
+     110,
+     856,
+     770
+    ]
+   }
+  },
+  {
+   "letter": "J",
+   "id": "red-mitten",
+   "place": 4,
+   "name": "Red mitten",
+   "hides": "On the washing line. All the others hang in pairs.",
+   "clue": "One of us has no partner.",
+   "spot": [
+    1853.0,
+    742.0
+   ],
+   "size": [
+    59.0,
+    84.0
+   ],
+   "storyStep": 2,
+   "wiring": {
+    "files": [
+     "finds/10b-red-mitten-hanging.png"
+    ],
+    "canvasScale": 0.14,
+    "canvasTopLeft": [
+     1755.8,
+     678.2
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1803,
+     692,
+     1902,
+     791
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/10-red-mitten.png",
+    "cropOnTheCanvas": [
+     432,
+     139,
+     888,
+     742
+    ]
+   }
+  },
+  {
+   "letter": "K",
+   "id": "thimble",
+   "place": 4,
+   "name": "Thimble",
+   "hides": "On the end of the wooden drying pole, like a cap.",
+   "clue": "A tiny hat for one finger.",
+   "spot": [
+    2238.0,
+    655.0
+   ],
+   "size": [
+    53.0,
+    50.0
+   ],
+   "thanksFrom": 28,
+   "thanks": "No more ouch! Thank you.",
+   "wiring": {
+    "files": [
+     "finds/11-thimble.png"
+    ],
+    "canvasScale": 0.066,
+    "canvasTopLeft": [
+     2194.4,
+     626.0
+    ],
+    "turn": -70,
+    "turnAroundOnTheCanvas": [
+     660.0,
+     440.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     2204,
+     621,
+     2271,
+     688
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/11-thimble.png",
+    "cropOnTheCanvas": [
+     368,
+     110,
+     952,
+     770
+    ]
+   }
+  },
+  {
+   "letter": "L",
+   "id": "tape-measure",
+   "place": 4,
+   "name": "Tape measure",
+   "hides": "In the yarn basket. A yellow roll between the yellow balls.",
+   "clue": "This yarn can count.",
+   "spot": [
+    1800.0,
+    848.0
+   ],
+   "size": [
+    57.0,
+    46.0
+   ],
+   "thanksFrom": 33,
+   "thanks": "How long am I? Very.",
+   "wiring": {
+    "files": [
+     "finds/12-tape-measure.png"
+    ],
+    "canvasScale": 0.08,
+    "canvasTopLeft": [
+     1747.2,
+     811.8
+    ],
+    "draw": "before background/front-basket.png, it hides the lower edge",
+    "tapArea": [
+     1764,
+     812,
+     1835,
+     883
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/12-tape-measure.png",
+    "cropOnTheCanvas": [
+     295,
+     160,
+     1025,
+     745
+    ]
+   }
+  },
+  {
+   "letter": "M",
+   "id": "hand-mirror",
+   "place": 5,
+   "name": "Hand mirror",
+   "hides": "Flat on the ice, like a shiny spot.",
+   "clue": "One bit of ice looks back.",
+   "spot": [
+    1850.0,
+    1296.0
+   ],
+   "size": [
+    70.0,
+    29.0
+   ],
+   "thanksFrom": 43,
+   "thanks": "Oh! Who is that star?",
+   "wiring": {
+    "files": [
+     "finds/13b-hand-mirror-on-the-ice.png"
+    ],
+    "canvasScale": 0.1,
+    "canvasTopLeft": [
+     1784.2,
+     1253.9
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1808,
+     1254,
+     1891,
+     1337
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/13-hand-mirror.png",
+    "cropOnTheCanvas": [
+     449,
+     47,
+     871,
+     833
+    ]
+   }
+  },
+  {
+   "letter": "N",
+   "id": "sausage-stick",
+   "place": 5,
+   "name": "Sausage on a stick",
+   "hides": "In the brown cattails at the edge of the pond.",
+   "clue": "One cattail tastes good.",
+   "spot": [
+    1447.0,
+    1372.0
+   ],
+   "size": [
+    31.0,
+    100.0
+   ],
+   "thanksFrom": 45,
+   "thanks": "Best bath snack ever.",
+   "wiring": {
+    "files": [
+     "finds/14-sausage-on-a-stick.png"
+    ],
+    "canvasScale": 0.125,
+    "canvasTopLeft": [
+     1359.2,
+     1317.3
+    ],
+    "turn": 7,
+    "turnAroundOnTheCanvas": [
+     702.0,
+     438.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1389,
+     1314,
+     1504,
+     1429
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/14-sausage-on-a-stick.png",
+    "cropOnTheCanvas": [
+     618,
+     38,
+     787,
+     837
+    ]
+   }
+  },
+  {
+   "letter": "O",
+   "id": "record",
+   "place": 5,
+   "name": "Music record",
+   "hides": "On the ice, next to the round fishing holes.",
+   "clue": "One dark hole knows a song.",
+   "spot": [
+    2076.0,
+    1262.0
+   ],
+   "size": [
+    62.0,
+    27.0
+   ],
+   "thanksFrom": 40,
+   "thanks": "Our song! Shall we dance?",
+   "wiring": {
+    "files": [
+     "finds/15b-music-record-on-the-ice.png"
+    ],
+    "canvasScale": 0.08,
+    "canvasTopLeft": [
+     2023.2,
+     1226.8
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     2038,
+     1224,
+     2113,
+     1299
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/15-music-record.png",
+    "cropOnTheCanvas": [
+     268,
+     49,
+     1052,
+     832
+    ]
+   }
+  }
+ ],
+ "lookAlikes": [
+  {
+   "id": "tennis-racket",
+   "name": "Tennis racket",
+   "looksLike": "snowshoe",
+   "place": 1,
+   "difference": "has a long handle, and the strings are straight",
+   "spot": [
+    392.0,
+    540.0
+   ],
+   "size": [
+    58.0,
+    64.0
+   ],
+   "lineFrom": 9,
+   "line": "Wrong foot. Wrong sport.",
+   "wiring": {
+    "files": [
+     "finds/16-tennis-racket.png"
+    ],
+    "canvasScale": 0.0775,
+    "canvasTopLeft": [
+     340.9,
+     505.9
+    ],
+    "turn": -38,
+    "turnAroundOnTheCanvas": [
+     660.0,
+     440.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     352,
+     500,
+     431,
+     579
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/16-tennis-racket.png",
+    "cropOnTheCanvas": [
+     491,
+     37,
+     829,
+     843
+    ]
+   }
+  },
+  {
+   "id": "dice",
+   "name": "White dice",
+   "looksLike": "domino",
+   "place": 2,
+   "difference": "a square with one dot on each side you see",
+   "spot": [
+    664.0,
+    938.0
+   ],
+   "size": [
+    46.0,
+    48.0
+   ],
+   "lineFrom": 12,
+   "line": "Only one dot. I counted.",
+   "wiring": {
+    "files": [
+     "finds/17-white-dice.png"
+    ],
+    "canvasScale": 0.083,
+    "canvasTopLeft": [
+     609.2,
+     901.5
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     632,
+     906,
+     695,
+     969
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/17-white-dice.png",
+    "cropOnTheCanvas": [
+     377,
+     142,
+     943,
+     738
+    ]
+   }
+  },
+  {
+   "id": "oven-mitt",
+   "name": "Red oven mitt",
+   "looksLike": "red-mitten",
+   "place": 3,
+   "difference": "long, quilted, with a loop to hang it on",
+   "spot": [
+    1703.0,
+    338.0
+   ],
+   "size": [
+    27.0,
+    55.0
+   ],
+   "lineFrom": 19,
+   "line": "Hot pots only, please!",
+   "wiring": {
+    "files": [
+     "finds/18b-oven-mitt-hanging.png"
+    ],
+    "canvasScale": 0.069,
+    "canvasTopLeft": [
+     1657.3,
+     308.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1668,
+     303,
+     1737,
+     372
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/18-oven-mitt.png",
+    "cropOnTheCanvas": [
+     459,
+     39,
+     857,
+     854
+    ]
+   }
+  },
+  {
+   "id": "yellow-snail",
+   "name": "Yellow snail",
+   "looksLike": "tape-measure",
+   "place": 4,
+   "difference": "yellow and rolled up, but it has a face",
+   "spot": [
+    1590.0,
+    784.0
+   ],
+   "size": [
+    48.0,
+    39.0
+   ],
+   "lineFrom": 28,
+   "line": "Shh. He lives here.",
+   "wiring": {
+    "files": [
+     "finds/19-yellow-snail.png"
+    ],
+    "canvasScale": 0.09,
+    "canvasTopLeft": [
+     1530.6,
+     744.5
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1558,
+     752,
+     1621,
+     815
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/19-yellow-snail.png",
+    "cropOnTheCanvas": [
+     385,
+     217,
+     934,
+     661
+    ]
+   }
+  },
+  {
+   "id": "licorice-wheel",
+   "name": "Licorice wheel",
+   "looksLike": "record",
+   "place": 5,
+   "difference": "a black spiral with a loose end, no hole in the middle",
+   "spot": [
+    1330.0,
+    1392.0
+   ],
+   "size": [
+    55.0,
+    23.0
+   ],
+   "lineFrom": 37,
+   "line": "You can eat that one!",
+   "wiring": {
+    "files": [
+     "finds/20b-licorice-wheel-on-the-ice.png"
+    ],
+    "canvasScale": 0.08,
+    "canvasTopLeft": [
+     1277.2,
+     1357.0
+    ],
+    "draw": "after the background, before all guests",
+    "tapArea": [
+     1295,
+     1357,
+     1364,
+     1426
+    ]
+   },
+   "trayPicture": {
+    "file": "finds/20-licorice-wheel.png",
+    "cropOnTheCanvas": [
+     311,
+     104,
+     1010,
+     767
+    ]
+   }
+  }
+ ],
+ "story": {
+  "opening": [
+   "Look! A big snow bunny!",
+   "Achoo! He is so cold!"
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "find": "ear-muffs",
+    "bunny": "Pip throws them up. They grow in the air and land on his ears.",
+    "line": "Now his ears are warm.",
+    "pictures": [
+     "main/snow-bunny-ear-muffs.png"
+    ]
+   },
+   {
+    "step": 2,
+    "find": "red-mitten",
+    "bunny": "It grows onto his bare paw. He claps, and snow flies.",
+    "line": "Now both paws are warm.",
+    "pictures": [
+     "main/snow-bunny-second-mitten.png"
+    ]
+   },
+   {
+    "step": 3,
+    "find": "hot-water-bottle",
+    "bunny": "He holds it on his tummy and sighs. Then his nose wiggles.",
+    "line": "A warm tummy! But… achoo!",
+    "pictures": [
+     "main/snow-bunny-bottle.png",
+     "main/snow-bunny-holding-arm-left.png"
+    ]
+   },
+   {
+    "step": 4,
+    "find": "knitted-heart",
+    "bunny": "It lands on his chest and glows. He opens his arms wide.",
+    "line": "He only needed a hug!",
+    "pictures": [
+     "main/snow-bunny-heart.png",
+     "main/snow-bunny-holding-arm-left.png",
+     "main/snow-bunny-holding-arm-right.png"
+    ]
+   }
+  ],
+  "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending.",
+  "pictures": "The things he wears are drawn from the finds themselves, so they are the same: same red mitten, same ear muffs, same bottle, same heart."
+ },
+ "rollTheSnowball": {
+  "tap": [
+   "bear-cub",
+   "the small snowball",
+   "the track"
+  ],
+  "seconds": 5,
+  "path": [
+   {
+    "spot": [
+     420.0,
+     275.0
+    ],
+    "radius": 27
+   },
+   {
+    "spot": [
+     560,
+     412
+    ],
+    "radius": 58
+   },
+   {
+    "spot": [
+     770,
+     560
+    ],
+    "radius": 96
+   },
+   {
+    "spot": [
+     960,
+     770
+    ],
+    "radius": 130
+   },
+   {
+    "spot": [
+     1030,
+     1085
+    ],
+    "radius": 160
+   }
+  ],
+  "endings": [
+   {
+    "name": "A big snow bunny",
+    "what": "He pops up one ear at a time, and waves with both arms.",
+    "wiring": {
+     "files": [
+      "main/snow-bunny-ear-left.png",
+      "main/snow-bunny-ear-right.png",
+      "main/snow-bunny-arm-left.png",
+      "main/snow-bunny-arm-right.png",
+      "main/snow-bunny-body.png"
+     ],
+     "how": "see theBunnyComesBack"
+    }
+   },
+   {
+    "name": "Somebody was in the way",
+    "what": "The bunny looks down. The raccoon and his sled pop out of its tummy. Both wave.",
+    "wiring": {
+     "raccoon": {
+      "file": "ending/22-tummy-raccoon.png",
+      "canvasScale": 0.225,
+      "canvasTopLeft": [
+       891.5,
+       1027.9
+      ],
+      "line": 2
+     },
+     "how": "He pops out in the middle of the tummy, from 30 to 100 percent, in front of everything the bunny holds. Both wave. His place on the hill is empty meanwhile. Then he slides off to the right and is back on the hill."
+    }
+   },
+   {
+    "name": "Upside down",
+    "what": "He lands on his ears and waves with a foot. Then he flips over.",
+    "wiring": {
+     "file": "ending/05-upside-down.png",
+     "canvasScale": 0.72,
+     "canvasTopLeft": [
+      554.8,
+      632.1
+     ],
+     "line": 0,
+     "onTop": {
+      "earMuffs": "ending/05b-upside-down-ear-muffs.png",
+      "secondMitten": "ending/05c-upside-down-second-mitten.png",
+      "heart": "ending/05d-upside-down-heart.png"
+     },
+     "how": "Show this picture instead of all his pieces. The three pictures onTop have the same canvas, scale and corner: show each one only if he wears that thing already. Hide the bottle until he stands again. He rocks 6 degrees left and right around his ears, scene point 1030, 1252. Then the cloud, and he stands on his feet.",
+     "rocksAroundInTheScene": [
+      1030,
+      1252
+     ]
+    }
+   },
+   {
+    "name": "Too many ears",
+    "what": "Four ears come up. He looks surprised, and pushes two back in.",
+    "wiring": {
+     "files": [
+      "main/snow-bunny-ear-left.png",
+      "main/snow-bunny-ear-right.png",
+      "then the whole bunny on top, with body-worried"
+     ],
+     "turns": {
+      "earLeft": 30,
+      "earRight": -34
+     },
+     "turnAroundOnTheCanvas": [
+      647,
+      319
+     ],
+     "how": "Draw both ears one more time, first of all, turned out. For the surprise use the worried face. Then he pushes them back in: the extra ears turn back behind his own."
+    }
+   },
+   {
+    "name": "Five little ones",
+    "what": "A row of five tiny snow bunnies hops out from behind him. They wave one after another.",
+    "wiring": {
+     "file": "ending/06-tiny-bunny.png",
+     "canvasScale": 0.1901,
+     "feet": [
+      [
+       856,
+       1306
+      ],
+      [
+       944,
+       1306
+      ],
+      [
+       1032,
+       1306
+      ],
+      [
+       1120,
+       1306
+      ],
+      [
+       1208,
+       1306
+      ]
+     ],
+     "feetOnTheCanvas": [
+      641.0,
+      702.0
+     ],
+     "line": 2,
+     "how": "Five times the same picture, 100 px high. They hop 14 px, one after another."
+    }
+   },
+   {
+    "name": "Too sleepy",
+    "what": "The ball stops halfway. Two feet come out, and it walks the rest.",
+    "wiring": {
+     "ball": {
+      "middle": [
+       880,
+       740
+      ],
+      "radius": 96
+     },
+     "feet": [
+      {
+       "file": "ending/13-ball-foot-left.png",
+       "middleOfItsBottom": [
+        841.6,
+        858.1
+       ],
+       "canvasScale": 0.1617,
+       "canvasTopLeft": [
+        761.1,
+        769.0
+       ],
+       "line": 2
+      },
+      {
+       "file": "ending/13-ball-foot-right.png",
+       "middleOfItsBottom": [
+        918.4,
+        858.1
+       ],
+       "canvasScale": 0.1617,
+       "canvasTopLeft": [
+        784.7,
+        771.2
+       ],
+       "line": 2
+      }
+     ],
+     "how": "The ball stops here. Two feet come out under it, behind the ball. They step up and down 10 px, one after the other, and it walks to his place. Poof. He stands there with the sleepy face for 2 seconds, then he wakes up and waves.",
+     "sleepyFace": "main/snow-bunny-body-sleepy.png"
+    }
+   }
+  ],
+  "rule": "The first visit plays ending 1 by itself. Then one per tap, in this order from 2, and from the start again.",
+  "uncovers": "snowshoe",
+  "theBunnyComesBack": {
+   "bigCloud": {
+    "file": "ending/14-snow-cloud.png",
+    "canvasScale": 0.7417,
+    "canvasTopLeft": [
+     540.8,
+     684.0
+    ],
+    "middle": [
+     1030,
+     1010
+    ],
+    "width": 600,
+    "line": 0
+   },
+   "smallCloud": {
+    "file": "ending/14-snow-cloud.png",
+    "canvasScale": 0.618,
+    "canvasTopLeft": [
+     622.4,
+     780.4
+    ],
+    "middle": [
+     1030,
+     1052
+    ],
+    "width": 500,
+    "line": 0
+   },
+   "earsMoveOnTheCanvas": [
+    0,
+    20
+   ],
+   "steps": [
+    "The ball reaches him. Poof! The big cloud grows from 30 to 100 percent in 0.3 seconds and hides him.",
+    "The cloud gets smaller. ear-left pops up behind it, then ear-right. They stand 20 canvas px lower than at rest.",
+    "The cloud gets thin in 0.4 seconds, and he stands there with everything he wears.",
+    "He waves with both arms, 12 degrees out."
+   ],
+   "alsoFor": "The same cloud, small: the penguin who slides into the snow, and Egg 4."
+  },
+  "picture": {
+   "file": "ending/12-ball.png",
+   "middleOnTheCanvas": [
+    660.5,
+    440.5
+   ],
+   "radiusOnTheCanvas": 363.5,
+   "line": 2,
+   "note": "This ball rolls the whole way. canvasScale = radius / radiusOnTheCanvas. It turns while it rolls. At his nose the cub keeps his own small ball (slope/1c). The moment it starts to roll, use this one."
+  },
+  "cubsOwnBall": {
+   "file": "slope/1c-snowball.png",
+   "middleOnTheCanvas": [
+    894.5,
+    632
+   ],
+   "radiusOnTheCanvas": 130,
+   "note": "The small ball at his nose, before it rolls and again 5 seconds later."
+  }
+ },
+ "ending": {
+  "starts": "when the 15th find is in the tray",
+  "about": "18 seconds",
+  "steps": [
+   "If a snowball is rolling, it arrives first.",
+   "The knitted heart flies from the tray to the snow bunny’s chest. It glows. He opens his arms.",
+   "Pip runs, jumps, and hugs his tummy.",
+   "The sky turns soft evening blue. Lights come on in the fort, the hut and the cabin, one after another.",
+   "One friend comes from each place to join the hug: the bear cub, the ermine, the hot polar bear, the mouse and the raccoon. A small lantern pops up beside everybody else.",
+   "The snow bunny folds his arms around them all. “Now everybody is warm.”",
+   "Big soft snowflakes fall, slowly.",
+   "His nose wiggles. Achoo! A soft puff of snow. Everybody in the village now has two little snow bunny ears."
+  ],
+  "lines": [
+   {
+    "withStep": 6,
+    "line": "Now everybody is warm."
+   }
+  ],
+  "after": "The village stays in evening light and every joke still works.",
+  "pip": {
+   "jump": {
+    "file": "ending/16-hug-pip.png",
+    "canvasScale": 0.3512,
+    "canvasTopLeft": [
+     544.9,
+     953.0
+    ],
+    "line": 2,
+    "turn": -14,
+    "turnAroundOnTheCanvas": [
+     612,
+     746
+    ]
+   },
+   "hugsHisTummy": {
+    "file": "ending/16-hug-pip.png",
+    "canvasScale": 0.3512,
+    "canvasTopLeft": [
+     676.9,
+     1034.0
+    ],
+    "line": 2
+   },
+   "hisArm": "main/snow-bunny-holding-arm-left.png",
+   "thenInHisArms": "see mainCharacters, pip, wiring: hug",
+   "how": "She runs from her place, jumps, and hugs his tummy. He puts one arm around her (hide arm-left and second-mitten). When the friends are there, he lifts her up: the picture of the hug in his arms.",
+   "sled": "main/pip-sled.png stays where it is"
+  },
+  "groupHug": {
+   "backToFront": [
+    "snow bunny with Pip in his arms, see looks: step 4, the hug",
+    "bear-cub",
+    "polar-bear",
+    "ermine",
+    "raccoon-hug",
+    "mouse"
+   ],
+   "friends": [
+    {
+     "file": "ending/17-hug-cub.png",
+     "canvasScale": 0.2873,
+     "canvasTopLeft": [
+      688.1,
+      1083.7
+     ],
+     "line": 2,
+     "id": "bear-cub",
+     "feet": [
+      858,
+      1290
+     ]
+    },
+    {
+     "file": "ending/19-hug-polar-bear.png",
+     "canvasScale": 0.38,
+     "canvasTopLeft": [
+      939.3,
+      1030.2
+     ],
+     "line": 2,
+     "id": "polar-bear",
+     "feet": [
+      1196,
+      1292
+     ]
+    },
+    {
+     "file": "ending/18-hug-ermine.png",
+     "canvasScale": 0.2423,
+     "canvasTopLeft": [
+      785.8,
+      1146.8
+     ],
+     "line": 2,
+     "id": "ermine",
+     "feet": [
+      928,
+      1312
+     ]
+    },
+    {
+     "file": "ending/21-hug-raccoon.png",
+     "canvasScale": 0.2928,
+     "canvasTopLeft": [
+      1060.2,
+      1106.3
+     ],
+     "line": 2,
+     "id": "raccoon-hug",
+     "feet": [
+      1258,
+      1306
+     ]
+    },
+    {
+     "file": "ending/20-hug-mouse.png",
+     "canvasScale": 0.2039,
+     "canvasTopLeft": [
+      910.2,
+      1188.5
+     ],
+     "line": 2,
+     "id": "mouse",
+     "feet": [
+      1044,
+      1320
+     ]
+    }
+   ],
+   "note": "Their places at home are empty. They walk in with small hops, from their own side. The polar bear leaves his two scarves on the roof, the mouse leaves his sock at the hut.",
+   "leftAtHome": {
+    "polarBear": "cabin/6c-two-scarves.png",
+    "mouse": [
+     "hut/2c-giant-sock.png",
+     "hut/2e-giant-sock-front.png"
+    ],
+    "how": "same scale, corner and turn as at home"
+   }
+  },
+  "smallLantern": {
+   "file": "ending/26-small-lantern.png",
+   "height": 48,
+   "canvasScale": 0.128,
+   "middleOfItsBottomOnTheCanvas": [
+    660.0,
+    627
+   ],
+   "spot": "lanternSpot of each guest: the bottom middle of the lantern lands there",
+   "use": "step 5: they pop up one after another, 0.3 seconds each, in front of everything. They stay.",
+   "glow": "a soft warm circle around it, drawn by code, about 45 px",
+   "line": 0,
+   "note": "The bat's lantern hangs from the empty peg of the red mitten."
+  },
+  "earsForEverybody": {
+   "file": "ending/25-snow-ears.png",
+   "pointThatLandsThere": [
+    660.5,
+    563
+   ],
+   "widthOnTheCanvas": 343,
+   "line": 2,
+   "when": "step 8: he sneezes (see mainCharacters, snow-bunny, wiring: sneeze), a soft puff of snow, and everybody has them",
+   "how": "canvasScale = width / widthOnTheCanvas. They pop up from 0 to 100 percent, one place after another, like a wave. They stay until the next tap on that guest.",
+   "spots": {
+    "white-bunny": {
+     "at": [
+      781,
+      262
+     ],
+     "width": 24,
+     "turn": -16
+    },
+    "grey-bunny": {
+     "at": [
+      843,
+      250
+     ],
+     "width": 34
+    },
+    "raccoon": {
+     "at": [
+      905,
+      385
+     ],
+     "width": 34
+    },
+    "sled-fox": {
+     "at": [
+      1181,
+      512
+     ],
+     "width": 32
+    },
+    "snow-leopard": {
+     "at": [
+      505,
+      99
+     ],
+     "width": 36
+    },
+    "reindeer": {
+     "at": [
+      964,
+      147
+     ],
+     "width": 30
+    },
+    "dachshund": {
+     "at": [
+      1243,
+      617
+     ],
+     "width": 26
+    },
+    "mountain-goat": {
+     "at": [
+      818,
+      68
+     ],
+     "width": 24
+    },
+    "red-panda-snowball": {
+     "at": [
+      195,
+      684
+     ],
+     "width": 28
+    },
+    "red-panda-pot": {
+     "at": [
+      495,
+      726
+     ],
+     "width": 36
+    },
+    "guard-fox": {
+     "at": [
+      373,
+      943
+     ],
+     "width": 32
+    },
+    "cold-fox": {
+     "at": [
+      483,
+      1197
+     ],
+     "width": 34
+    },
+    "mole": {
+     "at": [
+      118,
+      1031
+     ],
+     "width": 28
+    },
+    "husky": {
+     "at": [
+      549,
+      1043
+     ],
+     "width": 26
+    },
+    "baby-elephant": {
+     "at": [
+      328,
+      1192
+     ],
+     "width": 36
+    },
+    "hen": {
+     "at": [
+      393,
+      1075
+     ],
+     "width": 24
+    },
+    "cocoa-bear": {
+     "at": [
+      1566,
+      327
+     ],
+     "width": 30
+    },
+    "blue-otter": {
+     "at": [
+      1893,
+      353
+     ],
+     "width": 34
+    },
+    "pink-otter": {
+     "at": [
+      2107,
+      349
+     ],
+     "width": 34
+    },
+    "moose": {
+     "at": [
+      1240,
+      397
+     ],
+     "width": 34
+    },
+    "marmot": {
+     "at": [
+      1662,
+      357
+     ],
+     "width": 28
+    },
+    "giraffe": {
+     "at": [
+      2191,
+      314
+     ],
+     "width": 26
+    },
+    "cocoa-frog": {
+     "at": [
+      2001,
+      385
+     ],
+     "width": 20
+    },
+    "snowy-owl": {
+     "at": [
+      2003,
+      149
+     ],
+     "width": 28
+    },
+    "sheep": {
+     "at": [
+      1600,
+      822
+     ],
+     "width": 38
+    },
+    "cat-boots": {
+     "at": [
+      1527,
+      921
+     ],
+     "width": 28
+    },
+    "octopus": {
+     "at": [
+      1850,
+      881
+     ],
+     "width": 34
+    },
+    "crocodile": {
+     "at": [
+      2208,
+      889
+     ],
+     "width": 28
+    },
+    "snake": {
+     "at": [
+      2002,
+      517
+     ],
+     "width": 20
+    },
+    "turtle": {
+     "at": [
+      1703,
+      958
+     ],
+     "width": 22
+    },
+    "bat": {
+     "at": [
+      1919,
+      779
+     ],
+     "width": 24,
+     "turn": 180
+    },
+    "flamingo": {
+     "at": [
+      1377,
+      821
+     ],
+     "width": 22
+    },
+    "penguin-blue": {
+     "at": [
+      1634,
+      1183
+     ],
+     "width": 36
+    },
+    "penguin-red": {
+     "at": [
+      1738,
+      1183
+     ],
+     "width": 36
+    },
+    "penguin-belly": {
+     "at": [
+      1688,
+      1358
+     ],
+     "width": 38
+    },
+    "hedgehog-green": {
+     "at": [
+      1892,
+      1087
+     ],
+     "width": 34
+    },
+    "hedgehog-flower": {
+     "at": [
+      1996,
+      1083
+     ],
+     "width": 34
+    },
+    "hippo": {
+     "at": [
+      1655,
+      1027
+     ],
+     "width": 32
+    },
+    "beaver": {
+     "at": [
+      1133,
+      1311
+     ],
+     "width": 30
+    },
+    "snow-monkey": {
+     "at": [
+      2200,
+      1212
+     ],
+     "width": 32
+    },
+    "hamster-peddler": {
+     "at": [
+      630,
+      1351
+     ],
+     "width": 36
+    },
+    "squirrel-fisher": {
+     "at": [
+      1357,
+      1043
+     ],
+     "width": 30
+    },
+    "bear-cub": {
+     "at": [
+      878.8,
+      1144.1
+     ],
+     "width": 34
+    },
+    "polar-bear": {
+     "at": [
+      1191.6,
+      1106.2
+     ],
+     "width": 36
+    },
+    "ermine": {
+     "at": [
+      959.3,
+      1196.2
+     ],
+     "width": 26
+    },
+    "raccoon-hug": {
+     "at": [
+      1248.2,
+      1175.4
+     ],
+     "width": 32
+    },
+    "mouse": {
+     "at": [
+      1039.9,
+      1243.1
+     ],
+     "width": 20
+    }
+   },
+   "note": "Pip and the snow bunny have ears already."
+  }
+ },
+ "hiddenExtras": {
+  "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+  "items": [
+   {
+    "name": "Squirrel fisher",
+    "id": "squirrel-fisher",
+    "feet": [
+     1360,
+     1143
+    ],
+    "height": 107,
+    "width": 95,
+    "heightWithTheRod": 145,
+    "painted": true,
+    "joke": "He pulls and pulls. He has caught his own backpack.",
+    "note": "He stands on the left side of the round hole and looks right, the way he was painted. Do not mirror him.",
+    "wiring": {
+     "files": [
+      "hidden/2e-backpack-on-his-back.png",
+      "hidden/2d-fishing-rod.png",
+      "hidden/2c-rod-arm.png",
+      "hidden/2b-squirrel-body.png",
+      "hidden/2f-backpack-straps.png"
+     ],
+     "canvasScale": 0.183,
+     "canvasTopLeft": [
+      1238.1,
+      989.6
+     ],
+     "onTopWithoutLine": "hidden/2g-line-and-hook.png",
+     "wholePicture": "hidden/2a-squirrel-whole.png",
+     "idle": "He breathes. The rod, the arm and the fishing line go up and down 1 degree together.",
+     "tap": "He pulls two times: rod, arm and fishing line turn together, and the backpack hops up with the hook. Third pull, plop! The backpack comes off and hangs on the hook, over the ice hole. It swings. After 2 seconds it is on his back again.",
+     "pull": {
+      "turnTogether": [
+       "hidden/2d-fishing-rod.png",
+       "hidden/2c-rod-arm.png",
+       "hidden/2g-line-and-hook.png"
+      ],
+      "turn": -5,
+      "turnAroundOnTheCanvas": [
+       752,
+       548
+      ],
+      "backpackHops": {
+       "file": "hidden/2e-backpack-on-his-back.png",
+       "moveOnTheCanvas": [
+        8,
+        -24
+       ]
+      }
+     },
+     "caught": {
+      "hide": [
+       "hidden/2e-backpack-on-his-back.png",
+       "hidden/2f-backpack-straps.png",
+       "hidden/2g-line-and-hook.png"
+      ],
+      "files": [
+       "hidden/2d-fishing-rod.png",
+       "hidden/2c-rod-arm.png",
+       "hidden/2b-squirrel-body.png"
+      ],
+      "turn": -10,
+      "turnOnly": [
+       "hidden/2d-fishing-rod.png",
+       "hidden/2c-rod-arm.png"
+      ],
+      "turnAroundOnTheCanvas": [
+       752,
+       548
+      ],
+      "inFront": {
+       "file": "hidden/2h-backpack-on-the-hook.png",
+       "canvasScale": 0.183,
+       "canvasTopLeft": [
+        1323.7,
+        974.4
+       ],
+       "swings": "8 degrees left and right around canvas point 660, 200, the top of the line",
+       "line": 2,
+       "note": "The top of its line sits on the tip of the turned rod."
+      }
+     },
+     "filesForTheTap": [
+      "hidden/2h-backpack-on-the-hook.png"
+     ]
+    }
+   },
+   {
+    "name": "Hamster peddler",
+    "id": "hamster-peddler",
+    "feet": [
+     632,
+     1482
+    ],
+    "height": 150,
+    "width": 156,
+    "painted": true,
+    "joke": "He swaps his hat. The red one goes, the one made of old clothes comes. Next tap: the other way round.",
+    "wiring": {
+     "files": [
+      "hidden/1a-hamster-whole.png"
+     ],
+     "canvasScale": 0.2212,
+     "canvasTopLeft": [
+      488.2,
+      1298.2
+     ],
+     "draw": "last of all, in front of everybody",
+     "tap": "He swaps his hat. The red hat (1c) hops off his head, flies over his back and drops behind the backpack. At the same time the old hat (1d) jumps out from behind the backpack and lands on his head. He keeps it until the next tap. Then the other way round.",
+     "filesForTheTap": [
+      "hidden/1b-hamster-body.png",
+      "hidden/1c-red-knitted-hat.png",
+      "hidden/1d-old-clothes-hat.png",
+      "hidden/1f-ear-and-headband-front.png",
+      "hidden/1e-parcel-and-bottle.png"
+     ],
+     "withTheRedHat": [
+      "hidden/1b-hamster-body.png",
+      "hidden/1c-red-knitted-hat.png",
+      "hidden/1f-ear-and-headband-front.png",
+      "hidden/1e-parcel-and-bottle.png"
+     ],
+     "withTheOldHat": [
+      "hidden/1b-hamster-body.png",
+      "hidden/1d-old-clothes-hat.png",
+      "hidden/1f-ear-and-headband-front.png",
+      "hidden/1e-parcel-and-bottle.png"
+     ],
+     "whileBothHatsFly": [
+      "hidden/1b-hamster-body.png",
+      "hidden/1e-parcel-and-bottle.png",
+      "then the two hats on top"
+     ],
+     "hatMoves": {
+      "note": "canvas px, the same for both hats",
+      "onHisHead": [
+       0,
+       0
+      ],
+      "inTheAir": [
+       [
+        -20,
+        -150
+       ],
+       [
+        -262,
+        -60
+       ]
+      ],
+      "behindTheBackpack": [
+       -240,
+       292
+      ],
+      "turn": "up to 20 degrees while it flies",
+      "layer": "behind 1b while it goes down into the backpack or comes out of it, on top of everything in the air, between 1b and 1f on his head"
+     }
+    }
+   },
+   {
+    "name": "Dragon Egg 4",
+    "id": "dragon-egg-4",
+    "middle": [
+     324,
+     1096
+    ],
+    "height": 48,
+    "width": 36,
+    "painted": true,
+    "note": "It hides behind one more snowball, right next to the pile. The hen looks at it.",
+    "wiring": {
+     "files": [
+      "main/dragon-egg-4.png"
+     ],
+     "canvasScale": 0.0647,
+     "canvasTopLeft": [
+      281.5,
+      1068.1
+     ],
+     "line": 2,
+     "wobbleAroundOnTheCanvas": [
+      658,
+      802
+     ],
+     "drawTheEgg": "only from the third tap on",
+     "snowball": {
+      "file": "extras/pile-snowball.png",
+      "middle": [
+       324,
+       1096
+      ],
+      "scale": 1,
+      "line": 0,
+      "note": "It looks like one of the painted snowballs. Draw it all the time until the third tap."
+     },
+     "snowballWithTheHole": {
+      "file": "extras/pile-snowball-peek.png",
+      "middle": [
+       324,
+       1096
+      ],
+      "scale": 1,
+      "line": 0,
+      "note": "The same snowball, a bit of snow is gone and orange shows."
+     },
+     "taps": [
+      "The snowball shivers, 3 px left and right. A few flakes fall.",
+      "It shivers again, and a bit of snow falls off: use the snowball with the hole.",
+      "Achoo! The small cloud. The snowball is gone and there is the egg, with crumbs of snow under it. It wobbles 9 degrees left and right and rolls away, like Egg 2. The crumbs stay for 3 seconds."
+     ],
+     "crumbs": {
+      "file": "ending/24-egg-crumbs.png",
+      "canvasScale": 0.115,
+      "canvasTopLeft": [
+       250.1,
+       1066.1
+      ],
+      "line": 0
+     },
+     "cloud": {
+      "file": "ending/14-snow-cloud.png",
+      "canvasScale": 0.0742,
+      "canvasTopLeft": [
+       275.1,
+       1063.4
+      ],
+      "line": 0
+     },
+     "glow": "a very weak orange light behind the snowball, by code"
+    }
+   }
+  ]
+ },
+ "copyrightLines": [
+  "Marmot: never a red and white striped hat (Where's Wally).",
+  "Snowy owl: never a red and white or red and gold striped scarf (Harry Potter).",
+  "Bear cub: never a blue coat or a red hat (Paddington).",
+  "Reindeer: never a red nose (Rudolph).",
+  "Dachshund: never a metal spring as his body (Slinky Dog).",
+  "Snow dog: no sock ears, no orange nose, no glove spots (The Snowman and the Snowdog).",
+  "Polar bear: no cola bottle, no plain red scarf around his neck (Coca-Cola bears).",
+  "Frog: no red lips (Pepe), no pointed collar (Kermit).",
+  "Grey bunny: no buck teeth (Thumper).",
+  "Hippo: never a pink, white, yellow or blue dance dress (Hyacinth Hippo, Disney's Fantasia).",
+  "Cat in boots: never a hat, cape, belt or sword (Puss in Boots, Shrek).",
+  "Penguin in the red hat: no scarf and no mittens (Chilly Willy).",
+  "Teapot turtle: the teapot never gets a face (Mrs. Potts).",
+  "Tape measure: never yellow with black (Stanley).",
+  "Hamster peddler: his headband is never white or cream, no cart, no gold crown, no pink jelly friend (the Merchant in Ragnarok Online).",
+  "Snow bunny: never an X for a mouth and no thick black lines (Miffy). He keeps his smile, pink nose and pink cheeks.",
+  "Dragon Egg 4: always an egg with a number, never a round ball and never stars (Dragon Ball).",
+  "Raccoons: always grey with a dark and light striped tail, never all brown (Rascal the Raccoon).",
+  "Hugging polar bear: no cola bottle and no plain red scarf (Coca-Cola bears).",
+  "Squirrel fisher: no green jacket, no shorts, no tall spiky hair, no spider mark, no license card (Gon, Hunter x Hunter). No red sweater or cap with a letter (Alvin).",
+  "Pip: always the strawberry hood with seeds and leaves, and her ears outside the hood."
+ ]
 }

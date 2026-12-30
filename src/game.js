@@ -227,7 +227,7 @@ function visit(item){
 // in everything, then come home. Any touch or key ends it.
 function startTour(){
  const {x,y,across}=story.arrival;
- tour={start:now,stops:[[0,x,y,normal],[.9,x,y,normal],[2.9,x,middle.y,full],[4.7,across,middle.y,full],[6.9,x,y,normal]]};
+ tour={start:now,plays:story.arrival.plays,stops:[[0,x,y,normal],[.9,x,y,normal],[2.9,x,middle.y,full],[4.7,across,middle.y,full],[6.9,x,y,normal]]};
 }
 function endTour(){
  partyFree=true; // Any touch or key also takes the view back from a party.
@@ -237,7 +237,9 @@ function endTour(){
  return true;
 }
 function tourView(){
- const {stops}=tour, age=now-tour.start, i=stops.findIndex(stop=>stop[0]>age);
+ const {stops,plays}=tour, age=now-tour.start, i=stops.findIndex(stop=>stop[0]>age);
+ // The best toy of the world shows itself once.
+ if(plays && age>=plays.at){tour.plays=null;world.playToy(story.toys.find(toy=>toy.id===plays.toy),now)}
  if(i<0){endTour();return goal}
  // Rest within the picture at both ends, so the glide never sticks to an edge.
  const [a,b]=[stops[i-1],stops[i]].map(([,x,y,s])=>{const v={x,y,s};constrain(v);return v});
