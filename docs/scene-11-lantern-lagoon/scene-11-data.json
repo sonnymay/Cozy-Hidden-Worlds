@@ -1,0 +1,1431 @@
+{
+  "scene": 11,
+  "name": "Lantern Lagoon",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Ferry Landing",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          780,
+          0
+        ],
+        [
+          780,
+          720
+        ],
+        [
+          0,
+          720
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Reed Shallows",
+      "outline": [
+        [
+          0,
+          720
+        ],
+        [
+          780,
+          720
+        ],
+        [
+          780,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Floating Market Pier",
+      "outline": [
+        [
+          780,
+          480
+        ],
+        [
+          1540,
+          480
+        ],
+        [
+          1540,
+          1536
+        ],
+        [
+          780,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Tea Pavilion Bower",
+      "outline": [
+        [
+          1540,
+          680
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1540,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Firefly Reach",
+      "outline": [
+        [
+          780,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          780,
+          480
+        ]
+      ]
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "frog-ferryman",
+      "place": 1,
+      "animal": "Frog ferryman",
+      "prop": "bamboo punt pole",
+      "joke": "He poles the wooden ferry boat and bows politely as the dock bell rings.",
+      "separatePieces": [
+        "bamboo punt pole arm",
+        "bowing head"
+      ],
+      "feet": [
+        320,
+        480
+      ],
+      "height": 140,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "beaver-dockbuilder",
+      "place": 1,
+      "animal": "Beaver dock-builder",
+      "prop": "wooden mallet",
+      "joke": "He taps a cedar dock plank snug and tests it with a happy tail slap.",
+      "separatePieces": [
+        "wooden mallet arm",
+        "slapping flat tail"
+      ],
+      "feet": [
+        190,
+        560
+      ],
+      "height": 150,
+      "width": 130,
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "river-rat-sailor",
+      "place": 1,
+      "animal": "River rat in a sailor cap",
+      "prop": "braided mooring line",
+      "joke": "He coils the thick hemp rope with pride and salutes the calm river.",
+      "separatePieces": [
+        "coiling rope paws",
+        "saluting paw"
+      ],
+      "feet": [
+        460,
+        440
+      ],
+      "height": 135,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 4,
+      "id": "kingfisher-ticket",
+      "place": 1,
+      "animal": "Kingfisher ticket collector",
+      "prop": "brass ticket punch",
+      "joke": "She clips paper tickets with star holes in double time and winks.",
+      "separatePieces": [
+        "brass punch wing",
+        "ruffled crest"
+      ],
+      "feet": [
+        580,
+        390
+      ],
+      "height": 120,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 5,
+      "id": "water-vole-mail",
+      "place": 1,
+      "animal": "Water vole with a mail sack",
+      "prop": "river post bundle",
+      "joke": "He sorts riverboat letters and stamps a red paw print on every card.",
+      "separatePieces": [
+        "mail sack shoulder",
+        "stamping paw"
+      ],
+      "feet": [
+        250,
+        320
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 6,
+      "id": "goose-tourist",
+      "place": 1,
+      "animal": "Goose tourist with luggage",
+      "prop": "wicker picnic hamper",
+      "joke": "She checks her gold watch and adjusts her feather travel bonnet.",
+      "separatePieces": [
+        "feather bonnet tilt",
+        "hamper wing"
+      ],
+      "feet": [
+        650,
+        520
+      ],
+      "height": 180,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 7,
+      "id": "treefrog-porter",
+      "place": 1,
+      "animal": "Green treefrog porter",
+      "prop": "wooden luggage cart",
+      "joke": "He pushes a teetering trunk cart and hops cleanly over a dock post.",
+      "separatePieces": [
+        "teetering cart",
+        "jumping frog legs"
+      ],
+      "feet": [
+        120,
+        410
+      ],
+      "height": 115,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 8,
+      "id": "river-toad-conductor",
+      "place": 1,
+      "animal": "River toad conductor",
+      "prop": "copper whistle",
+      "joke": "He puffs his round throat pouch and blows a gentle welcoming peep.",
+      "separatePieces": [
+        "puffing throat pouch",
+        "copper whistle hand"
+      ],
+      "feet": [
+        400,
+        260
+      ],
+      "height": 145,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 9,
+      "id": "dragonfly-inspector",
+      "place": 1,
+      "animal": "Dragonfly dock inspector",
+      "prop": "tiny reed clipboard",
+      "joke": "She hovers above the mooring bollard, measuring depth with a ruler.",
+      "separatePieces": [
+        "fluttering wings",
+        "reed ruler claw"
+      ],
+      "feet": [
+        510,
+        180
+      ],
+      "height": 85,
+      "width": 75,
+      "inTheSketch": false
+    },
+    {
+      "no": 10,
+      "id": "duck-mother-ducklings",
+      "place": 2,
+      "animal": "Duck mother + ducklings",
+      "prop": "trailing waterlily garland",
+      "joke": "Five fluffy ducklings paddle in a line behind mama's tail feathers.",
+      "separatePieces": [
+        "trailing ducklings line",
+        "dipping mama head"
+      ],
+      "feet": [
+        340,
+        1180
+      ],
+      "height": 160,
+      "width": 190,
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "heron-fisher",
+      "place": 2,
+      "animal": "Heron fisher",
+      "prop": "willow creel basket",
+      "joke": "He stands motionless in the shallows and blinks slowly at a ripple.",
+      "separatePieces": [
+        "curved neck tilt",
+        "blinking eyelids"
+      ],
+      "feet": [
+        580,
+        940
+      ],
+      "height": 200,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "snail-postman",
+      "place": 2,
+      "animal": "River snail postman",
+      "prop": "leaf delivery pouch",
+      "joke": "He glides along a reed stalk at top speed, delivering dewdrop letters.",
+      "separatePieces": [
+        "waving eye stalks",
+        "leaf letter pouch"
+      ],
+      "feet": [
+        160,
+        890
+      ],
+      "height": 80,
+      "width": 70,
+      "inTheSketch": false
+    },
+    {
+      "no": 13,
+      "id": "marsh-harrier-spyglass",
+      "place": 2,
+      "animal": "Marsh harrier with binoculars",
+      "prop": "brass spyglass",
+      "joke": "She peers through reeds at a distant lily pad and spots a baby newt.",
+      "separatePieces": [
+        "brass spyglass wing",
+        "feather crest"
+      ],
+      "feet": [
+        680,
+        1280
+      ],
+      "height": 175,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 14,
+      "id": "snipe-mudprober",
+      "place": 2,
+      "animal": "Snipe mud-prober",
+      "prop": "slender probing stick",
+      "joke": "He taps soft river mud and pulls out a shiny clean river mussel.",
+      "separatePieces": [
+        "probing beak",
+        "shiny river mussel"
+      ],
+      "feet": [
+        450,
+        1380
+      ],
+      "height": 130,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 15,
+      "id": "painted-turtle-sunbather",
+      "place": 2,
+      "animal": "Painted turtle sunbather",
+      "prop": "lotus sun umbrella",
+      "joke": "She basks on a warm mossy river rock and wiggles all four webbed feet.",
+      "separatePieces": [
+        "wiggling webbed paws",
+        "tilting lotus parasol"
+      ],
+      "feet": [
+        210,
+        1310
+      ],
+      "height": 105,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 16,
+      "id": "reed-bunting-singer",
+      "place": 2,
+      "animal": "Reed bunting singer",
+      "prop": "miniature reed flute",
+      "joke": "She trills a flute melody that echoes across the evening water.",
+      "separatePieces": [
+        "reed flute wing",
+        "musical note wisp"
+      ],
+      "feet": [
+        310,
+        810
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 17,
+      "id": "water-beetle-paddler",
+      "place": 2,
+      "animal": "Water beetle paddler",
+      "prop": "twin reed paddles",
+      "joke": "He rows tiny circles on the surface, leaving sparkling ripple rings.",
+      "separatePieces": [
+        "reed paddle legs",
+        "ripple ring"
+      ],
+      "feet": [
+        480,
+        1050
+      ],
+      "height": 75,
+      "width": 70,
+      "inTheSketch": false
+    },
+    {
+      "no": 18,
+      "id": "newt-goggles-swimmer",
+      "place": 2,
+      "animal": "Newt swimmer in goggles",
+      "prop": "leaf kickboard",
+      "joke": "He does a graceful backstroke across the cove with a happy grin.",
+      "separatePieces": [
+        "leaf kickboard paws",
+        "swimming tail swish"
+      ],
+      "feet": [
+        120,
+        1120
+      ],
+      "height": 95,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 19,
+      "id": "otter-boatmender",
+      "place": 3,
+      "animal": "Otter boat-mender",
+      "prop": "wooden mallet and pitch bucket",
+      "joke": "He taps a copper rivet into a punt hull and polishes it bright.",
+      "separatePieces": [
+        "copper mallet paw",
+        "pitch bucket handle"
+      ],
+      "feet": [
+        910,
+        1260
+      ],
+      "height": 155,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "sleepy-koala-hammock",
+      "place": 3,
+      "animal": "Sleepy koala in a hammock boat",
+      "prop": "eucalyptus leaf fan",
+      "joke": "He sways in a rope hammock across a punt and snoozes softly.",
+      "separatePieces": [
+        "swinging hammock boat",
+        "leaf fan paw"
+      ],
+      "feet": [
+        1160,
+        1340
+      ],
+      "height": 140,
+      "width": 160,
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "porcupine-basket-seller",
+      "place": 3,
+      "animal": "Porcupine basket seller",
+      "prop": "woven willow baskets",
+      "joke": "He balances three river baskets on his quills without dropping one.",
+      "separatePieces": [
+        "balancing quill baskets",
+        "steadying paws"
+      ],
+      "feet": [
+        840,
+        890
+      ],
+      "height": 145,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 22,
+      "id": "raccoon-fruit-vendor",
+      "place": 3,
+      "animal": "Raccoon fruit vendor",
+      "prop": "sweet river plums",
+      "joke": "He washes each plum three times in clear river water until it gleams.",
+      "separatePieces": [
+        "washing fruit paws",
+        "plum splash bowl"
+      ],
+      "feet": [
+        1030,
+        970
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 23,
+      "id": "possum-noodle-cook",
+      "place": 3,
+      "animal": "Possum noodle cook",
+      "prop": "wooden chopstick ladle",
+      "joke": "She stirs a pot of lotus soup that sends curly steam into the dusk.",
+      "separatePieces": [
+        "noodle ladle paw",
+        "curly soup steam"
+      ],
+      "feet": [
+        1280,
+        1020
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 24,
+      "id": "chipmunk-snack-trader",
+      "place": 3,
+      "animal": "Chipmunk snack trader",
+      "prop": "lotus seed pouch",
+      "joke": "He trades toasted seeds for dried cranberries with rapid paw taps.",
+      "separatePieces": [
+        "seed pouch paws",
+        "nodding striped cheeks"
+      ],
+      "feet": [
+        960,
+        680
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 25,
+      "id": "river-badger-carpenter",
+      "place": 3,
+      "animal": "River badger carpenter",
+      "prop": "cedar hand plane",
+      "joke": "He shaves a curling cedar wood ribbon from a new boat seat plank.",
+      "separatePieces": [
+        "hand plane stroke",
+        "curling cedar shaving"
+      ],
+      "feet": [
+        1380,
+        870
+      ],
+      "height": 160,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 26,
+      "id": "calico-cat-houseboat",
+      "place": 3,
+      "animal": "Calico cat aboard a houseboat",
+      "prop": "knitted fish toy",
+      "joke": "She pats her toy with one paw and watches lantern ripples swim.",
+      "separatePieces": [
+        "patting front paw",
+        "swishing calico tail"
+      ],
+      "feet": [
+        1080,
+        770
+      ],
+      "height": 135,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 27,
+      "id": "cormorant-guardian",
+      "place": 3,
+      "animal": "Cormorant boat guardian",
+      "prop": "brass perch ring",
+      "joke": "He perches on the boat bow, spreads his sleek wings, and nods hello.",
+      "separatePieces": [
+        "spreading wings",
+        "bowing cormorant beak"
+      ],
+      "feet": [
+        1460,
+        1220
+      ],
+      "height": 170,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 28,
+      "id": "turtle-elder-teapot",
+      "place": 4,
+      "animal": "Turtle elder with a teapot",
+      "prop": "porcelain tea kettle",
+      "joke": "He pours steaming jasmine tea with calm, ancient, measured grace.",
+      "separatePieces": [
+        "porcelain teapot neck",
+        "rising tea steam"
+      ],
+      "feet": [
+        1880,
+        1140
+      ],
+      "height": 155,
+      "width": 140,
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "crane-dancer",
+      "place": 4,
+      "animal": "Crane dancer",
+      "prop": "silk ribbon sleeve",
+      "joke": "She glides across the polished pavilion floor in a graceful river dance.",
+      "separatePieces": [
+        "flowing silk ribbon",
+        "raised crane leg"
+      ],
+      "feet": [
+        2110,
+        1080
+      ],
+      "height": 195,
+      "width": 130,
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "silk-moth-taster",
+      "place": 4,
+      "animal": "Silk moth tea taster",
+      "prop": "miniature tasting cup",
+      "joke": "She samples honeyed dew and flutters her velvety antennae in delight.",
+      "separatePieces": [
+        "fluttering moth antennae",
+        "tiny teacup claw"
+      ],
+      "feet": [
+        1740,
+        1010
+      ],
+      "height": 100,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 31,
+      "id": "red-panda-tea-host",
+      "place": 4,
+      "animal": "Red panda tea host",
+      "prop": "lacquered cedar tray",
+      "joke": "He carries cups on a cedar tray, his striped tail held high for balance.",
+      "separatePieces": [
+        "balancing tray paws",
+        "arched ringed tail"
+      ],
+      "feet": [
+        1980,
+        1280
+      ],
+      "height": 155,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 32,
+      "id": "white-peacock-guest",
+      "place": 4,
+      "animal": "White peacock guest",
+      "prop": "folded paper fan",
+      "joke": "He fans himself gently and murmurs admiring praise for the view.",
+      "separatePieces": [
+        "paper fan flutter",
+        "spreading tail fan"
+      ],
+      "feet": [
+        2210,
+        1260
+      ],
+      "height": 185,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 33,
+      "id": "flyingsquirrel-attendant",
+      "place": 4,
+      "animal": "Flying squirrel attendant",
+      "prop": "quilted teapot cozy",
+      "joke": "He glides down from the cedar rafters to deliver a fresh teapot cozy.",
+      "separatePieces": [
+        "gliding flap wings",
+        "teapot cozy grip"
+      ],
+      "feet": [
+        1680,
+        1220
+      ],
+      "height": 125,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 34,
+      "id": "dormouse-sugar-pot",
+      "place": 4,
+      "animal": "Dormouse in a sugar pot",
+      "prop": "bamboo sugar tongs",
+      "joke": "She nibbles a brown sugar crystal and curls into the bamboo bowl.",
+      "separatePieces": [
+        "sugar tongs paws",
+        "curling tail"
+      ],
+      "feet": [
+        1820,
+        890
+      ],
+      "height": 90,
+      "width": 75,
+      "inTheSketch": false
+    },
+    {
+      "no": 35,
+      "id": "squirrel-tea-artist",
+      "place": 4,
+      "animal": "Grey squirrel tea artist",
+      "prop": "bamboo matcha whisk",
+      "joke": "She whisks green tea into creamy foam with cheerful rhythmic whisking.",
+      "separatePieces": [
+        "matcha whisk paw",
+        "frothing foam bowl"
+      ],
+      "feet": [
+        2040,
+        880
+      ],
+      "height": 135,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 36,
+      "id": "treefrog-flute-player",
+      "place": 4,
+      "animal": "Tree frog flute player",
+      "prop": "bamboo reed pipe",
+      "joke": "He plays a sweet floating melody that drifts out across the water.",
+      "separatePieces": [
+        "reed pipe paws",
+        "swaying frog body"
+      ],
+      "feet": [
+        2180,
+        930
+      ],
+      "height": 120,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 37,
+      "id": "firefly-keeper-mouse",
+      "place": 5,
+      "animal": "Firefly-keeper mouse",
+      "prop": "woven willow firefly cage",
+      "joke": "She opens the cage lid and lets glowing fireflies dance out over water.",
+      "separatePieces": [
+        "firefly cage lid",
+        "glowing firefly swarm"
+      ],
+      "feet": [
+        1320,
+        360
+      ],
+      "height": 130,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "willow-warbler-lantern",
+      "place": 5,
+      "animal": "Willow warbler lantern hanger",
+      "prop": "cedar lantern pole",
+      "joke": "She hangs a glowing red lantern from the arching willow branch tip.",
+      "separatePieces": [
+        "lantern pole wing",
+        "swaying red lantern"
+      ],
+      "feet": [
+        1120,
+        240
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 39,
+      "id": "river-otter-photo",
+      "place": 5,
+      "animal": "River otter photographer",
+      "prop": "folding bellow camera",
+      "joke": "He clicks a photo of floating lanterns with a little flash puff.",
+      "separatePieces": [
+        "bellow camera focus",
+        "flash powder puff"
+      ],
+      "feet": [
+        1510,
+        420
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 40,
+      "id": "moonlight-moth-guide",
+      "place": 5,
+      "animal": "Moonlight moth guide",
+      "prop": "tiny paper lantern",
+      "joke": "She leads night flyers through the willow archway with warm amber glow.",
+      "separatePieces": [
+        "fluttering moth wings",
+        "swinging tiny lantern"
+      ],
+      "feet": [
+        960,
+        160
+      ],
+      "height": 95,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 41,
+      "id": "harvest-mouse-painter",
+      "place": 5,
+      "animal": "Harvest mouse bridge painter",
+      "prop": "lacquer paint brush",
+      "joke": "He touches up the red railings of the arched wooden footbridge.",
+      "separatePieces": [
+        "paint brush stroke",
+        "lacquer paint pot"
+      ],
+      "feet": [
+        1680,
+        480
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 42,
+      "id": "weasel-boat-builder",
+      "place": 5,
+      "animal": "Weasel lantern boat builder",
+      "prop": "balsa wood boat frame",
+      "joke": "She fastens tiny paper sails to floating lantern boats with pine glue.",
+      "separatePieces": [
+        "paper sail folding paws",
+        "balsa boat hull"
+      ],
+      "feet": [
+        1840,
+        410
+      ],
+      "height": 140,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 43,
+      "id": "owl-astronomer-willow",
+      "place": 5,
+      "animal": "Owl astronomer on the willow",
+      "prop": "celestial river charts",
+      "joke": "He checks star reflections against the drifting lantern constellation.",
+      "separatePieces": [
+        "star chart scroll wing",
+        "tilting feathered head"
+      ],
+      "feet": [
+        2010,
+        290
+      ],
+      "height": 170,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 44,
+      "id": "shrew-candle-lighter",
+      "place": 5,
+      "animal": "Shrew candle-lighter",
+      "prop": "brass taper rod",
+      "joke": "She taps each floating wick, bringing golden flames to life in rhythm.",
+      "separatePieces": [
+        "taper rod reach",
+        "flickering candle spark"
+      ],
+      "feet": [
+        1440,
+        220
+      ],
+      "height": 105,
+      "width": 75,
+      "inTheSketch": false
+    },
+    {
+      "no": 45,
+      "id": "glowworm-choir",
+      "place": 5,
+      "animal": "Glow-worm choir on a mossy log",
+      "prop": "tiny choral leaf music",
+      "joke": "Six tiny glow-worms harmonize in a gentle, warm, synchronized twinkle.",
+      "separatePieces": [
+        "pulsing glow-worm bodies",
+        "leaf music score"
+      ],
+      "feet": [
+        2170,
+        450
+      ],
+      "height": 70,
+      "width": 95,
+      "inTheSketch": false
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "wooden-oar-stripe",
+      "place": 1,
+      "name": "Wooden oar with a stripe",
+      "hides": "Resting among the spare dock timbers beside the boat repair rack.",
+      "clue": "An oar with one blue stripe.",
+      "spot": [
+        240,
+        620
+      ],
+      "size": 65,
+      "thanksFrom": 1,
+      "thanks": "My spare oar for the ferry!"
+    },
+    {
+      "letter": "B",
+      "id": "woven-rope-fender",
+      "place": 1,
+      "name": "Woven rope fender",
+      "hides": "Hanging on the wooden mooring piling by the ferry entrance gate.",
+      "clue": "Thick rope for boat bumps.",
+      "spot": [
+        490,
+        540
+      ],
+      "size": 52,
+      "thanksFrom": 2,
+      "thanks": "The dock stays safe now!"
+    },
+    {
+      "letter": "C",
+      "id": "carved-frog-whistle",
+      "place": 1,
+      "name": "Carved wooden frog whistle",
+      "hides": "Tucked into the hollow of the driftwood bench near the ticket booth.",
+      "clue": "A frog whistle of pine.",
+      "spot": [
+        620,
+        410
+      ],
+      "size": 48,
+      "thanksFrom": 0,
+      "thanks": "Peep! A voice for my raft!"
+    },
+    {
+      "letter": "D",
+      "id": "lily-pad-umbrella",
+      "place": 2,
+      "name": "Lily-pad umbrella",
+      "hides": "Blended among floating waterlily leaves near the duckweed cove.",
+      "clue": "Green leaf to shed rain.",
+      "spot": [
+        380,
+        1090
+      ],
+      "size": 56,
+      "thanksFrom": 10,
+      "thanks": "Dry feathers for my chicks!"
+    },
+    {
+      "letter": "E",
+      "id": "bamboo-dragonfly-toy",
+      "place": 2,
+      "name": "Bamboo dragonfly toy",
+      "hides": "Resting in the fork of the tall cattail stalks by the mudflat.",
+      "clue": "Bamboo wings that balance.",
+      "spot": [
+        610,
+        1220
+      ],
+      "size": 46,
+      "thanksFrom": 13,
+      "thanks": "It spins on my claw tip!"
+    },
+    {
+      "letter": "F",
+      "id": "folded-lotus-candle",
+      "place": 2,
+      "name": "Folded lotus candle",
+      "hides": "Nestled in the flower petals of a pink waterlily blossom.",
+      "clue": "A pink paper lotus flame.",
+      "spot": [
+        250,
+        1260
+      ],
+      "size": 44,
+      "thanksFrom": 0,
+      "thanks": "A spark for my boat!"
+    },
+    {
+      "letter": "G",
+      "id": "brass-boat-bell",
+      "place": 3,
+      "name": "Brass boat bell",
+      "hides": "In the brass lantern rigging above the fruit stall canvas awning.",
+      "clue": "A shiny bell for boats.",
+      "spot": [
+        990,
+        830
+      ],
+      "size": 48,
+      "thanksFrom": 19,
+      "thanks": "Clear chimes for river fog!"
+    },
+    {
+      "letter": "H",
+      "id": "striped-market-pennant",
+      "place": 3,
+      "name": "Striped market pennant",
+      "hides": "Tied into the cord between two moored houseboat roofs.",
+      "clue": "A red and yellow banner.",
+      "spot": [
+        1210,
+        910
+      ],
+      "size": 52,
+      "thanksFrom": 22,
+      "thanks": "Bright flags for my boat!"
+    },
+    {
+      "letter": "I",
+      "id": "glazed-ceramic-teacup",
+      "place": 3,
+      "name": "Glazed ceramic teacup",
+      "hides": "On the shelf of tea bowls inside the floating noodle boat cabin.",
+      "clue": "Clay cup with blue wave.",
+      "spot": [
+        1320,
+        1150
+      ],
+      "size": 42,
+      "thanksFrom": 0,
+      "thanks": "Sweet tea to brave the dark!"
+    },
+    {
+      "letter": "J",
+      "id": "jar-river-pebbles",
+      "place": 4,
+      "name": "Jar of river pebbles",
+      "hides": "Beside the bamboo water spout in the stone pebble garden basin.",
+      "clue": "Smooth stones in clear glass.",
+      "spot": [
+        1790,
+        1160
+      ],
+      "size": 50,
+      "thanksFrom": 28,
+      "thanks": "The stones keep my heat!"
+    },
+    {
+      "letter": "K",
+      "id": "embroidered-silk-fan",
+      "place": 4,
+      "name": "Embroidered silk fan",
+      "hides": "Resting on the painted folding screen depicting mountain mists.",
+      "clue": "Silk fan with gold fish.",
+      "spot": [
+        2060,
+        1010
+      ],
+      "size": 54,
+      "thanksFrom": 29,
+      "thanks": "My fan for the night dance!"
+    },
+    {
+      "letter": "L",
+      "id": "sweet-honey-ricecake",
+      "place": 4,
+      "name": "Sweet honey rice-cake",
+      "hides": "In the lacquered bento box on the cedar banquet low table.",
+      "clue": "A sweet cake with sesame.",
+      "spot": [
+        1930,
+        960
+      ],
+      "size": 40,
+      "thanksFrom": 31,
+      "thanks": "Sweet treats for tea time!"
+    },
+    {
+      "letter": "M",
+      "id": "orange-paper-lantern",
+      "place": 5,
+      "name": "Orange paper lantern",
+      "hides": "Hanging among willow branches above the arched wooden footbridge.",
+      "clue": "Paper globe glowing warm.",
+      "spot": [
+        1560,
+        310
+      ],
+      "size": 58,
+      "thanksFrom": 0,
+      "thanks": "Now my little boat shines!"
+    },
+    {
+      "letter": "N",
+      "id": "brass-willow-clasp",
+      "place": 5,
+      "name": "Brass willow-leaf clasp",
+      "hides": "In the brass scrollwork brackets of the bridge lantern pillar.",
+      "clue": "A leaf clasp of pure brass.",
+      "spot": [
+        1720,
+        390
+      ],
+      "size": 45,
+      "thanksFrom": 38,
+      "thanks": "My clasp for the lantern!"
+    },
+    {
+      "letter": "O",
+      "id": "hollow-bamboo-chime",
+      "place": 5,
+      "name": "Hollow bamboo chime",
+      "hides": "Hanging among the bamboo wind poles by the riverbank gazebo.",
+      "clue": "Bamboo tubes that chime.",
+      "spot": [
+        1240,
+        210
+      ],
+      "size": 55,
+      "thanksFrom": 37,
+      "thanks": "Soft songs in the breeze!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "driftwood-boat-wedge",
+      "name": "Driftwood boat wedge",
+      "looksLike": "wooden-oar-stripe",
+      "place": 1,
+      "difference": "short split triangular log, no blue stripe or shaped paddle blade",
+      "spot": [
+        310,
+        680
+      ],
+      "size": 58,
+      "lineFrom": 3,
+      "line": "Just firewood for the stove!"
+    },
+    {
+      "id": "rolled-reed-stem",
+      "name": "Rolled reed stem",
+      "looksLike": "bamboo-dragonfly-toy",
+      "place": 2,
+      "difference": "hollow green stalk with seedhead, no counterweighted bamboo wings",
+      "spot": [
+        520,
+        1340
+      ],
+      "size": 45,
+      "lineFrom": 14,
+      "line": "Only a hollow river reed!"
+    },
+    {
+      "id": "brass-mooring-hoop",
+      "name": "Brass mooring hoop",
+      "looksLike": "brass-boat-bell",
+      "place": 3,
+      "difference": "solid open ring without bell clapper or flared resonant cup",
+      "spot": [
+        1120,
+        860
+      ],
+      "size": 46,
+      "lineFrom": 21,
+      "line": "A ring to tie up a boat!"
+    },
+    {
+      "id": "origami-paper-crane",
+      "name": "Origami paper crane",
+      "looksLike": "embroidered-silk-fan",
+      "place": 4,
+      "difference": "folded white paper bird figurine, no bamboo fan ribs or painted silk",
+      "spot": [
+        2150,
+        1190
+      ],
+      "size": 48,
+      "lineFrom": 32,
+      "line": "A paper bird, not a fan!"
+    },
+    {
+      "id": "yellow-willow-leaf",
+      "name": "Yellow autumn willow leaf",
+      "looksLike": "orange-paper-lantern",
+      "place": 5,
+      "difference": "flat tapering yellow tree leaf, no spherical wire frame or warm candle",
+      "spot": [
+        1640,
+        240
+      ],
+      "size": 50,
+      "lineFrom": 43,
+      "line": "A leaf from the willow bough!"
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "teal river-breeze sash, small bamboo lantern pole, yellow suitcase",
+      "feet": [
+        980,
+        1190
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "axolotl-pup",
+      "name": "The little axolotl pup",
+      "prop": "round cork raft with bamboo outriggers, blue sailor vest, lantern boat",
+      "feet": [
+        1120,
+        1160
+      ],
+      "height": 135,
+      "width": 120
+    }
+  ],
+  "waterwheel": {
+    "name": "Weeping Willow Waterwheel",
+    "place": 3,
+    "spot": [
+      820,
+      710
+    ],
+    "width": 190,
+    "height": 210,
+    "arrival": {
+      "plays": 1,
+      "at": 0.8
+    }
+  },
+  "waterwheelScenes": [
+    {
+      "scene": 1,
+      "name": "Turtles in the Bamboo Tub",
+      "what": "Two river turtles in a bamboo tub scrubbing each other's shells with sponge brushes. Plays on arrival."
+    },
+    {
+      "scene": 2,
+      "name": "Kingfisher Tea Time",
+      "what": "Sleepy kingfisher in a nightcap balancing on a bobbing ladle, sipping tea through a reed straw."
+    },
+    {
+      "scene": 3,
+      "name": "Water Shrew Flotilla",
+      "what": "Mischievous water shrew family doing synchronized paddling in tiny walnut-shell boats."
+    },
+    {
+      "scene": 4,
+      "name": "The Crowned Carp",
+      "what": "Plump river carp with a tiny waterlily flower crown that gives a joyful fountain squirt."
+    },
+    {
+      "scene": 5,
+      "name": "Beaver Juggler",
+      "what": "Beaver apprentice juggling three smooth river stones and catching them in his apron."
+    },
+    {
+      "scene": 6,
+      "name": "Dragonfly Ribbon Banner",
+      "what": "Two dragonflies holding a little paper bunting banner that unfurls with sparkling light."
+    }
+  ],
+  "story": {
+    "opening": [
+      "Dusk settles on the lagoon.",
+      "A little raft waits to sail."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "carved-frog-whistle",
+        "pup": "Pip presents the carved wooden whistle. The little axolotl gives a happy chirp: Peep! A voice for my raft!",
+        "line": "Pip brings a merry whistle."
+      },
+      {
+        "step": 2,
+        "find": "folded-lotus-candle",
+        "pup": "Pip sets the folded pink candle in the boat. The little axolotl smiles: A spark for my boat!",
+        "line": "Pip brings a lotus flame."
+      },
+      {
+        "step": 3,
+        "find": "glazed-ceramic-teacup",
+        "pup": "Pip serves sweet warm dew. The little axolotl takes a sip: Sweet tea to brave the dark!",
+        "line": "Pip brings a warm teacup."
+      },
+      {
+        "step": 4,
+        "find": "orange-paper-lantern",
+        "pup": "Pip hangs the glowing orange lantern on the mast. The little axolotl beams: Now my little boat shines!",
+        "line": "Pip lights the lantern boat."
+      }
+    ],
+    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the waterwheel is splashing through a turn, it smoothly completes first.",
+      "Pip taps the little cork raft, and the tiny bamboo lantern boat glides into the main river channel.",
+      "The orange paper lantern flares with warm amber brilliance, reflecting in the glassy emerald lagoon.",
+      "From every reed bed, houseboat, tea pavilion, and willow bough, dozens of paper lanterns light up and drift into the stream.",
+      "The little axolotl pup rings his brass bell and blows his wooden frog whistle in joyful rhythm.",
+      "Fireflies swarm in synchronized golden spirals over the water, lighting the river path.",
+      "The entire lagoon glows in warm dusk twilight as the grand lantern flotilla sails peacefully under the bridge.",
+      "The little axolotl pup waves to Pip from his illuminated raft. \u201cLanterns glow upon the river!\u201d"
+    ],
+    "lines": [
+      {
+        "withStep": 8,
+        "line": "Lanterns glow upon the river!"
+      }
+    ],
+    "after": "Lantern Lagoon stays lit in warm dusk glow with floating lanterns gently bobbing, the little axolotl perches on the waterwheel roof wearing his golden pilot ribbon, and every joke still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Sleepy River Snail in a porcelain teacup",
+        "feet": [
+          1620,
+          1310
+        ],
+        "height": 75,
+        "width": 65
+      },
+      {
+        "name": "Duckling in a watermelon floatie",
+        "feet": [
+          880,
+          1420
+        ],
+        "height": 90,
+        "width": 95
+      }
+    ]
+  }
+}
