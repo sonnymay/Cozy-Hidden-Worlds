@@ -13,8 +13,8 @@ addScene((() => {
   const keep = (start, yes, no = []) => [...yes.map(layer => ({layer, at: start, on: true})), ...no.map(layer => ({layer, at: start, on: false}))];
   const then = (...list) => list.map(([start, piece, move]) => ({at: start, piece, move}));
 
-  const guest = (id, name, [x, y], height, layers, says, {mid = [x,y-height*.48], r = Math.min(72,Math.max(38,height*.42)), top = [x,y-height*.72], ...more} = {}) => ({
-    id, name, x: 2*mid[0], y: 2*mid[1], r: 2*r, layers, feet: at(x,y), above: at(mid[0],y-height-4), below: at(x,y+8),
+  const guest = (id, name, [x, y], height, layers, says, {shadow = id + '-shadow', mid = [x,y-height*.48], r = Math.min(72,Math.max(38,height*.42)), top = [x,y-height*.72], ...more} = {}) => ({
+    id, name, x: 2*mid[0], y: 2*mid[1], r: 2*r, layers, shadow, feet: at(x,y), above: at(mid[0],y-height-4), below: at(x,y+8),
     face: [2*(x-height*.36),2*(y-height),height*1.44,height*1.44], says, wears: [...at(...top),0,Math.min(1.25,Math.max(.55,height/130))], ...more
   });
   const piece = (id, place, characters, moves = {}, more = {}) => ({id, place, layers: 'acorn-library/'+id, x: 0, y: 0, scale: .5, sharp: 2, characters, moves, ...more});
@@ -34,50 +34,50 @@ addScene((() => {
   const jokeLengths = {hop: 1.4, squash: 1.6, tip: 2.4, hide: 2.2, spin: 2.0, slide: 2.6, up: 2.0, wobble: 1.8, nod: 1.8};
 
   const crowd = [
-    ['armchair-fox', 'Fox in a reading chair', hearth, [460,1120], 155, ["Mystery books are the best!", "That part was so scary!"], 'sway', 'hop'],
-    ['knitting-sheep', 'Sheep in a rocking chair', hearth, [660,1140], 155, ["Knit one, purl two!", "My bookmark is warm now!"], 'hop', 'squash'],
-    ['hearth-cat', 'Ginger cat', hearth, [340,1340], 95, ["Best reading spot ever!", "Nobody can turn this page!"], 'doze', 'tip'],
-    ['fire-tortoise', 'Tortoise', hearth, [210,1245], 98, ["A warm shell is cozy!", "Just toasting by the hearth."], 'walk', 'hide'],
-    ['mantel-dormouse', 'Dormouse', hearth, [260,915], 78, ["This teacup is so warm!", "Only my ears poke out!"], 'sway', 'spin'],
-    ['footstool-corgi', 'Corgi', hearth, [530,1375], 120, ["Bouncy cushions are fun!", "Oops, bounced off my stool!"], 'hop', 'slide'],
-    ['tea-rabbit', 'Cream rabbit', hearth, [725,1335], 135, ["One lump of sugar, please!", "Pouring tea while reading!"], 'doze', 'up'],
-    ['ember-newt', 'Red newt', hearth, [115,1410], 86, ["Marshmallows toast fast!", "Oops, toasted my nose tip!"], 'walk', 'wobble'],
-    ['mantel-robin', 'Robin on the mantel', hearth, [405,895], 82, ["Shh, quiet in the library!", "The fire crackled back!"], 'sway', 'nod'],
-    ['book-mouse', 'Mouse', stairs, [1010,820], 118, ["Five books tall and steady!", "I peek through pages to see!"], 'hop', 'hop'],
-    ['stack-hedgehog', 'Hedgehog', stairs, [1270,775], 125, ["Three books on my spikes!", "Whoop, a fourth landed!"], 'doze', 'squash'],
-    ['banister-otter', 'Otter', stairs, [1135,650], 132, ["Sliding down the banister!", "Made it to the bottom!"], 'walk', 'tip'],
-    ['step-snail', 'Snail', stairs, [915,690], 74, ["One stair step at a time!", "Every step is a mountain!"], 'sway', 'hide'],
-    ['step-duckling', 'Duckling', stairs, [1360,620], 92, ["This giant book can glide!", "Down two steps we go!"], 'hop', 'spin'],
-    ['trunk-woodpecker', 'Woodpecker', stairs, [965,575], 102, ["Tap the wooden stair peg!", "Pop! Two more came out!"], 'doze', 'slide'],
-    ['scroll-raccoon', 'Raccoon', stairs, [1405,975], 138, ["Rolling out a red carpet!", "Library scrolls are long!"], 'walk', 'up'],
-    ['landing-frog', 'Frog', stairs, [885,1020], 104, ["Three library cards ready!", "Hop two steps at a time!"], 'sway', 'wobble'],
-    ['carpet-pug', 'Pug', stairs, [1385,1465], 118, ["Storytime is starting soon!", "My tail cannot stop wagging!"], 'hop', 'nod'],
-    ['librarian-owl', 'Owl librarian', desk, [1845,1095], 175, ["Quiet please, little ones!", "Tiny hoots are allowed."], 'doze', 'hop'],
-    ['stamp-badger', 'Badger', desk, [2055,1140], 155, ["Stamp the book with date!", "Oops, stamped my own paw!"], 'walk', 'squash'],
-    ['drawer-chipmunk', 'Chipmunk', desk, [2215,975], 96, ["Acorns in the card drawer!", "A drawer full of snacks!"], 'sway', 'tip'],
-    ['return-beaver', 'Beaver', desk, [1615,1275], 145, ["Best return pile in town!", "My flat tail hides tooth marks!"], 'hop', 'hide'],
-    ['line-turtle', 'Baby turtle', desk, [1780,1285], 82, ["Returning my tiny slip!", "Tiptoes over the big desk!"], 'doze', 'spin'],
-    ['ink-platypus', 'Platypus', desk, [1945,1345], 122, ["Blotting the fresh ink!", "Look at my duck footprints!"], 'walk', 'slide'],
-    ['whisper-mole', 'Mole', desk, [1575,1020], 112, ["Reading the picture sign!", "Bumped my nose right on it!"], 'sway', 'up'],
-    ['basket-cat', 'Tuxedo cat', desk, [1655,1465], 115, ["Cozy inside the basket!", "Pop up when a book drops!"], 'hop', 'wobble'],
-    ['band-koala', 'Koala', desk, [2185,1375], 140, ["Rubber bands keep it safe!", "Spring! Open it pops!"], 'doze', 'nod'],
-    ['sleepy-bear-cub', 'Bear cub', windows, [330,415], 145, ["Sleeping on my favorite book!", "Woke up with page creases!"], 'walk', 'hop'],
-    ['sunbeam-red-panda', 'Red panda', windows, [615,365], 132, ["Chasing the warm sunbeam!", "Rolling across the seat!"], 'sway', 'squash'],
+    ['armchair-fox', 'Fox in a reading chair', hearth, [175,1260], 155, ["Mystery books are the best!", "That part was so scary!"], 'sway', 'hop'],
+    ['knitting-sheep', 'Sheep in a rocking chair', hearth, [590,1185], 155, ["Knit one, purl two!", "My bookmark is warm now!"], 'hop', 'squash'],
+    ['hearth-cat', 'Ginger cat', hearth, [380,1340], 95, ["Best reading spot ever!", "Nobody can turn this page!"], 'doze', 'tip'],
+    ['fire-tortoise', 'Tortoise', hearth, [440,1205], 98, ["A warm shell is cozy!", "Just toasting by the hearth."], 'walk', 'hide'],
+    ['mantel-dormouse', 'Dormouse', hearth, [260,985], 78, ["This teacup is so warm!", "Only my ears poke out!"], 'sway', 'spin'],
+    ['footstool-corgi', 'Corgi', hearth, [640,1370], 120, ["Bouncy cushions are fun!", "Oops, bounced off my stool!"], 'hop', 'slide'],
+    ['tea-rabbit', 'Cream rabbit', hearth, [720,1340], 135, ["One lump of sugar, please!", "Pouring tea while reading!"], 'doze', 'up'],
+    ['ember-newt', 'Red newt', hearth, [320,1205], 86, ["Marshmallows toast fast!", "Oops, toasted my nose tip!"], 'walk', 'wobble'],
+    ['mantel-robin', 'Robin on the mantel', hearth, [480,985], 82, ["Shh, quiet in the library!", "The fire crackled back!"], 'sway', 'nod'],
+    ['book-mouse', 'Mouse', stairs, [1000,825], 118, ["Five books tall and steady!", "I peek through pages to see!"], 'hop', 'hop'],
+    ['stack-hedgehog', 'Hedgehog', stairs, [1200,910], 125, ["Three books on my spikes!", "Whoop, a fourth landed!"], 'doze', 'squash'],
+    ['banister-otter', 'Otter', stairs, [1360,960], 132, ["Sliding down the banister!", "Made it to the bottom!"], 'walk', 'tip'],
+    ['step-snail', 'Snail', stairs, [950,645], 74, ["One stair step at a time!", "Every step is a mountain!"], 'sway', 'hide'],
+    ['step-duckling', 'Duckling', stairs, [1280,780], 92, ["This giant book can glide!", "Down two steps we go!"], 'hop', 'spin'],
+    ['trunk-woodpecker', 'Woodpecker', stairs, [980,575], 102, ["Tap the wooden stair peg!", "Pop! Two more came out!"], 'doze', 'slide'],
+    ['scroll-raccoon', 'Raccoon', stairs, [1310,1040], 138, ["Rolling out a red carpet!", "Library scrolls are long!"], 'walk', 'up'],
+    ['landing-frog', 'Frog', stairs, [1190,1420], 104, ["Three library cards ready!", "Hop two steps at a time!"], 'sway', 'wobble'],
+    ['carpet-pug', 'Pug', stairs, [1040,1490], 118, ["Storytime is starting soon!", "My tail cannot stop wagging!"], 'hop', 'nod'],
+    ['librarian-owl', 'Owl librarian', desk, [1930,1220], 175, ["Quiet please, little ones!", "Tiny hoots are allowed."], 'doze', 'hop'],
+    ['stamp-badger', 'Badger', desk, [2100,1420], 155, ["Stamp the book with date!", "Oops, stamped my own paw!"], 'walk', 'squash'],
+    ['drawer-chipmunk', 'Chipmunk', desk, [2140,1270], 96, ["Acorns in the card drawer!", "A drawer full of snacks!"], 'sway', 'tip'],
+    ['return-beaver', 'Beaver', desk, [1580,1380], 145, ["Best return pile in town!", "My flat tail hides tooth marks!"], 'hop', 'hide'],
+    ['line-turtle', 'Baby turtle', desk, [1720,1240], 82, ["Returning my tiny slip!", "Tiptoes over the big desk!"], 'doze', 'spin'],
+    ['ink-platypus', 'Platypus', desk, [1980,1250], 122, ["Blotting the fresh ink!", "Look at my duck footprints!"], 'walk', 'slide'],
+    ['whisper-mole', 'Mole', desk, [1540,1040], 112, ["Reading the picture sign!", "Bumped my nose right on it!"], 'sway', 'up'],
+    ['basket-cat', 'Tuxedo cat', desk, [1660,1470], 115, ["Cozy inside the basket!", "Pop up when a book drops!"], 'hop', 'wobble'],
+    ['band-koala', 'Koala', desk, [2180,1440], 140, ["Rubber bands keep it safe!", "Spring! Open it pops!"], 'doze', 'nod'],
+    ['sleepy-bear-cub', 'Bear cub', windows, [320,525], 145, ["Sleeping on my favorite book!", "Woke up with page creases!"], 'walk', 'hop'],
+    ['sunbeam-red-panda', 'Red panda', windows, [380,580], 132, ["Chasing the warm sunbeam!", "Rolling across the seat!"], 'sway', 'squash'],
     ['sill-bluebird', 'Bluebird', windows, [175,295], 84, ["Reading from outside!", "Peeking through round glass!"], 'hop', 'tip'],
-    ['perch-chameleon', 'Chameleon', windows, [885,245], 86, ["Matching the green cover!", "Now I am blue like this!"], 'doze', 'hide'],
-    ['nook-fawn', 'Fawn', windows, [525,640], 155, ["An oak leaf drifted in!", "It landed on its picture!"], 'walk', 'spin'],
+    ['perch-chameleon', 'Chameleon', windows, [860,245], 86, ["Matching the green cover!", "Now I am blue like this!"], 'doze', 'hide'],
+    ['nook-fawn', 'Fawn', windows, [480,675], 155, ["An oak leaf drifted in!", "It landed on its picture!"], 'walk', 'spin'],
     ['cushion-hamster', 'Hamster', windows, [140,620], 92, ["Puffy cheeks full of seeds!", "Snack time in the nook!"], 'sway', 'slide'],
-    ['sill-pigeon', 'Pigeon', windows, [740,560], 98, ["Breeze through the window!", "Nodding into the fern!"], 'hop', 'up'],
-    ['curtain-ferret', 'Ferret', windows, [980,395], 128, ["Swinging on the tassel cord!", "All wrapped like a parcel!"], 'doze', 'wobble'],
-    ['bench-capybara', 'Capybara', windows, [315,695], 135, ["Book on head keeps sun off!", "Level to the very inch!"], 'walk', 'nod'],
-    ['cart-squirrel', 'Squirrel', loft, [1610,445], 142, ["Coasting on the book cart!", "Rolling down the loft rail!"], 'sway', 'hop'],
+    ['sill-pigeon', 'Pigeon', windows, [660,610], 98, ["Breeze through the window!", "Nodding into the fern!"], 'hop', 'up'],
+    ['curtain-ferret', 'Ferret', windows, [910,460], 128, ["Swinging on the tassel cord!", "All wrapped like a parcel!"], 'doze', 'wobble'],
+    ['bench-capybara', 'Capybara', windows, [315,700], 135, ["Book on head keeps sun off!", "Level to the very inch!"], 'walk', 'nod'],
+    ['cart-squirrel', 'Squirrel', loft, [1630,500], 142, ["Coasting on the book cart!", "Rolling down the loft rail!"], 'sway', 'hop'],
     ['rafter-bat', 'Bat', loft, [1945,225], 108, ["Upside-down reading rules!", "Turning my book right side up!"], 'hop', 'squash'],
-    ['ladder-lemur', 'Ring-tailed lemur', loft, [1315,395], 165, ["Reaching for the top book!", "Rolling ladder on the move!"], 'doze', 'tip'],
-    ['shelf-sloth', 'Sloth', loft, [2165,365], 135, ["Turning one page gently.", "A tiny spider stopped by."], 'walk', 'hide'],
+    ['ladder-lemur', 'Ring-tailed lemur', loft, [1320,430], 165, ["Reaching for the top book!", "Rolling ladder on the move!"], 'doze', 'tip'],
+    ['shelf-sloth', 'Sloth', loft, [2165,370], 135, ["Turning one page gently.", "A tiny spider stopped by."], 'walk', 'hide'],
     ['rafter-spider', 'Friendly spider', loft, [1460,195], 72, ["Silk thread elevator!", "Reading one line upside down!"], 'sway', 'spin'],
-    ['loft-giraffe', 'Baby giraffe', loft, [2210,685], 190, ["Tall neck for high shelves!", "The view up here is great!"], 'hop', 'slide'],
-    ['dust-skunk', 'Skunk', loft, [1780,640], 128, ["Dusting with my fluffy tail!", "Achoo! Shelf dust is sneaky!"], 'doze', 'up'],
-    ['balance-weasel', 'Weasel', loft, [1575,690], 130, ["Balancing the book stack!", "Careful pulling that one!"], 'walk', 'wobble'],
+    ['loft-giraffe', 'Baby giraffe', loft, [2210,740], 190, ["Tall neck for high shelves!", "The view up here is great!"], 'hop', 'slide'],
+    ['dust-skunk', 'Skunk', loft, [1780,740], 128, ["Dusting with my fluffy tail!", "Achoo! Shelf dust is sneaky!"], 'doze', 'up'],
+    ['balance-weasel', 'Weasel', loft, [1580,740], 130, ["Balancing the book stack!", "Careful pulling that one!"], 'walk', 'wobble'],
     ['lamp-moth', 'Luna moth', loft, [1165,220], 86, ["Acorn spotlight shines bright!", "Found the chapter I wanted!"], 'sway', 'nod']
   ];
 
@@ -90,20 +90,20 @@ addScene((() => {
   });
 
   const hidden = [
-    ['plaid-cushion', 'Plaid cushion', hearth, 580, 1235, 58, "One square blanket is puffy.", 'little-owlet', ""],
-    ['gingerbread-man', 'Gingerbread man', hearth, 195, 1120, 52, "One little brick smells sweet.", 'ember-newt', "That beats my marshmallow!"],
-    ['spinning-top', 'Spinning top', hearth, 350, 935, 50, "One acorn loves to twirl.", 'footstool-corgi', "Watch it spin across the rug!"],
-    ['brass-hourglass', 'Brass hourglass', stairs, 1075, 725, 54, "One rail post counts the sand.", 'little-owlet', ""],
-    ['paper-airplane', 'Paper airplane', stairs, 1330, 865, 56, "One folded page wants to fly.", 'step-duckling', "Now we can glide together!"],
-    ['wooden-yoyo', 'Wooden yo-yo', stairs, 1185, 560, 50, "One wood knot climbs a string.", 'banister-otter', "Up and down just like me!"],
-    ['reading-glasses', 'Reading glasses', desk, 2160, 1065, 56, "Two shiny loops help you read.", 'little-owlet', ""],
-    ['blue-inkpot', 'Blue inkpot', desk, 1730, 1145, 50, "One little bottle holds ink.", 'ink-platypus', "Time for fresh blue prints!"],
-    ['pink-eraser', 'Pink eraser', desk, 1945, 1195, 50, "One pink bar rubs out slips.", 'return-beaver', "Maybe this hides tooth marks!"],
+    ['plaid-cushion', 'Plaid cushion', hearth, 480, 1270, 58, "One square blanket is puffy.", 'little-owlet', ""],
+    ['gingerbread-man', 'Gingerbread man', hearth, 180, 1280, 52, "One little brick smells sweet.", 'ember-newt', "That beats my marshmallow!"],
+    ['spinning-top', 'Spinning top', hearth, 370, 985, 50, "One acorn loves to twirl.", 'footstool-corgi', "Watch it spin across the rug!"],
+    ['brass-hourglass', 'Brass hourglass', stairs, 1140, 880, 54, "One rail post counts the sand.", 'little-owlet', ""],
+    ['paper-airplane', 'Paper airplane', stairs, 1320, 860, 56, "One folded page wants to fly.", 'step-duckling', "Now we can glide together!"],
+    ['wooden-yoyo', 'Wooden yo-yo', stairs, 1180, 570, 50, "One wood knot climbs a string.", 'banister-otter', "Up and down just like me!"],
+    ['reading-glasses', 'Reading glasses', desk, 2050, 1070, 56, "Two shiny loops help you read.", 'little-owlet', ""],
+    ['blue-inkpot', 'Blue inkpot', desk, 1730, 1180, 50, "One little bottle holds ink.", 'ink-platypus', "Time for fresh blue prints!"],
+    ['pink-eraser', 'Pink eraser', desk, 1880, 1185, 50, "One pink bar rubs out slips.", 'return-beaver', "Maybe this hides tooth marks!"],
     ['green-apple', 'Green apple', windows, 215, 210, 52, "One round leaf is crunchy.", 'cushion-hamster', "My cheeks have plenty of room!"],
-    ['origami-frog', 'Origami frog', windows, 780, 470, 50, "One folded leaf can hop.", 'perch-chameleon', "Even I cannot fold like that!"],
+    ['origami-frog', 'Origami frog', windows, 780, 520, 50, "One folded leaf can hop.", 'perch-chameleon', "Even I cannot fold like that!"],
     ['wooden-ruler', 'Wooden ruler', windows, 465, 290, 60, "One strip of wood has marks.", 'bench-capybara', "My book is level to the inch."],
-    ['red-crayon', 'Red crayon', loft, 1835, 345, 54, "One slim red spine can draw.", 'little-owlet', ""],
-    ['brass-telescope', 'Brass telescope', loft, 1435, 315, 58, "One brass tube sees far away.", 'loft-giraffe', "Now I see the highest shelf!"],
+    ['red-crayon', 'Red crayon', loft, 1835, 410, 54, "One slim red spine can draw.", 'little-owlet', ""],
+    ['brass-telescope', 'Brass telescope', loft, 1400, 420, 58, "One brass tube sees far away.", 'loft-giraffe', "Now I see the highest shelf!"],
     ['tassel-bookmark', 'Tassel bookmark', loft, 2095, 195, 54, "One silky tail saves your spot.", 'rafter-bat', "Now I never lose my chapter!"]
   ];
   const finds = hidden.map(([id, name, placeId, x, y, size, hint, reaction, thanks]) => {
@@ -112,11 +112,11 @@ addScene((() => {
   });
 
   const lookalikes = [
-    {x: 520, y: 1020, width: 50, height: 50, guest: 'armchair-fox', line: "That knob stays on my chair!"},
-    {x: 935, y: 865, width: 54, height: 54, guest: 'book-mouse', line: "That triangle is my tiny hat!"},
-    {x: 2120, y: 1265, width: 50, height: 50, guest: 'stamp-badger', line: "That only washes inky paws!"},
-    {x: 415, y: 535, width: 52, height: 52, guest: 'sunbeam-red-panda', line: "Too fuzzy for a crunchy bite!"},
-    {x: 1710, y: 520, width: 52, height: 52, guest: 'cart-squirrel', line: "Way too spicy for drawing!"}
+    {x: 280, y: 1150, width: 50, height: 50, guest: 'armchair-fox', line: "That knob stays on my chair!"},
+    {x: 980, y: 800, width: 54, height: 54, guest: 'book-mouse', line: "That triangle is my tiny hat!"},
+    {x: 2140, y: 1300, width: 50, height: 50, guest: 'stamp-badger', line: "That only washes inky paws!"},
+    {x: 400, y: 560, width: 52, height: 52, guest: 'sunbeam-red-panda', line: "Too fuzzy for a crunchy bite!"},
+    {x: 1680, y: 490, width: 52, height: 52, guest: 'cart-squirrel', line: "Way too spicy for drawing!"}
   ];
 
   const popupOrder = ['popup-ship', 'popup-castle', 'popup-rocket', 'popup-jungle', 'popup-stuck', 'popup-band'];
@@ -292,7 +292,7 @@ addScene((() => {
         guest('pip', 'Pip with spectacles on hood', [955, 1340], 225,
           ['pip-suitcase', 'pip', 'pip-draw', 'prop-crayon'],
           ['Look, a big pop-up book!', 'Let us find him a story!'],
-          {act: 'hop', pace: .75, spring: .45, tap: 'wave', wears: [...at(955, 1175), 0, 1.05], later: {at: 1.5, to: [2*180, 2*(-20)], layers: ['pip-draw']}}
+          {shadow: 'pip-shadow', act: 'hop', pace: .75, spring: .45, tap: 'wave', wears: [...at(955, 1175), 0, 1.05], later: {at: 1.5, to: [2*180, 2*(-20)], layers: ['pip-draw']}}
         )
       ], {
         wave: {length: 1.5, steps: [go('pip', 0, 1.5, [955, 1340], [0], [.25, 0, -14], [.5], [.75, 0, -14], [1])]},
