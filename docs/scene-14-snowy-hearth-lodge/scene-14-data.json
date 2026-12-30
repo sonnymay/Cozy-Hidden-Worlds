@@ -1,0 +1,1431 @@
+{
+  "scene": 14,
+  "name": "Snowy Hearth Lodge",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Fireplace Hall",
+      "outline": [
+        [
+          780,
+          480
+        ],
+        [
+          1540,
+          480
+        ],
+        [
+          1540,
+          1536
+        ],
+        [
+          780,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cocoa Kitchen",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          780,
+          0
+        ],
+        [
+          780,
+          740
+        ],
+        [
+          0,
+          740
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Boot Room",
+      "outline": [
+        [
+          0,
+          740
+        ],
+        [
+          780,
+          740
+        ],
+        [
+          780,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cozy Loft",
+      "outline": [
+        [
+          780,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          780,
+          480
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sled Porch",
+      "outline": [
+        [
+          1540,
+          680
+        ],
+        [
+          2304,
+          680
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1540,
+          1536
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "strawberry hood, warm winter Fair Isle sweater, red earmuffs, yellow travel suitcase",
+      "feet": [
+        980,
+        1190
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "barnaby-bear",
+      "name": "Barnaby the little bear cub",
+      "prop": "crimson knit scarf, fuzzy ear warmers, steaming mug of cocoa with triple star marshmallows",
+      "feet": [
+        1120,
+        1160
+      ],
+      "height": 135,
+      "width": 120
+    }
+  ],
+  "cuckooClock": {
+    "name": "The Pinecone Cuckoo Clock",
+    "place": 1,
+    "spot": [
+      820,
+      710
+    ],
+    "width": 200,
+    "height": 220,
+    "arrival": {
+      "plays": 1,
+      "at": 0.8
+    }
+  },
+  "cuckooClockScenes": [
+    {
+      "scene": 1,
+      "name": "Bear Cocoa Toast",
+      "what": "Two bear cubs clinking steaming mugs of cocoa by the carved cuckoo doors. Plays on arrival."
+    },
+    {
+      "scene": 2,
+      "name": "Otter Snow Angel",
+      "what": "River otter in a pom-pom knit cap flapping paws to make snow angels on the cedar balcony."
+    },
+    {
+      "scene": 3,
+      "name": "Penguin Sled Launch",
+      "what": "Penguin sliding down a polished wooden bannister on a tiny butter dish sled."
+    },
+    {
+      "scene": 4,
+      "name": "Badger Hearth Accordion",
+      "what": "Badger playing a cheerful winter jig on a miniature bellows concertina."
+    },
+    {
+      "scene": 5,
+      "name": "Dormouse Cuckoo Roost",
+      "what": "Sleepy dormouse wearing a nightcap peeking out from the clock chime bell and yawning."
+    },
+    {
+      "scene": 6,
+      "name": "Fox Marshmallow Toast",
+      "what": "Little fox toasting a fluffy star marshmallow on a wooden skewer over glowing embers."
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "fox-knitted-scarf",
+      "place": 1,
+      "animal": "Fox in a knitted scarf",
+      "prop": "long red knitted scarf",
+      "joke": "He wraps his bushy tail around his paws and adjusts his warm crimson scarf.",
+      "separatePieces": [
+        "scarf adjust",
+        "tail wrap"
+      ],
+      "feet": [
+        940,
+        860
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "badger-firewood-logs",
+      "place": 1,
+      "animal": "Badger carrying firewood logs",
+      "prop": "stack of birch firewood",
+      "joke": "He sets down three split birch logs with a satisfying wooden clunk.",
+      "separatePieces": [
+        "log stack",
+        "paw dust"
+      ],
+      "feet": [
+        1250,
+        840
+      ],
+      "height": 160,
+      "width": 125,
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "raccoon-hearth-sweeper",
+      "place": 1,
+      "animal": "Raccoon with a hearth broom",
+      "prop": "brass hearth broom",
+      "joke": "He sweeps stray ash into a tidy pile with rapid whisking motions.",
+      "separatePieces": [
+        "broom whisk",
+        "ash sweep"
+      ],
+      "feet": [
+        880,
+        990
+      ],
+      "height": 140,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "chipmunk-chestnut-roaster",
+      "place": 1,
+      "animal": "Chipmunk roasting chestnuts",
+      "prop": "long-handled roasting pan",
+      "joke": "He shakes the long pan over embers as hot chestnuts pop with a sizzle.",
+      "separatePieces": [
+        "pan shake",
+        "chestnut pop"
+      ],
+      "feet": [
+        1070,
+        780
+      ],
+      "height": 120,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "dormouse-slippers",
+      "place": 1,
+      "animal": "Dormouse in oversized slippers",
+      "prop": "plush wool slippers",
+      "joke": "She shuffles forward three tiny steps, swamped in warm woolly slippers.",
+      "separatePieces": [
+        "slipper shuffle",
+        "toe wiggle"
+      ],
+      "feet": [
+        1380,
+        930
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "grey-hare-rocking-chair",
+      "place": 1,
+      "animal": "Grey hare in a rocking chair",
+      "prop": "wooden knitting needles",
+      "joke": "He rocks gently while his wooden needles click-clack a new scarf row.",
+      "separatePieces": [
+        "chair rock",
+        "needle click"
+      ],
+      "feet": [
+        1010,
+        1080
+      ],
+      "height": 155,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 7,
+      "id": "robin-mantel-perch",
+      "place": 1,
+      "animal": "Robin on cedar mantelpiece",
+      "prop": "sprig of red winter holly",
+      "joke": "She cocks her head, fluffs her scarlet breast feathers, and chirps happily.",
+      "separatePieces": [
+        "breast fluff",
+        "holly hop"
+      ],
+      "feet": [
+        890,
+        620
+      ],
+      "height": 110,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 8,
+      "id": "woodmouse-kindling-sorter",
+      "place": 1,
+      "animal": "Wood mouse sorting kindling",
+      "prop": "bundle of cedar shavings",
+      "joke": "She bundles fragrant cedar curls and ties them with a thin twine bow.",
+      "separatePieces": [
+        "twine tie",
+        "wood stack"
+      ],
+      "feet": [
+        1190,
+        1040
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 9,
+      "id": "skunk-flannel-quilt",
+      "place": 1,
+      "animal": "Skunk tucked in flannel quilt",
+      "prop": "red plaid flannel quilt",
+      "joke": "He snuggles deep under the quilt until only his black-and-white nose peeks out.",
+      "separatePieces": [
+        "quilt pull",
+        "nose tuck"
+      ],
+      "feet": [
+        1320,
+        1260
+      ],
+      "height": 135,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 10,
+      "id": "bear-cub-cocoa",
+      "place": 2,
+      "animal": "Bear cub with hot cocoa",
+      "prop": "ceramic mug of hot cocoa",
+      "joke": "He blows gently on the cocoa froth, leaving a white mustache on his muzzle.",
+      "separatePieces": [
+        "cocoa blow",
+        "mustache lick"
+      ],
+      "feet": [
+        310,
+        470
+      ],
+      "height": 145,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "otter-cream-whipper",
+      "place": 2,
+      "animal": "River otter whipping cream",
+      "prop": "copper bowl and wire whisk",
+      "joke": "He whisks thick cream furiously until soft white peaks stand up.",
+      "separatePieces": [
+        "whisk spin",
+        "cream peak"
+      ],
+      "feet": [
+        210,
+        390
+      ],
+      "height": 140,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "fieldmouse-marshmallow-stacker",
+      "place": 2,
+      "animal": "Field mouse stacking marshmallows",
+      "prop": "jar of star marshmallows",
+      "joke": "She balances three puffy marshmallows into a leaning tower and squeaks.",
+      "separatePieces": [
+        "marshmallow stack",
+        "tower wobble"
+      ],
+      "feet": [
+        460,
+        430
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "hedgehog-cinnamon-grater",
+      "place": 2,
+      "animal": "Hedgehog grating cinnamon",
+      "prop": "wooden spice rasp",
+      "joke": "He rubs a cinnamon stick on the rasp, dusting sweet brown spice over mugs.",
+      "separatePieces": [
+        "cinnamon rub",
+        "spice dust"
+      ],
+      "feet": [
+        180,
+        560
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "shrew-copper-kettle",
+      "place": 2,
+      "animal": "Shrew polishing copper kettle",
+      "prop": "soft flannel polishing cloth",
+      "joke": "She buffs the copper belly until her own happy reflection shines bright.",
+      "separatePieces": [
+        "kettle buff",
+        "shine blink"
+      ],
+      "feet": [
+        580,
+        520
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 15,
+      "id": "chipmunk-cookie-tin",
+      "place": 2,
+      "animal": "Chipmunk opening cookie tin",
+      "prop": "embossed gingerbread tin",
+      "joke": "He pries open the lid, catching the sweet aroma of ginger and cloves.",
+      "separatePieces": [
+        "tin open",
+        "scent sniff"
+      ],
+      "feet": [
+        390,
+        610
+      ],
+      "height": 120,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 16,
+      "id": "squirrel-nutmeg-basket",
+      "place": 2,
+      "animal": "Squirrel with nutmeg basket",
+      "prop": "woven basket of nutmegs",
+      "joke": "He rolls a round nutmeg between his paws and hides it in his apron pocket.",
+      "separatePieces": [
+        "nutmeg roll",
+        "pocket tuck"
+      ],
+      "feet": [
+        660,
+        340
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 17,
+      "id": "woodchuck-mug-warmer",
+      "place": 2,
+      "animal": "Woodchuck warming mugs",
+      "prop": "cedar mug drying rack",
+      "joke": "He turns heavy ceramic mugs upside down on the warm hearth tile.",
+      "separatePieces": [
+        "mug turn",
+        "tile clink"
+      ],
+      "feet": [
+        240,
+        240
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 18,
+      "id": "sparrow-sugar-bowl",
+      "place": 2,
+      "animal": "Sparrow on sugar bowl",
+      "prop": "porcelain sugar bowl",
+      "joke": "She hops around the rim, pecking at a stray crystal of raw sugar.",
+      "separatePieces": [
+        "sugar peck",
+        "wing flutter"
+      ],
+      "feet": [
+        520,
+        260
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 19,
+      "id": "hedgehog-firewood",
+      "place": 3,
+      "animal": "Hedgehog by a wood pile",
+      "prop": "miniature cedar kindling",
+      "joke": "He neatly stacks four cedar sticks between his quills and trots inside.",
+      "separatePieces": [
+        "quill stack",
+        "trot step"
+      ],
+      "feet": [
+        320,
+        860
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "fieldmouse-snow-cart",
+      "place": 3,
+      "animal": "Field mouse with snow cart",
+      "prop": "wheeled cart with ice lantern",
+      "joke": "She pulls her little wooden wagon, wheel rims crunching on salt crystals.",
+      "separatePieces": [
+        "cart pull",
+        "wheel roll"
+      ],
+      "feet": [
+        190,
+        980
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "beaver-snowshoe-waxer",
+      "place": 3,
+      "animal": "Beaver waxing snowshoes",
+      "prop": "block of beeswax and ash shoe",
+      "joke": "He rubs golden wax across the rawhide lacing until water beads up.",
+      "separatePieces": [
+        "wax rub",
+        "lace stretch"
+      ],
+      "feet": [
+        460,
+        930
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 22,
+      "id": "badger-boot-puller",
+      "place": 3,
+      "animal": "Badger unlacing snow boots",
+      "prop": "heavy leather winter boot",
+      "joke": "He tugs at a frozen knot, finally sliding off the boot with a sigh of relief.",
+      "separatePieces": [
+        "boot tug",
+        "sock wiggle"
+      ],
+      "feet": [
+        580,
+        820
+      ],
+      "height": 160,
+      "width": 125,
+      "inTheSketch": true
+    },
+    {
+      "no": 23,
+      "id": "shrew-mitten-dryer",
+      "place": 3,
+      "animal": "Shrew hanging mittens",
+      "prop": "pair of striped wool mittens",
+      "joke": "She pins wet red mittens onto a drying wire strung above the radiator.",
+      "separatePieces": [
+        "pin press",
+        "mitten sway"
+      ],
+      "feet": [
+        250,
+        1140
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 24,
+      "id": "woodmouse-peg-climber",
+      "place": 3,
+      "animal": "Wood mouse on coat rack",
+      "prop": "cedar peg coat hook",
+      "joke": "She scampers up the wooden post and peeks into a heavy wool coat pocket.",
+      "separatePieces": [
+        "post climb",
+        "pocket peek"
+      ],
+      "feet": [
+        380,
+        1260
+      ],
+      "height": 110,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 25,
+      "id": "toad-stove-sleeper",
+      "place": 3,
+      "animal": "Toad beside warm stove",
+      "prop": "felt sleeping mat",
+      "joke": "He stretches out close to the stove hearth, blinking slowly with contented warmth.",
+      "separatePieces": [
+        "throat puff",
+        "belly settle"
+      ],
+      "feet": [
+        120,
+        1310
+      ],
+      "height": 120,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 26,
+      "id": "ferret-scarf-weaver",
+      "place": 3,
+      "animal": "Ferret winding yarn spools",
+      "prop": "wooden yarn swift",
+      "joke": "He spins the swift with his nose, watching the skein whirl into a neat ball.",
+      "separatePieces": [
+        "swift spin",
+        "yarn wind"
+      ],
+      "feet": [
+        620,
+        1210
+      ],
+      "height": 145,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 27,
+      "id": "rabbit-earmuff-trimmer",
+      "place": 3,
+      "animal": "White rabbit adjusting earmuffs",
+      "prop": "fluffy fleece earmuffs",
+      "joke": "She slides the velvet band over her long ears and wiggles her nose.",
+      "separatePieces": [
+        "muff adjust",
+        "ear twitch"
+      ],
+      "feet": [
+        480,
+        1420
+      ],
+      "height": 140,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 28,
+      "id": "owl-warm-lantern",
+      "place": 4,
+      "animal": "Owl with a warm lantern",
+      "prop": "brass candle lantern",
+      "joke": "He inspects the glowing flame through his spectacles and trims the candle wick.",
+      "separatePieces": [
+        "glasses adjust",
+        "wick snip"
+      ],
+      "feet": [
+        1020,
+        240
+      ],
+      "height": 155,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "bat-tiny-stocking",
+      "place": 4,
+      "animal": "Bat hanging tiny stocking",
+      "prop": "knitted red holiday stocking",
+      "joke": "She hangs upside down from a pine rafter and hooks the stocking loop.",
+      "separatePieces": [
+        "stocking hook",
+        "wing fold"
+      ],
+      "feet": [
+        1210,
+        180
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "dormouse-quilt-nest",
+      "place": 4,
+      "animal": "Dormouse in quilt nest",
+      "prop": "patchwork feather quilt",
+      "joke": "She rolls into a tight ball inside three down pillows and yawns.",
+      "separatePieces": [
+        "quilt burrow",
+        "pillow fluff"
+      ],
+      "feet": [
+        1440,
+        220
+      ],
+      "height": 100,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 31,
+      "id": "grey-squirrel-book-reader",
+      "place": 4,
+      "animal": "Squirrel reading winter tale",
+      "prop": "gilt-stamped storybook",
+      "joke": "He turns a thick vellum page and points his finger at the painted illustration.",
+      "separatePieces": [
+        "page turn",
+        "tail curl"
+      ],
+      "feet": [
+        1610,
+        160
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": true
+    },
+    {
+      "no": 32,
+      "id": "harvestmouse-cushion-peak",
+      "place": 4,
+      "animal": "Harvest mouse atop cushions",
+      "prop": "velvet bolster pillow",
+      "joke": "He balances on the peak of the bolster, waving a red ribbon like a flag.",
+      "separatePieces": [
+        "ribbon wave",
+        "cushion hop"
+      ],
+      "feet": [
+        1790,
+        240
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 33,
+      "id": "flying-squirrel-rafter-glide",
+      "place": 4,
+      "animal": "Flying squirrel on rafter",
+      "prop": "warm fleece flying cape",
+      "joke": "She stretches her cape folds along the timber beam, peering down at the hearth.",
+      "separatePieces": [
+        "cape stretch",
+        "rafter hop"
+      ],
+      "feet": [
+        1960,
+        190
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 34,
+      "id": "chipmunk-stained-glass",
+      "place": 4,
+      "animal": "Chipmunk by dormer lamp",
+      "prop": "colored stained-glass lamp",
+      "joke": "He admires rainbow light prisms projected onto the pine floorboards.",
+      "separatePieces": [
+        "prism reach",
+        "paw tap"
+      ],
+      "feet": [
+        2150,
+        230
+      ],
+      "height": 120,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 35,
+      "id": "mole-candle-snuffer",
+      "place": 4,
+      "animal": "Mole with candle snuffer",
+      "prop": "brass bell snuffer on pole",
+      "joke": "He taps the snuffer cone gently against the wax candle holder with a ring.",
+      "separatePieces": [
+        "snuffer tap",
+        "bell ring"
+      ],
+      "feet": [
+        1340,
+        360
+      ],
+      "height": 125,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 36,
+      "id": "kestrel-dormer-lookout",
+      "place": 4,
+      "animal": "Kestrel watching snow",
+      "prop": "brass spyglass on stand",
+      "joke": "He peers out into the swirling snowflakes and tilts his head with wonder.",
+      "separatePieces": [
+        "spyglass turn",
+        "wing twitch"
+      ],
+      "feet": [
+        1850,
+        370
+      ],
+      "height": 125,
+      "width": 90,
+      "inTheSketch": true
+    },
+    {
+      "no": 37,
+      "id": "penguin-tiny-sled",
+      "place": 5,
+      "animal": "Penguin with a tiny sled",
+      "prop": "red wooden runner sled",
+      "joke": "He adjusts his knit beanie and gives the wooden sled a test shove.",
+      "separatePieces": [
+        "beanie adjust",
+        "sled shove"
+      ],
+      "feet": [
+        1710,
+        840
+      ],
+      "height": 135,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "rabbit-pinecone-basket",
+      "place": 5,
+      "animal": "Rabbit gathering pinecones",
+      "prop": "wicker pinecone basket",
+      "joke": "She adds a frosty sugar-pine cone to her basket and brushes off snow.",
+      "separatePieces": [
+        "pinecone add",
+        "snow brush"
+      ],
+      "feet": [
+        1840,
+        760
+      ],
+      "height": 140,
+      "width": 105,
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "deer-fawn-snow-bench",
+      "place": 5,
+      "animal": "Spotted fawn on porch bench",
+      "prop": "woolen saddle blanket",
+      "joke": "She curls her slender legs under the warm blanket and catches a snowflake.",
+      "separatePieces": [
+        "blanket tuck",
+        "snowflake catch"
+      ],
+      "feet": [
+        1990,
+        890
+      ],
+      "height": 160,
+      "width": 120,
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "racoon-cider-ladler",
+      "place": 5,
+      "animal": "Raccoon ladling hot cider",
+      "prop": "carved wooden punch ladle",
+      "joke": "He stirs the spiced cider vat, filling two mugs with steaming amber cider.",
+      "separatePieces": [
+        "ladle stir",
+        "steam rise"
+      ],
+      "feet": [
+        1640,
+        980
+      ],
+      "height": 145,
+      "width": 110,
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "woodchuck-sled-polisher",
+      "place": 5,
+      "animal": "Woodchuck buffing sled",
+      "prop": "wax rag and wooden toboggan",
+      "joke": "He buffs the curved nose of the toboggan with rhythmic vigorous strokes.",
+      "separatePieces": [
+        "rag stroke",
+        "nose buff"
+      ],
+      "feet": [
+        2140,
+        940
+      ],
+      "height": 150,
+      "width": 115,
+      "inTheSketch": true
+    },
+    {
+      "no": 42,
+      "id": "possum-garland-hanger",
+      "place": 5,
+      "animal": "Possum hanging garlands",
+      "prop": "pine and berry garland",
+      "joke": "He hangs by his prehensile tail from the porch rafters, securing a pine wreath.",
+      "separatePieces": [
+        "tail swing",
+        "wreath hook"
+      ],
+      "feet": [
+        1780,
+        1120
+      ],
+      "height": 130,
+      "width": 95,
+      "inTheSketch": true
+    },
+    {
+      "no": 43,
+      "id": "tree-frog-icicle-watcher",
+      "place": 5,
+      "animal": "Tree frog by porch icicle",
+      "prop": "felt winter scarf",
+      "joke": "He taps a glistening clear icicle with his suction pad, listening to the chime.",
+      "separatePieces": [
+        "icicle tap",
+        "chime sound"
+      ],
+      "feet": [
+        1920,
+        1190
+      ],
+      "height": 105,
+      "width": 80,
+      "inTheSketch": true
+    },
+    {
+      "no": 44,
+      "id": "ermine-snow-drifter",
+      "place": 5,
+      "animal": "White ermine in powder snow",
+      "prop": "black-tipped winter coat",
+      "joke": "She dives headfirst into a soft snowdrift and pops up with a snowy nose.",
+      "separatePieces": [
+        "snow dive",
+        "nose pop"
+      ],
+      "feet": [
+        2080,
+        1260
+      ],
+      "height": 115,
+      "width": 85,
+      "inTheSketch": true
+    },
+    {
+      "no": 45,
+      "id": "canary-porch-singer",
+      "place": 5,
+      "animal": "Canary in porch eaves",
+      "prop": "brass sleigh bell perch",
+      "joke": "He sings a merry winter melody, ringing his little sleigh bell in time.",
+      "separatePieces": [
+        "bell ring",
+        "song trill"
+      ],
+      "feet": [
+        1660,
+        1340
+      ],
+      "height": 110,
+      "width": 80,
+      "inTheSketch": true
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "brass-hearth-poker",
+      "place": 1,
+      "name": "Brass hearth poker",
+      "hides": "Leaning against the river-rock fireplace mantel.",
+      "clue": "Shining poker by the hearth.",
+      "spot": [
+        990,
+        830
+      ],
+      "size": 52,
+      "thanksFrom": 2,
+      "thanks": "Logs arranged for a cozy fire!"
+    },
+    {
+      "letter": "B",
+      "id": "golden-fireplace-key",
+      "place": 1,
+      "name": "Golden fireplace key",
+      "hides": "Hanging from a brass hook on the mantel clock frame.",
+      "clue": "Ornate golden clock key.",
+      "spot": [
+        1210,
+        910
+      ],
+      "size": 46,
+      "thanksFrom": 0,
+      "thanks": "The hearth damper opens wide!"
+    },
+    {
+      "letter": "C",
+      "id": "carved-birch-log-basket",
+      "place": 1,
+      "name": "Carved birch log basket",
+      "hides": "Resting beside the hearth rug by the wingback chair.",
+      "clue": "Woven basket of split birch.",
+      "spot": [
+        1320,
+        1150
+      ],
+      "size": 54,
+      "thanksFrom": 1,
+      "thanks": "Plenty of dry wood to burn!"
+    },
+    {
+      "letter": "D",
+      "id": "striped-cocoa-packet",
+      "place": 2,
+      "name": "Striped cocoa packet",
+      "hides": "Tucked on the cedar spice shelf beside the cinnamon jars.",
+      "clue": "Paper packet with red stripes.",
+      "spot": [
+        490,
+        530
+      ],
+      "size": 48,
+      "thanksFrom": 0,
+      "thanks": "Rich dark cocoa for all!"
+    },
+    {
+      "letter": "E",
+      "id": "copper-milk-frother",
+      "place": 2,
+      "name": "Copper milk frother",
+      "hides": "Resting on the wooden kitchen counter beside the cream bowl.",
+      "clue": "Curved copper spiral whisk.",
+      "spot": [
+        240,
+        620
+      ],
+      "size": 46,
+      "thanksFrom": 11,
+      "thanks": "Whipped cream for every cup!"
+    },
+    {
+      "letter": "F",
+      "id": "cinnamon-stick-bundle",
+      "place": 2,
+      "name": "Cinnamon stick bundle",
+      "hides": "Tied with red ribbon beside the cookie tin.",
+      "clue": "Fragrant bark tied in twine.",
+      "spot": [
+        620,
+        410
+      ],
+      "size": 48,
+      "thanksFrom": 0,
+      "thanks": "Sweet winter spice stirred in!"
+    },
+    {
+      "letter": "G",
+      "id": "round-snow-glasses",
+      "place": 3,
+      "name": "Round snow glasses",
+      "hides": "Perched on a wooden coat peg above the boot bench.",
+      "clue": "Round tinted glass lenses.",
+      "spot": [
+        610,
+        1220
+      ],
+      "size": 46,
+      "thanksFrom": 20,
+      "thanks": "No snow glare on the trail!"
+    },
+    {
+      "letter": "H",
+      "id": "knitted-wool-muffler",
+      "place": 3,
+      "name": "Knitted wool muffler",
+      "hides": "Draped over the back of the cedar boot bench.",
+      "clue": "Striped scarf of soft wool.",
+      "spot": [
+        380,
+        1100
+      ],
+      "size": 52,
+      "thanksFrom": 26,
+      "thanks": "Tucked warm around my chin!"
+    },
+    {
+      "letter": "I",
+      "id": "cast-iron-boot-scraper",
+      "place": 3,
+      "name": "Cast-iron boot scraper",
+      "hides": "Set into the timber threshold by the entry door.",
+      "clue": "Curved iron scraper blade.",
+      "spot": [
+        250,
+        1260
+      ],
+      "size": 50,
+      "thanksFrom": 22,
+      "thanks": "Snow scraped off before indoor!"
+    },
+    {
+      "letter": "J",
+      "id": "crescent-moon-snow-lantern",
+      "place": 4,
+      "name": "Crescent-moon snow lantern",
+      "hides": "Resting on the pine windowsill overlooking the snowy forest.",
+      "clue": "Silver lantern with moon cut.",
+      "spot": [
+        1720,
+        390
+      ],
+      "size": 50,
+      "thanksFrom": 28,
+      "thanks": "Guiding light for snowy paths!"
+    },
+    {
+      "letter": "K",
+      "id": "plaid-fleece-blanket",
+      "place": 4,
+      "name": "Plaid fleece blanket",
+      "hides": "Folded neatly on the corner of the loft reading mattress.",
+      "clue": "Warm green tartan throw.",
+      "spot": [
+        1560,
+        310
+      ],
+      "size": 52,
+      "thanksFrom": 30,
+      "thanks": "Snug and warm under the eaves!"
+    },
+    {
+      "letter": "L",
+      "id": "brass-bed-warming-pan",
+      "place": 4,
+      "name": "Brass bed warming pan",
+      "hides": "Hanging from the timber rafter beside the brick chimney.",
+      "clue": "Round brass pan on long rod.",
+      "spot": [
+        1240,
+        210
+      ],
+      "size": 48,
+      "thanksFrom": 35,
+      "thanks": "Warm sheets for winter dreams!"
+    },
+    {
+      "letter": "M",
+      "id": "small-wooden-sled",
+      "place": 5,
+      "name": "Small wooden sled",
+      "hides": "Leaning against the snow-dusted porch railing.",
+      "clue": "Carved ash sled with rope.",
+      "spot": [
+        1790,
+        1160
+      ],
+      "size": 54,
+      "thanksFrom": 37,
+      "thanks": "Ready for the big sled hill!"
+    },
+    {
+      "letter": "N",
+      "id": "glazed-ceramic-cider-mug",
+      "place": 5,
+      "name": "Glazed ceramic cider mug",
+      "hides": "Resting on the wooden cider barrel on the porch.",
+      "clue": "Earthenware mug with glaze.",
+      "spot": [
+        1930,
+        960
+      ],
+      "size": 46,
+      "thanksFrom": 40,
+      "thanks": "Steaming cider after sledding!"
+    },
+    {
+      "letter": "O",
+      "id": "silver-sleigh-bell",
+      "place": 5,
+      "name": "Silver sleigh bell",
+      "hides": "Tucked into the cedar pinecone wreath on the porch post.",
+      "clue": "Engraved round silver bell.",
+      "spot": [
+        2060,
+        1010
+      ],
+      "size": 46,
+      "thanksFrom": 0,
+      "thanks": "Ringing clear across the snow!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "folded-paper-napkin",
+      "name": "Folded paper napkin",
+      "looksLike": "striped-cocoa-packet",
+      "place": 2,
+      "difference": "white folded paper square, no red printed stripes or spice pouch",
+      "spot": [
+        310,
+        680
+      ],
+      "size": 48,
+      "lineFrom": 15,
+      "line": "Just a napkin for cocoa drops!"
+    },
+    {
+      "id": "woolen-patch-square",
+      "name": "Woolen patch square",
+      "looksLike": "knitted-wool-muffler",
+      "place": 3,
+      "difference": "small flat tweed elbow patch, no long fringed scarf folds",
+      "spot": [
+        520,
+        1340
+      ],
+      "size": 42,
+      "lineFrom": 26,
+      "line": "A quilt patch, not a muffler!"
+    },
+    {
+      "id": "cast-iron-ash-shovel",
+      "name": "Cast-iron ash shovel",
+      "looksLike": "brass-hearth-poker",
+      "place": 1,
+      "difference": "wide scoop shovel blade, no pointed straight brass poker tip",
+      "spot": [
+        1120,
+        860
+      ],
+      "size": 46,
+      "lineFrom": 3,
+      "line": "An ash shovel, not the poker!"
+    },
+    {
+      "id": "carved-pine-cone-tassel",
+      "name": "Carved pinecone tassel",
+      "looksLike": "crescent-moon-snow-lantern",
+      "place": 4,
+      "difference": "wooden cord pull ornament, no glass lantern body or candle flame",
+      "spot": [
+        2150,
+        1190
+      ],
+      "size": 46,
+      "lineFrom": 32,
+      "line": "A carved pinecone pull cord!"
+    },
+    {
+      "id": "smooth-driftwood-skid",
+      "name": "Smooth driftwood skid",
+      "looksLike": "small-wooden-sled",
+      "place": 5,
+      "difference": "rough cedar porch log, no wooden deck slats or pull rope",
+      "spot": [
+        1640,
+        240
+      ],
+      "size": 48,
+      "lineFrom": 41,
+      "line": "Just a cedar log runner rail!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Snow falls gently on the lodge.",
+      "A little bear waits by the fire."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "striped-cocoa-packet",
+        "bear": "Pip pours the rich cocoa powder into the hot kettle. Little Barnaby beams: Sweet cocoa for a snowy day!",
+        "line": "Pip stirs the rich cocoa."
+      },
+      {
+        "step": 2,
+        "find": "cinnamon-stick-bundle",
+        "bear": "Pip adds aromatic cinnamon to the pot. Little Barnaby wiggles: Warm cinnamon spice to share!",
+        "line": "Pip adds sweet cinnamon."
+      },
+      {
+        "step": 3,
+        "find": "golden-fireplace-key",
+        "bear": "Pip turns the hearth key, opening the draft. Little Barnaby gasps: The stone hearth roars with heat!",
+        "line": "Pip opens the warm hearth."
+      },
+      {
+        "step": 4,
+        "find": "silver-sleigh-bell",
+        "bear": "Pip rings the silver sleigh bell from the mantel. The ending begins: Ringing clear across the snow!",
+        "line": "Pip rings the silver bell."
+      }
+    ],
+    "rule": "Every step line player reads: one short sentence, 32 characters at most."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the Pinecone Cuckoo Clock is playing a turn, it smoothly completes first.",
+      "Pip rings the silver sleigh bell, and three sweet crystalline chimes echo through the lodge rafters.",
+      "The river-rock fireplace roars with brilliant golden firelight, sending gentle glowing sparks up the flue.",
+      "Soft starlight snow swirls peacefully outside the frosted bay windows, painting blue winter hills.",
+      "Barnaby the little bear cub dances on his braided rug, cheering and raising his steaming cocoa mug.",
+      "Warm amber lantern glow and dancing firelight bathe every room, illuminating all forty-five lodge friends.",
+      "Every guest wears a knitted winter holly pin as cheerful music swells: 'Warm hearth fires dance and glow!'",
+      "Pip and Barnaby wave happily to all the lodge friends under the cozy fireside glow."
+    ],
+    "lines": [
+      {
+        "withStep": 7,
+        "line": "Hearth fires dance and glow!"
+      }
+    ],
+    "after": "Snowy Hearth Lodge stays bathed in warm golden firelight and candlelight, gentle snow drifts past the frost-edged windows, little Barnaby perches happily with his cocoa mug, and every toy still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Sleepy Ermine curled under fleece throw",
+        "feet": [
+          1620,
+          1310
+        ],
+        "height": 75,
+        "width": 60
+      },
+      {
+        "name": "Cocoa Dormouse asleep in giant ceramic mug",
+        "feet": [
+          880,
+          1420
+        ],
+        "height": 90,
+        "width": 85
+      }
+    ]
+  }
+}
