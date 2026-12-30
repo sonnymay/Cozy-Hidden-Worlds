@@ -1,0 +1,1435 @@
+{
+  "scene": 9,
+  "name": "Treehouse Woods",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Acorn Watchtower",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          0
+        ],
+        [
+          840,
+          720
+        ],
+        [
+          0,
+          720
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rope Bridge Crossing",
+      "outline": [
+        [
+          0,
+          720
+        ],
+        [
+          840,
+          720
+        ],
+        [
+          840,
+          1536
+        ],
+        [
+          0,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Village Canopy Square",
+      "outline": [
+        [
+          840,
+          0
+        ],
+        [
+          1460,
+          0
+        ],
+        [
+          1460,
+          1536
+        ],
+        [
+          840,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Squirrel Bakery",
+      "outline": [
+        [
+          1460,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          1460,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Birdsong Balcony",
+      "outline": [
+        [
+          1460,
+          760
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1460,
+          1536
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "wooden acorn whistle on a lanyard, leaf backpack, yellow suitcase",
+      "feet": [
+        1020,
+        1180
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "flying-squirrel",
+      "name": "The little flying squirrel",
+      "prop": "folded glide flaps, red flyer cape after ending",
+      "feet": [
+        1210,
+        1150
+      ],
+      "height": 130,
+      "width": 110
+    }
+  ],
+  "pulleyLift": {
+    "feet": [
+      1160,
+      890
+    ],
+    "height": 240,
+    "width": 210,
+    "separatePieces": "wooden pulley wheel; hanging hemp rope; woven birch basket; passenger payload"
+  },
+  "guests": [
+    {
+      "no": 1,
+      "id": "watchtower-owl",
+      "place": 1,
+      "animal": "Watchtower owl in a nightcap",
+      "prop": "brass telescope",
+      "joke": "She sweeps the telescope across the sky and spots a moth; her whole head spins 360 degrees to follow it.",
+      "separatePieces": [
+        "spinning head in nightcap",
+        "brass telescope"
+      ],
+      "feet": [
+        310,
+        320
+      ],
+      "height": 175,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 2,
+      "id": "lookout-robin",
+      "place": 1,
+      "animal": "Robin on the lookout post",
+      "prop": "miniature windsock",
+      "joke": "A puff of wind catches the windsock and pulls him into a little mid-air loop before he settles back down.",
+      "separatePieces": [
+        "looping body and wings",
+        "miniature windsock"
+      ],
+      "feet": [
+        150,
+        480
+      ],
+      "height": 95,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 3,
+      "id": "bark-nuthatch",
+      "place": 1,
+      "animal": "Nuthatch on the bark wall",
+      "prop": "chalk stick",
+      "joke": "She writes tallies on the trunk upside down, then wipes them with her wing.",
+      "separatePieces": [
+        "upside-down wing with chalk",
+        "tree trunk chalkboard"
+      ],
+      "feet": [
+        620,
+        240
+      ],
+      "height": 85,
+      "width": 75,
+      "inTheSketch": false
+    },
+    {
+      "no": 4,
+      "id": "signal-squirrel",
+      "place": 1,
+      "animal": "Grey squirrel with signal flags",
+      "prop": "two yellow flags",
+      "joke": "He signals left, then right, and ties his bushy tail into a big knot between the flags.",
+      "separatePieces": [
+        "two waving arms with flags",
+        "knotted tail"
+      ],
+      "feet": [
+        480,
+        460
+      ],
+      "height": 135,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 5,
+      "id": "lookout-pigeon",
+      "place": 1,
+      "animal": "Wood pigeon",
+      "prop": "magnifying glass",
+      "joke": "He peers at a tiny acorn beetle until the beetle waves back at him.",
+      "separatePieces": [
+        "wing with magnifying glass",
+        "waving acorn beetle"
+      ],
+      "feet": [
+        260,
+        610
+      ],
+      "height": 125,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 6,
+      "id": "compass-frog",
+      "place": 1,
+      "animal": "Tree frog on the compass dial",
+      "prop": "droplet of dew",
+      "joke": "He uses the dewdrop as a lens to watch the sunrise, and it rolls off his tummy with a plop.",
+      "separatePieces": [
+        "rolling dewdrop lens",
+        "paws catching drop"
+      ],
+      "feet": [
+        720,
+        520
+      ],
+      "height": 80,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 7,
+      "id": "weather-chipmunk",
+      "place": 1,
+      "animal": "Chipmunk with a notebook",
+      "prop": "leaf notebook",
+      "joke": "She flips through pages looking for weather notes and drops her pencil stub through the floorboards.",
+      "separatePieces": [
+        "leaf notebook pages",
+        "falling pencil stub"
+      ],
+      "feet": [
+        410,
+        640
+      ],
+      "height": 115,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 8,
+      "id": "megaphone-jay",
+      "place": 1,
+      "animal": "Blue jay lookout",
+      "prop": "carved acorn megaphone",
+      "joke": "He gives a loud greeting through the megaphone, and an echo answers from three trees away.",
+      "separatePieces": [
+        "acorn megaphone",
+        "expanding sound rings"
+      ],
+      "feet": [
+        690,
+        380
+      ],
+      "height": 130,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 9,
+      "id": "tea-mouse",
+      "place": 1,
+      "animal": "Field mouse with a tin mug",
+      "prop": "warm rosehip tea",
+      "joke": "She blows on her hot tea and sends tiny steam clouds floating up into the leaves.",
+      "separatePieces": [
+        "tin mug with steam clouds",
+        "puffing cheeks"
+      ],
+      "feet": [
+        550,
+        680
+      ],
+      "height": 90,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 10,
+      "id": "hiking-hedgehog",
+      "place": 2,
+      "animal": "Hedgehog in hiking boots",
+      "prop": "carved walking stick",
+      "joke": "He taps his stick on the plank; the bridge wobbles and his boots click-clack in rhythm.",
+      "separatePieces": [
+        "carved walking stick",
+        "tapping boots"
+      ],
+      "feet": [
+        160,
+        920
+      ],
+      "height": 125,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 11,
+      "id": "basket-possum",
+      "place": 2,
+      "animal": "Mother possum and two joeys",
+      "prop": "braided vine basket",
+      "joke": "The two joeys peek out of the pouch, swap places, and high-five with their tiny tails.",
+      "separatePieces": [
+        "two swapping joeys",
+        "high-fiving tails"
+      ],
+      "feet": [
+        340,
+        880
+      ],
+      "height": 155,
+      "width": 140,
+      "inTheSketch": false
+    },
+    {
+      "no": 12,
+      "id": "rope-chipmunk",
+      "place": 2,
+      "animal": "Chipmunk on the bridge railing",
+      "prop": "acorn balancing stick",
+      "joke": "She tightrope-walks on the top rope, wobbles, and lands gracefully with paws outstretched.",
+      "separatePieces": [
+        "acorn balancing pole",
+        "wobbling tail"
+      ],
+      "feet": [
+        510,
+        840
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 13,
+      "id": "map-badger",
+      "place": 2,
+      "animal": "Badger tourist",
+      "prop": "tourist map folded like an accordion",
+      "joke": "He unfolds the giant map until it spans half the bridge, then peeks through a hole in the crease.",
+      "separatePieces": [
+        "wide unfolding paper map",
+        "peeking badger face"
+      ],
+      "feet": [
+        680,
+        890
+      ],
+      "height": 160,
+      "width": 150,
+      "inTheSketch": false
+    },
+    {
+      "no": 14,
+      "id": "garland-sparrow",
+      "place": 2,
+      "animal": "Tree sparrow",
+      "prop": "berry garland",
+      "joke": "She hops along the guide rope and accidentally strings berries between two guard posts like festive lights.",
+      "separatePieces": [
+        "beak with berry string",
+        "strung berry line"
+      ],
+      "feet": [
+        230,
+        1120
+      ],
+      "height": 85,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 15,
+      "id": "pack-toad",
+      "place": 2,
+      "animal": "Toad with a pack",
+      "prop": "tiny knapsack",
+      "joke": "He takes a giant leap across three bridge planks, lands with a thud, and pats his tummy in relief.",
+      "separatePieces": [
+        "jumping toad with pack",
+        "patting paws"
+      ],
+      "feet": [
+        420,
+        1180
+      ],
+      "height": 95,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 16,
+      "id": "scarf-marten",
+      "place": 2,
+      "animal": "Pine marten in a scarf",
+      "prop": "braided vine rope",
+      "joke": "He helps steady the suspension rope and gets tangled in a coil like a woolly mummy.",
+      "separatePieces": [
+        "tangled rope coils",
+        "peeking marten nose"
+      ],
+      "feet": [
+        600,
+        1140
+      ],
+      "height": 140,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 17,
+      "id": "runner-squirrel",
+      "place": 2,
+      "animal": "Red squirrel runner",
+      "prop": "package wrapped in birchbark",
+      "joke": "He sprints across the bridge, skids to a halt, and catches his package on his nose.",
+      "separatePieces": [
+        "birchbark parcel",
+        "balancing nose"
+      ],
+      "feet": [
+        280,
+        1380
+      ],
+      "height": 120,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 18,
+      "id": "inspector-woodpecker",
+      "place": 2,
+      "animal": "Woodpecker inspector",
+      "prop": "tiny wooden mallet",
+      "joke": "He taps the bridge timbers to check the planks, and the wood plays a musical xylophone tune.",
+      "separatePieces": [
+        "tapping mallet arm",
+        "singing plank keys"
+      ],
+      "feet": [
+        710,
+        1360
+      ],
+      "height": 130,
+      "width": 100,
+      "inTheSketch": false
+    },
+    {
+      "no": 19,
+      "id": "crier-raven",
+      "place": 3,
+      "animal": "Town crier raven",
+      "prop": "brass handbell",
+      "joke": "He rings the town bell, and his top hat slips down over his eyes.",
+      "separatePieces": [
+        "ringing bell wing",
+        "falling top hat"
+      ],
+      "feet": [
+        960,
+        480
+      ],
+      "height": 150,
+      "width": 125,
+      "inTheSketch": false
+    },
+    {
+      "no": 20,
+      "id": "porridge-dormouse",
+      "place": 3,
+      "animal": "Dormouse at the community table",
+      "prop": "big wooden spoon",
+      "joke": "He tries to stir a bowl of acorn porridge that is bigger than he is, and spins around with the bowl.",
+      "separatePieces": [
+        "spinning bowl and mouse",
+        "porridge splash"
+      ],
+      "feet": [
+        1120,
+        520
+      ],
+      "height": 95,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 21,
+      "id": "pram-rabbit",
+      "place": 3,
+      "animal": "Mother rabbit with a stroller",
+      "prop": "woven birch pram",
+      "joke": "She rocks the pram, and three little bunny ears pop up together like flowers.",
+      "separatePieces": [
+        "rocking pram",
+        "three popping bunny ears"
+      ],
+      "feet": [
+        1320,
+        490
+      ],
+      "height": 165,
+      "width": 145,
+      "inTheSketch": false
+    },
+    {
+      "no": 22,
+      "id": "scroll-mouse",
+      "place": 3,
+      "animal": "Harvest mouse librarian",
+      "prop": "stack of leaf scrolls",
+      "joke": "She balances a teetering scroll pile on her head while walking smoothly across the deck.",
+      "separatePieces": [
+        "wobbling scroll stack",
+        "careful mouse paws"
+      ],
+      "feet": [
+        950,
+        780
+      ],
+      "height": 115,
+      "width": 90,
+      "inTheSketch": false
+    },
+    {
+      "no": 23,
+      "id": "mechanic-raccoon",
+      "place": 3,
+      "animal": "Raccoon mechanic",
+      "prop": "wooden wrench",
+      "joke": "He tightens a cog on the pulley wheel, and the gear spins his striped tail into a swirl.",
+      "separatePieces": [
+        "arm with wooden wrench",
+        "swirling gear and tail"
+      ],
+      "feet": [
+        1340,
+        790
+      ],
+      "height": 145,
+      "width": 130,
+      "inTheSketch": false
+    },
+    {
+      "no": 24,
+      "id": "sunglasses-mole",
+      "place": 3,
+      "animal": "Mole visitor",
+      "prop": "round dark sunglasses",
+      "joke": "He emerges from a hollow branch elevator, adjusts his shades, and marvels at the sunlight.",
+      "separatePieces": [
+        "branch elevator door",
+        "adjusting shades paws"
+      ],
+      "feet": [
+        910,
+        1020
+      ],
+      "height": 120,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 25,
+      "id": "choir-finches",
+      "place": 3,
+      "animal": "Finches choir",
+      "prop": "sheet music on a leaf",
+      "joke": "Two finches chirp in harmony, but one sings too high and a shower of blossoms falls.",
+      "separatePieces": [
+        "singing finch heads",
+        "falling cherry blossoms"
+      ],
+      "feet": [
+        1360,
+        1030
+      ],
+      "height": 100,
+      "width": 120,
+      "inTheSketch": false
+    },
+    {
+      "no": 26,
+      "id": "water-otter",
+      "place": 3,
+      "animal": "Otter with a freshwater bucket",
+      "prop": "bucket on a shoulder yoke",
+      "joke": "He sloshes clean spring water across the deck to wash the planks, then slides on his belly like a seal.",
+      "separatePieces": [
+        "sloshing water splash",
+        "sliding otter body"
+      ],
+      "feet": [
+        980,
+        1420
+      ],
+      "height": 150,
+      "width": 160,
+      "inTheSketch": false
+    },
+    {
+      "no": 27,
+      "id": "elder-tortoise",
+      "place": 3,
+      "animal": "Tortoise elder",
+      "prop": "carved walking cane",
+      "joke": "He nods very slowly, takes one deliberate step, and smiles with ancient contentment.",
+      "separatePieces": [
+        "slowly nodding head",
+        "carved walking cane"
+      ],
+      "feet": [
+        1310,
+        1400
+      ],
+      "height": 110,
+      "width": 140,
+      "inTheSketch": false
+    },
+    {
+      "no": 28,
+      "id": "head-baker-squirrel",
+      "place": 4,
+      "animal": "Head squirrel baker",
+      "prop": "wooden rolling pin",
+      "joke": "She rolls pastry dough with lightning speed, flouring her whiskers in a cloud of white dust.",
+      "separatePieces": [
+        "rolling pin in paws",
+        "puff of flour dust"
+      ],
+      "feet": [
+        1620,
+        310
+      ],
+      "height": 145,
+      "width": 135,
+      "inTheSketch": false
+    },
+    {
+      "no": 29,
+      "id": "apprentice-squirrel",
+      "place": 4,
+      "animal": "Apprentice red squirrel",
+      "prop": "mixing bowl of berry cream",
+      "joke": "He whisks the berry cream so hard that purple dollops splash onto his ear tufts.",
+      "separatePieces": [
+        "whisking bowl and arm",
+        "purple berry dollops"
+      ],
+      "feet": [
+        1810,
+        260
+      ],
+      "height": 130,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 30,
+      "id": "pastry-chipmunk",
+      "place": 4,
+      "animal": "Chipmunk pastry chef",
+      "prop": "tray of acorn cookies",
+      "joke": "He balances six warm cookies on a wooden paddle, smelling the aroma with eyes closed.",
+      "separatePieces": [
+        "baking paddle with cookies",
+        "sniffing chipmunk face"
+      ],
+      "feet": [
+        2020,
+        280
+      ],
+      "height": 120,
+      "width": 110,
+      "inTheSketch": false
+    },
+    {
+      "no": 31,
+      "id": "spice-dormouse",
+      "place": 4,
+      "animal": "Dormouse baker",
+      "prop": "tiny spice shaker",
+      "joke": "He shakes sweet cinnamon over a pie and sneezes a tiny puff of cinnamon dust.",
+      "separatePieces": [
+        "cinnamon spice shaker",
+        "sneezing dormouse"
+      ],
+      "feet": [
+        2200,
+        320
+      ],
+      "height": 90,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 32,
+      "id": "roll-hedgehog",
+      "place": 4,
+      "animal": "Hedgehog delivery boy",
+      "prop": "wicker basket of bread rolls",
+      "joke": "A warm roll slips out and sticks neatly onto one of his quills.",
+      "separatePieces": [
+        "basket of bread rolls",
+        "roll stuck on quill"
+      ],
+      "feet": [
+        1640,
+        560
+      ],
+      "height": 125,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 33,
+      "id": "tasting-mouse",
+      "place": 4,
+      "animal": "Field mouse tasting assistant",
+      "prop": "carved wooden fork",
+      "joke": "She tastes a crumb of hazelnut cake and does a little joyful spin on the counter.",
+      "separatePieces": [
+        "carved wooden fork",
+        "spinning mouse body"
+      ],
+      "feet": [
+        1840,
+        520
+      ],
+      "height": 95,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 34,
+      "id": "customer-pigeon",
+      "place": 4,
+      "animal": "Wood pigeon customer",
+      "prop": "woven shopping pouch",
+      "joke": "He waits in line, taps his claws, and coos impatiently for warm nut muffins.",
+      "separatePieces": [
+        "tapping claws and foot",
+        "cooing beak and chest"
+      ],
+      "feet": [
+        2030,
+        540
+      ],
+      "height": 130,
+      "width": 115,
+      "inTheSketch": false
+    },
+    {
+      "no": 35,
+      "id": "trimmer-weasel",
+      "place": 4,
+      "animal": "Weasel pie trimmer",
+      "prop": "pastry fluting wheel",
+      "joke": "He crimps the pie crust edge into perfect zigzag waves with rhythmic clicking.",
+      "separatePieces": [
+        "crimp wheel arm",
+        "zigzag pie crust"
+      ],
+      "feet": [
+        2210,
+        560
+      ],
+      "height": 140,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 36,
+      "id": "eaves-bat",
+      "place": 4,
+      "animal": "Brown bat asleep under the eaves",
+      "prop": "wrapped berry croissant",
+      "joke": "Hanging upside down, he yawns, tucks his pastry into his wing, and dozes off.",
+      "separatePieces": [
+        "wrapped berry croissant",
+        "folding upside-down wings"
+      ],
+      "feet": [
+        1930,
+        110
+      ],
+      "height": 95,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 37,
+      "id": "conductor-canary",
+      "place": 5,
+      "animal": "Canary conductor",
+      "prop": "twig baton",
+      "joke": "She conducts the forest choir, pausing dramatically with wing raised high.",
+      "separatePieces": [
+        "raised wing with baton",
+        "dramatic conductor bow"
+      ],
+      "feet": [
+        1620,
+        940
+      ],
+      "height": 95,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 38,
+      "id": "soloist-goldfinch",
+      "place": 5,
+      "animal": "Goldfinch soloist",
+      "prop": "dandelion microphone",
+      "joke": "He sings a dazzling trill that makes the wind chimes ring along.",
+      "separatePieces": [
+        "dandelion microphone",
+        "trilling open beak"
+      ],
+      "feet": [
+        1810,
+        910
+      ],
+      "height": 90,
+      "width": 80,
+      "inTheSketch": false
+    },
+    {
+      "no": 39,
+      "id": "flutist-bluebird",
+      "place": 5,
+      "animal": "Bluebird flutist",
+      "prop": "hollow reed flute",
+      "joke": "She trills sweet high notes while swaying gently on a hanging twig swing.",
+      "separatePieces": [
+        "swaying twig swing",
+        "reed flute in wings"
+      ],
+      "feet": [
+        2010,
+        920
+      ],
+      "height": 105,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 40,
+      "id": "basket-robin",
+      "place": 5,
+      "animal": "Robin in a rocking basket",
+      "prop": "cup of seed tea",
+      "joke": "He sips tea in a suspended wicker basket that swings lazily in the mountain breeze.",
+      "separatePieces": [
+        "swinging wicker basket",
+        "sipping cup wing"
+      ],
+      "feet": [
+        2200,
+        960
+      ],
+      "height": 115,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 41,
+      "id": "percussion-thrush",
+      "place": 5,
+      "animal": "Thrush percussionist",
+      "prop": "two polished pebbles",
+      "joke": "She taps the pebbles against a flat hollow log, creating a rhythmic clatter.",
+      "separatePieces": [
+        "clattering pebble wings",
+        "hollow wooden drum log"
+      ],
+      "feet": [
+        1640,
+        1260
+      ],
+      "height": 110,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 42,
+      "id": "listener-frog",
+      "place": 5,
+      "animal": "Tree frog listener",
+      "prop": "oversized leaf parasol",
+      "joke": "He reclines on a moss cushion, listening to the music with his eyes half-shut.",
+      "separatePieces": [
+        "leaf parasol tilt",
+        "dreamy half-shut eyes"
+      ],
+      "feet": [
+        1830,
+        1280
+      ],
+      "height": 85,
+      "width": 105,
+      "inTheSketch": false
+    },
+    {
+      "no": 43,
+      "id": "dancer-moth",
+      "place": 5,
+      "animal": "Moth dancer",
+      "prop": "fluttery silk wings",
+      "joke": "She flutters around a warm glowing acorn lantern in graceful figures of eight.",
+      "separatePieces": [
+        "figure-eight flight path",
+        "fluttering silk wings"
+      ],
+      "feet": [
+        2030,
+        1240
+      ],
+      "height": 90,
+      "width": 95,
+      "inTheSketch": false
+    },
+    {
+      "no": 44,
+      "id": "host-chickadee",
+      "place": 5,
+      "animal": "Chickadee welcoming host",
+      "prop": "tray of seed crackers",
+      "joke": "She bows courteously to visitors and offers a tiny cracker with both wings.",
+      "separatePieces": [
+        "tray of seed crackers",
+        "curtsying chickadee body"
+      ],
+      "feet": [
+        2200,
+        1280
+      ],
+      "height": 95,
+      "width": 85,
+      "inTheSketch": false
+    },
+    {
+      "no": 45,
+      "id": "muffler-caterpillar",
+      "place": 5,
+      "animal": "Caterpillar spectator",
+      "prop": "fuzzy knitted muffler",
+      "joke": "He sits on the railing, swaying back and forth in time to the choir's melodies.",
+      "separatePieces": [
+        "swaying fuzzy muffler",
+        "undulating caterpillar body"
+      ],
+      "feet": [
+        1920,
+        1480
+      ],
+      "height": 65,
+      "width": 95,
+      "inTheSketch": false
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "brass-compass",
+      "place": 1,
+      "name": "Brass pocket compass",
+      "hides": "In the brass gear wheel of the anemometer, looking like one more shiny dial.",
+      "clue": "It points the way home.",
+      "spot": [
+        510,
+        220
+      ],
+      "size": 52,
+      "thanksFrom": 1,
+      "thanks": "North is right where we sit!"
+    },
+    {
+      "letter": "B",
+      "id": "wooden-owl",
+      "place": 1,
+      "name": "Carved wooden owl",
+      "hides": "In the carved banister knobs on the observation deck, like one more wooden finial.",
+      "clue": "One little owl never hoots.",
+      "spot": [
+        220,
+        530
+      ],
+      "size": 54,
+      "thanksFrom": 3,
+      "thanks": "A handsome twin on my shelf!"
+    },
+    {
+      "letter": "C",
+      "id": "paper-glider",
+      "place": 1,
+      "name": "Paper glider",
+      "hides": "In the stacked weather maps tucked under the desk weights.",
+      "clue": "Folded bark ready to soar.",
+      "spot": [
+        440,
+        580
+      ],
+      "size": 58,
+      "thanksFrom": 2,
+      "thanks": "Whoosh! Look how it glides."
+    },
+    {
+      "letter": "D",
+      "id": "feather-chime",
+      "place": 2,
+      "name": "Feather wind chime",
+      "hides": "In the hanging ivy tendrils beneath the main suspension cable.",
+      "clue": "Feathers that softly ring.",
+      "spot": [
+        360,
+        960
+      ],
+      "size": 56,
+      "thanksFrom": 15,
+      "thanks": "Tinkling tunes in the breeze!"
+    },
+    {
+      "letter": "E",
+      "id": "pinecone-whistle",
+      "place": 2,
+      "name": "Pinecone whistle",
+      "hides": "In the pile of dry cones caught in the safety netting under the bridge.",
+      "clue": "Blow to whistle for wind.",
+      "spot": [
+        540,
+        1020
+      ],
+      "size": 50,
+      "thanksFrom": 12,
+      "thanks": "Toot! The breeze answered."
+    },
+    {
+      "letter": "F",
+      "id": "vine-bracelet",
+      "place": 2,
+      "name": "Braided vine bracelet",
+      "hides": "In the tangled honeysuckle vines wrapped around the left bridge pier.",
+      "clue": "Woven green for a wrist.",
+      "spot": [
+        180,
+        1260
+      ],
+      "size": 48,
+      "thanksFrom": 11,
+      "thanks": "A pretty green bracelet for me!"
+    },
+    {
+      "letter": "G",
+      "id": "berry-flask",
+      "place": 3,
+      "name": "Berry juice flask",
+      "hides": "In the row of hanging glass potion bottles at the herbalist's cart.",
+      "clue": "Sweet juice for brave hops.",
+      "spot": [
+        1040,
+        620
+      ],
+      "size": 52,
+      "thanksFrom": 20,
+      "thanks": "Slurp! Ready to leap!"
+    },
+    {
+      "letter": "H",
+      "id": "clothes-peg",
+      "place": 3,
+      "name": "Wooden clothes peg",
+      "hides": "In the fence balusters along the laundry line deck.",
+      "clue": "One peg holds the laundry.",
+      "spot": [
+        1240,
+        680
+      ],
+      "size": 46,
+      "thanksFrom": 22,
+      "thanks": "Now my cozy scarf will not fly!"
+    },
+    {
+      "letter": "I",
+      "id": "feather-quill",
+      "place": 3,
+      "name": "Spotted feather quill",
+      "hides": "In the tall reed stalks in the communal umbrella stand.",
+      "clue": "Striped quill ready to pen.",
+      "spot": [
+        1080,
+        1340
+      ],
+      "size": 58,
+      "thanksFrom": 19,
+      "thanks": "A fine quill for village notes!"
+    },
+    {
+      "letter": "J",
+      "id": "walnut-bowl",
+      "place": 4,
+      "name": "Walnut shell bowl",
+      "hides": "In the neat row of wooden dough bowls drying on the branch rack.",
+      "clue": "Half a nut makes a dish.",
+      "spot": [
+        1740,
+        360
+      ],
+      "size": 52,
+      "thanksFrom": 28,
+      "thanks": "The walnut bowl fits my sugar!"
+    },
+    {
+      "letter": "K",
+      "id": "flour-sifter",
+      "place": 4,
+      "name": "Flour sifter",
+      "hides": "In the round basket sieves hanging beside the flour mill.",
+      "clue": "It shakes out soft flour.",
+      "spot": [
+        2110,
+        340
+      ],
+      "size": 56,
+      "thanksFrom": 29,
+      "thanks": "Flour falls like soft snow!"
+    },
+    {
+      "letter": "L",
+      "id": "acorn-scoop",
+      "place": 4,
+      "name": "Acorn flour scoop",
+      "hides": "In the carved wooden spoons standing in a clay jug on the bake table.",
+      "clue": "A tiny scoop for nut flour.",
+      "spot": [
+        1760,
+        640
+      ],
+      "size": 48,
+      "thanksFrom": 31,
+      "thanks": "Nut flour scooped just right!"
+    },
+    {
+      "letter": "M",
+      "id": "ribbon-cape",
+      "place": 5,
+      "name": "Silken ribbon cape",
+      "hides": "In the festive bunting pennants strung along the concert awning.",
+      "clue": "A bright red flyer cape.",
+      "spot": [
+        1720,
+        840
+      ],
+      "size": 56,
+      "thanksFrom": 37,
+      "thanks": "Spread wings! Up he soars!"
+    },
+    {
+      "letter": "N",
+      "id": "bird-flute",
+      "place": 5,
+      "name": "Clay bird flute",
+      "hides": "In the ornamental carved bird statues along the terrace ledge.",
+      "clue": "Clay bird that sings music.",
+      "spot": [
+        2110,
+        860
+      ],
+      "size": 50,
+      "thanksFrom": 37,
+      "thanks": "Tweet! A cheerful clay whistle!"
+    },
+    {
+      "letter": "O",
+      "id": "suet-ball",
+      "place": 5,
+      "name": "Hanging suet ball",
+      "hides": "In the round paper lanterns hanging from the canopy eaves.",
+      "clue": "A round feast for finches.",
+      "spot": [
+        1940,
+        1140
+      ],
+      "size": 54,
+      "thanksFrom": 38,
+      "thanks": "The seeds are delicious!"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "pocket-watch",
+      "name": "Pocket watch",
+      "looksLike": "brass-compass",
+      "place": 1,
+      "difference": "has watch hands and ticking numbers, no compass needle",
+      "spot": [
+        660,
+        290
+      ],
+      "size": 50,
+      "lineFrom": 2,
+      "line": "It ticks, but shows no north!"
+    },
+    {
+      "id": "carved-pinecone",
+      "name": "Carved pinecone",
+      "looksLike": "pinecone-whistle",
+      "place": 2,
+      "difference": "solid carved wood with no hollow blow-hole",
+      "spot": [
+        480,
+        940
+      ],
+      "size": 48,
+      "lineFrom": 12,
+      "line": "Solid wood. No whistle toot!"
+    },
+    {
+      "id": "clay-inkpot",
+      "name": "Clay ink pot",
+      "looksLike": "berry-flask",
+      "place": 3,
+      "difference": "black ink with a wide cork, no sweet juice",
+      "spot": [
+        1180,
+        720
+      ],
+      "size": 50,
+      "lineFrom": 20,
+      "line": "Do not drink. That is for ink!"
+    },
+    {
+      "id": "acorn-cup",
+      "name": "Acorn cap cup",
+      "looksLike": "walnut-bowl",
+      "place": 4,
+      "difference": "bumpy dark acorn cup with no flat bowl bottom",
+      "spot": [
+        1910,
+        390
+      ],
+      "size": 46,
+      "lineFrom": 29,
+      "line": "A cup for tea, not for dough!"
+    },
+    {
+      "id": "leaf-bookmark",
+      "name": "Red leaf bookmark",
+      "looksLike": "ribbon-cape",
+      "place": 5,
+      "difference": "pressed maple leaf with a stem, no gold pin",
+      "spot": [
+        1890,
+        880
+      ],
+      "size": 52,
+      "lineFrom": 39,
+      "line": "A pressed leaf! It cannot fly."
+    }
+  ],
+  "story": {
+    "opening": [
+      "Look! Treehouses in the woods!",
+      "A flyer wants to take flight."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "paper-glider",
+        "squirrel": "Pip tosses the folded birchbark flyer. It catches an updraft and glides in a graceful loop. The little flying squirrel watches wide-eyed.",
+        "line": "Whoosh! Look how it glides."
+      },
+      {
+        "step": 2,
+        "find": "pinecone-whistle",
+        "squirrel": "Pip gives a bright toot on the pinecone whistle. A fresh pine breeze rustles through the leaves, tugging softly at his fur.",
+        "line": "Toot! The breeze answered."
+      },
+      {
+        "step": 3,
+        "find": "berry-flask",
+        "squirrel": "The little squirrel takes two cheerful gulps of blackberry courage juice. His paws bounce on the railing and he gives a brave chirp.",
+        "line": "Slurp! Ready to leap!"
+      },
+      {
+        "step": 4,
+        "find": "ribbon-cape",
+        "squirrel": "Pip ties the bright red silk flyer cape around his shoulders. He spreads his glide flaps wide, wiggles his tail, and leaps into the air!",
+        "line": "Spread wings! Up he soars!"
+      }
+    ],
+    "rule": "Finds can come in any order. Steps 1 to 3 play in this order; an early story find waits in the tray. Step 4 plays only when all 15 finds are in the tray, and it starts the ending."
+  },
+  "pulleyLiftScenes": {
+    "tap": [
+      "the wooden pulley wheel",
+      "the hemp rope",
+      "the birch lift basket"
+    ],
+    "seconds": 6,
+    "stage": {
+      "left": 1040,
+      "top": 750,
+      "right": 1280,
+      "bottom": 1150
+    },
+    "scenes": [
+      {
+        "name": "Bluebirds splash bath",
+        "what": "Creak-whirr! Up comes the basket! Two bluebirds share an oversized acorn cup bath, splashing sparkling water droplets over the rim."
+      },
+      {
+        "name": "Sleepy badger snooze",
+        "what": "Creak-whirr! The basket arrives with a sleepy badger bundled in a quilt, who grumbles, taps snooze on a rattle, and pulls down his nightcap."
+      },
+      {
+        "name": "Pinecone tower balance",
+        "what": "Creak-whirr! A teetering tower of giant pinecones wobbles into view until a tiny peeking mouse reaches out and catches the top cone."
+      },
+      {
+        "name": "Postman leaf avalanche",
+        "what": "Creak-whirr! A raccoon postman arrives buried under colorful autumn leaf postcards that flutter up into the canopy air."
+      },
+      {
+        "name": "Hedgehog sunhat family",
+        "what": "Creak-whirr! A mother hedgehog and three hoglets in matching sunflower sunhats pop up one by one like cheerful nesting dolls."
+      },
+      {
+        "name": "Chipmunk berry cake triumph",
+        "what": "Creak-whirr! Four chipmunk bakers wobble with a towering berry layer cake, juggle it between their paws, and strike a victory pose."
+      }
+    ],
+    "rule": "The first visit plays scene 1 by itself on arrival. Then one per tap, cycling in order from 2. After the ending, the little flying squirrel rides perched on the basket rim wearing his red ribbon cape in every scene."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the pulley lift basket is moving, it smoothly reaches the deck first.",
+      "The silken ribbon cape flies from the tray to the little flying squirrel's shoulders, and Pip clicks the gold leaf pin in place.",
+      "The little flying squirrel spreads his silky glide flaps wide, wiggles his bushy tail, and leaps bravely from the balcony into the open air.",
+      "A warm golden canopy updraft lifts him into a glorious gliding flight circling all five places: watchtower, bridge, square, bakery, and balcony.",
+      "Acorn lanterns on every rope bridge, railing, and treehouse cottage glow with warm amber light.",
+      "Colorful leaf streamers and confetti drift gently down through the canopy like a warm forest festival.",
+      "The little flying squirrel swoops in a joyful loop-the-loop and lands softly right beside Pip on the main balcony platform.",
+      "He beams with pride, striking a heroic flying pose as his red cape flutters in the mountain breeze. \u201cNow the woods are full of joy.\u201d"
+    ],
+    "lines": [
+      {
+        "withStep": 8,
+        "line": "Now the woods are full of joy."
+      }
+    ],
+    "after": "Treehouse Woods stays in warm amber lantern glow, the little flying squirrel perches proudly beside Pip on the balcony, and every joke still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out.",
+    "items": [
+      {
+        "name": "Dragon Egg 7",
+        "feet": [
+          380,
+          1260
+        ],
+        "height": 92,
+        "width": 78
+      },
+      {
+        "name": "Caterpillar in an aviator cap",
+        "feet": [
+          1780,
+          1420
+        ],
+        "height": 65,
+        "width": 120
+      }
+    ]
+  }
+}
