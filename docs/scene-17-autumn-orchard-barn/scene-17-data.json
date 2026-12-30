@@ -1,0 +1,1515 @@
+{
+  "scene": 17,
+  "name": "Autumn Orchard Barn",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Orchard Rows",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          780,
+          0
+        ],
+        [
+          780,
+          760
+        ],
+        [
+          0,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Big Red Barn",
+      "outline": [
+        [
+          780,
+          0
+        ],
+        [
+          1540,
+          0
+        ],
+        [
+          1540,
+          760
+        ],
+        [
+          780,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Cider Press Shed",
+      "outline": [
+        [
+          780,
+          760
+        ],
+        [
+          1540,
+          760
+        ],
+        [
+          1540,
+          1536
+        ],
+        [
+          780,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Pumpkin Patch",
+      "outline": [
+        [
+          1540,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          1540,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Hayloft & Picnic Tables",
+      "outline": [
+        [
+          1540,
+          760
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1540,
+          1536
+        ]
+      ]
+    }
+  ],
+  "carousel": {
+    "name": "The Apple Press Music Mill",
+    "spot": [
+      420,
+      880
+    ],
+    "size": [
+      220,
+      240
+    ],
+    "description": "A carved cedar apple press with an oak press wheel and copper cider bells. Tapping it turns the press wheel as carved barn shutters open to cycle 6 merry harvest scenes."
+  },
+  "carouselScenes": [
+    {
+      "id": "scene-bear-press",
+      "name": "Bear Cub Apple Press"
+    },
+    {
+      "id": "scene-rabbit-pie",
+      "name": "Rabbit Rolling Pie Dough"
+    },
+    {
+      "id": "scene-hedgehog-apples",
+      "name": "Hedgehog Rolling Red Apples"
+    },
+    {
+      "id": "scene-frog-cider",
+      "name": "Frog Cider Toast"
+    },
+    {
+      "id": "scene-owl-perch",
+      "name": "Owl Lantern Swing"
+    },
+    {
+      "id": "scene-fox-cider-jug",
+      "name": "Fox Cider Clink"
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip in strawberry hood",
+      "height": 225,
+      "description": "White bunny in strawberry hood (ears outside the hood, seeds and green leaves on the hood, no flower or bow), wearing cozy knit autumn sweater and carrying yellow travel suitcase."
+    },
+    {
+      "id": "rusty-fox",
+      "name": "Rusty the red fox cub",
+      "height": 135,
+      "description": "Cheerful red fox cub in red-and-black plaid flannel neckerchief, holding a glazed earthenware cider jug."
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "bear-cub-apple-basket",
+      "place": 1,
+      "animal": "Bear cub with an apple basket",
+      "prop": "woven basket of red apples",
+      "joke": "He selects a shiny red apple and polishes it on his apron.",
+      "separatePieces": [
+        "woven basket of red apples"
+      ],
+      "feet": [
+        310,
+        470
+      ],
+      "height": 145,
+      "width": 130,
+      "says": [
+        "Crisp autumn apples smell sweet!",
+        "Three full baskets picked today!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "hedgehog-wooden-ladder",
+      "place": 1,
+      "animal": "Hedgehog with a wooden ladder",
+      "prop": "light cedar orchard ladder",
+      "joke": "He props the ladder against an apple bough and climbs up.",
+      "separatePieces": [
+        "light cedar orchard ladder"
+      ],
+      "feet": [
+        210,
+        390
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Reaching for the top red apple!",
+        "Steady paws on every rung!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "bat-tiny-apple",
+      "place": 1,
+      "animal": "Bat with a tiny apple",
+      "prop": "miniature crabapple",
+      "joke": "She peeks from under an apple leaf and swings gently.",
+      "separatePieces": [
+        "miniature crabapple"
+      ],
+      "feet": [
+        460,
+        430
+      ],
+      "height": 115,
+      "width": 100,
+      "says": [
+        "Apples taste great upside down!",
+        "Sweetest little harvest treat!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "robin-apple-branch",
+      "place": 1,
+      "animal": "Robin on apple branch",
+      "prop": "red apple blossom sprig",
+      "joke": "She hops along the fruit branch and chirps a sunny song.",
+      "separatePieces": [
+        "red apple blossom sprig"
+      ],
+      "feet": [
+        180,
+        560
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Chirp! Red apples everywhere!",
+        "Autumn brings cool breezes!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "squirrel-acorn-pouch",
+      "place": 1,
+      "animal": "Red squirrel with acorn pouch",
+      "prop": "stitched velvet acorn pouch",
+      "joke": "She tucks two striped acorns into her pouch with a flick.",
+      "separatePieces": [
+        "stitched velvet acorn pouch"
+      ],
+      "feet": [
+        580,
+        520
+      ],
+      "height": 120,
+      "width": 105,
+      "says": [
+        "Storing acorns for the winter!",
+        "Acorns and apples fill my tree!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "dormouse-cider-mug",
+      "place": 1,
+      "animal": "Dormouse with warm cider cup",
+      "prop": "tiny earthenware cider cup",
+      "joke": "He blows steam off the warm cider and sips with a smile.",
+      "separatePieces": [
+        "tiny earthenware cider cup"
+      ],
+      "feet": [
+        390,
+        610
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Warm spiced cider warms my nose!",
+        "Sweet cinnamon in every sip!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 7,
+      "id": "woodpecker-apple-sorter",
+      "place": 1,
+      "animal": "Woodpecker tapping apple crate",
+      "prop": "wooden orchard crate mallet",
+      "joke": "He taps three knocks on the crate slat to check the wood.",
+      "separatePieces": [
+        "wooden orchard crate mallet"
+      ],
+      "feet": [
+        480,
+        670
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Tidy crates keep fruit safe!",
+        "Only first-grade apples packed!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 8,
+      "id": "chipmunk-apple-cheeks",
+      "place": 1,
+      "animal": "Chipmunk with stuffed cheeks",
+      "prop": "round red apple slice",
+      "joke": "He nibbles a crisp apple slice and wiggles his whiskers.",
+      "separatePieces": [
+        "round red apple slice"
+      ],
+      "feet": [
+        620,
+        420
+      ],
+      "height": 120,
+      "width": 105,
+      "says": [
+        "Sweet apple juice is delicious!",
+        "Cheeks full of autumn treats!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 9,
+      "id": "flying-squirrel-leaf-glider",
+      "place": 1,
+      "animal": "Flying squirrel on maple leaf",
+      "prop": "broad orange maple leaf",
+      "joke": "He spreads his furry glide flaps to catch an autumn gust.",
+      "separatePieces": [
+        "broad orange maple leaf"
+      ],
+      "feet": [
+        260,
+        680
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Gliding on crisp autumn wind!",
+        "Orchard view from up in the air!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 10,
+      "id": "badger-dried-corn",
+      "place": 2,
+      "animal": "Badger with dried corn",
+      "prop": "braided bundle of dried corn",
+      "joke": "He hangs the golden corn braid from a wooden peg on the wall.",
+      "separatePieces": [
+        "braided bundle of dried corn"
+      ],
+      "feet": [
+        890,
+        340
+      ],
+      "height": 160,
+      "width": 140,
+      "says": [
+        "Golden corn dried for harvest!",
+        "Winter pantry is looking full!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "owl-apple-pie",
+      "place": 2,
+      "animal": "Owl with an apple pie",
+      "prop": "freshly baked cinnamon pie",
+      "joke": "He tilts the warm pie plate to let sweet steam rise.",
+      "separatePieces": [
+        "freshly baked cinnamon pie"
+      ],
+      "feet": [
+        1120,
+        260
+      ],
+      "height": 155,
+      "width": 135,
+      "says": [
+        "Baked apple pie smells warm!",
+        "Cinnamon sugar on flaky crust!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "grey-squirrel-hay-fork",
+      "place": 2,
+      "animal": "Grey squirrel with hay fork",
+      "prop": "miniature wooden pitchfork",
+      "joke": "She fluffs a pile of golden hay straw into a soft nest.",
+      "separatePieces": [
+        "miniature wooden pitchfork"
+      ],
+      "feet": [
+        980,
+        460
+      ],
+      "height": 130,
+      "width": 115,
+      "says": [
+        "Fluffing sweet golden hay!",
+        "Cozy warm bedding for the barn!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "woodchuck-barn-broom",
+      "place": 2,
+      "animal": "Woodchuck sweeping cedar chaff",
+      "prop": "stout straw broom",
+      "joke": "He sweeps stray chaff into a tidy pile beside the door.",
+      "separatePieces": [
+        "stout straw broom"
+      ],
+      "feet": [
+        1340,
+        310
+      ],
+      "height": 145,
+      "width": 130,
+      "says": [
+        "A clean barn keeps tools dry!",
+        "Sweeping cedar shavings flat!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "shrew-weather-vane",
+      "place": 2,
+      "animal": "Shrew polishing brass vane",
+      "prop": "linen polishing cloth",
+      "joke": "He buffs the brass rooster vane until it gleams gold.",
+      "separatePieces": [
+        "linen polishing cloth"
+      ],
+      "feet": [
+        1210,
+        440
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "North wind brings apple weather!",
+        "Polishing the barn rooster!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 15,
+      "id": "mouse-wheat-bundle",
+      "place": 2,
+      "animal": "Field mouse tying wheat sheaf",
+      "prop": "spool of yellow twine",
+      "joke": "She loops twine around golden wheat stalks and pulls snug.",
+      "separatePieces": [
+        "spool of yellow twine"
+      ],
+      "feet": [
+        840,
+        580
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Tying golden harvest sheaves!",
+        "Sweet wheat grains for the barn!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 16,
+      "id": "cat-hay-sleeper",
+      "place": 2,
+      "animal": "Barn cat napping on golden hay",
+      "prop": "knitted wool blanket",
+      "joke": "She curls into a soft calico ball and purrs contentedly.",
+      "separatePieces": [
+        "knitted wool blanket"
+      ],
+      "feet": [
+        1080,
+        620
+      ],
+      "height": 140,
+      "width": 125,
+      "says": [
+        "Purr! Warmest hay bale in town!",
+        "Sunbeams through the barn door!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 17,
+      "id": "swallow-barn-rafter",
+      "place": 2,
+      "animal": "Barn swallow perched on rafter",
+      "prop": "soft autumn down feather",
+      "joke": "She ruffles blue feathers and bobs gently on the oak beam.",
+      "separatePieces": [
+        "soft autumn down feather"
+      ],
+      "feet": [
+        1440,
+        520
+      ],
+      "height": 120,
+      "width": 105,
+      "says": [
+        "High view across the red barn!",
+        "Sweet cedar scent in rafters!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 18,
+      "id": "mole-wooden-mallet",
+      "place": 2,
+      "animal": "Mole tapping barrel hoop",
+      "prop": "carved hickory mallet",
+      "joke": "He taps the iron hoop onto an oak cider cask with a thud.",
+      "separatePieces": [
+        "carved hickory mallet"
+      ],
+      "feet": [
+        1280,
+        660
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Thump! Snug barrel keeps cider!",
+        "Good oak casks last fifty years!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 19,
+      "id": "fox-cub-cider-jug",
+      "place": 3,
+      "animal": "Fox cub with an apple cider jug",
+      "prop": "glazed earthenware jug",
+      "joke": "He tilts the jug to pour a splash of amber cider.",
+      "separatePieces": [
+        "glazed earthenware jug"
+      ],
+      "feet": [
+        890,
+        860
+      ],
+      "height": 145,
+      "width": 130,
+      "says": [
+        "Fresh sweet cider tastes best!",
+        "Cold pressed apples are sweet!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "beaver-cider-press-crank",
+      "place": 3,
+      "animal": "Beaver turning oak press wheel",
+      "prop": "heavy iron crank arm",
+      "joke": "He leans on the wooden lever as sweet cider trickles.",
+      "separatePieces": [
+        "heavy iron crank arm"
+      ],
+      "feet": [
+        1120,
+        840
+      ],
+      "height": 150,
+      "width": 135,
+      "says": [
+        "Turn the heavy oak press wheel!",
+        "Golden cider flows like honey!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "otter-cinnamon-stirrer",
+      "place": 3,
+      "animal": "River otter stirring cinnamon",
+      "prop": "long wooden paddle",
+      "joke": "He stirs the cider vat with a long carved cedar paddle.",
+      "separatePieces": [
+        "long wooden paddle"
+      ],
+      "feet": [
+        1340,
+        890
+      ],
+      "height": 140,
+      "width": 125,
+      "says": [
+        "Cinnamon bark spices the brew!",
+        "Warm apple cider bubbling slow!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 22,
+      "id": "raccoon-cider-tester",
+      "place": 3,
+      "animal": "Raccoon tasting fresh cider",
+      "prop": "tiny glass sample cup",
+      "joke": "She holds the cup to the light and nods with approval.",
+      "separatePieces": [
+        "tiny glass sample cup"
+      ],
+      "feet": [
+        840,
+        1020
+      ],
+      "height": 145,
+      "width": 130,
+      "says": [
+        "Sweet tart flavor is balanced!",
+        "Best autumn harvest batch yet!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 23,
+      "id": "hedgehog-cider-funnel",
+      "place": 3,
+      "animal": "Hedgehog holding copper funnel",
+      "prop": "polished copper funnel",
+      "joke": "He slots the funnel into an empty glass cider bottle.",
+      "separatePieces": [
+        "polished copper funnel"
+      ],
+      "feet": [
+        1030,
+        1060
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Guiding sweet cider into jars!",
+        "Not a single drop spilled!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 24,
+      "id": "tree-frog-drop-catcher",
+      "place": 3,
+      "animal": "Tree frog catching cider drops",
+      "prop": "carved cedar spoon",
+      "joke": "He catches a falling cider drop and smacks his lips.",
+      "separatePieces": [
+        "carved cedar spoon"
+      ],
+      "feet": [
+        1280,
+        1040
+      ],
+      "height": 115,
+      "width": 100,
+      "says": [
+        "Sweetest juice in the shed!",
+        "Sticky sweet apple drops!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 25,
+      "id": "chipmunk-apple-peeler",
+      "place": 3,
+      "animal": "Chipmunk with spiral peeler",
+      "prop": "crank-turned apple peeler",
+      "joke": "She spins the crank as a curly red peel ribbon rolls.",
+      "separatePieces": [
+        "crank-turned apple peeler"
+      ],
+      "feet": [
+        910,
+        1260
+      ],
+      "height": 120,
+      "width": 105,
+      "says": [
+        "Long red apple peel ribbon!",
+        "Peeling apples for the press!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 26,
+      "id": "woodmouse-sugar-jar",
+      "place": 3,
+      "animal": "Wood mouse with raw sugar crock",
+      "prop": "earthenware sugar spoon",
+      "joke": "He sprinkles a pinch of brown sugar into the warm kettle.",
+      "separatePieces": [
+        "earthenware sugar spoon"
+      ],
+      "feet": [
+        1120,
+        1310
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "A pinch of brown sugar helps!",
+        "Sweet spices make cider glow!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 27,
+      "id": "robin-press-perch",
+      "place": 3,
+      "animal": "Robin on press roof beam",
+      "prop": "tiny dried clove bud",
+      "joke": "She drops a fragrant clove bud into the cider bucket.",
+      "separatePieces": [
+        "tiny dried clove bud"
+      ],
+      "feet": [
+        1320,
+        1280
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Spiced cloves for the kettle!",
+        "Chirp! The press smells lovely!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 28,
+      "id": "rabbit-small-pumpkin",
+      "place": 4,
+      "animal": "Rabbit with a small pumpkin",
+      "prop": "round orange sugar pumpkin",
+      "joke": "She hugs the plump pumpkin and rolls it onto the grass.",
+      "separatePieces": [
+        "round orange sugar pumpkin"
+      ],
+      "feet": [
+        1640,
+        290
+      ],
+      "height": 140,
+      "width": 125,
+      "says": [
+        "Sweet sugar pumpkin for pie!",
+        "Plumpest pumpkin in the patch!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "frog-leaf-umbrella",
+      "place": 4,
+      "animal": "Frog with a leaf umbrella",
+      "prop": "broad green pumpkin leaf",
+      "joke": "He twirls the velvet leaf over his head with a wide grin.",
+      "separatePieces": [
+        "broad green pumpkin leaf"
+      ],
+      "feet": [
+        1840,
+        240
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Pumpkin leaves make fine shade!",
+        "Cool morning dew under leaves!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "field-mouse-vine-climber",
+      "place": 4,
+      "animal": "Field mouse climbing vine",
+      "prop": "curled curly vine tendril",
+      "joke": "He swings gently on the curly pumpkin vine tendril.",
+      "separatePieces": [
+        "curled curly vine tendril"
+      ],
+      "feet": [
+        2060,
+        260
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Swinging on pumpkin vines!",
+        "Giant orange pumpkins below!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 31,
+      "id": "hedgehog-gourd-roller",
+      "place": 4,
+      "animal": "Hedgehog rolling bumpy gourd",
+      "prop": "striped pear-shaped gourd",
+      "joke": "He rolls the bumpy gourd forward with tiny front paws.",
+      "separatePieces": [
+        "striped pear-shaped gourd"
+      ],
+      "feet": [
+        1680,
+        460
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Bumpy gourds have fun shapes!",
+        "Rolling the harvest prize home!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 32,
+      "id": "mole-pumpkin-trowel",
+      "place": 4,
+      "animal": "Mole scooping harvest soil",
+      "prop": "small garden trowel",
+      "joke": "He pats rich dark loam around a sturdy pumpkin stem.",
+      "separatePieces": [
+        "small garden trowel"
+      ],
+      "feet": [
+        1880,
+        420
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Rich soil grows big pumpkins!",
+        "Soft autumn earth feels great!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 33,
+      "id": "canary-sunflower-stalk",
+      "place": 4,
+      "animal": "Goldfinch on dry stalk",
+      "prop": "dried sunflower seed head",
+      "joke": "She plucks a striped seed and trills a happy summer note.",
+      "separatePieces": [
+        "dried sunflower seed head"
+      ],
+      "feet": [
+        2120,
+        450
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Sunflower seeds for the winter!",
+        "Golden feathers in sunbeams!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 34,
+      "id": "badger-giant-pumpkin",
+      "place": 4,
+      "animal": "Badger with prize pumpkin",
+      "prop": "brass measuring tape",
+      "joke": "He measures around the giant pumpkin with a low whistle.",
+      "separatePieces": [
+        "brass measuring tape"
+      ],
+      "feet": [
+        1660,
+        660
+      ],
+      "height": 160,
+      "width": 140,
+      "says": [
+        "Five feet around the middle!",
+        "Winner of the county ribbon!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 35,
+      "id": "dormouse-blossom-sleeper",
+      "place": 4,
+      "animal": "Dormouse asleep in flower",
+      "prop": "yellow pumpkin petal",
+      "joke": "She curls into the warm yellow flower bell and snores.",
+      "separatePieces": [
+        "yellow pumpkin petal"
+      ],
+      "feet": [
+        1860,
+        680
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Soft yellow flower bed!",
+        "Sweet autumn dreams in bloom!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 36,
+      "id": "shrew-pumpkin-carver",
+      "place": 4,
+      "animal": "Shrew carving smiling star",
+      "prop": "small wooden gouge",
+      "joke": "He carves a merry star-shaped eye into a small gourd.",
+      "separatePieces": [
+        "small wooden gouge"
+      ],
+      "feet": [
+        2080,
+        640
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Smiling face on the gourd!",
+        "Autumn lanterns glow so bright!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 37,
+      "id": "field-mouse-pie-cart",
+      "place": 5,
+      "animal": "Field mouse with apple pie cart",
+      "prop": "two-wheeled wooden cart",
+      "joke": "She wheels the pie cart forward with a cheerful squeak.",
+      "separatePieces": [
+        "two-wheeled wooden cart"
+      ],
+      "feet": [
+        1640,
+        890
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Fresh warm pie arriving now!",
+        "Cinnamon crust baked golden!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "hare-harvest-teapot",
+      "place": 5,
+      "animal": "Hare pouring spiced tea",
+      "prop": "glazed ceramic harvest teapot",
+      "joke": "She lifts the steaming pot, pouring amber tea into cups.",
+      "separatePieces": [
+        "glazed ceramic harvest teapot"
+      ],
+      "feet": [
+        1840,
+        840
+      ],
+      "height": 150,
+      "width": 135,
+      "says": [
+        "Spiced apple tea for everyone!",
+        "Steaming cups warm chilly paws!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "otter-pie-server",
+      "place": 5,
+      "animal": "River otter with pie server",
+      "prop": "polished wooden pie spatula",
+      "joke": "He lifts a generous slice of apple pie onto a plate.",
+      "separatePieces": [
+        "polished wooden pie spatula"
+      ],
+      "feet": [
+        2060,
+        860
+      ],
+      "height": 140,
+      "width": 125,
+      "says": [
+        "A big slice of harvest pie!",
+        "Apples baked soft and sweet!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "skunk-flannel-apron",
+      "place": 5,
+      "animal": "Skunk in red flannel apron",
+      "prop": "plate of warm apple turnovers",
+      "joke": "He offers warm turnovers with a polite bow and smile.",
+      "separatePieces": [
+        "plate of warm apple turnovers"
+      ],
+      "feet": [
+        1680,
+        1060
+      ],
+      "height": 135,
+      "width": 120,
+      "says": [
+        "Turnovers fresh from the oven!",
+        "Flaky pastry dusted in sugar!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "woodchuck-cider-toast",
+      "place": 5,
+      "animal": "Woodchuck raising cider mug",
+      "prop": "pewter harvest cider mug",
+      "joke": "He raises his mug high in a happy harvest toast.",
+      "separatePieces": [
+        "pewter harvest cider mug"
+      ],
+      "feet": [
+        1880,
+        1020
+      ],
+      "height": 150,
+      "width": 135,
+      "says": [
+        "Cheers to the apple harvest!",
+        "Good friends and sweet cider!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 42,
+      "id": "chipmunk-napkin-stacker",
+      "place": 5,
+      "animal": "Chipmunk with plaid napkins",
+      "prop": "folded red-and-gold cloth",
+      "joke": "She smooths the cloth napkins neatly beside each plate.",
+      "separatePieces": [
+        "folded red-and-gold cloth"
+      ],
+      "feet": [
+        2120,
+        1050
+      ],
+      "height": 120,
+      "width": 105,
+      "says": [
+        "Neat tables for harvest feast!",
+        "Plaid napkins match autumn!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 43,
+      "id": "dormouse-pie-crust-nibbler",
+      "place": 5,
+      "animal": "Dormouse nibbling flaky crust",
+      "prop": "buttery pie crust crumb",
+      "joke": "He nibbles a sweet crumb and licks powdered sugar off paws.",
+      "separatePieces": [
+        "buttery pie crust crumb"
+      ],
+      "feet": [
+        1660,
+        1260
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Flakiest crust in the world!",
+        "Sugar dust on my whiskers!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 44,
+      "id": "possum-hay-loft-hanger",
+      "place": 5,
+      "animal": "Possum hanging in hayloft",
+      "prop": "bunch of red apples",
+      "joke": "She hangs upside down from a beam, offering an apple.",
+      "separatePieces": [
+        "bunch of red apples"
+      ],
+      "feet": [
+        1860,
+        1280
+      ],
+      "height": 130,
+      "width": 115,
+      "says": [
+        "Hayloft view is upside down!",
+        "Sweet apples stored up high!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 45,
+      "id": "robin-picnic-bench",
+      "place": 5,
+      "animal": "Robin on wooden bench",
+      "prop": "crisp apple seed in beak",
+      "joke": "She flutters to the bench back and whistles a sunny trill.",
+      "separatePieces": [
+        "crisp apple seed in beak"
+      ],
+      "feet": [
+        2080,
+        1240
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Chirp! Best harvest feast ever!",
+        "Autumn songs for sunny days!"
+      ],
+      "inTheSketch": true
+    }
+  ],
+  "finds": [
+    {
+      "id": "wooden-apple-scoop",
+      "name": "Wooden apple scoop",
+      "place": 1,
+      "spot": [
+        380,
+        520
+      ],
+      "size": 48,
+      "clue": "Who holds the wooden scoop?",
+      "thanks": "Scoops crisp autumn apples!",
+      "thanksFrom": 1
+    },
+    {
+      "id": "carved-branch-ladder",
+      "name": "Carved branch ladder",
+      "place": 1,
+      "spot": [
+        560,
+        480
+      ],
+      "size": 46,
+      "clue": "Where is the branch ladder?",
+      "thanks": "Reaches top apple branches!",
+      "thanksFrom": 2
+    },
+    {
+      "id": "enamel-fruit-picker",
+      "name": "Enamel fruit picker",
+      "place": 1,
+      "spot": [
+        220,
+        620
+      ],
+      "size": 46,
+      "clue": "Who has the red fruit picker?",
+      "thanks": "Picks sweet ripe red apples!",
+      "thanksFrom": 4
+    },
+    {
+      "id": "golden-orchard-key",
+      "name": "Golden orchard key",
+      "place": 2,
+      "spot": [
+        890,
+        840
+      ],
+      "size": 48,
+      "clue": "Which key unlocks the barn?",
+      "thanks": "Unlocks the cozy red barn!",
+      "thanksFrom": 10
+    },
+    {
+      "id": "brass-barn-horseshoe",
+      "name": "Brass barn horseshoe",
+      "place": 2,
+      "spot": [
+        1120,
+        860
+      ],
+      "size": 46,
+      "clue": "Where is the lucky horseshoe?",
+      "thanks": "Brings good harvest luck!",
+      "thanksFrom": 11
+    },
+    {
+      "id": "hand-knit-wool-mittens",
+      "name": "Hand-knit wool mittens",
+      "place": 2,
+      "spot": [
+        1340,
+        920
+      ],
+      "size": 46,
+      "clue": "Who lost warm wool mittens?",
+      "thanks": "Keeps busy paws toasty warm!",
+      "thanksFrom": 12
+    },
+    {
+      "id": "striped-cider-packet",
+      "name": "Striped cider packet",
+      "place": 3,
+      "spot": [
+        890,
+        1180
+      ],
+      "size": 48,
+      "clue": "Where is the cider spice pack?",
+      "thanks": "Spices the sweet cider pot!",
+      "thanksFrom": 19
+    },
+    {
+      "id": "carved-oak-press-spigot",
+      "name": "Carved oak press spigot",
+      "place": 3,
+      "spot": [
+        1120,
+        1220
+      ],
+      "size": 46,
+      "clue": "Who needs the wooden spigot?",
+      "thanks": "Pours golden apple cider!",
+      "thanksFrom": 20
+    },
+    {
+      "id": "copper-cider-mug",
+      "name": "Copper cider mug",
+      "place": 3,
+      "spot": [
+        1320,
+        1140
+      ],
+      "size": 46,
+      "clue": "Who holds the warm cider mug?",
+      "thanks": "Holds hot cinnamon cider!",
+      "thanksFrom": 21
+    },
+    {
+      "id": "painted-acorn-whistle",
+      "name": "Painted acorn whistle",
+      "place": 4,
+      "spot": [
+        1640,
+        280
+      ],
+      "size": 46,
+      "clue": "Who has the acorn whistle?",
+      "thanks": "Plays a cheerful autumn tune!",
+      "thanksFrom": 28
+    },
+    {
+      "id": "rustic-twine-spool",
+      "name": "Rustic twine spool",
+      "place": 4,
+      "spot": [
+        1860,
+        320
+      ],
+      "size": 46,
+      "clue": "Where is the garden twine?",
+      "thanks": "Ties heavy pumpkin vines!",
+      "thanksFrom": 29
+    },
+    {
+      "id": "miniature-wheelbarrow",
+      "name": "Miniature wheelbarrow",
+      "place": 4,
+      "spot": [
+        2080,
+        260
+      ],
+      "size": 48,
+      "clue": "Who wheels the mini barrow?",
+      "thanks": "Hauls plump orange pumpkins!",
+      "thanksFrom": 30
+    },
+    {
+      "id": "crescent-moon-hay-lantern",
+      "name": "Crescent-moon hay lantern",
+      "place": 5,
+      "spot": [
+        1640,
+        1160
+      ],
+      "size": 50,
+      "clue": "Who holds the hay lantern?",
+      "thanks": "Lights cozy hayloft corners!",
+      "thanksFrom": 37
+    },
+    {
+      "id": "cinnamon-sugar-shaker",
+      "name": "Cinnamon sugar shaker",
+      "place": 5,
+      "spot": [
+        1880,
+        1220
+      ],
+      "size": 46,
+      "clue": "Where is the cinnamon shaker?",
+      "thanks": "Dusts sweet pie with spice!",
+      "thanksFrom": 38
+    },
+    {
+      "id": "checkered-harvest-basket",
+      "name": "Checkered harvest basket",
+      "place": 5,
+      "spot": [
+        2100,
+        1180
+      ],
+      "size": 48,
+      "clue": "Who carries the plaid basket?",
+      "thanks": "Carries warm fresh apple pie!",
+      "thanksFrom": 40
+    }
+  ],
+  "lookAlikes": [
+    {
+      "letter": "a",
+      "id": "curled-oak-leaf",
+      "name": "Curled oak leaf",
+      "place": 1,
+      "spot": [
+        420,
+        680
+      ],
+      "size": 46,
+      "line": "An oak leaf, not a scoop!"
+    },
+    {
+      "letter": "b",
+      "id": "rusty-iron-hinge",
+      "name": "Rusty iron hinge",
+      "place": 2,
+      "spot": [
+        1020,
+        440
+      ],
+      "size": 46,
+      "line": "An old hinge, not the key!"
+    },
+    {
+      "letter": "c",
+      "id": "folded-cider-label",
+      "name": "Folded cider label",
+      "place": 3,
+      "spot": [
+        1240,
+        1280
+      ],
+      "size": 48,
+      "line": "A paper tag, not the packet!"
+    },
+    {
+      "letter": "d",
+      "id": "smooth-round-gourd",
+      "name": "Smooth round gourd",
+      "place": 4,
+      "spot": [
+        1780,
+        380
+      ],
+      "size": 46,
+      "line": "A mini gourd, not a whistle!"
+    },
+    {
+      "letter": "e",
+      "id": "yellow-straw-bundle",
+      "name": "Yellow straw bundle",
+      "place": 5,
+      "spot": [
+        1740,
+        1260
+      ],
+      "size": 44,
+      "line": "A straw twist, not a lamp!"
+    }
+  ],
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out. Zero dragon eggs (all 7 placed by Scene 9).",
+    "items": [
+      {
+        "name": "Sleepy field cricket asleep inside hollow apple",
+        "feet": [
+          680,
+          680
+        ],
+        "height": 45,
+        "width": 55
+      },
+      {
+        "name": "Fuzzy harvest caterpillar curled on warm brick",
+        "feet": [
+          1620,
+          940
+        ],
+        "height": 50,
+        "width": 60
+      }
+    ]
+  },
+  "story": {
+    "opening": [
+      "Crisp autumn air sweeps the orchard.",
+      "A little fox stirs sweet cider."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "striped-cider-packet",
+        "fox": "Pip stirs warm cider spice into Rusty's copper kettle.",
+        "line": "Pip stirs warm cider spice."
+      },
+      {
+        "step": 2,
+        "find": "golden-orchard-key",
+        "fox": "Rusty unlocks the big red barn double doors with the orchard key.",
+        "line": "Rusty unlocks the barn doors."
+      },
+      {
+        "step": 3,
+        "find": "wooden-apple-scoop",
+        "fox": "Pip scoops crisp red apples into the press basket.",
+        "line": "Pip scoops sweet red apples."
+      },
+      {
+        "step": 4,
+        "find": "crescent-moon-hay-lantern",
+        "fox": "Rusty hangs the moon lantern on the rustic barn beam.",
+        "line": "Rusty hangs the harvest lamp."
+      }
+    ],
+    "rule": "Every step line player reads: one short sentence, 32 characters at most."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the Apple Press Music Mill is playing, it completes its spin loop first.",
+      "Pip and Rusty raise steaming mugs of spiced autumn apple cider together.",
+      "Golden autumn maple leaves and amber sparkles drift gently across the orchard and barn.",
+      "Warm amber barn lanterns click on across the Big Red Barn, Hayloft, and Orchard Rows.",
+      "Rusty dances happily with his cider jug as rabbits, badgers, and owls cheer.",
+      "Soft warm golden harvest dusk settles across Autumn Orchard Barn, bathing all forty-five friends.",
+      "Every guest wears a bright red apple blossom pin as gentle melody swells: 'Sweet apple harvest for all!'",
+      "Pip and Rusty wave happily from the cozy hayloft under the warm harvest moon."
+    ],
+    "lines": [
+      {
+        "withStep": 7,
+        "line": "Sweet apple harvest for all!"
+      }
+    ],
+    "after": "Autumn Orchard Barn stays bathed in warm golden dusk, cider presses gently hum, little Rusty rests happily with his cider jug, and every toy still works."
+  },
+  "postcard": {
+    "image": "scenes/autumn-orchard-barn/postcard.webp",
+    "alt": "Pip and Rusty celebrate with warm apple pie and spiced cider in Autumn Orchard Barn.",
+    "headline": "Sweet apple harvest for all!",
+    "text": "Crisp autumn breezes and happy harvest friends.\nAutumn Orchard Barn glows with cozy harvest cheer.",
+    "download": "Autumn-Orchard-Barn.webp"
+  }
+}
