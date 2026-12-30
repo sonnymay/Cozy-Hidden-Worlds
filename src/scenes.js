@@ -467,6 +467,27 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     return age>=item.at && age<item.at+item.for && (!item.with || came(piece,item.with)) && !(item.without && came(piece,item.without));
   };
   function shown(piece, layer) {
+    if (piece.popups) {
+      if (still) {
+        const last = turned.get(piece.popups.book) || piece.popups.first;
+        if (last && piece.popups.scenes[last]) {
+          if (layer.id === piece.popups.closed) return false;
+          if (layer.id === piece.popups.open) return true;
+          if (piece.popups.scenes[last].includes(layer.id)) return true;
+          if (piece.popups.friends?.[last] === layer.id) return endedAt < Infinity;
+          if (Object.values(piece.popups.scenes).some(list => list.includes(layer.id))) return false;
+          if (Object.values(piece.popups.friends || {}).includes(layer.id)) return false;
+        }
+      } else if (endedAt < Infinity && piece.popups.friends) {
+        for (const [m, friendLayer] of Object.entries(piece.popups.friends)) {
+          if (friendLayer === layer.id) {
+            const age = now - (playing.get(key(piece, m)) ?? -Infinity);
+            const move = piece.moves[m];
+            if (move && age >= 0.5 && age < move.length - 0.8) return true;
+          }
+        }
+      }
+    }
     // A move may put anything away, even an open lid.
     for (const [move, {hide = []}] of Object.entries(piece.moves)) if (hide.some(item => item.layer===layer.id && !(still && item.turning) && during(piece,move,item))) return false;
     if (piece.finds.some(item => item.taken && item.layer===layer.id && collected.has(item.id))) return false;
@@ -770,7 +791,7 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
       if (toy.look) trip = {start: now, look: toy.look, length: toy.look[toy.look.length-1].at};
     },
     toyActive: id => {const toy = data.pieces.flatMap(piece => (piece.toys||[]).map(item => ({...item,piece}))).find(item => item.id===id);
-      return now-playing.get(key(toy.piece,toy.move))<toy.piece.moves[toy.move].length},
+      return (toy.turns||[toy.move]).some(move => now-playing.get(key(toy.piece,move))<toy.piece.moves[move].length)},
     // One more tap on something that pretends. True when its treasure comes out.
     openSurprise(item, time, already) {
       now = time;
@@ -808,7 +829,9 @@ function buildScene(data, {images, tasks, characters, finds, toys, place, create
     exchangeStage(id) {
       if (!collected.has(id)) return 'waiting';
       const {cover} = finds.find(item => item.id===id), age = now-collected.get(id);
-      if (!cover) return age<1.5 ? 'thanks' : 'done';
+      const waitToy = data.ending?.waitToy;
+      const busy = waitToy && scene.toyActive(waitToy);
+      if (!cover) return age<1.5 || (collected.size===finds.length && busy) ? 'thanks' : 'done';
       const thanks = cover.stays ? .9 : FLY+.25, end = cover.stays ? 2.5 : HOME;
       return still || age>=end ? 'done' : age>=thanks ? 'thanks' : 'playing';
     },
