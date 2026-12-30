@@ -1,10 +1,19 @@
 # Where the art of Pumpkin Hollow comes from
 
-**No painted art is in the repo yet.** Every picture here is a clearly named stand-in drawn in code at the exact planned size, so Scene 8 can be built and tested before the final art arrives. Replace them one by one; none of the stand-ins may ship.
+**Real paintings are swapped into the repo.** The painted background, postcard, Pip (harvest scarf and offering pie), pie mice on picnic blanket, pumpkin pie feast, all 45 guests, 15 finds, and 5 lookalikes are final paintings. Remaining stand-ins awaiting painted files are the giant pumpkin Pop the Lid body/lid/stages, Pip's suitcase/props, and the optional Dragon Egg 7 easter egg pieces.
 
 | Pictures | Source |
 | --- | --- |
-| Everything in `scenes/pumpkin-hollow/` | Stand-ins, drawn in code (108 files) |
+| `scenes/pumpkin-hollow/art/floor/hollow.webp` | Background painting (ChatGPT) |
+| `scenes/pumpkin-hollow/postcard.webp` | Postcard (from background painting) |
+| `scenes/pumpkin-hollow/art/pip/pip.webp` | Pip in harvest scarf (ChatGPT) |
+| `scenes/pumpkin-hollow/art/pip/pip-bake.webp` | Pip offering harvest pumpkin pie (ChatGPT) |
+| `scenes/pumpkin-hollow/art/picnic/mice-picnic.webp` | Three pie mice on picnic blanket (ChatGPT) |
+| `scenes/pumpkin-hollow/art/picnic/picnic-feast.webp` | Pumpkin pie feast (ChatGPT) |
+| `scenes/pumpkin-hollow/art/finds/*` | 15 finds + 5 lookalikes (Gemini) |
+| `scenes/pumpkin-hollow/art/small/*` | 15 checklist icons (Gemini finds) |
+| 45 Guests (`scenes/pumpkin-hollow/art/*/*`) | Gemini paintings (Places 1 to 5) |
+| Big pumpkin, props, egg 7 | Stand-ins in code (25 files) |
 
 ## Pictures that are still needed
 
@@ -42,81 +51,48 @@ PNG with a see-through background (never JPG), no outline glow, no shadow on the
 | `scenes/pumpkin-hollow/art/egg/egg-stem-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 disguised with curly green pumpkin stem cap (Sonny) |
 | `scenes/pumpkin-hollow/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 scooted and tilting stem cap (Sonny) |
 | `scenes/pumpkin-hollow/art/egg/egg-seven.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 revealed: glossy orange with dark red number 7 (Sonny) |
-| `scenes/pumpkin-hollow/art/wheelbarrow-mole/wheelbarrow-mole.webp` | 310 × 290 | 155 × 145 | Guest #1 Mole with a wheelbarrow (Gemini) |
-| `scenes/pumpkin-hollow/art/scarf-crow/scarf-crow.webp` | 240 × 270 | 120 × 135 | Guest #2 Crow with a scarf (Gemini) |
-| `scenes/pumpkin-hollow/art/field-mouse/field-mouse.webp` | 170 × 180 | 85 × 90 | Guest #3 Field mouse (Gemini) |
-| `scenes/pumpkin-hollow/art/measuring-woodchuck/measuring-woodchuck.webp` | 280 × 310 | 140 × 155 | Guest #4 Woodchuck (Gemini) |
-| `scenes/pumpkin-hollow/art/cream-bunny/cream-bunny.webp` | 220 × 280 | 110 × 140 | Guest #5 Cream bunny (Gemini) |
-| `scenes/pumpkin-hollow/art/blue-jay/blue-jay.webp` | 210 × 220 | 105 × 110 | Guest #6 Blue jay (Gemini) |
-| `scenes/pumpkin-hollow/art/striped-chipmunk/striped-chipmunk.webp` | 190 × 210 | 95 × 105 | Guest #7 Striped chipmunk (Gemini) |
-| `scenes/pumpkin-hollow/art/grey-squirrel/grey-squirrel.webp` | 250 × 260 | 125 × 130 | Guest #8 Grey squirrel (Gemini) |
-| `scenes/pumpkin-hollow/art/mud-toad/mud-toad.webp` | 190 × 170 | 95 × 85 | Guest #9 Toad (Gemini) |
-| `scenes/pumpkin-hollow/art/umbrella-squirrel/umbrella-squirrel.webp` | 270 × 290 | 135 × 145 | Guest #10 Squirrel with a leaf umbrella (Gemini) |
-| `scenes/pumpkin-hollow/art/pinecone-rabbit/pinecone-rabbit.webp` | 240 × 310 | 120 × 155 | Guest #11 Rabbit with pinecones (Gemini) |
-| `scenes/pumpkin-hollow/art/straw-dormouse/straw-dormouse.webp` | 160 × 160 | 80 × 80 | Guest #12 Dormouse (Gemini) |
-| `scenes/pumpkin-hollow/art/barn-owl/barn-owl.webp` | 240 × 300 | 120 × 150 | Guest #13 Barn owl (Gemini) |
-| `scenes/pumpkin-hollow/art/broom-badger/broom-badger.webp` | 270 × 320 | 135 × 160 | Guest #14 Badger with a broom (Gemini) |
-| `scenes/pumpkin-hollow/art/sock-duckling/sock-duckling.webp` | 180 × 190 | 90 × 95 | Guest #15 Brown duckling (Gemini) |
-| `scenes/pumpkin-hollow/art/leafy-hedgehog/leafy-hedgehog.webp` | 210 × 200 | 105 × 100 | Guest #16 Hedgehog (Gemini) |
-| `scenes/pumpkin-hollow/art/grass-treefrog/grass-treefrog.webp` | 150 × 170 | 75 × 85 | Guest #17 Tree frog (Gemini) |
-| `scenes/pumpkin-hollow/art/hay-ferret/hay-ferret.webp` | 260 × 240 | 130 × 120 | Guest #18 Ferret (Gemini) |
-| `scenes/pumpkin-hollow/art/acorn-cup-mouse/acorn-cup-mouse.webp` | 170 × 200 | 85 × 100 | Guest #19 Mouse with an acorn cup (Gemini) |
-| `scenes/pumpkin-hollow/art/honeypot-fox/honeypot-fox.webp` | 250 × 280 | 125 × 140 | Guest #20 Fox cub with a honey pot (Gemini) |
-| `scenes/pumpkin-hollow/art/crank-raccoon/crank-raccoon.webp` | 280 × 300 | 140 × 150 | Guest #21 Raccoon (Gemini) |
-| `scenes/pumpkin-hollow/art/basket-beaver/basket-beaver.webp` | 270 × 300 | 135 × 150 | Guest #22 Beaver with an apple basket (Gemini) |
-| `scenes/pumpkin-hollow/art/hanging-possum/hanging-possum.webp` | 220 × 260 | 110 × 130 | Guest #23 Possum (Gemini) |
-| `scenes/pumpkin-hollow/art/straw-chipmunk/straw-chipmunk.webp` | 190 × 210 | 95 × 105 | Guest #24 Chipmunk (Gemini) |
-| `scenes/pumpkin-hollow/art/slide-otter/slide-otter.webp` | 320 × 220 | 160 × 110 | Guest #25 River otter (Gemini) |
-| `scenes/pumpkin-hollow/art/cinnamon-cardinal/cinnamon-cardinal.webp` | 190 × 200 | 95 × 100 | Guest #26 Red cardinal (Gemini) |
-| `scenes/pumpkin-hollow/art/cup-marten/cup-marten.webp` | 240 × 290 | 120 × 145 | Guest #27 Pine marten (Gemini) |
-| `scenes/pumpkin-hollow/art/lantern-owl/lantern-owl.webp` | 260 × 310 | 130 × 155 | Guest #28 Owl with a lantern (Gemini) |
-| `scenes/pumpkin-hollow/art/patched-scarecrow/patched-scarecrow.webp` | 300 × 370 | 150 × 185 | Guest #29 Patched scarecrow (Gemini) |
-| `scenes/pumpkin-hollow/art/wig-harvestmouse/wig-harvestmouse.webp` | 160 × 180 | 80 × 90 | Guest #30 Harvest mouse (Gemini) |
-| `scenes/pumpkin-hollow/art/button-blackbird/button-blackbird.webp` | 210 × 230 | 105 × 115 | Guest #31 Blackbird (Gemini) |
-| `scenes/pumpkin-hollow/art/corn-groundhog/corn-groundhog.webp` | 260 × 280 | 130 × 140 | Guest #32 Groundhog (Gemini) |
-| `scenes/pumpkin-hollow/art/scarf-robin/scarf-robin.webp` | 180 × 190 | 90 × 95 | Guest #33 Robin (Gemini) |
-| `scenes/pumpkin-hollow/art/lasso-weasel/lasso-weasel.webp` | 250 × 270 | 125 × 135 | Guest #34 Weasel (Gemini) |
-| `scenes/pumpkin-hollow/art/fiddle-grasshopper/fiddle-grasshopper.webp` | 150 × 160 | 75 × 80 | Guest #35 Grasshopper (Gemini) |
-| `scenes/pumpkin-hollow/art/petal-ladybug/petal-ladybug.webp` | 140 × 130 | 70 × 65 | Guest #36 Ladybug (Gemini) |
-| `scenes/pumpkin-hollow/art/baker-hedgehog/baker-hedgehog.webp` | 270 × 290 | 135 × 145 | Guest #37 Hedgehog baker (Gemini) |
-| `scenes/pumpkin-hollow/art/pie-bearcub/pie-bearcub.webp` | 290 × 330 | 145 × 165 | Guest #38 Bear cub with a pumpkin pie (Gemini) |
-| `scenes/pumpkin-hollow/art/cream-kitten/cream-kitten.webp` | 200 × 220 | 100 × 110 | Guest #39 Cream kitten (Gemini) |
-| `scenes/pumpkin-hollow/art/cookie-redsquirrel/cookie-redsquirrel.webp` | 240 × 260 | 120 × 130 | Guest #40 Red squirrel (Gemini) |
-| `scenes/pumpkin-hollow/art/napkin-skunk/napkin-skunk.webp` | 270 × 280 | 135 × 140 | Guest #41 Skunk (Gemini) |
-| `scenes/pumpkin-hollow/art/server-badgercub/server-badgercub.webp` | 230 × 250 | 115 × 125 | Guest #42 Badger cub (Gemini) |
-| `scenes/pumpkin-hollow/art/teapot-rabbit/teapot-rabbit.webp` | 240 × 300 | 120 × 150 | Guest #43 Grey rabbit (Gemini) |
-| `scenes/pumpkin-hollow/art/fork-woodmouse/fork-woodmouse.webp` | 160 × 180 | 80 × 90 | Guest #44 Wood mouse (Gemini) |
-| `scenes/pumpkin-hollow/art/berry-bluebird/berry-bluebird.webp` | 180 × 190 | 90 × 95 | Guest #45 Bluebird (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/orange-watering-can.webp` | 108 × 108 | 54 × 54 | Find: Orange watering can (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/carved-gourd-rattle.webp` | 100 × 100 | 50 × 50 | Find: Carved gourd rattle (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/seed-packet-envelope.webp` | 100 × 100 | 50 × 50 | Find: Seed packet envelope (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/cinnamon-bundle.webp` | 104 × 104 | 52 × 52 | Find: Cinnamon sticks bundle (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/golden-wheat-sheaf.webp` | 112 × 112 | 56 × 56 | Find: Golden wheat sheaf (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/burlap-patch-badge.webp` | 100 × 100 | 50 × 50 | Find: Burlap patch badge (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/brass-bell.webp` | 104 × 104 | 52 × 52 | Find: Brass dinner bell (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/glass-apple-bottle.webp` | 100 × 100 | 50 × 50 | Find: Glass apple bottle (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/wooden-barrel-tap.webp` | 100 × 100 | 50 × 50 | Find: Wooden barrel tap (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/leaf-spoon.webp` | 108 × 108 | 54 × 54 | Find: Wooden leaf spoon (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/cornhusk-dragonfly.webp` | 104 × 104 | 52 × 52 | Find: Cornhusk dragonfly (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/felt-patch-pumpkin.webp` | 100 × 100 | 50 × 50 | Find: Felt patch pumpkin (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/picnic-basket.webp` | 116 × 116 | 58 × 58 | Find: Woven picnic basket (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/leaf-plate.webp` | 108 × 108 | 54 × 54 | Find: Leaf cookie plate (Gemini) |
-| `scenes/pumpkin-hollow/art/finds/berry-jam-jar.webp` | 100 × 100 | 50 × 50 | Find: Berry jam jar (Gemini) |
-| `scenes/pumpkin-hollow/art/small/orange-watering-can.webp` | 112 × 112 | 56 × 56 | Small icon for Orange watering can |
-| `scenes/pumpkin-hollow/art/small/carved-gourd-rattle.webp` | 112 × 112 | 56 × 56 | Small icon for Carved gourd rattle |
-| `scenes/pumpkin-hollow/art/small/seed-packet-envelope.webp` | 112 × 112 | 56 × 56 | Small icon for Seed packet envelope |
-| `scenes/pumpkin-hollow/art/small/cinnamon-bundle.webp` | 112 × 112 | 56 × 56 | Small icon for Cinnamon sticks bundle |
-| `scenes/pumpkin-hollow/art/small/golden-wheat-sheaf.webp` | 112 × 112 | 56 × 56 | Small icon for Golden wheat sheaf |
-| `scenes/pumpkin-hollow/art/small/burlap-patch-badge.webp` | 112 × 112 | 56 × 56 | Small icon for Burlap patch badge |
-| `scenes/pumpkin-hollow/art/small/brass-bell.webp` | 112 × 112 | 56 × 56 | Small icon for Brass dinner bell |
-| `scenes/pumpkin-hollow/art/small/glass-apple-bottle.webp` | 112 × 112 | 56 × 56 | Small icon for Glass apple bottle |
-| `scenes/pumpkin-hollow/art/small/wooden-barrel-tap.webp` | 112 × 112 | 56 × 56 | Small icon for Wooden barrel tap |
-| `scenes/pumpkin-hollow/art/small/leaf-spoon.webp` | 112 × 112 | 56 × 56 | Small icon for Wooden leaf spoon |
-| `scenes/pumpkin-hollow/art/small/cornhusk-dragonfly.webp` | 112 × 112 | 56 × 56 | Small icon for Cornhusk dragonfly |
-| `scenes/pumpkin-hollow/art/small/felt-patch-pumpkin.webp` | 112 × 112 | 56 × 56 | Small icon for Felt patch pumpkin |
-| `scenes/pumpkin-hollow/art/small/picnic-basket.webp` | 112 × 112 | 56 × 56 | Small icon for Woven picnic basket |
-| `scenes/pumpkin-hollow/art/small/leaf-plate.webp` | 112 × 112 | 56 × 56 | Small icon for Leaf cookie plate |
-| `scenes/pumpkin-hollow/art/small/berry-jam-jar.webp` | 112 × 112 | 56 × 56 | Small icon for Berry jam jar |
-| `scenes/pumpkin-hollow/art/small/dragon-egg-7.webp` | 120 × 144 | 60 × 72 | Small prize icon for Dragon Egg 7 |
-| `scenes/pumpkin-hollow/art/small/pumpkin-lantern.webp` | 56 × 96 | 28 × 48 | Small icon for harvest pumpkin lantern |
-| `scenes/pumpkin-hollow/art/small/pie-slice.webp` | 88 × 88 | 44 × 44 | Small icon for steaming slice of harvest pie on leaf plate |
+| `scenes/pumpkin-hollow/art/wheelbarrow-mole/wheelbarrow-mole.webp` | 418 × 292 | 209 × 146 | Guest #1 Mole with a wheelbarrow (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/scarf-crow/scarf-crow.webp` | 307 × 364 | 153 × 182 | Guest #2 Crow with a scarf (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/field-mouse/field-mouse.webp` | 230 × 233 | 115 × 116 | Guest #3 Field mouse (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/measuring-woodchuck/measuring-woodchuck.webp` | 378 × 324 | 189 × 162 | Guest #4 Woodchuck (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/cream-bunny/cream-bunny.webp` | 297 × 262 | 148 × 131 | Guest #5 Cream bunny (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/blue-jay/blue-jay.webp` | 284 × 184 | 142 × 92 | Guest #6 Blue jay (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/striped-chipmunk/striped-chipmunk.webp` | 256 × 232 | 128 × 116 | Guest #7 Striped chipmunk (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/grey-squirrel/grey-squirrel.webp` | 338 × 288 | 169 × 144 | Guest #8 Grey squirrel (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/mud-toad/mud-toad.webp` | 256 × 182 | 128 × 91 | Guest #9 Toad (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/umbrella-squirrel/umbrella-squirrel.webp` | 364 × 269 | 182 × 134 | Guest #10 Squirrel with a leaf umbrella (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/pinecone-rabbit/pinecone-rabbit.webp` | 324 × 265 | 162 × 132 | Guest #11 Rabbit with pinecones (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/straw-dormouse/straw-dormouse.webp` | 216 × 158 | 108 × 79 | Guest #12 Dormouse (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/barn-owl/barn-owl.webp` | 324 × 193 | 162 × 96 | Guest #13 Barn owl (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/broom-badger/broom-badger.webp` | 364 × 304 | 182 × 152 | Guest #14 Badger with a broom (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/sock-duckling/sock-duckling.webp` | 226 × 256 | 113 × 128 | Guest #15 Brown duckling (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/leafy-hedgehog/leafy-hedgehog.webp` | 284 × 192 | 142 × 96 | Guest #16 Hedgehog (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/grass-treefrog/grass-treefrog.webp` | 202 × 172 | 101 × 86 | Guest #17 Tree frog (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/hay-ferret/hay-ferret.webp` | 289 × 324 | 144 × 162 | Guest #18 Ferret (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/acorn-cup-mouse/acorn-cup-mouse.webp` | 230 × 224 | 115 × 112 | Guest #19 Mouse with an acorn cup (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/honeypot-fox/honeypot-fox.webp` | 338 × 328 | 169 × 164 | Guest #20 Fox cub with a honey pot (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/crank-raccoon/crank-raccoon.webp` | 378 × 302 | 189 × 151 | Guest #21 Raccoon (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/basket-beaver/basket-beaver.webp` | 364 × 274 | 182 × 137 | Guest #22 Beaver with an apple basket (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/hanging-possum/hanging-possum.webp` | 297 × 296 | 148 × 148 | Guest #23 Possum (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/straw-chipmunk/straw-chipmunk.webp` | 256 × 238 | 128 × 119 | Guest #24 Chipmunk (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/slide-otter/slide-otter.webp` | 432 × 280 | 216 × 140 | Guest #25 River otter (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/cinnamon-cardinal/cinnamon-cardinal.webp` | 256 × 162 | 128 × 81 | Guest #26 Red cardinal (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/cup-marten/cup-marten.webp` | 324 × 230 | 162 × 115 | Guest #27 Pine marten (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/lantern-owl/lantern-owl.webp` | 351 × 253 | 175 × 126 | Guest #28 Owl with a lantern (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/patched-scarecrow/patched-scarecrow.webp` | 405 × 310 | 202 × 155 | Guest #29 Patched scarecrow (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/wig-harvestmouse/wig-harvestmouse.webp` | 216 × 229 | 108 × 114 | Guest #30 Harvest mouse (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/button-blackbird/button-blackbird.webp` | 284 × 220 | 142 × 110 | Guest #31 Blackbird (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/corn-groundhog/corn-groundhog.webp` | 351 × 264 | 175 × 132 | Guest #32 Groundhog (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/scarf-robin/scarf-robin.webp` | 242 × 256 | 121 × 128 | Guest #33 Robin (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/lasso-weasel/lasso-weasel.webp` | 338 × 237 | 169 × 118 | Guest #34 Weasel (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/fiddle-grasshopper/fiddle-grasshopper.webp` | 202 × 209 | 101 × 104 | Guest #35 Grasshopper (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/petal-ladybug/petal-ladybug.webp` | 189 × 169 | 94 × 84 | Guest #36 Ladybug (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/baker-hedgehog/baker-hedgehog.webp` | 364 × 271 | 182 × 135 | Guest #37 Hedgehog baker (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/pie-bearcub/pie-bearcub.webp` | 392 × 286 | 196 × 143 | Guest #38 Bear cub with a pumpkin pie (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/cream-kitten/cream-kitten.webp` | 270 × 262 | 135 × 131 | Guest #39 Cream kitten (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/cookie-redsquirrel/cookie-redsquirrel.webp` | 324 × 234 | 162 × 117 | Guest #40 Red squirrel (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/napkin-skunk/napkin-skunk.webp` | 364 × 307 | 182 × 153 | Guest #41 Skunk (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/server-badgercub/server-badgercub.webp` | 310 × 259 | 155 × 129 | Guest #42 Badger cub (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/teapot-rabbit/teapot-rabbit.webp` | 324 × 295 | 162 × 147 | Guest #43 Grey rabbit (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/fork-woodmouse/fork-woodmouse.webp` | 216 × 189 | 108 × 94 | Guest #44 Wood mouse (Gemini; production real art) |
+| `scenes/pumpkin-hollow/art/berry-bluebird/berry-bluebird.webp` | 243 × 161 | 121 × 80 | Guest #45 Bluebird (Gemini; production real art) |

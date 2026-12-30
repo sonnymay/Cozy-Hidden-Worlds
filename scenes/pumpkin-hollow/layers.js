@@ -1,5 +1,5 @@
-// STAND-INS: no painted art is in the repo yet. Every picture is a clearly named
-// stand-in shape at the planned size, so Scene 8 can be built and tested first.
+// Real painted art swapped into Pumpkin Hollow: background, postcard, Pip, pie mice,
+// pumpkin pie feast, all 45 guests, 15 finds, and 5 lookalikes.
 
 addLayers('pumpkin-hollow/floor', {width: 4608, height: 3072, layers: [
   {id: 'hollow', file: 'scenes/pumpkin-hollow/art/floor/hollow.webp', x: 0, y: 0, width: 4608, height: 3072, detail: 0.5, ground: true}
@@ -27,6 +27,7 @@ addLayers('pumpkin-hollow/big-pumpkin', {width: 4608, height: 3072, layers: [
 
 addLayers('pumpkin-hollow/pip', {width: 4608, height: 3072, layers: [
   {id: 'pip-suitcase', file: 'scenes/pumpkin-hollow/art/pip/pip-suitcase.webp', x: 1700, y: 2520, width: 180, height: 140, detail: 1},
+  {id: 'pip-shadow', file: 'scenes/pumpkin-hollow/art/pip/shadow.webp', x: 1780, y: 2630, width: 260, height: 60, detail: 1},
   {id: 'pip', file: 'scenes/pumpkin-hollow/art/pip/pip.webp', x: 1730, y: 2210, width: 300, height: 450, detail: 1},
   {id: 'pip-bake', file: 'scenes/pumpkin-hollow/art/pip/pip-bake.webp', x: 1730, y: 2210, width: 300, height: 450, detail: 1, visible: false},
   {id: 'prop-bell', file: 'scenes/pumpkin-hollow/art/pip/prop-bell.webp', x: 1950, y: 2430, width: 80, height: 80, detail: 1, visible: false},
@@ -46,183 +47,228 @@ addLayers('pumpkin-hollow/egg', {width: 4608, height: 3072, layers: [
 ]});
 
 addLayers('pumpkin-hollow/wheelbarrow-mole', {width: 4608, height: 3072, layers: [
-  {id: 'wheelbarrow-mole', file: 'scenes/pumpkin-hollow/art/wheelbarrow-mole/wheelbarrow-mole.webp', x: 365, y: 2470, width: 310, height: 290, detail: 1}
+  {id: 'wheelbarrow-mole-shadow', file: 'scenes/pumpkin-hollow/art/wheelbarrow-mole/shadow.webp', x: 354, y: 2728, width: 397, height: 64, detail: 1},
+  {id: 'wheelbarrow-mole', file: 'scenes/pumpkin-hollow/art/wheelbarrow-mole/wheelbarrow-mole.webp', x: 311, y: 2468, width: 418, height: 292, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/scarf-crow', {width: 4608, height: 3072, layers: [
-  {id: 'scarf-crow', file: 'scenes/pumpkin-hollow/art/scarf-crow/scarf-crow.webp', x: 920, y: 1890, width: 240, height: 270, detail: 1}
+  {id: 'scarf-crow-shadow', file: 'scenes/pumpkin-hollow/art/scarf-crow/shadow.webp', x: 919, y: 2120, width: 292, height: 80, detail: 1},
+  {id: 'scarf-crow', file: 'scenes/pumpkin-hollow/art/scarf-crow/scarf-crow.webp', x: 886, y: 1796, width: 307, height: 364, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/field-mouse', {width: 4608, height: 3072, layers: [
-  {id: 'field-mouse', file: 'scenes/pumpkin-hollow/art/field-mouse/field-mouse.webp', x: 215, y: 2100, width: 170, height: 180, detail: 1}
+  {id: 'field-mouse-shadow', file: 'scenes/pumpkin-hollow/art/field-mouse/shadow.webp', x: 209, y: 2254, width: 218, height: 51, detail: 1},
+  {id: 'field-mouse', file: 'scenes/pumpkin-hollow/art/field-mouse/field-mouse.webp', x: 185, y: 2047, width: 230, height: 233, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/measuring-woodchuck', {width: 4608, height: 3072, layers: [
-  {id: 'measuring-woodchuck', file: 'scenes/pumpkin-hollow/art/measuring-woodchuck/measuring-woodchuck.webp', x: 1280, y: 2330, width: 280, height: 310, detail: 1}
+  {id: 'measuring-woodchuck-shadow', file: 'scenes/pumpkin-hollow/art/measuring-woodchuck/shadow.webp', x: 1270, y: 2604, width: 359, height: 71, detail: 1},
+  {id: 'measuring-woodchuck', file: 'scenes/pumpkin-hollow/art/measuring-woodchuck/measuring-woodchuck.webp', x: 1231, y: 2316, width: 378, height: 324, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/cream-bunny', {width: 4608, height: 3072, layers: [
-  {id: 'cream-bunny', file: 'scenes/pumpkin-hollow/art/cream-bunny/cream-bunny.webp', x: 650, y: 2560, width: 220, height: 280, detail: 1}
+  {id: 'cream-bunny-shadow', file: 'scenes/pumpkin-hollow/art/cream-bunny/shadow.webp', x: 643, y: 2811, width: 282, height: 58, detail: 1},
+  {id: 'cream-bunny', file: 'scenes/pumpkin-hollow/art/cream-bunny/cream-bunny.webp', x: 612, y: 2578, width: 297, height: 262, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/blue-jay', {width: 4608, height: 3072, layers: [
-  {id: 'blue-jay', file: 'scenes/pumpkin-hollow/art/blue-jay/blue-jay.webp', x: 1155, y: 1620, width: 210, height: 220, detail: 1}
+  {id: 'blue-jay-shadow', file: 'scenes/pumpkin-hollow/art/blue-jay/shadow.webp', x: 1148, y: 1820, width: 270, height: 40, detail: 1},
+  {id: 'blue-jay', file: 'scenes/pumpkin-hollow/art/blue-jay/blue-jay.webp', x: 1118, y: 1656, width: 284, height: 184, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/striped-chipmunk', {width: 4608, height: 3072, layers: [
-  {id: 'striped-chipmunk', file: 'scenes/pumpkin-hollow/art/striped-chipmunk/striped-chipmunk.webp', x: 765, y: 1750, width: 190, height: 210, detail: 1}
+  {id: 'striped-chipmunk-shadow', file: 'scenes/pumpkin-hollow/art/striped-chipmunk/shadow.webp', x: 758, y: 1934, width: 243, height: 51, detail: 1},
+  {id: 'striped-chipmunk', file: 'scenes/pumpkin-hollow/art/striped-chipmunk/striped-chipmunk.webp', x: 732, y: 1728, width: 256, height: 232, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/grey-squirrel', {width: 4608, height: 3072, layers: [
-  {id: 'grey-squirrel', file: 'scenes/pumpkin-hollow/art/grey-squirrel/grey-squirrel.webp', x: 255, y: 1520, width: 250, height: 260, detail: 1}
+  {id: 'grey-squirrel-shadow', file: 'scenes/pumpkin-hollow/art/grey-squirrel/shadow.webp', x: 246, y: 1748, width: 321, height: 63, detail: 1},
+  {id: 'grey-squirrel', file: 'scenes/pumpkin-hollow/art/grey-squirrel/grey-squirrel.webp', x: 211, y: 1492, width: 338, height: 288, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/mud-toad', {width: 4608, height: 3072, layers: [
-  {id: 'mud-toad', file: 'scenes/pumpkin-hollow/art/mud-toad/mud-toad.webp', x: 1425, y: 2130, width: 190, height: 170, detail: 1}
+  {id: 'mud-toad-shadow', file: 'scenes/pumpkin-hollow/art/mud-toad/shadow.webp', x: 1418, y: 2280, width: 243, height: 40, detail: 1},
+  {id: 'mud-toad', file: 'scenes/pumpkin-hollow/art/mud-toad/mud-toad.webp', x: 1392, y: 2118, width: 256, height: 182, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/umbrella-squirrel', {width: 4608, height: 3072, layers: [
-  {id: 'umbrella-squirrel', file: 'scenes/pumpkin-hollow/art/umbrella-squirrel/umbrella-squirrel.webp', x: 285, y: 990, width: 270, height: 290, detail: 1}
+  {id: 'umbrella-squirrel-shadow', file: 'scenes/pumpkin-hollow/art/umbrella-squirrel/shadow.webp', x: 276, y: 1250, width: 346, height: 59, detail: 1},
+  {id: 'umbrella-squirrel', file: 'scenes/pumpkin-hollow/art/umbrella-squirrel/umbrella-squirrel.webp', x: 238, y: 1011, width: 364, height: 269, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/pinecone-rabbit', {width: 4608, height: 3072, layers: [
-  {id: 'pinecone-rabbit', file: 'scenes/pumpkin-hollow/art/pinecone-rabbit/pinecone-rabbit.webp', x: 840, y: 730, width: 240, height: 310, detail: 1}
+  {id: 'pinecone-rabbit-shadow', file: 'scenes/pumpkin-hollow/art/pinecone-rabbit/shadow.webp', x: 832, y: 1011, width: 308, height: 58, detail: 1},
+  {id: 'pinecone-rabbit', file: 'scenes/pumpkin-hollow/art/pinecone-rabbit/pinecone-rabbit.webp', x: 798, y: 775, width: 324, height: 265, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/straw-dormouse', {width: 4608, height: 3072, layers: [
-  {id: 'straw-dormouse', file: 'scenes/pumpkin-hollow/art/straw-dormouse/straw-dormouse.webp', x: 180, y: 760, width: 160, height: 160, detail: 1}
+  {id: 'straw-dormouse-shadow', file: 'scenes/pumpkin-hollow/art/straw-dormouse/shadow.webp', x: 174, y: 902, width: 205, height: 35, detail: 1},
+  {id: 'straw-dormouse', file: 'scenes/pumpkin-hollow/art/straw-dormouse/straw-dormouse.webp', x: 152, y: 762, width: 216, height: 158, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/barn-owl', {width: 4608, height: 3072, layers: [
-  {id: 'barn-owl', file: 'scenes/pumpkin-hollow/art/barn-owl/barn-owl.webp', x: 1340, y: 180, width: 240, height: 300, detail: 1}
+  {id: 'barn-owl-shadow', file: 'scenes/pumpkin-hollow/art/barn-owl/shadow.webp', x: 1332, y: 459, width: 308, height: 42, detail: 1},
+  {id: 'barn-owl', file: 'scenes/pumpkin-hollow/art/barn-owl/barn-owl.webp', x: 1298, y: 287, width: 324, height: 193, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/broom-badger', {width: 4608, height: 3072, layers: [
-  {id: 'broom-badger', file: 'scenes/pumpkin-hollow/art/broom-badger/broom-badger.webp', x: 585, y: 400, width: 270, height: 320, detail: 1}
+  {id: 'broom-badger-shadow', file: 'scenes/pumpkin-hollow/art/broom-badger/shadow.webp', x: 576, y: 686, width: 346, height: 67, detail: 1},
+  {id: 'broom-badger', file: 'scenes/pumpkin-hollow/art/broom-badger/broom-badger.webp', x: 538, y: 416, width: 364, height: 304, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/sock-duckling', {width: 4608, height: 3072, layers: [
-  {id: 'sock-duckling', file: 'scenes/pumpkin-hollow/art/sock-duckling/sock-duckling.webp', x: 1150, y: 1170, width: 180, height: 190, detail: 1}
+  {id: 'sock-duckling-shadow', file: 'scenes/pumpkin-hollow/art/sock-duckling/shadow.webp', x: 1150, y: 1332, width: 215, height: 56, detail: 1},
+  {id: 'sock-duckling', file: 'scenes/pumpkin-hollow/art/sock-duckling/sock-duckling.webp', x: 1127, y: 1104, width: 226, height: 256, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/leafy-hedgehog', {width: 4608, height: 3072, layers: [
-  {id: 'leafy-hedgehog', file: 'scenes/pumpkin-hollow/art/leafy-hedgehog/leafy-hedgehog.webp', x: 215, y: 240, width: 210, height: 200, detail: 1}
+  {id: 'leafy-hedgehog-shadow', file: 'scenes/pumpkin-hollow/art/leafy-hedgehog/shadow.webp', x: 208, y: 419, width: 270, height: 42, detail: 1},
+  {id: 'leafy-hedgehog', file: 'scenes/pumpkin-hollow/art/leafy-hedgehog/leafy-hedgehog.webp', x: 178, y: 248, width: 284, height: 192, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/grass-treefrog', {width: 4608, height: 3072, layers: [
-  {id: 'grass-treefrog', file: 'scenes/pumpkin-hollow/art/grass-treefrog/grass-treefrog.webp', x: 1025, y: 150, width: 150, height: 170, detail: 1}
+  {id: 'grass-treefrog-shadow', file: 'scenes/pumpkin-hollow/art/grass-treefrog/shadow.webp', x: 1020, y: 301, width: 192, height: 38, detail: 1},
+  {id: 'grass-treefrog', file: 'scenes/pumpkin-hollow/art/grass-treefrog/grass-treefrog.webp', x: 999, y: 148, width: 202, height: 172, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/hay-ferret', {width: 4608, height: 3072, layers: [
-  {id: 'hay-ferret', file: 'scenes/pumpkin-hollow/art/hay-ferret/hay-ferret.webp', x: 650, y: 1140, width: 260, height: 240, detail: 1}
+  {id: 'hay-ferret-shadow', file: 'scenes/pumpkin-hollow/art/hay-ferret/shadow.webp', x: 666, y: 1344, width: 275, height: 71, detail: 1},
+  {id: 'hay-ferret', file: 'scenes/pumpkin-hollow/art/hay-ferret/hay-ferret.webp', x: 636, y: 1056, width: 289, height: 324, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/acorn-cup-mouse', {width: 4608, height: 3072, layers: [
-  {id: 'acorn-cup-mouse', file: 'scenes/pumpkin-hollow/art/acorn-cup-mouse/acorn-cup-mouse.webp', x: 1855, y: 2160, width: 170, height: 200, detail: 1}
+  {id: 'acorn-cup-mouse-shadow', file: 'scenes/pumpkin-hollow/art/acorn-cup-mouse/shadow.webp', x: 1849, y: 2336, width: 218, height: 49, detail: 1},
+  {id: 'acorn-cup-mouse', file: 'scenes/pumpkin-hollow/art/acorn-cup-mouse/acorn-cup-mouse.webp', x: 1825, y: 2136, width: 230, height: 224, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/honeypot-fox', {width: 4608, height: 3072, layers: [
-  {id: 'honeypot-fox', file: 'scenes/pumpkin-hollow/art/honeypot-fox/honeypot-fox.webp', x: 2595, y: 2160, width: 250, height: 280, detail: 1}
+  {id: 'honeypot-fox-shadow', file: 'scenes/pumpkin-hollow/art/honeypot-fox/shadow.webp', x: 2586, y: 2404, width: 321, height: 72, detail: 1},
+  {id: 'honeypot-fox', file: 'scenes/pumpkin-hollow/art/honeypot-fox/honeypot-fox.webp', x: 2551, y: 2112, width: 338, height: 328, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/crank-raccoon', {width: 4608, height: 3072, layers: [
-  {id: 'crank-raccoon', file: 'scenes/pumpkin-hollow/art/crank-raccoon/crank-raccoon.webp', x: 1900, y: 1260, width: 280, height: 300, detail: 1}
+  {id: 'crank-raccoon-shadow', file: 'scenes/pumpkin-hollow/art/crank-raccoon/shadow.webp', x: 1890, y: 1527, width: 359, height: 66, detail: 1},
+  {id: 'crank-raccoon', file: 'scenes/pumpkin-hollow/art/crank-raccoon/crank-raccoon.webp', x: 1851, y: 1258, width: 378, height: 302, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/basket-beaver', {width: 4608, height: 3072, layers: [
-  {id: 'basket-beaver', file: 'scenes/pumpkin-hollow/art/basket-beaver/basket-beaver.webp', x: 2385, y: 1480, width: 270, height: 300, detail: 1}
+  {id: 'basket-beaver-shadow', file: 'scenes/pumpkin-hollow/art/basket-beaver/shadow.webp', x: 2376, y: 1750, width: 346, height: 60, detail: 1},
+  {id: 'basket-beaver', file: 'scenes/pumpkin-hollow/art/basket-beaver/basket-beaver.webp', x: 2338, y: 1506, width: 364, height: 274, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/hanging-possum', {width: 4608, height: 3072, layers: [
-  {id: 'hanging-possum', file: 'scenes/pumpkin-hollow/art/hanging-possum/hanging-possum.webp', x: 2190, y: 700, width: 220, height: 260, detail: 1}
+  {id: 'hanging-possum-shadow', file: 'scenes/pumpkin-hollow/art/hanging-possum/shadow.webp', x: 2183, y: 928, width: 282, height: 65, detail: 1},
+  {id: 'hanging-possum', file: 'scenes/pumpkin-hollow/art/hanging-possum/hanging-possum.webp', x: 2152, y: 664, width: 297, height: 296, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/straw-chipmunk', {width: 4608, height: 3072, layers: [
-  {id: 'straw-chipmunk', file: 'scenes/pumpkin-hollow/art/straw-chipmunk/straw-chipmunk.webp', x: 1685, y: 1710, width: 190, height: 210, detail: 1}
+  {id: 'straw-chipmunk-shadow', file: 'scenes/pumpkin-hollow/art/straw-chipmunk/shadow.webp', x: 1678, y: 1894, width: 243, height: 52, detail: 1},
+  {id: 'straw-chipmunk', file: 'scenes/pumpkin-hollow/art/straw-chipmunk/straw-chipmunk.webp', x: 1652, y: 1682, width: 256, height: 238, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/slide-otter', {width: 4608, height: 3072, layers: [
-  {id: 'slide-otter', file: 'scenes/pumpkin-hollow/art/slide-otter/slide-otter.webp', x: 2280, y: 2620, width: 320, height: 220, detail: 1}
+  {id: 'slide-otter-shadow', file: 'scenes/pumpkin-hollow/art/slide-otter/shadow.webp', x: 2270, y: 2809, width: 410, height: 62, detail: 1},
+  {id: 'slide-otter', file: 'scenes/pumpkin-hollow/art/slide-otter/slide-otter.webp', x: 2224, y: 2560, width: 432, height: 280, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/cinnamon-cardinal', {width: 4608, height: 3072, layers: [
-  {id: 'cinnamon-cardinal', file: 'scenes/pumpkin-hollow/art/cinnamon-cardinal/cinnamon-cardinal.webp', x: 2685, y: 920, width: 190, height: 200, detail: 1}
+  {id: 'cinnamon-cardinal-shadow', file: 'scenes/pumpkin-hollow/art/cinnamon-cardinal/shadow.webp', x: 2678, y: 1102, width: 243, height: 36, detail: 1},
+  {id: 'cinnamon-cardinal', file: 'scenes/pumpkin-hollow/art/cinnamon-cardinal/cinnamon-cardinal.webp', x: 2652, y: 958, width: 256, height: 162, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/cup-marten', {width: 4608, height: 3072, layers: [
-  {id: 'cup-marten', file: 'scenes/pumpkin-hollow/art/cup-marten/cup-marten.webp', x: 1720, y: 890, width: 240, height: 290, detail: 1}
+  {id: 'cup-marten-shadow', file: 'scenes/pumpkin-hollow/art/cup-marten/shadow.webp', x: 1712, y: 1154, width: 308, height: 51, detail: 1},
+  {id: 'cup-marten', file: 'scenes/pumpkin-hollow/art/cup-marten/cup-marten.webp', x: 1678, y: 950, width: 324, height: 230, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/lantern-owl', {width: 4608, height: 3072, layers: [
-  {id: 'lantern-owl', file: 'scenes/pumpkin-hollow/art/lantern-owl/lantern-owl.webp', x: 3230, y: 250, width: 260, height: 310, detail: 1}
+  {id: 'lantern-owl-shadow', file: 'scenes/pumpkin-hollow/art/lantern-owl/shadow.webp', x: 3222, y: 532, width: 333, height: 56, detail: 1},
+  {id: 'lantern-owl', file: 'scenes/pumpkin-hollow/art/lantern-owl/lantern-owl.webp', x: 3184, y: 307, width: 351, height: 253, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/patched-scarecrow', {width: 4608, height: 3072, layers: [
-  {id: 'patched-scarecrow', file: 'scenes/pumpkin-hollow/art/patched-scarecrow/patched-scarecrow.webp', x: 3570, y: 610, width: 300, height: 370, detail: 1}
+  {id: 'patched-scarecrow-shadow', file: 'scenes/pumpkin-hollow/art/patched-scarecrow/shadow.webp', x: 3560, y: 946, width: 385, height: 68, detail: 1},
+  {id: 'patched-scarecrow', file: 'scenes/pumpkin-hollow/art/patched-scarecrow/patched-scarecrow.webp', x: 3518, y: 670, width: 405, height: 310, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/wig-harvestmouse', {width: 4608, height: 3072, layers: [
-  {id: 'wig-harvestmouse', file: 'scenes/pumpkin-hollow/art/wig-harvestmouse/wig-harvestmouse.webp', x: 3000, y: 1140, width: 160, height: 180, detail: 1}
+  {id: 'wig-harvestmouse-shadow', file: 'scenes/pumpkin-hollow/art/wig-harvestmouse/shadow.webp', x: 2994, y: 1295, width: 205, height: 50, detail: 1},
+  {id: 'wig-harvestmouse', file: 'scenes/pumpkin-hollow/art/wig-harvestmouse/wig-harvestmouse.webp', x: 2972, y: 1091, width: 216, height: 229, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/button-blackbird', {width: 4608, height: 3072, layers: [
-  {id: 'button-blackbird', file: 'scenes/pumpkin-hollow/art/button-blackbird/button-blackbird.webp', x: 4175, y: 210, width: 210, height: 230, detail: 1}
+  {id: 'button-blackbird-shadow', file: 'scenes/pumpkin-hollow/art/button-blackbird/shadow.webp', x: 4168, y: 416, width: 270, height: 48, detail: 1},
+  {id: 'button-blackbird', file: 'scenes/pumpkin-hollow/art/button-blackbird/button-blackbird.webp', x: 4138, y: 220, width: 284, height: 220, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/corn-groundhog', {width: 4608, height: 3072, layers: [
-  {id: 'corn-groundhog', file: 'scenes/pumpkin-hollow/art/corn-groundhog/corn-groundhog.webp', x: 3350, y: 1080, width: 260, height: 280, detail: 1}
+  {id: 'corn-groundhog-shadow', file: 'scenes/pumpkin-hollow/art/corn-groundhog/shadow.webp', x: 3342, y: 1331, width: 333, height: 58, detail: 1},
+  {id: 'corn-groundhog', file: 'scenes/pumpkin-hollow/art/corn-groundhog/corn-groundhog.webp', x: 3304, y: 1096, width: 351, height: 264, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/scarf-robin', {width: 4608, height: 3072, layers: [
-  {id: 'scarf-robin', file: 'scenes/pumpkin-hollow/art/scarf-robin/scarf-robin.webp', x: 3870, y: 590, width: 180, height: 190, detail: 1}
+  {id: 'scarf-robin-shadow', file: 'scenes/pumpkin-hollow/art/scarf-robin/shadow.webp', x: 3864, y: 752, width: 230, height: 56, detail: 1},
+  {id: 'scarf-robin', file: 'scenes/pumpkin-hollow/art/scarf-robin/scarf-robin.webp', x: 3839, y: 524, width: 242, height: 256, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/lasso-weasel', {width: 4608, height: 3072, layers: [
-  {id: 'lasso-weasel', file: 'scenes/pumpkin-hollow/art/lasso-weasel/lasso-weasel.webp', x: 4295, y: 810, width: 250, height: 270, detail: 1}
+  {id: 'lasso-weasel-shadow', file: 'scenes/pumpkin-hollow/art/lasso-weasel/shadow.webp', x: 4286, y: 1054, width: 321, height: 52, detail: 1},
+  {id: 'lasso-weasel', file: 'scenes/pumpkin-hollow/art/lasso-weasel/lasso-weasel.webp', x: 4251, y: 843, width: 338, height: 237, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/fiddle-grasshopper', {width: 4608, height: 3072, layers: [
-  {id: 'fiddle-grasshopper', file: 'scenes/pumpkin-hollow/art/fiddle-grasshopper/fiddle-grasshopper.webp', x: 2945, y: 620, width: 150, height: 160, detail: 1}
+  {id: 'fiddle-grasshopper-shadow', file: 'scenes/pumpkin-hollow/art/fiddle-grasshopper/shadow.webp', x: 2940, y: 757, width: 192, height: 46, detail: 1},
+  {id: 'fiddle-grasshopper', file: 'scenes/pumpkin-hollow/art/fiddle-grasshopper/fiddle-grasshopper.webp', x: 2919, y: 571, width: 202, height: 209, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/petal-ladybug', {width: 4608, height: 3072, layers: [
-  {id: 'petal-ladybug', file: 'scenes/pumpkin-hollow/art/petal-ladybug/petal-ladybug.webp', x: 4030, y: 190, width: 140, height: 130, detail: 1}
+  {id: 'petal-ladybug-shadow', file: 'scenes/pumpkin-hollow/art/petal-ladybug/shadow.webp', x: 4025, y: 302, width: 180, height: 37, detail: 1},
+  {id: 'petal-ladybug', file: 'scenes/pumpkin-hollow/art/petal-ladybug/petal-ladybug.webp', x: 4006, y: 151, width: 189, height: 169, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/baker-hedgehog', {width: 4608, height: 3072, layers: [
-  {id: 'baker-hedgehog', file: 'scenes/pumpkin-hollow/art/baker-hedgehog/baker-hedgehog.webp', x: 3105, y: 1950, width: 270, height: 290, detail: 1}
+  {id: 'baker-hedgehog-shadow', file: 'scenes/pumpkin-hollow/art/baker-hedgehog/shadow.webp', x: 3096, y: 2210, width: 346, height: 60, detail: 1},
+  {id: 'baker-hedgehog', file: 'scenes/pumpkin-hollow/art/baker-hedgehog/baker-hedgehog.webp', x: 3058, y: 1969, width: 364, height: 271, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/pie-bearcub', {width: 4608, height: 3072, layers: [
-  {id: 'pie-bearcub', file: 'scenes/pumpkin-hollow/art/pie-bearcub/pie-bearcub.webp', x: 3895, y: 2190, width: 290, height: 330, detail: 1}
+  {id: 'pie-bearcub-shadow', file: 'scenes/pumpkin-hollow/art/pie-bearcub/shadow.webp', x: 3885, y: 2488, width: 372, height: 63, detail: 1},
+  {id: 'pie-bearcub', file: 'scenes/pumpkin-hollow/art/pie-bearcub/pie-bearcub.webp', x: 3844, y: 2234, width: 392, height: 286, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/cream-kitten', {width: 4608, height: 3072, layers: [
-  {id: 'cream-kitten', file: 'scenes/pumpkin-hollow/art/cream-kitten/cream-kitten.webp', x: 3440, y: 1660, width: 200, height: 220, detail: 1}
+  {id: 'cream-kitten-shadow', file: 'scenes/pumpkin-hollow/art/cream-kitten/shadow.webp', x: 3434, y: 1851, width: 256, height: 58, detail: 1},
+  {id: 'cream-kitten', file: 'scenes/pumpkin-hollow/art/cream-kitten/cream-kitten.webp', x: 3405, y: 1618, width: 270, height: 262, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/cookie-redsquirrel', {width: 4608, height: 3072, layers: [
-  {id: 'cookie-redsquirrel', file: 'scenes/pumpkin-hollow/art/cookie-redsquirrel/cookie-redsquirrel.webp', x: 2960, y: 2500, width: 240, height: 260, detail: 1}
+  {id: 'cookie-redsquirrel-shadow', file: 'scenes/pumpkin-hollow/art/cookie-redsquirrel/shadow.webp', x: 2952, y: 2734, width: 308, height: 51, detail: 1},
+  {id: 'cookie-redsquirrel', file: 'scenes/pumpkin-hollow/art/cookie-redsquirrel/cookie-redsquirrel.webp', x: 2918, y: 2526, width: 324, height: 234, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/napkin-skunk', {width: 4608, height: 3072, layers: [
-  {id: 'napkin-skunk', file: 'scenes/pumpkin-hollow/art/napkin-skunk/napkin-skunk.webp', x: 4245, y: 1800, width: 270, height: 280, detail: 1}
+  {id: 'napkin-skunk-shadow', file: 'scenes/pumpkin-hollow/art/napkin-skunk/shadow.webp', x: 4236, y: 2046, width: 346, height: 68, detail: 1},
+  {id: 'napkin-skunk', file: 'scenes/pumpkin-hollow/art/napkin-skunk/napkin-skunk.webp', x: 4198, y: 1773, width: 364, height: 307, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/server-badgercub', {width: 4608, height: 3072, layers: [
-  {id: 'server-badgercub', file: 'scenes/pumpkin-hollow/art/server-badgercub/server-badgercub.webp', x: 3645, y: 2530, width: 230, height: 250, detail: 1}
+  {id: 'server-badgercub-shadow', file: 'scenes/pumpkin-hollow/art/server-badgercub/shadow.webp', x: 3638, y: 2752, width: 294, height: 57, detail: 1},
+  {id: 'server-badgercub', file: 'scenes/pumpkin-hollow/art/server-badgercub/server-badgercub.webp', x: 3605, y: 2521, width: 310, height: 259, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/teapot-rabbit', {width: 4608, height: 3072, layers: [
-  {id: 'teapot-rabbit', file: 'scenes/pumpkin-hollow/art/teapot-rabbit/teapot-rabbit.webp', x: 3260, y: 2620, width: 240, height: 300, detail: 1}
+  {id: 'teapot-rabbit-shadow', file: 'scenes/pumpkin-hollow/art/teapot-rabbit/shadow.webp', x: 3252, y: 2888, width: 308, height: 65, detail: 1},
+  {id: 'teapot-rabbit', file: 'scenes/pumpkin-hollow/art/teapot-rabbit/teapot-rabbit.webp', x: 3218, y: 2625, width: 324, height: 295, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/fork-woodmouse', {width: 4608, height: 3072, layers: [
-  {id: 'fork-woodmouse', file: 'scenes/pumpkin-hollow/art/fork-woodmouse/fork-woodmouse.webp', x: 3780, y: 1600, width: 160, height: 180, detail: 1}
+  {id: 'fork-woodmouse-shadow', file: 'scenes/pumpkin-hollow/art/fork-woodmouse/shadow.webp', x: 3774, y: 1759, width: 205, height: 42, detail: 1},
+  {id: 'fork-woodmouse', file: 'scenes/pumpkin-hollow/art/fork-woodmouse/fork-woodmouse.webp', x: 3752, y: 1591, width: 216, height: 189, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/berry-bluebird', {width: 4608, height: 3072, layers: [
-  {id: 'berry-bluebird', file: 'scenes/pumpkin-hollow/art/berry-bluebird/berry-bluebird.webp', x: 4150, y: 1490, width: 180, height: 190, detail: 1}
+  {id: 'berry-bluebird-shadow', file: 'scenes/pumpkin-hollow/art/berry-bluebird/shadow.webp', x: 4144, y: 1662, width: 231, height: 35, detail: 1},
+  {id: 'berry-bluebird', file: 'scenes/pumpkin-hollow/art/berry-bluebird/berry-bluebird.webp', x: 4118, y: 1519, width: 243, height: 161, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/finds', {width: 4608, height: 3072, layers: [
@@ -240,7 +286,12 @@ addLayers('pumpkin-hollow/finds', {width: 4608, height: 3072, layers: [
   {id: 'felt-patch-pumpkin', file: 'scenes/pumpkin-hollow/art/finds/felt-patch-pumpkin.webp', x: 4070, y: 530, width: 100, height: 100, detail: 1},
   {id: 'picnic-basket', file: 'scenes/pumpkin-hollow/art/finds/picnic-basket.webp', x: 3302, y: 2502, width: 116, height: 116, detail: 1},
   {id: 'leaf-plate', file: 'scenes/pumpkin-hollow/art/finds/leaf-plate.webp', x: 3826, y: 2246, width: 108, height: 108, detail: 1},
-  {id: 'berry-jam-jar', file: 'scenes/pumpkin-hollow/art/finds/berry-jam-jar.webp', x: 4270, y: 2630, width: 100, height: 100, detail: 1}
+  {id: 'berry-jam-jar', file: 'scenes/pumpkin-hollow/art/finds/berry-jam-jar.webp', x: 4270, y: 2630, width: 100, height: 100, detail: 1},
+  {id: 'orange-kettle', file: 'scenes/pumpkin-hollow/art/finds/orange-kettle.webp', x: 626, y: 1986, width: 108, height: 108, detail: 1},
+  {id: 'kindling-bundle', file: 'scenes/pumpkin-hollow/art/finds/kindling-bundle.webp', x: 1068, y: 1228, width: 104, height: 104, detail: 1},
+  {id: 'brass-funnel', file: 'scenes/pumpkin-hollow/art/finds/brass-funnel.webp', x: 2368, y: 1628, width: 104, height: 104, detail: 1},
+  {id: 'carved-feather', file: 'scenes/pumpkin-hollow/art/finds/carved-feather.webp', x: 3788, y: 908, width: 104, height: 104, detail: 1},
+  {id: 'leaf-napkin', file: 'scenes/pumpkin-hollow/art/finds/leaf-napkin.webp', x: 3588, y: 2068, width: 104, height: 104, detail: 1}
 ]});
 
 addLayers('pumpkin-hollow/small', {width: 144, height: 144, layers: [
