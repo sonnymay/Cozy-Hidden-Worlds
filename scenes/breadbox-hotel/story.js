@@ -135,10 +135,41 @@ const after = {
  penguin:'My favorite ending is the one where they share.'
 };
 
-  function reply(guest, breakfastDone, {sockReturned}) {
+  // What became of each gift. A second line is the news after breakfast.
+  const memories = {
+    camera: ['Our photo is all smiles and spikes!', 'Fox licked the breakfast photo!'],
+    teddy: ['Bear and I share a scarf!', 'Bear got jam on our scarf!'],
+    letter: ['Mum sent a crumb in her letter!'],
+    yarn: ['We knit mittens for our tails!', 'Our mittens smell like toast!'],
+    star: ['Our star stays up past bedtime!', 'Our star stayed up for breakfast!'],
+    bee: ['The bee hums to my flowers.', 'My bee wants toast, too!'],
+    moon: ['The moon is my night-light…'],
+    shell: ['My shell says the sea is calling!', 'My shell is a tiny jam dish!'],
+    key: ['The attic key woke the mice!', 'One key and a table for two!'],
+    quill: ['My quill tickles when I write.', 'My quill drew Pip a bookmark.'],
+    roll: ['That warm roll rode up front!'],
+    butterfly: ['A butterfly landed on my nose!', 'Our butterfly likes jam!'],
+    macaron: ['My mint macaron needs a twin!', 'I saved Pip a mint macaron.'],
+    tea: ['We shared the last drop of tea.']
+  };
+
+  function reply(guest, breakfastDone, world) {
     const key=guest[0];
-    if (sockReturned && key==='pilot') return 'One tiny sock, safely delivered!';
-    if (sockReturned && key==='wash') return 'Back in the basket! Thank you, Captain!';
+    if (world.sockReturned && key==='pilot') return 'One tiny sock, safely delivered!';
+    if (world.sockReturned && key==='wash') return 'Back in the basket! Thank you, Captain!';
+
+    // Restored finds are already home. Leave the trip and thank-you alone.
+    const home = id => world.exchangeStage(id)==='done';
+    if (key==='kittens' && home('yarn') && home('star')) {
+      return breakfastDone ? 'Our star got jam on five mittens!' : 'We knit our star five mittens!';
+    }
+    // Fox's bed opens the postcard after breakfast.
+    if (breakfastDone && key==='clock' && home('moon')) return 'The moon and I work nights.';
+    const gift = finds.find(f => f.reaction===key && memories[f.id] && home(f.id));
+    if (gift) {
+      const [first, later] = memories[gift.id];
+      return (breakfastDone && later) || first;
+    }
     return (breakfastDone && after[key]) || guest[5];
   }
 

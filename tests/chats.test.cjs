@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {replay, start, deliver} = require('./harness.cjs');
+const {replay, start, deliver, memory} = require('./harness.cjs');
 
 const said = g => g.ui.bubbleText.textContent;
 const showing = g => !g.ui.bubble.hidden;
@@ -84,6 +84,59 @@ test('a bubble follows the pilot around the attic',async()=>{
     const [x]=spot(g,'pilot');
     assert.ok(Math.abs(parseFloat(g.ui.bubble.style.left)-x)<1);
   }
+});
+
+test('hints and replies fit between side controls on a short phone',async()=>{
+  // The 548 x 320 window leaves 34 px on each side of a 480 px canvas.
+  const g=await start({width:480,height:320,reduced:true});
+  function rect(id,left,top,right,bottom) {
+    g.ui[id].getBoundingClientRect=()=>({left,top,right,bottom});
+  }
+  rect('frame',34,0,514,320);
+  rect('tag',5,3,95,48);
+  rect('finds',5,52,61,310);
+  rect('tools',499,59,543,261);
+  rect('invite',0,0,0,0);
+  const bubble=g.ui.bubble;
+  bubble.offsetWidth=250;
+  bubble.offsetHeight=40;
+  function check() {
+    assert.ok(showing(g));
+    const left=parseFloat(bubble.style.left)+34;
+    assert.ok(left>61 && left+bubble.offsetWidth<499,said(g));
+  }
+  g.tap(214/3.2,285/3.2);
+  check();
+  g.tap(54/3.2,282/3.2);
+  assert.match(said(g),/letter/);
+  check();
+  assert.ok(bubble.classList.contains('under'),'stay near the bird, below the tag');
+  g.tap(1426/3.2,418/3.2);
+  g.tap(1415/3.2,499/3.2);
+  assert.match(said(g),/quill/);
+  check();
+  g.ui.findNext.onclick();
+  g.ui.findItems.children[4].onclick();
+  g.tap(54/3.2,282/3.2);
+  assert.equal(said(g),'Ask the kittens!');
+  check();
+});
+
+test('turning a phone while a guest speaks refits the same line',async()=>{
+  const g=await start({width:1200,height:800,reduced:true,storage:memory('{"found":["yarn","star"]}')});
+  const {bubble,game}=g.ui;
+  bubble.offsetWidth=265;
+  bubble.offsetHeight=42;
+  g.tap(790,145);
+  const line=said(g);
+  assert.match(line,/five mittens/);
+  game.getBoundingClientRect=()=>({left:0,top:0,width:390,height:736});
+  bubble.offsetWidth=240;
+  g.handlers.resize();
+  g.frames(2);
+  assert.equal(said(g),line);
+  assert.equal(bubble.style.visibility,'');
+  assert.ok(parseFloat(bubble.style.left)+bubble.offsetWidth<=390);
 });
 
 test('news replaces small talk after breakfast, the postcard is quiet and replay starts fresh',async()=>{
