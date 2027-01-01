@@ -173,5 +173,6 @@ The [Seaside Harbor](../scenes/harbor/scene.js) adds these.
 | **Put a toy back first** | `ending.calm`, a toy whose `turns` go there and back. |
 | **Somebody speaks in the ending** | On a cue: `guest` and `line`. |
 | **A string that keeps its thickness** | On a tie: `thin: true`. |
+| **Pictures made of dots of light** | On the scene: `lights: {picture, size, glow, from, bump, shows}`. `picture` is one dot in `small`. Each entry in `shows` is keyed by `'piece/move'` with `{at, draw, hold, act, leave, dots, missing, motion, fillAt, scatter, ending}`. `missing` stays empty until `fillAt` or after the ending. Without motion, the latest picture stays still until the next tap. |
 
 What an ending leaves behind with `keep` is still there after a reload.

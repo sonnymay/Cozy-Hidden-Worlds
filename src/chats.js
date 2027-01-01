@@ -34,32 +34,55 @@ function createChats(chats, {screen, size, controls, spoken}) {
     bubble.classList.toggle('think',!!chat.think);
     // Restart the entrance even when the same guest speaks again.
     bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
-    current.width = bubble.offsetWidth || 0;
-    current.height = bubble.offsetHeight || 0;
-    current.under = !clear(spot(false)) && clear(spot(true));
-    bubble.classList.toggle('under',current.under);
     place();
     spoken(id,line,answering);
   }
 
+  function measure(frame) {
+    current.frame = frame;
+    current.bounds = null;
+    current.width = bubble.offsetWidth || 0;
+    current.height = bubble.offsetHeight || 0;
+    const areas = controls();
+    const above = room(spot(false),areas);
+    const below = room(spot(true),areas);
+    current.under = !!below && (!above || below.move<above.move);
+    current.bounds = current.under ? below : above;
+    bubble.classList.toggle('under',current.under);
+  }
+
   function spot(under) {
-    const {chat, shift, width, height} = current, frame = size();
+    const {chat, shift, width, height, frame} = current;
     const [wx, wy] = under ? chat.under : chat.top;
     const [dx, dy] = shift();
     const point = screen(wx+dx,wy+dy);
     const gap = 13;
-    const left = Math.max(8,Math.min(frame.width-width-8,point.x-width/2));
+    const {min=8, max=frame.width-width-8} = current.bounds || {};
+    const left = Math.max(min,Math.min(max,point.x-width/2));
     return {point, left, top: under ? point.y+gap : point.y-height-gap};
   }
 
-  function clear({left, top}) {
-    const {width, height} = current;
-    if (top<4 || top+height>size().height-4) return false;
-    return !controls().some(r => left<r.right && left+width>r.left && top<r.bottom && top+height>r.top);
+  // Side buttons can reach into both positions on a short phone. Prefer the
+  // one that needs less sideways movement, keeping the tail near the guest.
+  function room({left, top}, areas) {
+    const {width, height, frame} = current;
+    if (top<4 || top+height>frame.height-4) return;
+    const row = areas.filter(r => top<r.bottom && top+height>r.top);
+    let min = 8, max = frame.width-width-8;
+    for (const r of row) {
+      if (r.left<=8) min = Math.max(min,r.right+4);
+      if (r.right>=frame.width-8) max = Math.min(max,r.left-width-4);
+    }
+    if (min>max) return;
+    const x = Math.max(min,Math.min(max,left));
+    if (row.some(r => x<r.right && x+width>r.left)) return;
+    return {min,max,move:Math.abs(x-left)};
   }
 
   function place() {
-    const {point, left, top} = spot(current.under), frame = size();
+    const frame = size();
+    if (!current.frame || current.frame.width!==frame.width || current.frame.height!==frame.height) measure(frame);
+    const {point, left, top} = spot(current.under);
     const seen = point.x>=0 && point.x<=frame.width && point.y>=0 && point.y<=frame.height;
     const y = Math.max(4,Math.min(frame.height-current.height-4,top));
     bubble.style.visibility = seen ? '' : 'hidden';
