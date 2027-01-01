@@ -1,28 +1,29 @@
 // Real painted art swapped into Pumpkin Hollow: background, postcard, Pip, pie mice,
-// pumpkin pie feast, all 45 guests, 15 finds, and 5 lookalikes.
+// pumpkin pie feast, giant Pop the Lid pumpkin + 12 mice (Task 118), Dragon Egg 7 +
+// Pip props + picnic cloth/basket/jam jar (Task 119), all 45 guests, 15 finds, 5 lookalikes.
 
 addLayers('pumpkin-hollow/floor', {width: 4608, height: 3072, layers: [
   {id: 'hollow', file: 'scenes/pumpkin-hollow/art/floor/hollow.webp', x: 0, y: 0, width: 4608, height: 3072, detail: 0.5, ground: true}
 ]});
 
 addLayers('pumpkin-hollow/big-pumpkin', {width: 4608, height: 3072, layers: [
-  {id: 'pumpkin-body', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-body.webp', x: 2020, y: 2260, width: 520, height: 420, detail: 1},
-  {id: 'pumpkin-lid-closed', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-closed.webp', x: 2050, y: 2260, width: 460, height: 220, detail: 1},
-  {id: 'pumpkin-lid-open', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-open.webp', x: 2050, y: 2060, width: 460, height: 240, detail: 1, visible: false},
-  {id: 'mice-sleepy', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-sleepy-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy-bibs.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-kettle', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'kettle-steam', file: 'scenes/pumpkin-hollow/art/big-pumpkin/kettle-steam.webp', x: 2260, y: 2100, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'mice-kettle-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle-bibs.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-megaphone', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-megaphone-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone-bibs.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-juggle', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'flying-seeds', file: 'scenes/pumpkin-hollow/art/big-pumpkin/flying-seeds.webp', x: 2180, y: 2060, width: 200, height: 160, detail: 1, visible: false},
-  {id: 'mice-juggle-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle-bibs.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-banner', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-banner.webp', x: 2070, y: 2180, width: 420, height: 240, detail: 1, visible: false},
-  {id: 'mice-banner-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-banner-bibs.webp', x: 2070, y: 2180, width: 420, height: 240, detail: 1, visible: false},
-  {id: 'mice-nightcaps', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false},
-  {id: 'mice-nightcaps-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps-bibs.webp', x: 2100, y: 2180, width: 360, height: 240, detail: 1, visible: false}
+  {id: 'pumpkin-body', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-body.webp', x: 2000, y: 2260, width: 560, height: 440, detail: 1},
+  {id: 'pumpkin-lid-closed', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-closed.webp', x: 2020, y: 2188, width: 520, height: 230, detail: 1},
+  {id: 'pumpkin-lid-open', file: 'scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-open.webp', x: 2050, y: 2020, width: 460, height: 260, detail: 1, visible: false},
+  {id: 'mice-sleepy', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-sleepy-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy-bibs.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-kettle', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'kettle-steam', file: 'scenes/pumpkin-hollow/art/big-pumpkin/kettle-steam.webp', x: 2260, y: 2085, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'mice-kettle-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle-bibs.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-megaphone', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-megaphone-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone-bibs.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-juggle', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'flying-seeds', file: 'scenes/pumpkin-hollow/art/big-pumpkin/flying-seeds.webp', x: 2180, y: 2045, width: 200, height: 160, detail: 1, visible: false},
+  {id: 'mice-juggle-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle-bibs.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-banner', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-banner.webp', x: 2070, y: 2165, width: 420, height: 240, detail: 1, visible: false},
+  {id: 'mice-banner-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-banner-bibs.webp', x: 2070, y: 2165, width: 420, height: 240, detail: 1, visible: false},
+  {id: 'mice-nightcaps', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false},
+  {id: 'mice-nightcaps-bibs', file: 'scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps-bibs.webp', x: 2100, y: 2165, width: 360, height: 240, detail: 1, visible: false}
 ]});
 
 addLayers('pumpkin-hollow/pip', {width: 4608, height: 3072, layers: [
