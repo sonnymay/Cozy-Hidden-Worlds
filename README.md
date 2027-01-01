@@ -39,7 +39,9 @@ Find all 15 and every guest gathers for a group photo. Once you have both photos
 
 After breakfast, tap the luggage tag to see the postcard. While a Little finds clue is active, you can ask Fox for help without opening the postcard. Find the item or dismiss the clue and the bed opens the postcard again.
 
-**Play again** asks first and tells you what will be cleared. It keeps your settings and postcard. The bulb still gives hints for anything left to find. During a replay, tap the small photo in the toolbar to open it. **Keep exploring** returns you to the same spot. The download button saves a separate WebP image.
+When you revisit an earned photo, choose **Keep exploring**, press **Esc** or tap outside the card to return to the same spot with your riddle, clue or gold ring. The bulb and **H** pick up where you left off, even after breakfast. The download button saves a separate WebP image.
+
+**Play again** asks first and tells you what will be cleared. It keeps your settings and photos. During a replay, tap the small photo in the toolbar to open the album.
 
 Sound, motion and the lessons you have seen are shared by every world. Each world keeps its own progress. Saves stay on this device. Clearing the site's browser data removes the save. Private browsing and local HTML files may limit storage. If saving is unavailable, you can still play through the whole hotel in the current tab.
 

@@ -163,17 +163,20 @@ let resized=false;
 function resize(){
  exchangeView=null;tour=null;
  // A find borrows the view. Resize the place we will return to as well.
- const before=state.findHint?.returnTo || (vast && resized && goal);
+ const before=state.findHint?.returnTo || ((vast || inCard) && resized && goal);
  const near=before && before.s/normal;
  const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height; // An upright phone keeps a shelf below it.
  dpr=Math.min(2,window.devicePixelRatio||1,2304/Math.max(W,H));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  fit=Math.min(W/WW,H/WH);full=Math.max(W/WW,H/WH);
  const page=[W/PAGE.width,H/PAGE.height];
- normal=Math.max(full,...page);closest=Math.max(Math.min(...page)*2.6,normal*1.92);
+ // Even a small phone needs room to bring a low ring above the checklist.
+ normal=Math.max(full,...page);closest=Math.max(1,Math.min(...page)*2.6,normal*1.92);
  goal=before?{...before,s:near*normal}:home();resized=true;constrain(goal);
  if(state.findHint)state.findHint.returnTo=goal;
- if(state.findHint || state.hint)frameRing();
+ // Wait to frame the ring until the checklist can be measured again.
+ if(inCard)cardResized=true;
+ else if(state.findHint || state.hint)frameRing();
  cam={...goal};syncZoom();
  if(clueTarget && statusNode.classList.contains('on'))placeClue(true);
 }
@@ -490,7 +493,7 @@ function activate(x,y){
 // Photos the player has earned, newest story first. The toolbar keeps them close
 // while the tag still has a clue to give.
 const album=()=>[journal.data.postcard&&story.postcard,journal.data.group&&story.groupPhoto].filter(Boolean);
-let photo=story.postcard, celebrated=false;
+let photo=story.postcard, celebrated=false, showingReward=false, cardResized=false;
 function showSouvenir(){
  $('souvenir').hidden=!album().length || state.stage===story.tasks.length;
  $('thumbnail').src=(album()[0]||story.postcard).image;
@@ -509,7 +512,7 @@ function flip(){
  showPhoto(photos[(photos.indexOf(photo)+1)%photos.length]);
 }
 function finish(){
- delivered=true;state.hint=0;$('hint').hidden=false;label();postcard()
+ delivered=true;state.hint=0;$('hint').hidden=false;label();postcard(story.postcard)
 }
 // While the postcard is open, Tab stays on its buttons.
 function trapTab(e){
@@ -531,20 +534,26 @@ function ask(on){
  }else $('keeper').removeAttribute('aria-describedby');
 }
 function keepProgress(){ask(false);$('again').focus({preventScroll:true})}
-function postcard(next=album()[0]||story.postcard){
+// A visit to the album pauses the hunt. Only a newly earned photo ends a celebration.
+function postcard(reward){
+ showingReward=!!reward;cardResized=false;
  ask(false);
  mixer.endInvite();
- showPhoto(next);
+ showPhoto(reward||album()[0]||story.postcard);
  mixer.hide();mixer.stopRoom();
  opener=[$('tag'),$('hint'),$('souvenir')].find(el=>el===document.activeElement)||canvas;canvas.inert=true;
  exchangeView=null;exchangeReply=null;
- clearFindHint();finds.hidden=true;chats.hush();
+ quietToast();finds.hidden=true;chats.hush();
  $('keeper').classList.add('open');$('game').setAttribute('aria-hidden','true');$('tag').inert=true;$('tools').inert=true;inCard=true;$('explore').focus({preventScroll:true});
 }
-function back(recenter=delivered){
+function back(recenter=showingReward && delivered){
  const returnTo=inCard?opener:null;canvas.inert=false;
  finds.hidden=false;
  $('keeper').classList.remove('open');$('game').removeAttribute('aria-hidden');$('tag').inert=false;$('tools').inert=false;inCard=false;
+ if(!recenter){
+  if(cardResized && (state.findHint || state.hint)){frameRing();cam={...goal};syncZoom()}
+  showClue();
+ }
  if(recenter){goal=vast?{...goal}:{...middle,s:full};syncZoom();focus=-1}
  returnTo?.focus({preventScroll:true});
 }
@@ -658,7 +667,12 @@ function listen(){
  document.addEventListener('pointerdown',e=>{onClue=e.target===statusNode},true);
  statusNode.onclick=e=>{if(onClue||!e.detail)dismissClue()};
  $('souvenir').onclick=()=>postcard();$('flip').onclick=flip;
- $('explore').onclick=()=>{back();if(delivered)message('Tap any guest. The tag opens your photo.',3.2);else{storyClue();showClue()}};
+ $('explore').onclick=()=>{
+  back();
+  if(!showingReward || storyNote)return;
+  if(delivered)message('Tap any guest. The tag opens your photo.',3.2);
+  else{storyClue();showClue()}
+ };
  $('again').onclick=()=>ask(true);$('keep').onclick=keepProgress;$('restart').onclick=reset;
  $('keeper').onclick=e=>{if(e.target===$('keeper')){if(asking())keepProgress();else back()}};
  $('save').onclick=()=>{const a=document.createElement('a');a.href=photo.image;a.download=photo.download;a.click()};

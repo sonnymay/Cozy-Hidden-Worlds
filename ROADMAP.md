@@ -1,6 +1,6 @@
 # Cozy Hidden Worlds roadmap
 
-Updated December 31, 2026. The project owner alone decides whether to offer the game for sale on Steam.
+Updated January 1, 2027. The project owner alone decides whether to offer the game for sale on Steam.
 
 ## Direction
 
@@ -40,6 +40,7 @@ The hiding places are reviewed and approved. Keep the hotel id and all find ids 
 - [x] Dec 29 · Turning the phone keeps the selected clue and its gold ring in view. Checked the first hint, mint macaron drawer and clue dismissal in a narrow landscape browser with motion on and paused.
 - [x] Dec 30 · The bulb and **H** keep helping with the selected Little find even before breakfast, including when the pictures are folded or on another page. Tap the luggage tag to switch back to breakfast.
 - [x] Dec 31 · Hotel guests remember all 15 finds. Tap again after a delivery to hear what happened next. The kittens have a special reply once they have both the yarn and the star. Guest bubbles fit around phone controls and adjust when the screen turns.
+- [x] Jan 1 · Reopening the photo album keeps your place in the hunt. The same riddle, clue or ring returns when you close it, even if you turn the phone.
 - [ ] Run the [five-find fun test](FUN_TEST.md) with riddles and helpful guests. Include a hunt after breakfast. Watch for players returning to guests on their own, then decide on the other ten riddles.
 - [ ] Test with 3 to 5 new players. Note where they get stuck, which taps they miss and whether anyone finds a joke.
 - [ ] Test on a real iPhone with sound, including turning the phone during a hint. Check Safari and Firefox.
