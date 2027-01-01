@@ -1,5 +1,6 @@
-// STAND-INS: no painted art is in the repo yet. Every picture is a clearly named
-// stand-in shape at the planned size, so Scene 7 can be built and tested first.
+// Real painted art swapped into Acorn Library: background, postcard, Pip, little owlet,
+// big pop-up book + 6 cut-paper worlds + story props (Gemini Task 146), all 45 guests,
+// 15 finds, and 5 lookalikes. Only Dragon Egg 6 awaits final painted art.
 
 addLayers('acorn-library/floor', {width: 4608, height: 3072, layers: [
   {id: 'library', file: 'scenes/acorn-library/art/floor/library.webp', x: 0, y: 0, width: 4608, height: 3072, detail: 0.5, ground: true}
@@ -10,28 +11,28 @@ addLayers('acorn-library/big-book', {width: 4608, height: 3072, layers: [
   {id: 'book-closed', file: 'scenes/acorn-library/art/big-book/book-closed.webp', x: 2110, y: 2420, width: 420, height: 280, detail: 1},
   {id: 'book-open', file: 'scenes/acorn-library/art/big-book/book-open.webp', x: 2060, y: 2390, width: 520, height: 340, detail: 1, visible: false},
   {id: 'book-rustle', file: 'scenes/acorn-library/art/big-book/book-rustle.webp', x: 2060, y: 2390, width: 520, height: 340, detail: 1, visible: false},
-  {id: 'popup-ship-waves', file: 'scenes/acorn-library/art/big-book/popup-ship-waves.webp', x: 2090, y: 2280, width: 460, height: 160, detail: 1, visible: false},
-  {id: 'popup-ship-front', file: 'scenes/acorn-library/art/big-book/popup-ship-front.webp', x: 2100, y: 2180, width: 440, height: 280, detail: 1, visible: false},
-  {id: 'popup-ship-octopus', file: 'scenes/acorn-library/art/big-book/popup-ship-octopus.webp', x: 2220, y: 2100, width: 200, height: 200, detail: 1, visible: false},
-  {id: 'popup-ship-friends', file: 'scenes/acorn-library/art/big-book/popup-ship-friends.webp', x: 2240, y: 2060, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'popup-castle-back', file: 'scenes/acorn-library/art/big-book/popup-castle-back.webp', x: 2080, y: 2120, width: 480, height: 340, detail: 1, visible: false},
-  {id: 'popup-castle-dragon', file: 'scenes/acorn-library/art/big-book/popup-castle-dragon.webp', x: 2210, y: 2180, width: 220, height: 220, detail: 1, visible: false},
-  {id: 'popup-castle-heart', file: 'scenes/acorn-library/art/big-book/popup-castle-heart.webp', x: 2260, y: 2100, width: 120, height: 120, detail: 1, visible: false},
-  {id: 'popup-castle-friends', file: 'scenes/acorn-library/art/big-book/popup-castle-friends.webp', x: 2240, y: 2200, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'popup-rocket-spring', file: 'scenes/acorn-library/art/big-book/popup-rocket-spring.webp', x: 2230, y: 2240, width: 180, height: 260, detail: 1, visible: false},
-  {id: 'popup-rocket-body', file: 'scenes/acorn-library/art/big-book/popup-rocket-body.webp', x: 2210, y: 2040, width: 220, height: 320, detail: 1, visible: false},
-  {id: 'popup-rocket-chute', file: 'scenes/acorn-library/art/big-book/popup-rocket-chute.webp', x: 2200, y: 1980, width: 240, height: 200, detail: 1, visible: false},
-  {id: 'popup-rocket-friends', file: 'scenes/acorn-library/art/big-book/popup-rocket-friends.webp', x: 2240, y: 2120, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'popup-jungle-back', file: 'scenes/acorn-library/art/big-book/popup-jungle-back.webp', x: 2080, y: 2120, width: 480, height: 340, detail: 1, visible: false},
-  {id: 'popup-jungle-giraffe', file: 'scenes/acorn-library/art/big-book/popup-jungle-giraffe.webp', x: 2200, y: 2000, width: 240, height: 360, detail: 1, visible: false},
-  {id: 'popup-jungle-friends', file: 'scenes/acorn-library/art/big-book/popup-jungle-friends.webp', x: 2240, y: 2260, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'popup-stuck-teacup', file: 'scenes/acorn-library/art/big-book/popup-stuck-teacup.webp', x: 2100, y: 2220, width: 240, height: 240, detail: 1, visible: false},
-  {id: 'popup-stuck-engine', file: 'scenes/acorn-library/art/big-book/popup-stuck-engine.webp', x: 2280, y: 2220, width: 260, height: 240, detail: 1, visible: false},
-  {id: 'popup-stuck-steam', file: 'scenes/acorn-library/art/big-book/popup-stuck-steam.webp', x: 2310, y: 2120, width: 200, height: 160, detail: 1, visible: false},
-  {id: 'popup-stuck-friends', file: 'scenes/acorn-library/art/big-book/popup-stuck-friends.webp', x: 2240, y: 2260, width: 160, height: 160, detail: 1, visible: false},
-  {id: 'popup-band-back', file: 'scenes/acorn-library/art/big-book/popup-band-back.webp', x: 2080, y: 2160, width: 480, height: 300, detail: 1, visible: false},
-  {id: 'popup-band-mice', file: 'scenes/acorn-library/art/big-book/popup-band-mice.webp', x: 2100, y: 2220, width: 440, height: 240, detail: 1, visible: false},
-  {id: 'popup-band-friends', file: 'scenes/acorn-library/art/big-book/popup-band-friends.webp', x: 2240, y: 2260, width: 160, height: 160, detail: 1, visible: false}
+  {id: 'popup-ship-waves', file: 'scenes/acorn-library/art/big-book/popup-ship-waves.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-ship-front', file: 'scenes/acorn-library/art/big-book/popup-ship-front.webp', x: 2100, y: 2200, width: 440, height: 280, detail: 1, visible: false},
+  {id: 'popup-ship-octopus', file: 'scenes/acorn-library/art/big-book/popup-ship-octopus.webp', x: 2220, y: 2160, width: 200, height: 200, detail: 1, visible: false},
+  {id: 'popup-ship-friends', file: 'scenes/acorn-library/art/big-book/popup-ship-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'popup-castle-back', file: 'scenes/acorn-library/art/big-book/popup-castle-back.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-castle-dragon', file: 'scenes/acorn-library/art/big-book/popup-castle-dragon.webp', x: 2210, y: 2240, width: 220, height: 220, detail: 1, visible: false},
+  {id: 'popup-castle-heart', file: 'scenes/acorn-library/art/big-book/popup-castle-heart.webp', x: 2260, y: 2150, width: 120, height: 120, detail: 1, visible: false},
+  {id: 'popup-castle-friends', file: 'scenes/acorn-library/art/big-book/popup-castle-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'popup-rocket-spring', file: 'scenes/acorn-library/art/big-book/popup-rocket-spring.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-rocket-body', file: 'scenes/acorn-library/art/big-book/popup-rocket-body.webp', x: 2210, y: 2130, width: 220, height: 320, detail: 1, visible: false},
+  {id: 'popup-rocket-chute', file: 'scenes/acorn-library/art/big-book/popup-rocket-chute.webp', x: 2200, y: 2090, width: 240, height: 200, detail: 1, visible: false},
+  {id: 'popup-rocket-friends', file: 'scenes/acorn-library/art/big-book/popup-rocket-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'popup-jungle-back', file: 'scenes/acorn-library/art/big-book/popup-jungle-back.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-jungle-giraffe', file: 'scenes/acorn-library/art/big-book/popup-jungle-giraffe.webp', x: 2200, y: 2130, width: 240, height: 360, detail: 1, visible: false},
+  {id: 'popup-jungle-friends', file: 'scenes/acorn-library/art/big-book/popup-jungle-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'popup-stuck-teacup', file: 'scenes/acorn-library/art/big-book/popup-stuck-teacup.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-stuck-engine', file: 'scenes/acorn-library/art/big-book/popup-stuck-engine.webp', x: 2200, y: 2230, width: 260, height: 240, detail: 1, visible: false},
+  {id: 'popup-stuck-steam', file: 'scenes/acorn-library/art/big-book/popup-stuck-steam.webp', x: 2220, y: 2170, width: 200, height: 160, detail: 1, visible: false},
+  {id: 'popup-stuck-friends', file: 'scenes/acorn-library/art/big-book/popup-stuck-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false},
+  {id: 'popup-band-back', file: 'scenes/acorn-library/art/big-book/popup-band-back.webp', x: 2070, y: 2225, width: 500, height: 370, detail: 1, visible: false},
+  {id: 'popup-band-mice', file: 'scenes/acorn-library/art/big-book/popup-band-mice.webp', x: 2100, y: 2250, width: 440, height: 240, detail: 1, visible: false},
+  {id: 'popup-band-friends', file: 'scenes/acorn-library/art/big-book/popup-band-friends.webp', x: 2240, y: 2435, width: 160, height: 160, detail: 1, visible: false}
 ]});
 
 addLayers('acorn-library/pip', {width: 4608, height: 3072, layers: [
@@ -46,7 +47,7 @@ addLayers('acorn-library/little-owlet', {width: 4608, height: 3072, layers: [
   {id: 'little-owlet-shadow', file: 'scenes/acorn-library/art/little-owlet/shadow.webp', x: 2465, y: 2450, width: 230, height: 56, detail: 1},
   {id: 'owlet-cushion', file: 'scenes/acorn-library/art/little-owlet/owlet-cushion.webp', x: 2465, y: 2360, width: 230, height: 120, detail: 1},
   {id: 'owlet-body', file: 'scenes/acorn-library/art/little-owlet/owlet-body.webp', x: 2465, y: 2210, width: 230, height: 270, detail: 1},
-  {id: 'owlet-book-blank', file: 'scenes/acorn-library/art/little-owlet/owlet-book-blank.webp', x: 2510, y: 2310, width: 140, height: 140, detail: 1},
+  {id: 'owlet-book-blank', file: 'scenes/acorn-library/art/little-owlet/owlet-book-blank.webp', x: 2510, y: 2326, width: 140, height: 140, detail: 1},
   {id: 'owlet-glasses', file: 'scenes/acorn-library/art/little-owlet/owlet-glasses.webp', x: 2520, y: 2290, width: 120, height: 90, detail: 1, visible: false},
   {id: 'owlet-hourglass', file: 'scenes/acorn-library/art/little-owlet/owlet-hourglass.webp', x: 2630, y: 2340, width: 90, height: 110, detail: 1, visible: false},
   {id: 'owlet-book-drawn', file: 'scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp', x: 2510, y: 2310, width: 140, height: 140, detail: 1, visible: false},
@@ -187,7 +188,7 @@ addLayers('acorn-library/whisper-mole', {width: 4608, height: 3072, layers: [
   {id: 'whisper-mole', file: 'scenes/acorn-library/art/whisper-mole/whisper-mole.webp', x: 2906, y: 1699, width: 347, height: 381, detail: 1}
 ]});
 addLayers('acorn-library/basket-cat', {width: 4608, height: 3072, layers: [
-  {id: 'basket-cat-shadow', file: 'scenes/acorn-library/art/basket-cat/shadow.webp', x: 3132, y: 2899, width: 378, height: 82, detail: 1},
+  {id: 'basket-cat-shadow', file: 'scenes/acorn-library/art/basket-cat/shadow.webp', x: 3132, y: 2852, width: 378, height: 82, detail: 1},
   {id: 'basket-cat', file: 'scenes/acorn-library/art/basket-cat/basket-cat.webp', x: 3097, y: 2560, width: 446, height: 380, detail: 1}
 ]});
 addLayers('acorn-library/band-koala', {width: 4608, height: 3072, layers: [

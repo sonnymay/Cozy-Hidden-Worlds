@@ -1,70 +1,71 @@
 # Where the art of Acorn Library comes from
 
-**Real paintings are swapped into the repo.** The painted background, postcard, Pip, little owlet, all 45 guests, 15 finds, and 5 lookalikes are final paintings. Remaining stand-ins awaiting painted files are the carved lectern and big pop-up book, Pip's suitcase and crayon prop, little owlet's cushion/accessories, and the optional Dragon Egg 6 easter egg.
+**Real paintings are swapped into the repo for the entire scene except optional Dragon Egg 6.** The painted background, postcard, Pip (+ yellow suitcase), little owlet (+ cushion, sketchbook, story props), giant golden pop-up book + all 6 folded cut-paper pop-up worlds (Gemini Task 146), all 45 guests, 15 finds, and 5 lookalikes are real paintings with warm grounded contact shadows. Only the optional Dragon Egg 6 easter egg (3 states + 1 checklist icon) remains a stand-in.
 
 | Pictures | Source |
 | --- | --- |
 | `scenes/acorn-library/art/floor/library.webp` | Background painting (ChatGPT) |
 | `scenes/acorn-library/postcard.webp` | Postcard (from background painting) |
-| `scenes/acorn-library/art/pip/pip.webp` | Pip reading with spectacles on hood (ChatGPT) |
-| `scenes/acorn-library/art/pip/pip-draw.webp` | Pip sitting and drawing beside owlet (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-body.webp` | Little owlet with cinnamon feathers (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-book-blank.webp` | Little owlet blank book (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp` | Little owlet book with drawing (ChatGPT) |
-| `scenes/acorn-library/art/finds/*` | 15 finds + 5 lookalikes (Gemini) |
-| `scenes/acorn-library/art/small/*` | 15 checklist icons (Gemini finds) |
-| 45 Guests (`scenes/acorn-library/art/*/*`) | Gemini paintings (Places 1 to 5) |
-| Big book, lectern, cushion, props, egg 6 | Stand-ins in code (27 files) |
+| `scenes/acorn-library/art/pip/pip.webp`, `pip-draw.webp` | Pip reading / drawing (ChatGPT) |
+| `scenes/acorn-library/art/pip/pip-suitcase.webp` | Pip's yellow suitcase (Gemini Task 119) |
+| `scenes/acorn-library/art/pip/prop-crayon.webp` | Red crayon prop (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/*` | Golden acorn pop-up book closed/open + 6 cut-paper pop-up worlds + cut-paper Pip & Owlet standees (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/*` | Little owlet (ChatGPT) + glasses, hourglass, closed & crayon-drawn sketchbook, glowing pop-up library, plaid reading cushion (Gemini Task 146) |
+| `scenes/acorn-library/art/plaid-cushion/*` | Tartan plaid floor cushion (Gemini Task 146) |
+| `scenes/acorn-library/art/finds/*` | 15 finds + 5 lookalikes (Gemini, including Task 146 story finds) |
+| `scenes/acorn-library/art/small/*` | 15 checklist icons + tiny pop-up book + glowing acorn lamp (Gemini / library painting) |
+| 45 Guests (`scenes/acorn-library/art/*/*`) | Gemini paintings (Places 1 to 5) with matched contact shadows |
+| Dragon Egg 6 (`art/egg/*`, `small/dragon-egg-6.webp`) | Stand-ins in code (4 files) |
 
 ## Pictures that are still needed
 
-PNG with a see-through background (never JPG), no outline glow, no shadow on the ground, no words or letters. The code adds the thin dark outline around guests (style B); finds and lookalikes get no outline. Paint every guest and moving piece at least twice the world size listed below.
+Only optional Dragon Egg 6 (`art/egg/egg-acorn-cap.webp`, `art/egg/egg-peek.webp`, `art/egg/egg-orange.webp`, `art/small/dragon-egg-6.webp`) still awaits painted art. Full inventory of all wired files:
 
-| File | Stand-in pixels | World size | What it is |
+| File | Pixels | World size | What it is |
 | --- | --- | --- | --- |
 | `scenes/acorn-library/art/floor/library.webp` | 2304 × 1536 | 2304 × 1536 | Empty oak-tree library background (ChatGPT) |
 | `scenes/acorn-library/postcard.webp` | 1536 × 1024 | 1536 × 1024 | Postcard picture: Pip and little owlet with glowing pop-up |
-| `scenes/acorn-library/art/big-book/lectern.webp` | 480 × 370 | 240 × 185 | Carved oak lectern (ChatGPT) |
-| `scenes/acorn-library/art/big-book/book-closed.webp` | 420 × 280 | 210 × 140 | Big pop-up book, golden closed cover (ChatGPT) |
-| `scenes/acorn-library/art/big-book/book-open.webp` | 520 × 340 | 260 × 170 | Big pop-up book, open blank spreads (ChatGPT) |
-| `scenes/acorn-library/art/big-book/book-rustle.webp` | 520 × 340 | 260 × 170 | Big pop-up book, fluttering rustle pages (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-ship-waves.webp` | 460 × 160 | 230 × 80 | Pop-up 1 paper blue waves (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-ship-front.webp` | 440 × 280 | 220 × 140 | Pop-up 1 paper ship hull & sails (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-ship-octopus.webp` | 200 × 200 | 100 × 100 | Pop-up 1 paper octopus waving scarf (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-ship-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 1 paper Pip & owlet in crow's nest (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-castle-back.webp` | 480 × 340 | 240 × 170 | Pop-up 2 paper castle towers (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-castle-dragon.webp` | 220 × 220 | 110 × 110 | Pop-up 2 tiny shy paper dragon (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-castle-heart.webp` | 120 × 120 | 60 × 60 | Pop-up 2 paper floating heart (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-castle-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 2 paper Pip & owlet in balcony seat (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-rocket-spring.webp` | 180 × 260 | 90 × 130 | Pop-up 3 paper accordion springs (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-rocket-body.webp` | 220 × 320 | 110 × 160 | Pop-up 3 paper rocket body (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-rocket-chute.webp` | 240 × 200 | 120 × 100 | Pop-up 3 paper parachute (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-rocket-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 3 paper Pip & owlet in porthole (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-jungle-back.webp` | 480 × 340 | 240 × 170 | Pop-up 4 paper jungle trees (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-jungle-giraffe.webp` | 240 × 360 | 120 × 180 | Pop-up 4 paper tall giraffe (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-jungle-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 4 paper Pip & owlet on picnic blanket (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-stuck-teacup.webp` | 240 × 240 | 120 × 120 | Pop-up 5 half a paper teacup (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-stuck-engine.webp` | 260 × 240 | 130 × 120 | Pop-up 5 half a paper steam engine (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-stuck-steam.webp` | 200 × 160 | 100 × 80 | Pop-up 5 paper steam clouds (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-stuck-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 5 paper Pip & owlet on driver's bench (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-band-back.webp` | 480 × 300 | 240 × 150 | Pop-up 6 paper band stage & backdrop (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-band-mice.webp` | 440 × 240 | 220 × 120 | Pop-up 6 five paper trumpet mice (ChatGPT) |
-| `scenes/acorn-library/art/big-book/popup-band-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 6 paper Pip & owlet on conductor's stool (ChatGPT) |
+| `scenes/acorn-library/art/big-book/lectern.webp` | 480 × 370 | 240 × 185 | Warm oak contact shadow pad under the big pop-up book |
+| `scenes/acorn-library/art/big-book/book-closed.webp` | 420 × 280 | 210 × 140 | Big pop-up book, golden acorn closed cover (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/book-open.webp` | 520 × 340 | 260 × 170 | Big pop-up book, open blank cream spreads (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/book-rustle.webp` | 520 × 340 | 260 × 170 | Big pop-up book, fluttering rustle pages (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-ship-waves.webp` | 500 × 370 | 250 × 185 | Pop-up 1 folded cut-paper miniature library (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-ship-front.webp` | 440 × 280 | 220 × 140 | Pop-up 1 warm storybook golden glints overlay |
+| `scenes/acorn-library/art/big-book/popup-ship-octopus.webp` | 200 × 200 | 100 × 100 | Pop-up 1 gentle floating shimmer accent |
+| `scenes/acorn-library/art/big-book/popup-ship-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 1 post-ending cut-paper Pip & Owlet standee |
+| `scenes/acorn-library/art/big-book/popup-castle-back.webp` | 500 × 370 | 250 × 185 | Pop-up 2 folded cut-paper stone fireplace (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-castle-dragon.webp` | 220 × 220 | 110 × 110 | Pop-up 2 warm hearth ember shimmer overlay |
+| `scenes/acorn-library/art/big-book/popup-castle-heart.webp` | 120 × 120 | 60 × 60 | Pop-up 2 cozy floating warm heart accent |
+| `scenes/acorn-library/art/big-book/popup-castle-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 2 post-ending cut-paper Pip & Owlet standee |
+| `scenes/acorn-library/art/big-book/popup-rocket-spring.webp` | 500 × 370 | 250 × 185 | Pop-up 3 folded cut-paper moonlit window (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-rocket-body.webp` | 220 × 320 | 110 × 160 | Pop-up 3 warm starry glint overlay |
+| `scenes/acorn-library/art/big-book/popup-rocket-chute.webp` | 240 × 200 | 120 × 100 | Pop-up 3 dangling starlight shimmer overlay |
+| `scenes/acorn-library/art/big-book/popup-rocket-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 3 post-ending cut-paper Pip & Owlet standee |
+| `scenes/acorn-library/art/big-book/popup-jungle-back.webp` | 500 × 370 | 250 × 185 | Pop-up 4 folded cut-paper owl on oak branch (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-jungle-giraffe.webp` | 240 × 360 | 120 × 180 | Pop-up 4 autumn leaf golden glint overlay |
+| `scenes/acorn-library/art/big-book/popup-jungle-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 4 post-ending cut-paper Pip & Owlet standee |
+| `scenes/acorn-library/art/big-book/popup-stuck-teacup.webp` | 500 × 370 | 250 × 185 | Pop-up 5 folded cut-paper giant oak tree with acorns (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-stuck-engine.webp` | 260 × 240 | 130 × 120 | Pop-up 5 sunlit leaf shimmer overlay |
+| `scenes/acorn-library/art/big-book/popup-stuck-steam.webp` | 200 × 160 | 100 × 80 | Pop-up 5 golden acorn sparkle overlay |
+| `scenes/acorn-library/art/big-book/popup-stuck-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 5 post-ending cut-paper Pip & Owlet standee |
+| `scenes/acorn-library/art/big-book/popup-band-back.webp` | 500 × 370 | 250 × 185 | Pop-up 6 folded cut-paper tea picnic under oak tree (Gemini Task 146) |
+| `scenes/acorn-library/art/big-book/popup-band-mice.webp` | 440 × 240 | 220 × 120 | Pop-up 6 warm picnic shimmer overlay |
+| `scenes/acorn-library/art/big-book/popup-band-friends.webp` | 160 × 160 | 80 × 80 | Pop-up 6 post-ending cut-paper Pip & Owlet standee |
 | `scenes/acorn-library/art/pip/pip.webp` | 300 × 450 | 150 × 225 | Pip in strawberry hood with tiny spectacles on hood (ChatGPT) |
-| `scenes/acorn-library/art/pip/pip-suitcase.webp` | 180 × 140 | 90 × 70 | Pip yellow suitcase (ChatGPT) |
+| `scenes/acorn-library/art/pip/pip-suitcase.webp` | 180 × 140 | 90 × 70 | Pip yellow travel suitcase with contact shadow (Gemini Task 119) |
 | `scenes/acorn-library/art/pip/pip-draw.webp` | 300 × 450 | 150 × 225 | Pip sitting and drawing beside owlet (ChatGPT) |
-| `scenes/acorn-library/art/pip/prop-crayon.webp` | 80 × 80 | 40 × 40 | Red crayon at Pip size (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-cushion.webp` | 230 × 120 | 115 × 60 | Little owlet reading cushion (ChatGPT) |
+| `scenes/acorn-library/art/pip/prop-crayon.webp` | 80 × 80 | 40 × 40 | Red wax crayon at Pip size (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/owlet-cushion.webp` | 230 × 120 | 115 × 60 | Little owlet tartan reading cushion with contact shadow (Gemini Task 146) |
 | `scenes/acorn-library/art/little-owlet/owlet-body.webp` | 230 × 270 | 115 × 135 | Little owlet body with cinnamon feathers (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-book-blank.webp` | 140 × 140 | 70 × 70 | Little owlet small blank cream book (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-glasses.webp` | 120 × 90 | 60 × 45 | Reading glasses sliding down owlet beak (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-hourglass.webp` | 90 × 110 | 45 × 55 | Brass hourglass on owlet table (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp` | 140 × 140 | 70 × 70 | Owlet book with tiny red owlet drawing (ChatGPT) |
-| `scenes/acorn-library/art/little-owlet/owlet-book-popup.webp` | 260 × 260 | 130 × 130 | Glowing pop-up miniature library in owlet book (ChatGPT) |
-| `scenes/acorn-library/art/plaid-cushion/plaid-cushion-floor.webp` | 180 × 140 | 90 × 70 | Plaid cushion resting beside owlet (ChatGPT) |
-| `scenes/acorn-library/art/egg/egg-acorn-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 disguised in knitted brown acorn cap (ChatGPT) |
-| `scenes/acorn-library/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 cap tipped, orange shell peeking (ChatGPT) |
-| `scenes/acorn-library/art/egg/egg-orange.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 glossy orange with red-brown number 6 (ChatGPT) |
+| `scenes/acorn-library/art/little-owlet/owlet-book-blank.webp` | 140 × 140 | 70 × 70 | Little owlet small closed sketchbook (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/owlet-glasses.webp` | 120 × 90 | 60 × 45 | Antique brass reading glasses on owlet (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/owlet-hourglass.webp` | 90 × 110 | 45 × 55 | Antique brass hourglass beside owlet (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp` | 140 × 140 | 70 × 70 | Owlet open sketchbook with crayon library drawing (Gemini Task 146) |
+| `scenes/acorn-library/art/little-owlet/owlet-book-popup.webp` | 260 × 260 | 130 × 130 | Glowing cut-paper miniature library rising from owlet sketchbook (Gemini Task 146) |
+| `scenes/acorn-library/art/plaid-cushion/plaid-cushion-floor.webp` | 180 × 140 | 90 × 70 | Tartan plaid cushion resting beside owlet with shadow (Gemini Task 146) |
+| `scenes/acorn-library/art/egg/egg-acorn-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 disguised in knitted brown acorn cap (stand-in — needs painted art) |
+| `scenes/acorn-library/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 cap tipped, orange shell peeking (stand-in — needs painted art) |
+| `scenes/acorn-library/art/egg/egg-orange.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 glossy orange with red-brown number 6 (stand-in — needs painted art) |
 | `scenes/acorn-library/art/finds/plaid-cushion.webp` | 116 × 116 | 58 × 58 | Find Plaid cushion (Gemini) |
 | `scenes/acorn-library/art/finds/gingerbread-man.webp` | 104 × 104 | 52 × 52 | Find Gingerbread man (Gemini) |
 | `scenes/acorn-library/art/finds/spinning-top.webp` | 100 × 100 | 50 × 50 | Find Spinning top (Gemini) |

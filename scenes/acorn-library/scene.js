@@ -107,7 +107,7 @@ addScene((() => {
     ['tassel-bookmark', 'Tassel bookmark', loft, 2095, 195, 54, "One silky tail saves your spot.", 'rafter-bat', "Now I never lose my chapter!"]
   ];
   const finds = hidden.map(([id, name, placeId, x, y, size, hint, reaction, thanks]) => {
-    const r = Math.max(24, Math.round(size*.55));
+    const r = Math.max(28, Math.round(size*.58));
     return {id, name, place: placeId, x: 2*x, y: 2*y, r: 2*r, hint, reaction, thanks, layer: id, taken: true, cut: [2*(x-size/2), 2*(y-size/2), 2*size, 2*size]};
   });
 
