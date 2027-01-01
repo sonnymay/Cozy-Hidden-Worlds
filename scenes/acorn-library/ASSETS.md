@@ -1,6 +1,6 @@
 # Where the art of Acorn Library comes from
 
-**Real paintings are swapped into the repo for the entire scene except optional Dragon Egg 6.** The painted background, postcard, Pip (+ yellow suitcase), little owlet (+ cushion, sketchbook, story props), giant golden pop-up book + all 6 folded cut-paper pop-up worlds (Gemini Task 146), all 45 guests, 15 finds, and 5 lookalikes are real paintings with warm grounded contact shadows. Only the optional Dragon Egg 6 easter egg (3 states + 1 checklist icon) remains a stand-in.
+**100% real paintings swapped into the repo (zero stand-ins remaining).** The painted background, postcard, Pip (+ yellow suitcase), little owlet (+ sketchbook & story props), giant golden pop-up book on carved oak stand + all 6 folded cut-paper pop-up worlds (Gemini Task 146), real Dragon Egg 6 (Gemini Task 112), all 45 guests, 15 finds, and 5 lookalikes are real paintings harmonized to one shared warm storybook style with grounded contact shadows.
 
 | Pictures | Source |
 | --- | --- |
@@ -15,11 +15,11 @@
 | `scenes/acorn-library/art/finds/*` | 15 finds + 5 lookalikes (Gemini, including Task 146 story finds) |
 | `scenes/acorn-library/art/small/*` | 15 checklist icons + tiny pop-up book + glowing acorn lamp (Gemini / library painting) |
 | 45 Guests (`scenes/acorn-library/art/*/*`) | Gemini paintings (Places 1 to 5) with matched contact shadows |
-| Dragon Egg 6 (`art/egg/*`, `small/dragon-egg-6.webp`) | Stand-ins in code (4 files) |
+| Dragon Egg 6 (`art/egg/*`, `small/dragon-egg-6.webp`) | Real painted Dragon Egg 6 in knitted acorn cap (Gemini Task 112) |
 
 ## Pictures that are still needed
 
-Only optional Dragon Egg 6 (`art/egg/egg-acorn-cap.webp`, `art/egg/egg-peek.webp`, `art/egg/egg-orange.webp`, `art/small/dragon-egg-6.webp`) still awaits painted art. Full inventory of all wired files:
+None — every file in Acorn Library is now real painted art (including Dragon Egg 6 from Gemini Task 112). Full inventory of all wired files:
 
 | File | Pixels | World size | What it is |
 | --- | --- | --- | --- |
@@ -63,9 +63,9 @@ Only optional Dragon Egg 6 (`art/egg/egg-acorn-cap.webp`, `art/egg/egg-peek.webp
 | `scenes/acorn-library/art/little-owlet/owlet-book-drawn.webp` | 140 × 140 | 70 × 70 | Owlet open sketchbook with crayon library drawing (Gemini Task 146) |
 | `scenes/acorn-library/art/little-owlet/owlet-book-popup.webp` | 260 × 260 | 130 × 130 | Glowing cut-paper miniature library rising from owlet sketchbook (Gemini Task 146) |
 | `scenes/acorn-library/art/plaid-cushion/plaid-cushion-floor.webp` | 180 × 140 | 90 × 70 | Tartan plaid cushion resting beside owlet with shadow (Gemini Task 146) |
-| `scenes/acorn-library/art/egg/egg-acorn-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 disguised in knitted brown acorn cap (stand-in — needs painted art) |
-| `scenes/acorn-library/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 cap tipped, orange shell peeking (stand-in — needs painted art) |
-| `scenes/acorn-library/art/egg/egg-orange.webp` | 156 × 184 | 78 × 92 | Dragon Egg 6 glossy orange with red-brown number 6 (stand-in — needs painted art) |
+| `scenes/acorn-library/art/egg/egg-acorn-cap.webp` | 96 × 114 | 48 × 57 | Dragon Egg 6 disguised in knitted brown acorn cap (Gemini Task 112) |
+| `scenes/acorn-library/art/egg/egg-peek.webp` | 96 × 114 | 48 × 57 | Dragon Egg 6 cap tipped, orange shell peeking (Gemini Task 112) |
+| `scenes/acorn-library/art/egg/egg-orange.webp` | 96 × 114 | 48 × 57 | Dragon Egg 6 glossy orange with red-brown number 6 (Gemini Task 112) |
 | `scenes/acorn-library/art/finds/plaid-cushion.webp` | 116 × 116 | 58 × 58 | Find Plaid cushion (Gemini) |
 | `scenes/acorn-library/art/finds/gingerbread-man.webp` | 104 × 104 | 52 × 52 | Find Gingerbread man (Gemini) |
 | `scenes/acorn-library/art/finds/spinning-top.webp` | 100 × 100 | 50 × 50 | Find Spinning top (Gemini) |
