@@ -20,23 +20,23 @@ addScene((() => {
   const piece = (id, place, characters, moves = {}, more = {}) => ({id, place, layers: 'acorn-library/'+id, x: 0, y: 0, scale: .5, sharp: 2, characters, moves, ...more});
   const [hearth, stairs, desk, windows, loft] = [1, 2, 3, 4, 5];
 
-  const jokes = {
-    hop: (id, feet) => act(id,'hop',24,0,1.4,feet),
-    squash: (id, feet) => act(id,'squash',.16,0,1.6,feet),
-    tip: (id, feet) => go(id,0,2.4,feet,[0],[.2,0,0,-.08],[.5,0,0,.24],[.75,0,0,.24],[1]),
-    hide: (id, feet) => act(id,'stretch',-.42,0,2.2,feet),
-    spin: (id, feet) => act(id,'twirl',2,0,2.0,feet),
-    slide: (id, feet) => go(id,0,2.6,feet,[0],[.35,40,0,.06],[.55,40,0,.06],[1]),
-    up: (id, feet) => act(id,'stretch',.16,0,2.0,feet),
-    wobble: (id, feet) => act(id,'shake',.09,0,1.8,feet),
-    nod: (id, feet) => act(id,'nod',14,0,1.8,feet)
+    const jokes = {
+    hop: (id, feet) => act(id,'hop',12,0,1.2,feet),
+    squash: (id, feet) => act(id,'squash',.10,0,1.4,feet),
+    tip: (id, feet) => go(id,0,2.0,feet,[0],[.25,0,0,-.05],[.65,0,0,.08],[1]),
+    hide: (id, feet) => act(id,'stretch',-.16,0,1.8,feet),
+    spin: (id, feet) => act(id,'lean',.16,0,1.6,feet),
+    slide: (id, feet) => go(id,0,2.0,feet,[0],[.35,8,0,.02],[.65,8,0,.02],[1]),
+    up: (id, feet) => act(id,'stretch',.08,0,1.8,feet),
+    wobble: (id, feet) => act(id,'shake',.05,0,1.6,feet),
+    nod: (id, feet) => act(id,'nod',8,0,1.6,feet)
   };
-  const jokeLengths = {hop: 1.4, squash: 1.6, tip: 2.4, hide: 2.2, spin: 2.0, slide: 2.6, up: 2.0, wobble: 1.8, nod: 1.8};
+  const jokeLengths = {hop: 1.2, squash: 1.4, tip: 2.0, hide: 1.8, spin: 1.6, slide: 2.0, up: 1.8, wobble: 1.6, nod: 1.6};
 
   const crowd = [
     ['armchair-fox', 'Fox in a reading chair', hearth, [195, 1265], 155, ["Mystery books are the best!", "That part was so scary!"], 'sway', 'hop'],
-    ['knitting-sheep', 'Sheep in a rocking chair', hearth, [555, 1185], 155, ["Knit one, purl two!", "My bookmark is warm now!"], 'hop', 'squash'],
-    ['hearth-cat', 'Ginger cat', hearth, [565, 1355], 95, ["Best reading spot ever!", "Nobody can turn this page!"], 'doze', 'tip'],
+    ['knitting-sheep', 'Sheep in a rocking chair', hearth, [580, 1180], 155, ["Knit one, purl two!", "My bookmark is warm now!"], 'hop', 'squash'],
+    ['hearth-cat', 'Ginger cat', hearth, [535, 1355], 95, ["Best reading spot ever!", "Nobody can turn this page!"], 'doze', 'tip'],
     ['fire-tortoise', 'Tortoise', hearth, [465, 1260], 98, ["A warm shell is cozy!", "Just toasting by the hearth."], 'walk', 'hide'],
     ['mantel-dormouse', 'Dormouse', hearth, [355, 975], 78, ["This teacup is so warm!", "Only my ears poke out!"], 'sway', 'spin'],
     ['footstool-corgi', 'Corgi', hearth, [495, 1435], 120, ["Bouncy cushions are fun!", "Oops, bounced off my stool!"], 'hop', 'slide'],
@@ -54,37 +54,57 @@ addScene((() => {
     ['carpet-pug', 'Pug', stairs, [1315, 1485], 118, ["Storytime is starting soon!", "My tail cannot stop wagging!"], 'hop', 'nod'],
     ['librarian-owl', 'Owl librarian', desk, [1920, 1175], 175, ["Quiet please, little ones!", "Tiny hoots are allowed."], 'doze', 'hop'],
     ['stamp-badger', 'Badger', desk, [2035, 1455], 155, ["Stamp the book with date!", "Oops, stamped my own paw!"], 'walk', 'squash'],
-    ['drawer-chipmunk', 'Chipmunk', desk, [2080, 1235], 96, ["Acorns in the card drawer!", "A drawer full of snacks!"], 'sway', 'tip'],
-    ['return-beaver', 'Beaver', desk, [1530, 1335], 145, ["Best return pile in town!", "My flat tail hides tooth marks!"], 'hop', 'hide'],
-    ['line-turtle', 'Baby turtle', desk, [1680, 1365], 82, ["Returning my tiny slip!", "Tiptoes over the big desk!"], 'doze', 'spin'],
-    ['ink-platypus', 'Platypus', desk, [1625, 1215], 122, ["Blotting the fresh ink!", "Look at my duck footprints!"], 'walk', 'slide'],
-    ['whisper-mole', 'Mole', desk, [1520, 1035], 112, ["Reading the picture sign!", "Bumped my nose right on it!"], 'sway', 'up'],
-    ['basket-cat', 'Tuxedo cat', desk, [1585, 1475], 115, ["Cozy inside the basket!", "Pop up when a book drops!"], 'hop', 'wobble'],
-    ['band-koala', 'Koala', desk, [1825, 1480], 140, ["Rubber bands keep it safe!", "Spring! Open it pops!"], 'doze', 'nod'],
-    ['sleepy-bear-cub', 'Bear cub', windows, [275, 585], 145, ["Sleeping on my favorite book!", "Woke up with page creases!"], 'walk', 'hop'],
-    ['sunbeam-red-panda', 'Red panda', windows, [425, 575], 132, ["Chasing the warm sunbeam!", "Rolling across the seat!"], 'sway', 'squash'],
+    ['drawer-chipmunk', 'Chipmunk', desk, [2090, 1235], 96, ["Acorns in the card drawer!", "A drawer full of snacks!"], 'sway', 'tip'],
+    ['return-beaver', 'Beaver', desk, [1520, 1330], 145, ["Best return pile in town!", "My flat tail hides tooth marks!"], 'hop', 'hide'],
+    ['line-turtle', 'Baby turtle', desk, [1720, 1360], 82, ["Returning my tiny slip!", "Tiptoes over the big desk!"], 'doze', 'spin'],
+    ['ink-platypus', 'Platypus', desk, [1630, 1215], 122, ["Blotting the fresh ink!", "Look at my duck footprints!"], 'walk', 'slide'],
+    ['whisper-mole', 'Mole', desk, [1490, 1035], 112, ["Reading the picture sign!", "Bumped my nose right on it!"], 'sway', 'up'],
+    ['basket-cat', 'Tuxedo cat', desk, [1610, 1470], 115, ["Cozy inside the basket!", "Pop up when a book drops!"], 'hop', 'wobble'],
+    ['band-koala', 'Koala', desk, [1830, 1475], 140, ["Rubber bands keep it safe!", "Spring! Open it pops!"], 'doze', 'nod'],
+    ['sleepy-bear-cub', 'Bear cub', windows, [260, 585], 145, ["Sleeping on my favorite book!", "Woke up with page creases!"], 'walk', 'hop'],
+    ['sunbeam-red-panda', 'Red panda', windows, [520, 575], 132, ["Chasing the warm sunbeam!", "Rolling across the seat!"], 'sway', 'squash'],
     ['sill-bluebird', 'Bluebird', windows, [185, 295], 84, ["Reading from outside!", "Peeking through round glass!"], 'hop', 'tip'],
     ['perch-chameleon', 'Chameleon', windows, [775, 165], 86, ["Matching the green cover!", "Now I am blue like this!"], 'doze', 'hide'],
-    ['nook-fawn', 'Fawn', windows, [465, 725], 155, ["An oak leaf drifted in!", "It landed on its picture!"], 'walk', 'spin'],
-    ['cushion-hamster', 'Hamster', windows, [155, 575], 92, ["Puffy cheeks full of seeds!", "Snack time in the nook!"], 'sway', 'slide'],
-    ['sill-pigeon', 'Pigeon', windows, [640, 635], 98, ["Breeze through the window!", "Nodding into the fern!"], 'hop', 'up'],
-    ['curtain-ferret', 'Ferret', windows, [785, 615], 128, ["Swinging on the tassel cord!", "All wrapped like a parcel!"], 'doze', 'wobble'],
-    ['bench-capybara', 'Capybara', windows, [285, 735], 135, ["Book on head keeps sun off!", "Level to the very inch!"], 'walk', 'nod'],
-    ['cart-squirrel', 'Squirrel', loft, [1795, 680], 142, ["Coasting on the book cart!", "Rolling down the loft rail!"], 'sway', 'hop'],
+    ['nook-fawn', 'Fawn', windows, [660, 720], 155, ["An oak leaf drifted in!", "It landed on its picture!"], 'walk', 'spin'],
+    ['cushion-hamster', 'Hamster', windows, [145, 570], 92, ["Puffy cheeks full of seeds!", "Snack time in the nook!"], 'sway', 'slide'],
+    ['sill-pigeon', 'Pigeon', windows, [630, 625], 98, ["Breeze through the window!", "Nodding into the fern!"], 'hop', 'up'],
+    ['curtain-ferret', 'Ferret', windows, [790, 615], 128, ["Swinging on the tassel cord!", "All wrapped like a parcel!"], 'doze', 'wobble'],
+    ['bench-capybara', 'Capybara', windows, [380, 720], 135, ["Book on head keeps sun off!", "Level to the very inch!"], 'walk', 'nod'],
+    ['cart-squirrel', 'Squirrel', loft, [1780, 680], 142, ["Coasting on the book cart!", "Rolling down the loft rail!"], 'sway', 'hop'],
     ['rafter-bat', 'Bat', loft, [1560, 220], 108, ["Upside-down reading rules!", "Turning my book right side up!"], 'hop', 'squash'],
-    ['ladder-lemur', 'Ring-tailed lemur', loft, [1380, 610], 165, ["Reaching for the top book!", "Rolling ladder on the move!"], 'doze', 'tip'],
-    ['shelf-sloth', 'Sloth', loft, [1965, 575], 135, ["Turning one page gently.", "A tiny spider stopped by."], 'walk', 'hide'],
+    ['ladder-lemur', 'Ring-tailed lemur', loft, [1360, 610], 165, ["Reaching for the top book!", "Rolling ladder on the move!"], 'doze', 'tip'],
+    ['shelf-sloth', 'Sloth', loft, [1920, 570], 135, ["Turning one page gently.", "A tiny spider stopped by."], 'walk', 'hide'],
     ['rafter-spider', 'Friendly spider', loft, [1445, 225], 72, ["Silk thread elevator!", "Reading one line upside down!"], 'sway', 'spin'],
-    ['loft-giraffe', 'Baby giraffe', loft, [1985, 735], 190, ["Tall neck for high shelves!", "The view up here is great!"], 'hop', 'slide'],
-    ['dust-skunk', 'Skunk', loft, [1525, 635], 128, ["Dusting with my fluffy tail!", "Achoo! Shelf dust is sneaky!"], 'doze', 'up'],
-    ['balance-weasel', 'Weasel', loft, [1490, 750], 130, ["Balancing the book stack!", "Careful pulling that one!"], 'walk', 'wobble'],
+    ['loft-giraffe', 'Baby giraffe', loft, [2040, 735], 190, ["Tall neck for high shelves!", "The view up here is great!"], 'hop', 'slide'],
+    ['dust-skunk', 'Skunk', loft, [1620, 635], 128, ["Dusting with my fluffy tail!", "Achoo! Shelf dust is sneaky!"], 'doze', 'up'],
+    ['balance-weasel', 'Weasel', loft, [1460, 745], 130, ["Balancing the book stack!", "Careful pulling that one!"], 'walk', 'wobble'],
     ['lamp-moth', 'Luna moth', loft, [1895, 315], 86, ["Acorn spotlight shines bright!", "Found the chapter I wanted!"], 'sway', 'nod']
   ];
 
+    const paces = {
+    'armchair-fox': [.65, .22], 'knitting-sheep': [.60, .20], 'hearth-cat': [.55, .18],
+    'fire-tortoise': [.50, .15], 'mantel-dormouse': [.68, .22], 'sleepy-bear-cub': [.55, .18],
+    'bench-capybara': [.58, .20], 'shelf-sloth': [.45, .15], 'librarian-owl': [.62, .22],
+    'basket-cat': [.55, .18], 'band-koala': [.65, .22], 'perch-chameleon': [.50, .15],
+    'step-snail': [.45, .15], 'line-turtle': [.45, .15], 'whisper-mole': [.68, .24],
+    'rafter-bat': [.65, .20], 'loft-giraffe': [.62, .22], 'nook-fawn': [.68, .24],
+    'cushion-hamster': [1.15, .40], 'step-duckling': [1.10, .38], 'drawer-chipmunk': [1.20, .42],
+    'sill-bluebird': [1.10, .35], 'cart-squirrel': [1.05, .35], 'ladder-lemur': [.95, .35],
+    'book-mouse': [1.15, .38], 'ember-newt': [.92, .30], 'lamp-moth': [1.00, .30],
+    'trunk-woodpecker': [.95, .32], 'footstool-corgi': [.80, .30], 'tea-rabbit': [.78, .28],
+    'mantel-robin': [.85, .30], 'stack-hedgehog': [.72, .25], 'banister-otter': [.85, .30],
+    'scroll-raccoon': [.80, .28], 'landing-frog': [.85, .30], 'carpet-pug': [.76, .28],
+    'stamp-badger': [.76, .28], 'return-beaver': [.76, .28], 'ink-platypus': [.80, .30],
+    'sunbeam-red-panda': [.75, .28], 'sill-pigeon': [.85, .30], 'curtain-ferret': [.85, .30],
+    'rafter-spider': [.75, .25], 'dust-skunk': [.80, .30], 'balance-weasel': [.85, .30]
+  };
+
   const byFeet = (a, b) => a.characters[0].feet[1] - b.characters[0].feet[1];
-  const others = crowd.map(([id, name, placeId, [x, y], h, says, actName, jokeName]) => {
+  const others = crowd.map(([id, name, placeId, [x, y], h, says, actName, jokeName], i) => {
     const f = at(x, y);
-    return piece(id, placeId, [guest(id, name, [x, y], h, [id], says, {act: actName, pace: .7, spring: .35, tap: jokeName})], {
+    const [pace, spring] = paces[id] || [.75, .28];
+    const beat = (i * 1.618) % 3.0;
+    return piece(id, placeId, [guest(id, name, [x, y], h, [id], says, {act: actName, pace, spring, beat, tap: jokeName})], {
       [jokeName]: {length: jokeLengths[jokeName], steps: [jokes[jokeName](id, [x, y])]}
     });
   });
