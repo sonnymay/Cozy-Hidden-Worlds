@@ -11,6 +11,8 @@ function createFinds(items, world, requestClue, save) {
   const next = document.getElementById('findNext');
   const pageSize = 3, pages = Math.ceil(items.length / pageSize);
   let page = 0, remaining = [], activePages = 1;
+  let current = null;
+  const pageOf = item => Math.floor(remaining.indexOf(item)/pageSize);
 
   function showPage(index) {
     // Pack the remaining pictures together without reordering the buttons.
@@ -26,6 +28,16 @@ function createFinds(items, world, requestClue, save) {
     document.getElementById('findPage').textContent = number+'/'+pages;
   }
   next.onclick = () => showPage((page+1)%activePages);
+
+  // A hint can come from the bulb even while the pictures are folded.
+  function select(item) {
+    if (current !== item) {
+      if (current) buttons.get(current.id).removeAttribute('aria-current');
+      current = item;
+      if (current) buttons.get(current.id).setAttribute('aria-current','true');
+    }
+    if (current && buttons.get(current.id).hidden) showPage(pageOf(current));
+  }
 
   document.getElementById('flyerCheck').innerHTML = icons.Check;
   document.getElementById('findChevron').innerHTML = icons.ChevronLeft;
@@ -80,6 +92,8 @@ function createFinds(items, world, requestClue, save) {
   const flyer = document.getElementById('flyer');
   let landed = 0;
   return {
+    select,
+    get current() {return current;},
     fly(item, from, still, time) {
       const frame = document.getElementById('frame').getBoundingClientRect();
       const spot = toggle.getBoundingClientRect();
@@ -102,10 +116,14 @@ function createFinds(items, world, requestClue, save) {
     },
     collect(item) {
       if (found.has(item.id)) return false;
+      if (current?.id === item.id) select(null);
+      // Follow a visible selection across page boundaries, but let the
+      // player browse elsewhere until they ask for another hint.
+      const follow = current && !buttons.get(current.id).hidden;
       found.add(item.id);
       save.update({found:[...found], opened:save.data.opened.filter(id=>id!==item.id)});
       refresh();
-      showPage(page);
+      showPage(follow ? pageOf(current) : page);
       return true;
     },
     get firstMissing() {return remaining[0];},
@@ -113,6 +131,7 @@ function createFinds(items, world, requestClue, save) {
     get complete() {return found.size === items.length;},
     set hidden(value) {panel.hidden = value; if (value) document.getElementById('flyer').hidden = true;},
     reset() {
+      select(null);
       found.clear();
       refresh();
       showPage(0);

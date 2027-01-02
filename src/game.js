@@ -49,7 +49,7 @@ function updateSound(){
  $('sound').setAttribute('aria-pressed',String(enabled))
 }
 const state={stage:0,endingAt:-1,hint:0,hintLevel:0,findHint:null};
-let finds, chats, lastClue = null, exchangeView = null, exchangeReply = null, justFound = null, holdUntil = 0;
+let finds, chats, exchangeView = null, exchangeReply = null, justFound = null, holdUntil = 0;
 let findNote = null, storyNote = null, clueShown = '', clued = new Set(); // The clue that is waiting, and what it says now.
 const RING='Look inside the gold ring.', ringRadius=58; // Includes the outline.
 // Explain a second tap once. After that the player knows.
@@ -274,8 +274,8 @@ function hint(source){
  const target=story.tasks[state.stage];
  // The bulb and H follow the chosen picture. The tag asks about the story,
  // whose last step in some worlds is the hunt itself.
- if(delivered || target.all || (lastClue && source!=='tag')){
-  const item=story.finds.find(f=>f.id===lastClue)||finds.firstMissing;
+ if(delivered || target.all || (finds.current && source!=='tag')){
+  const item=finds.current||finds.firstMissing;
   if(item)findClue(item,false);
   else if(delivered)message(words.allFound+' '+words.allThanks,3.6);
   return;
@@ -295,7 +295,7 @@ function hint(source){
 function clearFindHint(restoreView=false){
  const previous=state.findHint?.returnTo;
  state.findHint = null;
- lastClue = null;
+ finds.select(null);
  findNote = null;
  if(restoreView && previous){
    goal=previous;
@@ -313,9 +313,10 @@ function findClue(item,done){
  const closed=item.cover && !journal.data.opened.includes(item.id);
  const plain=item.name+' · '+item.hint;
  const riddled=findNote?.id===item.id && findNote.riddle;
- if(lastClue!==item.id || riddled){
-   clearFindHint(true);
-   lastClue=item.id;
+ const written=finds.current!==item || riddled;
+ if(written)clearFindHint(true);
+ finds.select(item);
+ if(written){
    // The riddle comes first, once. The next tap always gives the plain clue.
    if(item.riddle && closed && !riddled && !clued.has(item.id)){
      findNote={id:item.id,riddle:true,target:item,text:item.name+' · '+item.riddle+once('clue','Tap again for a clue.')};
@@ -355,8 +356,8 @@ function collectFind(item,x,y){
  const [px,py]=world.findCenter(item), from=screen(px,py);
  const first=finds.collect(item);
  // Manual movement dismisses the ring but keeps the selected clue.
- const keepView=lastClue===item.id && !state.findHint;
- if(lastClue===item.id || findNote?.id===item.id) clearFindHint(true);
+ const keepView=findNote?.id===item.id && !state.findHint;
+ if(findNote?.id===item.id) clearFindHint(true);
  if(item.exchange){
    if(first) showExchange(item,keepView);
  }else if(!paused)world.fire(item.reaction,x,y,now,first);

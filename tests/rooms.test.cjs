@@ -99,6 +99,95 @@ function pictures(g){
   return Array.from(g.run('story.finds'),f=>f.id).filter((id,i)=>!buttons[i].hidden);
 }
 
+function marked(g){
+  const buttons=g.ui.findItems.children;
+  return Array.from(g.run('story.finds'),f=>f.id).filter((id,i)=>buttons[i]['aria-current']==='true');
+}
+
+test('a different pickup keeps the picture being hunted in view as the page fills up',async()=>{
+  const g=await start({reduced:true});
+  const {findNext,findItems,status}=g.ui;
+  findNext.onclick();
+  const letter=findItems.children[3];
+  letter.onclick();
+  g.tap(885,514); // The camera was on an earlier page.
+  g.frames(150);
+  assert.deepEqual(pictures(g),['sock','teddy','letter']);
+  assert.deepEqual(marked(g),['letter']);
+  assert.match(status.textContent,/Sealed letter/);
+  letter.onclick();
+  assert.equal(status.textContent,'Open the trunk.');
+  assert.deepEqual(marked(g),['letter']);
+  const {x,y}=g.run('screen(214,285)');
+  g.tap(x,y);
+  assert.deepEqual(marked(g),[]);
+  assert.deepEqual(pictures(g),['sock','teddy','yarn']);
+  assert.equal(g.ui.findCount.textContent,'2 / 15');
+});
+
+test('browsing stays free until the next hint brings back the selected picture, even when folded',async()=>{
+  const g=await start({reduced:true,offline:true,width:390,height:736,storage:memory('{"stage":1}')});
+  const {findNext,findToggle,findItems,hint,status}=g.ui;
+  findNext.onclick();
+  findItems.children[4].onclick();
+  assert.match(status.textContent,/rolled under a snack/);
+  findNext.onclick();
+  const elsewhere=pictures(g);
+  const {x,y}=g.run('screen(885,514)');
+  g.tap(x,y);g.frames(150);
+  assert.equal(g.ui.findCount.textContent,'1 / 15');
+  assert.ok(!pictures(g).includes('yarn'),'a pickup respects a deliberate page change');
+  assert.ok(pictures(g).includes(elsewhere[1]));
+  findToggle.onclick();
+  g.handlers.keydown({key:'h'});
+  assert.equal(findItems.hidden,true);
+  assert.match(status.textContent,/under the fruit/);
+  findToggle.onclick();
+  assert.ok(pictures(g).includes('yarn'));
+  assert.deepEqual(marked(g),['yarn']);
+  findNext.onclick();
+  hint.onclick();
+  assert.equal(status.textContent,'Open the fruit basket.');
+  assert.ok(pictures(g).includes('yarn'));
+  assert.deepEqual(marked(g),['yarn']);
+  g.handlers.keydown({key:'Escape'});
+  assert.deepEqual(marked(g),[]);
+});
+
+test('only the current hint is marked, and returning to breakfast or replay clears it',async()=>{
+  const g=await start({storage:memory('{"postcard":true,"stage":1}')});
+  const {findItems,tag,souvenir,explore}=g.ui;
+  assert.deepEqual(marked(g),[]);
+  findItems.children[0].onclick();
+  findItems.children[1].onclick();
+  assert.deepEqual(marked(g),['camera']);
+  tag.onclick();
+  assert.deepEqual(marked(g),[]);
+  findItems.children[2].onclick();
+  souvenir.onclick();explore.onclick();
+  assert.deepEqual(marked(g),['teddy']);
+  souvenir.onclick();replay(g);
+  assert.deepEqual(marked(g),[]);
+  assert.deepEqual(pictures(g),['sock','camera','teddy']);
+});
+
+test('after breakfast the bulb returns to the first missing picture on a resumed hunt',async()=>{
+  const g=await start({reduced:true,storage:memory('{"stage":4,"found":["sock"]}')});
+  const {findNext,hint,findCount}=g.ui;
+  findNext.onclick();
+  assert.ok(!pictures(g).includes('camera'));
+  hint.onclick();
+  assert.deepEqual(marked(g),['camera']);
+  assert.deepEqual(pictures(g),['camera','teddy','letter']);
+  assert.equal(findCount.textContent,'1 / 15');
+  g.tap(885,514);
+  assert.deepEqual(marked(g),[]);
+  g.frames(150);
+  hint.onclick();
+  assert.deepEqual(marked(g),['teddy']);
+  assert.equal(findCount.textContent,'2 / 15');
+});
+
 test('collecting out of order fills gaps and cycles once through every missing picture',async()=>{
   const g=await start({reduced:true});
   const {findToggle,findNext,findPage}=g.ui;
@@ -132,7 +221,10 @@ test('reload shows only the last missing pictures, then completion and replay re
   g.tap(1426,418);
   g=await start({reduced:true,storage,offline:true});
   assert.deepEqual(pictures(g),['camera']);
+  g.ui.findItems.children[1].onclick();
+  assert.deepEqual(marked(g),['camera']);
   g.tap(885,514);
+  assert.deepEqual(marked(g),[]);
   assert.equal(g.ui.findTitle.textContent,'All found!');
   assert.ok(g.ui.findNext.hidden);
   assert.ok(g.ui.findItems.children.filter(b=>!b.hidden).every(b=>b.classList.contains('found')));

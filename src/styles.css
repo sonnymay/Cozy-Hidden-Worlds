@@ -94,6 +94,25 @@ button:focus-visible{outline:3px solid #12997b;outline-offset:3px}
 }
 #findItems canvas {width: 90%; height: 90%; transform: rotate(-6deg)}
 #findItems button:nth-child(2) canvas {transform: rotate(6deg)}
+/* A brass magnifying glass marks the current clue without moving the pictures. */
+#findItems button[aria-current="true"] {
+  border-color: #81431d;
+  background: #fff1b8;
+  box-shadow: inset 0 0 0 3px #ffc64e, inset 0 0 0 4px #b16b26, 0 1px 0 1px #81431d;
+}
+#findItems button[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -3px;
+  width: 6px;
+  height: 24%;
+  border: 1px solid #6d3618;
+  border-radius: 3px;
+  background: linear-gradient(#ffdc7c 26%, #a75b32 26%);
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
 #findItems span {
   display: none;
   position: absolute;
