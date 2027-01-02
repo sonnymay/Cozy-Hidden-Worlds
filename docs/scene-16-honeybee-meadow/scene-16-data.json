@@ -1,0 +1,1590 @@
+{
+  "scene": 16,
+  "name": "Honeybee Meadow",
+  "size": {
+    "width": 2304,
+    "height": 1536
+  },
+  "notes": [
+    "A plan. Nothing is painted. No layout sketch exists yet, so every spot and size is a planned starting point and must be measured again on the finished background.",
+    "Every line a player reads: one short sentence, 32 characters at most.",
+    "joke is for the team only, never shown in the game.",
+    "feet = the middle of the feet. spot = the middle of the thing. Hanging guests: feet = the lowest point.",
+    "separatePieces = what moves or appears in the joke. Paint each as its own picture, with the body whole behind it.",
+    "Guests get the thin dark outline by code when they are built (style B). Finds, lookalikes and hidden extras that are things get no outline."
+  ],
+  "places": [
+    {
+      "id": 1,
+      "name": "Hive Tree",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          780,
+          0
+        ],
+        [
+          780,
+          760
+        ],
+        [
+          0,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Sunflower Patch",
+      "outline": [
+        [
+          780,
+          0
+        ],
+        [
+          1540,
+          0
+        ],
+        [
+          1540,
+          760
+        ],
+        [
+          780,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Picnic Lawn",
+      "outline": [
+        [
+          780,
+          760
+        ],
+        [
+          1540,
+          760
+        ],
+        [
+          1540,
+          1536
+        ],
+        [
+          780,
+          1536
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Lavender Beds",
+      "outline": [
+        [
+          1540,
+          0
+        ],
+        [
+          2304,
+          0
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          1540,
+          760
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lemonade Stand",
+      "outline": [
+        [
+          1540,
+          760
+        ],
+        [
+          2304,
+          760
+        ],
+        [
+          2304,
+          1536
+        ],
+        [
+          1540,
+          1536
+        ]
+      ]
+    }
+  ],
+  "mainCharacters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "prop": "strawberry hood, warm sunflower-knit sweater, acorn canteen, yellow travel suitcase",
+      "feet": [
+        980,
+        1190
+      ],
+      "height": 225,
+      "width": 150
+    },
+    {
+      "id": "bramble-bear",
+      "name": "Bramble the bear cub",
+      "prop": "woven daisy sunhat, blue gingham bandanna, golden clover honey pot",
+      "feet": [
+        1160,
+        1160
+      ],
+      "height": 135,
+      "width": 120
+    }
+  ],
+  "carousel": {
+    "name": "The Honeycomb Music Carousel",
+    "spot": [
+      420,
+      880
+    ],
+    "size": [
+      220,
+      240
+    ],
+    "description": "A carved golden-pine honeycomb music carousel with honey-drop glass pendants and wooden bee propellers. Tapping it turns the honey wheel as carved shutters open to cycle 6 merry meadow scenes."
+  },
+  "carouselScenes": [
+    {
+      "no": 1,
+      "id": "scene-bee-waggle",
+      "name": "Bee Waggle Dance",
+      "description": "Plump bumblebee in flower-crown doing a figure-eight pollen dance (plays on arrival)."
+    },
+    {
+      "no": 2,
+      "id": "scene-bear-honey",
+      "name": "Bear Cub Honey Taste",
+      "description": "Little bear dipping paw in a golden clover honey pot."
+    },
+    {
+      "no": 3,
+      "id": "scene-frog-parasol",
+      "name": "Frog Parasol Spin",
+      "description": "Cheerful tree frog twirling a green leaf parasol in sunbeam."
+    },
+    {
+      "no": 4,
+      "id": "scene-mouse-cake",
+      "name": "Mouse Honey-Cake Roll",
+      "description": "Harvest mouse rolling a giant circular honey cake."
+    },
+    {
+      "no": 5,
+      "id": "scene-owl-tea",
+      "name": "Owl Tea Toast",
+      "description": "Meadow owl raising a steaming chamomile-honey mug."
+    },
+    {
+      "no": 6,
+      "id": "scene-sunflower-bloom",
+      "name": "Sunflower Blossom Bloom",
+      "description": "Hedgehog watering a sleeping sunflower until it blooms!"
+    }
+  ],
+  "guests": [
+    {
+      "no": 1,
+      "id": "bear-cub-honey-pot",
+      "place": 1,
+      "animal": "Bear cub with a honey pot",
+      "prop": "clay pot of clover honey",
+      "joke": "He dips a fuzzy paw into golden honey and licks his claws with a happy sigh.",
+      "separatePieces": [
+        "paw dip",
+        "pot lick"
+      ],
+      "feet": [
+        310,
+        470
+      ],
+      "height": 145,
+      "width": 130,
+      "says": [
+        "Sweet clover honey is the best!",
+        "Sticky paws make happy bears."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 2,
+      "id": "field-mouse-honey-cake",
+      "place": 1,
+      "animal": "Field mouse with honey cake",
+      "prop": "two-wheeled cake cart",
+      "joke": "She rolls a fresh warm honey cake onto the shelf with a cheerful squeak.",
+      "separatePieces": [
+        "cake roll",
+        "cart wheel"
+      ],
+      "feet": [
+        210,
+        390
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Fresh clover cakes cooling!",
+        "Warm cinnamon and honey."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 3,
+      "id": "woodpecker-hive-trimmer",
+      "place": 1,
+      "animal": "Woodpecker in carpenter cap",
+      "prop": "tiny wooden chisel",
+      "joke": "He taps three rhythmic knocks on the cedar bark, adjusting the honey spout.",
+      "separatePieces": [
+        "chisel tap",
+        "cap bob"
+      ],
+      "feet": [
+        460,
+        430
+      ],
+      "height": 125,
+      "width": 105,
+      "says": [
+        "Tapping the sweet cedar tap!",
+        "Tap tap, the honey flows."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 4,
+      "id": "chipmunk-honeycomb-stacker",
+      "place": 1,
+      "animal": "Chipmunk stacking honeycomb",
+      "prop": "beeswax comb frame",
+      "joke": "He balances three hexagonal comb tiles with a proud flick of his tail.",
+      "separatePieces": [
+        "frame stack",
+        "tail flick"
+      ],
+      "feet": [
+        180,
+        560
+      ],
+      "height": 120,
+      "width": 100,
+      "says": [
+        "Hexagons fit so neatly!",
+        "Six sides of golden comb."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 5,
+      "id": "robin-blossom-scout",
+      "place": 1,
+      "animal": "Robin on hollow branch",
+      "prop": "clover blossom in beak",
+      "joke": "She flutters up, drops the sweet blossom into the honey bucket, and chirps.",
+      "separatePieces": [
+        "blossom drop",
+        "wing flutter"
+      ],
+      "feet": [
+        580,
+        520
+      ],
+      "height": 110,
+      "width": 90,
+      "says": [
+        "Fresh clover blossoms found!",
+        "The meadow smells like sun."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 6,
+      "id": "tree-frog-honey-dipper",
+      "place": 1,
+      "animal": "Tree frog on mossy knot",
+      "prop": "carved twig dipper",
+      "joke": "He twirls a dripping honey twig between sticky green toes with wide eyes.",
+      "separatePieces": [
+        "twig twirl",
+        "eye blink"
+      ],
+      "feet": [
+        390,
+        610
+      ],
+      "height": 115,
+      "width": 95,
+      "says": [
+        "Golden drops drip so slow!",
+        "Sticky toes, sweet honey."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 7,
+      "id": "dormouse-wax-candle",
+      "place": 1,
+      "animal": "Dormouse rolling candle",
+      "prop": "sheet of yellow comb wax",
+      "joke": "She rolls the fragrant wax into a smooth candle and pats it snug.",
+      "separatePieces": [
+        "wax roll",
+        "paw pat"
+      ],
+      "feet": [
+        480,
+        670
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Rolling honey-scented wax!",
+        "Warm taper for the evening."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 8,
+      "id": "squirrel-pollen-sifter",
+      "place": 1,
+      "animal": "Squirrel with pollen sieve",
+      "prop": "woven willow sieve",
+      "joke": "She sifts golden pine pollen into an acorn bowl with quick paw shakes.",
+      "separatePieces": [
+        "sieve shake",
+        "pollen dust"
+      ],
+      "feet": [
+        620,
+        420
+      ],
+      "height": 130,
+      "width": 110,
+      "says": [
+        "Golden pollen bright as sun!",
+        "Dusting sweet yellow flour."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 9,
+      "id": "flying-squirrel-honey-glider",
+      "place": 1,
+      "animal": "Flying squirrel on hive roof",
+      "prop": "oak leaf flight map",
+      "joke": "He spreads furry glide wings to catch the sweet scent of clover in the wind.",
+      "separatePieces": [
+        "wing spread",
+        "leaf turn"
+      ],
+      "feet": [
+        260,
+        680
+      ],
+      "height": 125,
+      "width": 115,
+      "says": [
+        "Clover breezes from the east!",
+        "Gliding over golden fields."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 10,
+      "id": "rabbit-sunflower",
+      "place": 2,
+      "animal": "Rabbit with a sunflower",
+      "prop": "giant sunflower head",
+      "joke": "She hugs the giant golden blossom and wiggles her nose in yellow pollen.",
+      "separatePieces": [
+        "blossom hug",
+        "nose wiggle"
+      ],
+      "feet": [
+        890,
+        340
+      ],
+      "height": 140,
+      "width": 115,
+      "says": [
+        "Sunflowers taller than trees!",
+        "Yellow petals tickle my ears."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 11,
+      "id": "bat-sunflower",
+      "place": 2,
+      "animal": "Bat roosting under petal",
+      "prop": "mini sunflower bloom",
+      "joke": "She peeks out from beneath a velvet leaf and bobs gently upside down.",
+      "separatePieces": [
+        "petal peek",
+        "upside bob"
+      ],
+      "feet": [
+        1120,
+        260
+      ],
+      "height": 115,
+      "width": 100,
+      "says": [
+        "Cozy shade under giant leaves!",
+        "Daytime naps in the petals."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 12,
+      "id": "mole-sunflower-trowel",
+      "place": 2,
+      "animal": "Mole digging flowerbed",
+      "prop": "brass garden trowel",
+      "joke": "He mounds rich dark soil around the sturdy stem and pats it flat.",
+      "separatePieces": [
+        "trowel dig",
+        "soil mound"
+      ],
+      "feet": [
+        980,
+        460
+      ],
+      "height": 125,
+      "width": 105,
+      "says": [
+        "Rich black meadow soil!",
+        "Tall stems need deep roots."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 13,
+      "id": "hedgehog-seed-pecker",
+      "place": 2,
+      "animal": "Hedgehog gathering seeds",
+      "prop": "split-reed basket",
+      "joke": "He plucks a plump striped seed from the flower disk and tucks it in his pocket.",
+      "separatePieces": [
+        "seed pluck",
+        "pocket tuck"
+      ],
+      "feet": [
+        1340,
+        310
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Plump seeds for our winter jar!",
+        "Crunchy, sweet sun-seeds."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 14,
+      "id": "chipmunk-cheek-seeds",
+      "place": 2,
+      "animal": "Chipmunk with puffed cheeks",
+      "prop": "two striped sun-seeds",
+      "joke": "He puffs his striped cheeks twice as wide and gives a muffled chuckle.",
+      "separatePieces": [
+        "cheek puff",
+        "seed turn"
+      ],
+      "feet": [
+        1210,
+        440
+      ],
+      "height": 120,
+      "width": 100,
+      "says": [
+        "Room for two more seeds!",
+        "Puffed cheeks cannot whistle."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 15,
+      "id": "goldfinch-sunflower-perch",
+      "place": 2,
+      "animal": "Goldfinch on sunflower",
+      "prop": "ripe sunflower seed",
+      "joke": "She ruffles bright yellow feathers and sings a merry summer trill.",
+      "separatePieces": [
+        "feather ruffle",
+        "seed peck"
+      ],
+      "feet": [
+        840,
+        580
+      ],
+      "height": 110,
+      "width": 90,
+      "says": [
+        "Sunny yellow feathers shine!",
+        "Singing to the midday sun."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 16,
+      "id": "field-mouse-leaf-ladder",
+      "place": 2,
+      "animal": "Field mouse climbing stem",
+      "prop": "green garden twine",
+      "joke": "He hops from leaf to leaf, tying a trailing sweet-pea vine to the stem.",
+      "separatePieces": [
+        "stem climb",
+        "twine tie"
+      ],
+      "feet": [
+        1080,
+        620
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Climbing to the very top!",
+        "The view is golden from here."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 17,
+      "id": "shrew-sunflower-parasol",
+      "place": 2,
+      "animal": "Shrew with petal parasol",
+      "prop": "bright yellow petal",
+      "joke": "He twirls the sunny petal like a bright yellow umbrella over his nose.",
+      "separatePieces": [
+        "petal twirl",
+        "parasol spin"
+      ],
+      "feet": [
+        1440,
+        520
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Petal shade keeps me cool!",
+        "A parasol of yellow silk."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 18,
+      "id": "caterpillar-leaf-sleeper",
+      "place": 2,
+      "animal": "Caterpillar on velvet leaf",
+      "prop": "curled leaf hammock",
+      "joke": "He inches along the velvet stalk, stretching up into the morning light.",
+      "separatePieces": [
+        "inch forward",
+        "leaf stretch"
+      ],
+      "feet": [
+        1280,
+        660
+      ],
+      "height": 95,
+      "width": 115,
+      "says": [
+        "Velvet leaves are soft beds.",
+        "Chewing clover in the sun."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 19,
+      "id": "owl-picnic-basket",
+      "place": 3,
+      "animal": "Owl with a picnic basket",
+      "prop": "split-willow hamper",
+      "joke": "He unlatches the picnic lid and pulls out a checkered cloth with his beak.",
+      "separatePieces": [
+        "lid unlatch",
+        "cloth pull"
+      ],
+      "feet": [
+        890,
+        860
+      ],
+      "height": 155,
+      "width": 130,
+      "says": [
+        "Packed with summer treats!",
+        "A delightful meadow picnic."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 20,
+      "id": "frog-leaf-parasol",
+      "place": 3,
+      "animal": "Frog with a leaf parasol",
+      "prop": "broad plantain leaf",
+      "joke": "He twirls his green leaf parasol and gives a resonant contented croak.",
+      "separatePieces": [
+        "parasol twirl",
+        "throat croak"
+      ],
+      "feet": [
+        1120,
+        840
+      ],
+      "height": 125,
+      "width": 115,
+      "says": [
+        "Ribbit! Shade by the brook.",
+        "Cool grass and warm sunshine."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 21,
+      "id": "grey-hare-teapot",
+      "place": 3,
+      "animal": "Grey hare pouring tea",
+      "prop": "painted ceramic teapot",
+      "joke": "She tilts the floral pot, pouring fragrant steaming tea into four acorn cups.",
+      "separatePieces": [
+        "pot tilt",
+        "steam pour"
+      ],
+      "feet": [
+        1340,
+        890
+      ],
+      "height": 150,
+      "width": 115,
+      "says": [
+        "Chamomile and clover tea!",
+        "A sip of summer flowers."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 22,
+      "id": "woodchuck-sandwich-cutter",
+      "place": 3,
+      "animal": "Woodchuck slicing bread",
+      "prop": "wooden butter knife",
+      "joke": "He slices a neat stack of triangle sandwiches and dusts crumbs off his vest.",
+      "separatePieces": [
+        "knife slice",
+        "crumb brush"
+      ],
+      "feet": [
+        840,
+        1020
+      ],
+      "height": 145,
+      "width": 125,
+      "says": [
+        "Clover cucumber sandwiches!",
+        "No crusts on my picnic plate."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 23,
+      "id": "otter-berry-tosser",
+      "place": 3,
+      "animal": "Otter on picnic blanket",
+      "prop": "wooden blueberry bowl",
+      "joke": "He tosses a ripe blueberry in the air and catches it neatly in his mouth.",
+      "separatePieces": [
+        "berry toss",
+        "mouth catch"
+      ],
+      "feet": [
+        1030,
+        1060
+      ],
+      "height": 140,
+      "width": 120,
+      "says": [
+        "Plump ripe blueberries!",
+        "Catch it on the first bounce."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 24,
+      "id": "dormouse-napkin-folder",
+      "place": 3,
+      "animal": "Dormouse folding napkins",
+      "prop": "yellow gingham cloth",
+      "joke": "She folds the cloth into a neat fan shape and tucks it into a teacup.",
+      "separatePieces": [
+        "cloth fold",
+        "fan tuck"
+      ],
+      "feet": [
+        1280,
+        1040
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Neat yellow fan napkins!",
+        "Manners make the picnic sweet."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 25,
+      "id": "ferret-picnic-blanket",
+      "place": 3,
+      "animal": "Ferret smoothing rug",
+      "prop": "woven plaid blanket",
+      "joke": "He shakes out the tartan blanket with both paws, ripples settling flat.",
+      "separatePieces": [
+        "rug shake",
+        "paw smooth"
+      ],
+      "feet": [
+        910,
+        1260
+      ],
+      "height": 145,
+      "width": 115,
+      "says": [
+        "Smooth the wrinkles flat!",
+        "Plenty of room on the rug."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 26,
+      "id": "badger-strawberry-bowl",
+      "place": 3,
+      "animal": "Badger with strawberries",
+      "prop": "carved wooden bowl",
+      "joke": "He selects a shiny red berry, offers it with a polite nod and a smile.",
+      "separatePieces": [
+        "berry offer",
+        "polite nod"
+      ],
+      "feet": [
+        1120,
+        1310
+      ],
+      "height": 160,
+      "width": 130,
+      "says": [
+        "Sweet wild strawberries!",
+        "Picked fresh this morning."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 27,
+      "id": "robin-crumb-catcher",
+      "place": 3,
+      "animal": "Robin on gingham cloth",
+      "prop": "tiny bread crust",
+      "joke": "She hops across the tartan squares and tucks a tasty crumb under her wing.",
+      "separatePieces": [
+        "hop bounce",
+        "crumb tuck"
+      ],
+      "feet": [
+        1320,
+        1280
+      ],
+      "height": 110,
+      "width": 90,
+      "says": [
+        "Picnic crumbs taste best!",
+        "Chirp! Happy picnic day."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 28,
+      "id": "badger-lavender",
+      "place": 4,
+      "animal": "Badger with lavender",
+      "prop": "tied lavender bouquet",
+      "joke": "He breathes in the soothing floral fragrance and smiles with closed eyes.",
+      "separatePieces": [
+        "bouquet sniff",
+        "gentle smile"
+      ],
+      "feet": [
+        1640,
+        290
+      ],
+      "height": 160,
+      "width": 135,
+      "says": [
+        "Lavender calms the spirit.",
+        "Purple blooms smell so sweet."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 29,
+      "id": "hedgehog-watering-can",
+      "place": 4,
+      "animal": "Hedgehog with water can",
+      "prop": "copper watering pot",
+      "joke": "He tips the spout to shower purple lavender buds with gentle raindrops.",
+      "separatePieces": [
+        "can tip",
+        "droplet spray"
+      ],
+      "feet": [
+        1840,
+        240
+      ],
+      "height": 125,
+      "width": 110,
+      "says": [
+        "Gentle showers for blooms!",
+        "Cool drops on purple spikes."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 30,
+      "id": "bumblebee-lavender-dozer",
+      "place": 4,
+      "animal": "Bumblebee on blossom",
+      "prop": "tiny pollen basket",
+      "joke": "She bobs lazily on a purple spike, buzzing a low drowsy meadow hum.",
+      "separatePieces": [
+        "blossom bob",
+        "pollen buzz"
+      ],
+      "feet": [
+        2060,
+        260
+      ],
+      "height": 110,
+      "width": 115,
+      "says": [
+        "Buzzzz, sweet summer nectar!",
+        "Pollen baskets full of gold."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 31,
+      "id": "wood-mouse-lavender-sachet",
+      "place": 4,
+      "animal": "Wood mouse sewing sachets",
+      "prop": "embroidered linen pouch",
+      "joke": "She stuffs dried lavender blossoms into a pouch and pulls the ribbon tight.",
+      "separatePieces": [
+        "pouch stuff",
+        "ribbon pull"
+      ],
+      "feet": [
+        1680,
+        460
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Stitching sweet sleep sachets!",
+        "Lavender dreams under pillow."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 32,
+      "id": "shrew-flower-snipper",
+      "place": 4,
+      "animal": "Shrew with herb scissors",
+      "prop": "wooden herb snips",
+      "joke": "He snips three fragrant purple sprigs and arranges them in an acorn vase.",
+      "separatePieces": [
+        "snip cut",
+        "vase arrange"
+      ],
+      "feet": [
+        1880,
+        420
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Snip snip, three sprigs high!",
+        "Fresh blossoms for the stand."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 33,
+      "id": "tree-frog-dew-collector",
+      "place": 4,
+      "animal": "Tree frog with dew dropper",
+      "prop": "curved reed dropper",
+      "joke": "He catches a crystal dewdrop from a lavender leaf and drops it into a flask.",
+      "separatePieces": [
+        "dew drop",
+        "flask catch"
+      ],
+      "feet": [
+        2120,
+        450
+      ],
+      "height": 115,
+      "width": 95,
+      "says": [
+        "Crystal dew from the dawn!",
+        "Clean water for sweet tea."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 34,
+      "id": "chipmunk-lavender-ribbon",
+      "place": 4,
+      "animal": "Chipmunk tying ribbons",
+      "prop": "spool of violet thread",
+      "joke": "She spins the wooden spool, tying lavender bundles with quick nimble paws.",
+      "separatePieces": [
+        "spool spin",
+        "ribbon tie"
+      ],
+      "feet": [
+        1660,
+        660
+      ],
+      "height": 120,
+      "width": 100,
+      "says": [
+        "Violet bows on every bunch!",
+        "Tied tight with satin ribbon."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 35,
+      "id": "mole-flowerbed-weeder",
+      "place": 4,
+      "animal": "Mole weeding rows",
+      "prop": "tiny claw rake",
+      "joke": "He gently sweeps stray clover leaves away from the purple flower stems.",
+      "separatePieces": [
+        "rake sweep",
+        "clover clear"
+      ],
+      "feet": [
+        1860,
+        680
+      ],
+      "height": 125,
+      "width": 105,
+      "says": [
+        "Tidy rows, healthy flowers!",
+        "The soil breathes easy now."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 36,
+      "id": "swallow-lavender-skimmer",
+      "place": 4,
+      "animal": "Swallow skimming blooms",
+      "prop": "soft white feather",
+      "joke": "She glides low over purple blossoms, dipping wingtips into the fragrance.",
+      "separatePieces": [
+        "wing dip",
+        "glide swoop"
+      ],
+      "feet": [
+        2080,
+        640
+      ],
+      "height": 120,
+      "width": 110,
+      "says": [
+        "Gliding low on summer winds!",
+        "Sweet scent on every draft."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 37,
+      "id": "fox-cub-lemonade-jar",
+      "place": 5,
+      "animal": "Fox cub with lemonade jar",
+      "prop": "glass mason jar and straw",
+      "joke": "He stirs the yellow lemonade with a glass straw until the ice cubes clink.",
+      "separatePieces": [
+        "straw stir",
+        "ice clink"
+      ],
+      "feet": [
+        1640,
+        890
+      ],
+      "height": 145,
+      "width": 120,
+      "says": [
+        "Clink clink! Ice cold lemonade!",
+        "Sweet honey and tart lemons."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 38,
+      "id": "raccoon-lemon-squeezer",
+      "place": 5,
+      "animal": "Raccoon at citrus press",
+      "prop": "wooden lemon press",
+      "joke": "She presses the wooden lever, sending bright golden juice into the pitcher.",
+      "separatePieces": [
+        "lever press",
+        "juice splash"
+      ],
+      "feet": [
+        1840,
+        840
+      ],
+      "height": 145,
+      "width": 125,
+      "says": [
+        "Squeezing fresh yellow lemons!",
+        "Tangy drops into the bowl."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 39,
+      "id": "beaver-counter-builder",
+      "place": 5,
+      "animal": "Beaver polishing counter",
+      "prop": "cedar sanding block",
+      "joke": "He buffs the smooth cedar counter planks until the wood grain shines.",
+      "separatePieces": [
+        "block buff",
+        "wood shine"
+      ],
+      "feet": [
+        2060,
+        860
+      ],
+      "height": 150,
+      "width": 130,
+      "says": [
+        "Smooth cedar counter shines!",
+        "Built strong for thirsty cubs."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 40,
+      "id": "field-mouse-mint-sprig",
+      "place": 5,
+      "animal": "Field mouse with mint",
+      "prop": "fresh garden mint leaf",
+      "joke": "He claps the green mint leaf between his paws to release cool mint scent.",
+      "separatePieces": [
+        "mint clap",
+        "scent waft"
+      ],
+      "feet": [
+        1680,
+        1060
+      ],
+      "height": 110,
+      "width": 95,
+      "says": [
+        "Garden mint smells crisp!",
+        "One green leaf in every cup."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 41,
+      "id": "woodchuck-ice-bucket",
+      "place": 5,
+      "animal": "Woodchuck with ice bucket",
+      "prop": "cedar ice bucket and tongs",
+      "joke": "He plops a clear square ice cube into a pitcher of fresh lemonade.",
+      "separatePieces": [
+        "tongs lift",
+        "cube plop"
+      ],
+      "feet": [
+        1880,
+        1020
+      ],
+      "height": 150,
+      "width": 125,
+      "says": [
+        "Cold crystal ice for drinks!",
+        "Keep the pitchers frosty cold."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 42,
+      "id": "chipmunk-straw-dispenser",
+      "place": 5,
+      "animal": "Chipmunk with paper straws",
+      "prop": "striped drinking straws",
+      "joke": "She slots bright paper drinking straws into a tall earthenware crock.",
+      "separatePieces": [
+        "straw slot",
+        "crock arrange"
+      ],
+      "feet": [
+        2120,
+        1050
+      ],
+      "height": 120,
+      "width": 100,
+      "says": [
+        "Red and white striped straws!",
+        "Sip your honey lemonade slow."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 43,
+      "id": "dormouse-lemonade-bell",
+      "place": 5,
+      "animal": "Dormouse at counter bell",
+      "prop": "polished brass counter bell",
+      "joke": "He taps the polished brass bell: Ding! Fresh cold lemonade is ready!",
+      "separatePieces": [
+        "bell tap",
+        "brass ding"
+      ],
+      "feet": [
+        1660,
+        1260
+      ],
+      "height": 105,
+      "width": 90,
+      "says": [
+        "Ding! Fresh cold drinks ready!",
+        "Step right up to the stand!"
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 44,
+      "id": "possum-awning-hanger",
+      "place": 5,
+      "animal": "Possum hanging bunting",
+      "prop": "yellow cloth flag garland",
+      "joke": "She hangs upside down from the awning pole, tying the final yellow flag.",
+      "separatePieces": [
+        "tail hang",
+        "flag tie"
+      ],
+      "feet": [
+        1860,
+        1280
+      ],
+      "height": 130,
+      "width": 115,
+      "says": [
+        "Yellow bunting looks festive!",
+        "Tying banners from the roof."
+      ],
+      "inTheSketch": true
+    },
+    {
+      "no": 45,
+      "id": "canary-stand-perch",
+      "place": 5,
+      "animal": "Canary on lemonade sign",
+      "prop": "painted wooden lemon slice",
+      "joke": "He perches atop the wooden menu chalkboard and whistles a sunny tune.",
+      "separatePieces": [
+        "perch hop",
+        "tune whistle"
+      ],
+      "feet": [
+        2080,
+        1240
+      ],
+      "height": 110,
+      "width": 90,
+      "says": [
+        "One acorn per cold glass!",
+        "Cheep! Sweetest drink in town."
+      ],
+      "inTheSketch": true
+    }
+  ],
+  "finds": [
+    {
+      "letter": "A",
+      "id": "golden-honey-dipper",
+      "name": "Golden honey dipper",
+      "place": 1,
+      "spot": [
+        380,
+        520
+      ],
+      "size": 48,
+      "clue": "Who holds the golden dipper?",
+      "thanks": "Drizzles clover sweetness!",
+      "thanksFrom": 1
+    },
+    {
+      "letter": "B",
+      "id": "carved-honeycomb-tile",
+      "name": "Carved honeycomb tile",
+      "place": 1,
+      "spot": [
+        560,
+        480
+      ],
+      "size": 46,
+      "clue": "Where is the honeycomb tile?",
+      "thanks": "Fits the hive wall neatly!",
+      "thanksFrom": 4
+    },
+    {
+      "letter": "C",
+      "id": "beeswax-candle-taper",
+      "name": "Beeswax candle taper",
+      "place": 1,
+      "spot": [
+        220,
+        620
+      ],
+      "size": 46,
+      "clue": "Who needs the beeswax candle?",
+      "thanks": "Glows with honey fragrance!",
+      "thanksFrom": 7
+    },
+    {
+      "letter": "D",
+      "id": "sunflower-glasses",
+      "name": "Sunflower glasses",
+      "place": 2,
+      "spot": [
+        890,
+        840
+      ],
+      "size": 46,
+      "clue": "Who lost sunny petal glasses?",
+      "thanks": "Now every sunflower shines!",
+      "thanksFrom": 10
+    },
+    {
+      "letter": "E",
+      "id": "wooden-seed-scoop",
+      "name": "Wooden seed scoop",
+      "place": 2,
+      "spot": [
+        1120,
+        860
+      ],
+      "size": 48,
+      "clue": "Who holds the carved seed scoop?",
+      "thanks": "Fills the winter seed sack!",
+      "thanksFrom": 13
+    },
+    {
+      "letter": "F",
+      "id": "striped-garden-twine",
+      "name": "Striped garden twine",
+      "place": 2,
+      "spot": [
+        1340,
+        920
+      ],
+      "size": 46,
+      "clue": "Where is the green twine ball?",
+      "thanks": "Ties tall sunflowers straight!",
+      "thanksFrom": 16
+    },
+    {
+      "letter": "G",
+      "id": "gingham-picnic-cloth",
+      "name": "Gingham picnic cloth",
+      "place": 3,
+      "spot": [
+        890,
+        1180
+      ],
+      "size": 52,
+      "clue": "Where is the red picnic cloth?",
+      "thanks": "Spreads across warm green moss!",
+      "thanksFrom": 19
+    },
+    {
+      "letter": "H",
+      "id": "carved-wooden-plate",
+      "name": "Carved wooden plate",
+      "place": 3,
+      "spot": [
+        1120,
+        1220
+      ],
+      "size": 48,
+      "clue": "Who needs a clean wooden plate?",
+      "thanks": "Holds sweet clover cakes!",
+      "thanksFrom": 22
+    },
+    {
+      "letter": "I",
+      "id": "painted-ceramic-teacup",
+      "name": "Painted ceramic teacup",
+      "place": 3,
+      "spot": [
+        1320,
+        1140
+      ],
+      "size": 46,
+      "clue": "Where is the floral teacup?",
+      "thanks": "Pours fragrant clover tea!",
+      "thanksFrom": 21
+    },
+    {
+      "letter": "J",
+      "id": "crescent-moon-garden-lantern",
+      "name": "Crescent-moon garden lantern",
+      "place": 4,
+      "spot": [
+        1640,
+        280
+      ],
+      "size": 50,
+      "clue": "Who holds the moon lantern?",
+      "thanks": "Lights purple lavender paths!",
+      "thanksFrom": 28
+    },
+    {
+      "letter": "K",
+      "id": "copper-sprinkler-nozzle",
+      "name": "Copper sprinkler nozzle",
+      "place": 4,
+      "spot": [
+        1860,
+        320
+      ],
+      "size": 46,
+      "clue": "Where is the sprinkler head?",
+      "thanks": "Showers blossoms with dew!",
+      "thanksFrom": 29
+    },
+    {
+      "letter": "L",
+      "id": "embroidered-herb-pouch",
+      "name": "Embroidered herb pouch",
+      "place": 4,
+      "spot": [
+        2080,
+        260
+      ],
+      "size": 48,
+      "clue": "Who dropped the linen sachet?",
+      "thanks": "Keeps lavender fragrance safe!",
+      "thanksFrom": 31
+    },
+    {
+      "letter": "M",
+      "id": "striped-lemonade-packet",
+      "name": "Striped lemonade packet",
+      "place": 5,
+      "spot": [
+        1640,
+        1160
+      ],
+      "size": 48,
+      "clue": "Who has the lemonade packet?",
+      "thanks": "Stirs up sweet frosty glasses!",
+      "thanksFrom": 37
+    },
+    {
+      "letter": "N",
+      "id": "wooden-citrus-reamer",
+      "name": "Wooden citrus reamer",
+      "place": 5,
+      "spot": [
+        1880,
+        1220
+      ],
+      "size": 46,
+      "clue": "Where is the wooden juicer?",
+      "thanks": "Squeezes fresh yellow lemons!",
+      "thanksFrom": 38
+    },
+    {
+      "letter": "O",
+      "id": "brass-service-bell",
+      "name": "Brass service bell",
+      "place": 5,
+      "spot": [
+        2100,
+        1180
+      ],
+      "size": 46,
+      "clue": "Who rings the counter bell?",
+      "thanks": "Chimes cold lemonade is ready!",
+      "thanksFrom": 43
+    }
+  ],
+  "lookAlikes": [
+    {
+      "letter": "a",
+      "id": "carved-pinecone-plug",
+      "name": "Carved pinecone plug",
+      "place": 1,
+      "spot": [
+        420,
+        680
+      ],
+      "size": 46,
+      "line": "A pinecone, not the dipper!"
+    },
+    {
+      "letter": "b",
+      "id": "curled-yellow-leaf",
+      "name": "Curled yellow leaf",
+      "place": 2,
+      "spot": [
+        1020,
+        440
+      ],
+      "size": 46,
+      "line": "A yellow leaf, not glasses!"
+    },
+    {
+      "letter": "c",
+      "id": "folded-paper-napkin",
+      "name": "Folded paper napkin",
+      "place": 3,
+      "spot": [
+        1240,
+        1280
+      ],
+      "size": 48,
+      "line": "A napkin, not the cloth!"
+    },
+    {
+      "letter": "d",
+      "id": "purple-clover-blossom",
+      "name": "Purple clover blossom",
+      "place": 4,
+      "spot": [
+        1780,
+        380
+      ],
+      "size": 46,
+      "line": "A clover blossom, not a lamp!"
+    },
+    {
+      "letter": "e",
+      "id": "yellow-wooden-block",
+      "name": "Yellow wooden block",
+      "place": 5,
+      "spot": [
+        1740,
+        1260
+      ],
+      "size": 44,
+      "line": "A toy block, not lemonade!"
+    }
+  ],
+  "story": {
+    "opening": [
+      "Warm summer breezes rustle the meadow.",
+      "A little bear stirs sweet honey."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "find": "striped-lemonade-packet",
+        "bear": "Pip pours tangy lemon sugar into Bramble's pitcher. Bramble grins: Zesty lemonade for our friends!",
+        "line": "Pip stirs sweet tart lemons."
+      },
+      {
+        "step": 2,
+        "find": "golden-honey-dipper",
+        "bear": "Bramble drizzles clover honey with the golden dipper: Clover sweetness balances the lemons!",
+        "line": "Bramble drizzles clover honey."
+      },
+      {
+        "step": 3,
+        "find": "wooden-seed-scoop",
+        "bear": "Pip scoops crunchy roasted seeds into the bowl: Savory sun-seeds for our afternoon snack!",
+        "line": "Pip scoops sweet sun-seeds."
+      },
+      {
+        "step": 4,
+        "find": "crescent-moon-garden-lantern",
+        "bear": "Pip and Bramble hang the crescent lantern on the cedar stand awning: Sweet meadow honey for all!",
+        "line": "Bramble hangs the evening lamp."
+      }
+    ],
+    "rule": "Every step line player reads: one short sentence, 32 characters at most."
+  },
+  "ending": {
+    "starts": "when the 15th find is in the tray",
+    "about": "18 seconds",
+    "steps": [
+      "If the Honeycomb Music Carousel is playing, it completes its melody loop first.",
+      "Pip and Bramble raise frosty mason jars of sweet clover honey lemonade.",
+      "Golden pollen sparkles drift like warm stardust down from giant sunflower disks.",
+      "Amber garden lanterns click on across the Hive Tree, Picnic Lawn, and Lemonade Stand.",
+      "Bramble the bear cub dances with his honey pot as badgers and rabbits cheer.",
+      "Warm golden afternoon dusk settles across Honeybee Meadow, bathing all forty-five friends.",
+      "Every guest wears a bright sunflower blossom pin as gentle melody swells: 'Sweet meadow honey for all!'",
+      "Pip and Bramble wave happily from the sun-dappled picnic lawn under the friendly buzzing canopy."
+    ],
+    "lines": [
+      {
+        "withStep": 7,
+        "line": "Sweet meadow honey for all!"
+      }
+    ],
+    "after": "Honeybee Meadow stays bathed in warm golden dusk, friendly bees hum lazily overhead, little Bramble rests happily with his honey pot, and every toy still works."
+  },
+  "hiddenExtras": {
+    "rule": "On no list, no words, no counter. Each is its own layer and can be taken out. Zero dragon eggs (all 7 placed by Scene 9).",
+    "items": [
+      {
+        "name": "Sleepy ladybug tucked inside buttercup flower",
+        "feet": [
+          680,
+          680
+        ],
+        "height": 45,
+        "width": 55
+      },
+      {
+        "name": "Fuzzy honeybee asleep on lavender pillow",
+        "feet": [
+          1620,
+          940
+        ],
+        "height": 50,
+        "width": 60
+      }
+    ]
+  }
+}
