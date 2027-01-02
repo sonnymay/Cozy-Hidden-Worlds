@@ -32,6 +32,68 @@ test('before breakfast the bulb and H follow a riddle even with the pictures fol
   assert.equal(g.run('state.stage'),0);
 });
 
+test('the album keeps the selected riddle, plain clue and ring through all three exits',async()=>{
+  for(const options of [{width:1200,height:800},{width:390,height:736,reduced:true,offline:true}]){
+    const storage=memory('{"stage":4,"group":true}');
+    const g=await start({...options,storage});
+    const {tag,flip,explore,keeper,findNext,findItems,hint,status}=g.ui;
+    const view=()=>g.run('JSON.stringify(goal)');
+    g.ui.zoom.onclick();g.frames(50);g.drag(290,345,135,290);
+    const room=view();
+    findNext.onclick();
+    findItems.children[4].onclick();
+    assert.match(status.textContent,/rolled under a snack/);
+    tag.onclick();flip.onclick();explore.onclick();g.frames(100);
+    assert.equal(view(),room);
+    assert.match(status.textContent,/rolled under a snack/);
+    g.handlers.keydown({key:'h'});
+    assert.match(status.textContent,/under the fruit in the attic/);
+    tag.onclick();g.handlers.keydown({key:'Escape'});g.frames(100);
+    hint.onclick();g.frames(50);
+    assert.equal(status.textContent,'Open the fruit basket.');
+    const ring=view();
+    tag.onclick();keeper.onclick({target:keeper});g.frames(100);
+    assert.equal(g.run('state.findHint?.item.id'),'yarn');
+    assert.equal(view(),ring);
+    const {x,y}=g.run('screen(...world.findCenter(state.findHint.item))');
+    g.tap(x,y);
+    assert.deepEqual(storage.read().found,['yarn']);
+    assert.equal(view(),room,'collecting still returns to the original zoom and pan');
+  }
+});
+
+test('a saved photo during replay respects a phone turn, canceled restart and dismissed clue',async()=>{
+  const storage=memory('{"postcard":true,"stage":1}');
+  const g=await start({storage,width:390,height:736,reduced:true});
+  const {souvenir,hint,again,keep,explore,status}=g.ui;
+  hint.onclick();
+  assert.match(status.textContent,/Try the jars/);
+  souvenir.onclick();again.onclick();keep.onclick();
+  turn(g,480,320);
+  explore.onclick();g.frames(100);
+  assert.match(status.textContent,/Try the jars/);
+  hint.onclick();
+  assert.equal(status.textContent,'Look inside the gold ring.');
+  g.handlers.keydown({key:'Escape'});
+  souvenir.onclick();explore.onclick();g.frames(100);
+  assert.equal(status.classList.contains('on'),false,'a dismissed hint stays dismissed');
+  assert.equal(storage.read().stage,1);
+});
+
+test('a turn inside the album puts the jam ring above the returning checklist',async()=>{
+  const g=await start({storage:memory('{"postcard":true,"stage":1}'),width:390,height:736,reduced:true});
+  const {finds,hint,souvenir,explore}=g.ui;
+  finds.getBoundingClientRect=()=>finds.hidden?{left:0,right:0,top:0,bottom:0}:{left:86,right:394,top:262,bottom:316};
+  hint.onclick();hint.onclick();
+  souvenir.onclick();
+  turn(g,480,320);
+  explore.onclick();
+  const {x,y}=g.run('screen(story.tasks[1].x,story.tasks[1].y)');
+  assert.ok(y+g.run('ringRadius*cam.s')<262);
+  g.tap(x,y);
+  assert.equal(g.run('state.stage'),2);
+});
+
 test('the tag can switch straight back to the next breakfast hint from a find ring',async()=>{
   const g=await start();
   g.tap(...targets[0]);
