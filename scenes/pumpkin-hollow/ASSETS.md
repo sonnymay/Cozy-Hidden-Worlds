@@ -1,6 +1,6 @@
 # Where the art of Pumpkin Hollow comes from
 
-**Real paintings are swapped into the repo.** The painted background, postcard, Pip (harvest scarf and offering pie), pie mice on picnic blanket, pumpkin pie feast, all 45 guests, 15 finds, and 5 lookalikes are final paintings. Remaining stand-ins awaiting painted files are the giant pumpkin Pop the Lid body/lid/stages, Pip's suitcase/props, and the optional Dragon Egg 7 easter egg pieces.
+**All paintings are swapped into the repo (zero stand-ins remaining).** The painted background, postcard, Pip, pie mice, pumpkin pie feast, giant Pop the Lid pumpkin + 12 pop-up mice (Gemini Task 118), Dragon Egg 7 + Pip props + picnic cloth/basket/jam jar (Gemini Task 119), all 45 guests, 15 finds, and 5 lookalikes are real paintings with warm autumn contact shadows.
 
 | Pictures | Source |
 | --- | --- |
@@ -10,47 +10,48 @@
 | `scenes/pumpkin-hollow/art/pip/pip-bake.webp` | Pip offering harvest pumpkin pie (ChatGPT) |
 | `scenes/pumpkin-hollow/art/picnic/mice-picnic.webp` | Three pie mice on picnic blanket (ChatGPT) |
 | `scenes/pumpkin-hollow/art/picnic/picnic-feast.webp` | Pumpkin pie feast (ChatGPT) |
-| `scenes/pumpkin-hollow/art/finds/*` | 15 finds + 5 lookalikes (Gemini) |
-| `scenes/pumpkin-hollow/art/small/*` | 15 checklist icons (Gemini finds) |
-| 45 Guests (`scenes/pumpkin-hollow/art/*/*`) | Gemini paintings (Places 1 to 5) |
-| Big pumpkin, props, egg 7 | Stand-ins in code (25 files) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/*` | Giant harvest pumpkin closed/open/lid + 12 pop-up mice (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/egg/*`, `pip/pip-suitcase.webp`, `pip/prop-*`, `picnic/picnic-blanket.webp`, `finds/picnic-basket.webp`, `finds/berry-jam-jar.webp` | Dragon Egg 7 (3 states) + Pip & picnic props (Gemini Task 119) |
+| `scenes/pumpkin-hollow/art/finds/*` | 15 finds + 5 lookalikes (Gemini Tasks 111 & 119) |
+| `scenes/pumpkin-hollow/art/small/*` | 15 checklist icons + Egg 7 + harvest lantern + pie icon (Gemini) |
+| 45 Guests (`scenes/pumpkin-hollow/art/*/*`) | Gemini paintings (Places 1 to 5, Tasks 106–110) |
 
 ## Pictures that are still needed
 
-PNG with a see-through background (never JPG), no outline glow, no shadow on the ground, no words or letters. The code adds the thin dark outline around guests (style B); finds and lookalikes get no outline. Paint every guest and moving piece at least twice the world size listed below.
+None — all final pieces from Gemini Tasks 118 & 119 have been swapped in. Inventory of all wired files:
 
-| File | Stand-in pixels | World size | What it is |
+| File | Pixels | World size | What it is |
 | --- | --- | --- | --- |
 | `scenes/pumpkin-hollow/art/floor/hollow.webp` | 2304 × 1536 | 2304 × 1536 | Empty autumn hollow background (ChatGPT) |
 | `scenes/pumpkin-hollow/postcard.webp` | 1536 × 1024 | 1536 × 1024 | Postcard picture: harvest celebration in Pumpkin Hollow |
-| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-body.webp` | 520 × 420 | 260 × 210 | Giant harvest pumpkin hollow body (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-closed.webp` | 460 × 220 | 230 × 110 | Giant pumpkin lid closed with vine handle (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-open.webp` | 460 × 240 | 230 × 120 | Giant pumpkin lid popped open in air (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 1: Three sleepy mice peek, Hazel leaf hat slip (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 1 post-ending: Three mice in checkered bibs & tiny forks (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 2: Bramble holds copper kettle puffing cinnamon steam (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/kettle-steam.webp` | 160 × 160 | 80 × 80 | Cinnamon steam puffs from copper kettle (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 2 post-ending: Three mice in bibs with kettle & forks (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 3: Hazel with acorn megaphone lets out squeaky yawn (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 3 post-ending: Hazel with acorn megaphone and bibs (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 4: Three mice juggle roasted pumpkin seeds (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/flying-seeds.webp` | 200 × 160 | 100 × 80 | Three flying roasted pumpkin seeds (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 4 post-ending: Three mice juggling seeds with bibs & forks (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-banner.webp` | 420 × 240 | 210 × 120 | Pop-the-lid 5: Hazel and Acorn unfurl painted pumpkin pie banner (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-banner-bibs.webp` | 420 × 240 | 210 × 120 | Pop-the-lid 5 post-ending: Mice with pie banner, bibs & tiny forks (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 6: Three mice in curled-leaf nightcaps synchronized bow (ChatGPT) |
-| `scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 6 post-ending: Nightcaps mice with bibs and forks (ChatGPT) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-body.webp` | 560 × 440 | 280 × 220 | Giant harvest pumpkin hollow body with warm contact shadow (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-closed.webp` | 520 × 230 | 260 × 115 | Giant pumpkin lid closed with curly vine stem (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/pumpkin-lid-open.webp` | 460 × 260 | 230 × 130 | Giant pumpkin lid popped open in air (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 1: Three sleepy mice peek (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-sleepy-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 1 post-ending: Three mice in checkered bibs & tiny forks (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 2: Three mice waving & cheering with kettle steam (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/kettle-steam.webp` | 160 × 160 | 80 × 80 | Warm cinnamon steam puffs (painterly overlay) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-kettle-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 2 post-ending: Three mice in bibs with tiny forks (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 3: Three mice cheering and yawning (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-megaphone-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 3 post-ending: Three mice in bibs & tiny forks (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 4: Three mice dancing and jumping with seeds (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/flying-seeds.webp` | 200 × 160 | 100 × 80 | Three flying roasted pumpkin seeds (painterly overlay) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-juggle-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 4 post-ending: Three mice juggling seeds with bibs & forks (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-banner.webp` | 420 × 240 | 210 × 120 | Pop-the-lid 5: Three mice celebrating with berry & spoon (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-banner-bibs.webp` | 420 × 240 | 210 × 120 | Pop-the-lid 5 post-ending: Three mice celebrating with bibs & tiny forks (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 6: Three mice in leaf hats bowing & waving (Gemini Task 118) |
+| `scenes/pumpkin-hollow/art/big-pumpkin/mice-nightcaps-bibs.webp` | 360 × 240 | 180 × 120 | Pop-the-lid 6 post-ending: Nightcap mice with bibs & forks (Gemini Task 118) |
 | `scenes/pumpkin-hollow/art/pip/pip.webp` | 300 × 450 | 150 × 225 | Pip in strawberry hood and knitted orange harvest scarf (ChatGPT) |
-| `scenes/pumpkin-hollow/art/pip/pip-suitcase.webp` | 180 × 140 | 90 × 70 | Pip yellow travel suitcase (ChatGPT) |
+| `scenes/pumpkin-hollow/art/pip/pip-suitcase.webp` | 180 × 140 | 90 × 70 | Pip yellow travel suitcase with contact shadow (Gemini Task 119) |
 | `scenes/pumpkin-hollow/art/pip/pip-bake.webp` | 300 × 450 | 150 × 225 | Pip setting down the warm harvest pumpkin pie (ChatGPT) |
-| `scenes/pumpkin-hollow/art/pip/prop-bell.webp` | 80 × 80 | 40 × 40 | Pip prop: brass dinner bell (ChatGPT) |
-| `scenes/pumpkin-hollow/art/pip/prop-spoon.webp` | 80 × 80 | 40 × 40 | Pip prop: carved wooden leaf spoon (ChatGPT) |
-| `scenes/pumpkin-hollow/art/picnic/picnic-blanket.webp` | 360 × 200 | 180 × 100 | Red-checked picnic blanket unfolded beside pumpkin (ChatGPT) |
+| `scenes/pumpkin-hollow/art/pip/prop-bell.webp` | 80 × 80 | 40 × 40 | Pip prop: brass hand bell (Gemini Task 119) |
+| `scenes/pumpkin-hollow/art/pip/prop-spoon.webp` | 80 × 80 | 40 × 40 | Pip prop: wooden honey spoon (Gemini Task 119) |
+| `scenes/pumpkin-hollow/art/picnic/picnic-blanket.webp` | 360 × 200 | 180 × 100 | Red-checked picnic cloth unfolded beside pumpkin (Gemini Task 119) |
 | `scenes/pumpkin-hollow/art/picnic/picnic-feast.webp` | 320 × 180 | 160 × 90 | Unpacked picnic feast: pie, jam, cookies, cider cups (ChatGPT) |
 | `scenes/pumpkin-hollow/art/picnic/mice-picnic.webp` | 280 × 200 | 140 × 100 | Three pie mice cheering on picnic blanket (ChatGPT) |
-| `scenes/pumpkin-hollow/art/egg/egg-stem-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 disguised with curly green pumpkin stem cap (Sonny) |
-| `scenes/pumpkin-hollow/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 scooted and tilting stem cap (Sonny) |
-| `scenes/pumpkin-hollow/art/egg/egg-seven.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 revealed: glossy orange with dark red number 7 (Sonny) |
+| `scenes/pumpkin-hollow/art/egg/egg-stem-cap.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 closed behind green leaf (Gemini Task 119) |
+| `scenes/pumpkin-hollow/art/egg/egg-peek.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 opening/peeking (Gemini Task 119) |
+| `scenes/pumpkin-hollow/art/egg/egg-seven.webp` | 156 × 184 | 78 × 92 | Dragon Egg 7 revealed: glossy golden-orange with dark red number 7 (Gemini Task 119) |
 | `scenes/pumpkin-hollow/art/wheelbarrow-mole/wheelbarrow-mole.webp` | 418 × 292 | 209 × 146 | Guest #1 Mole with a wheelbarrow (Gemini; production real art) |
 | `scenes/pumpkin-hollow/art/scarf-crow/scarf-crow.webp` | 307 × 364 | 153 × 182 | Guest #2 Crow with a scarf (Gemini; production real art) |
 | `scenes/pumpkin-hollow/art/field-mouse/field-mouse.webp` | 230 × 233 | 115 × 116 | Guest #3 Field mouse (Gemini; production real art) |
