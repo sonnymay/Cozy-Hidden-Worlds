@@ -133,4 +133,11 @@ if (require.main === module) {
   fs.writeFileSync(path.join(root, 'dist', 'Seaside-Harbor.html'), harbor);
   console.log('Wrote dist/Seaside-Harbor.html (' + Buffer.byteLength(harbor) + ' bytes)');
 }
+
+// For Sonny's phone. One file with the whole seventh scene.
+if (require.main === module) {
+  const library = bundle('acorn-library');
+  fs.writeFileSync(path.join(root, 'dist', 'Acorn-Library.html'), library);
+  console.log('Wrote dist/Acorn-Library.html (' + Buffer.byteLength(library) + ' bytes)');
+}
 module.exports = { bundle };

@@ -89,185 +89,186 @@ addLayers('acorn-library/finds', {width: 4608, height: 3072, layers: [
 ]});
 
 addLayers('acorn-library/armchair-fox', {width: 4608, height: 3072, layers: [
-  {id: 'armchair-fox-shadow', file: 'scenes/acorn-library/art/armchair-fox/shadow.webp', x: 292, y: 2508, width: 197, height: 43, detail: 1},
-  {id: 'armchair-fox', file: 'scenes/acorn-library/art/armchair-fox/armchair-fox.webp', x: 278, y: 2241, width: 224, height: 289, detail: 1}
+  {id: 'armchair-fox-shadow', file: 'scenes/acorn-library/art/armchair-fox/shadow.webp', x: 286, y: 2508, width: 208, height: 45, detail: 1},
+  {id: 'armchair-fox', file: 'scenes/acorn-library/art/armchair-fox/armchair-fox.webp', x: 272, y: 2220, width: 236, height: 310, detail: 1}
 ]});
 addLayers('acorn-library/knitting-sheep', {width: 4608, height: 3072, layers: [
-  {id: 'knitting-sheep-shadow', file: 'scenes/acorn-library/art/knitting-sheep/shadow.webp', x: 1059, y: 2338, width: 202, height: 44, detail: 1},
-  {id: 'knitting-sheep', file: 'scenes/acorn-library/art/knitting-sheep/knitting-sheep.webp', x: 1046, y: 2079, width: 229, height: 281, detail: 1}
+  {id: 'knitting-sheep-shadow', file: 'scenes/acorn-library/art/knitting-sheep/shadow.webp', x: 1051, y: 2338, width: 218, height: 45, detail: 1},
+  {id: 'knitting-sheep', file: 'scenes/acorn-library/art/knitting-sheep/knitting-sheep.webp', x: 1036, y: 2050, width: 248, height: 310, detail: 1}
 ]});
 addLayers('acorn-library/hearth-cat', {width: 4608, height: 3072, layers: [
-  {id: 'hearth-cat-shadow', file: 'scenes/acorn-library/art/hearth-cat/shadow.webp', x: 958, y: 2686, width: 223, height: 49, detail: 1},
-  {id: 'hearth-cat', file: 'scenes/acorn-library/art/hearth-cat/hearth-cat.webp', x: 944, y: 2539, width: 253, height: 171, detail: 1}
+  {id: 'hearth-cat-shadow', file: 'scenes/acorn-library/art/hearth-cat/shadow.webp', x: 1034, y: 2685, width: 253, height: 50, detail: 1},
+  {id: 'hearth-cat', file: 'scenes/acorn-library/art/hearth-cat/hearth-cat.webp', x: 1016, y: 2520, width: 288, height: 190, detail: 1}
 ]});
 addLayers('acorn-library/fire-tortoise', {width: 4608, height: 3072, layers: [
-  {id: 'fire-tortoise-shadow', file: 'scenes/acorn-library/art/fire-tortoise/shadow.webp', x: 848, y: 2502, width: 164, height: 36, detail: 1},
-  {id: 'fire-tortoise', file: 'scenes/acorn-library/art/fire-tortoise/fire-tortoise.webp', x: 837, y: 2317, width: 186, height: 203, detail: 1}
+  {id: 'fire-tortoise-shadow', file: 'scenes/acorn-library/art/fire-tortoise/shadow.webp', x: 802, y: 2500, width: 157, height: 40, detail: 1},
+  {id: 'fire-tortoise', file: 'scenes/acorn-library/art/fire-tortoise/fire-tortoise.webp', x: 791, y: 2324, width: 178, height: 196, detail: 1}
 ]});
 addLayers('acorn-library/mantel-dormouse', {width: 4608, height: 3072, layers: [
-  {id: 'mantel-dormouse-shadow', file: 'scenes/acorn-library/art/mantel-dormouse/shadow.webp', x: 658, y: 1936, width: 104, height: 28, detail: 1},
-  {id: 'mantel-dormouse', file: 'scenes/acorn-library/art/mantel-dormouse/mantel-dormouse.webp', x: 651, y: 1821, width: 118, height: 129, detail: 1}
+  {id: 'mantel-dormouse-shadow', file: 'scenes/acorn-library/art/mantel-dormouse/shadow.webp', x: 649, y: 1935, width: 123, height: 30, detail: 1},
+  {id: 'mantel-dormouse', file: 'scenes/acorn-library/art/mantel-dormouse/mantel-dormouse.webp', x: 640, y: 1794, width: 140, height: 156, detail: 1}
 ]});
 addLayers('acorn-library/footstool-corgi', {width: 4608, height: 3072, layers: [
-  {id: 'footstool-corgi-shadow', file: 'scenes/acorn-library/art/footstool-corgi/shadow.webp', x: 904, y: 2851, width: 173, height: 38, detail: 1},
-  {id: 'footstool-corgi', file: 'scenes/acorn-library/art/footstool-corgi/footstool-corgi.webp', x: 892, y: 2636, width: 197, height: 234, detail: 1}
+  {id: 'footstool-corgi-shadow', file: 'scenes/acorn-library/art/footstool-corgi/shadow.webp', x: 792, y: 2869, width: 177, height: 42, detail: 1},
+  {id: 'footstool-corgi', file: 'scenes/acorn-library/art/footstool-corgi/footstool-corgi.webp', x: 780, y: 2650, width: 201, height: 240, detail: 1}
 ]});
 addLayers('acorn-library/tea-rabbit', {width: 4608, height: 3072, layers: [
-  {id: 'tea-rabbit-shadow', file: 'scenes/acorn-library/art/tea-rabbit/shadow.webp', x: 1314, y: 2523, width: 153, height: 34, detail: 1},
-  {id: 'tea-rabbit', file: 'scenes/acorn-library/art/tea-rabbit/tea-rabbit.webp', x: 1303, y: 2285, width: 174, height: 255, detail: 1}
+  {id: 'tea-rabbit-shadow', file: 'scenes/acorn-library/art/tea-rabbit/shadow.webp', x: 1311, y: 2521, width: 158, height: 38, detail: 1},
+  {id: 'tea-rabbit', file: 'scenes/acorn-library/art/tea-rabbit/tea-rabbit.webp', x: 1300, y: 2270, width: 180, height: 270, detail: 1}
 ]});
 addLayers('acorn-library/ember-newt', {width: 4608, height: 3072, layers: [
-  {id: 'ember-newt-shadow', file: 'scenes/acorn-library/art/ember-newt/shadow.webp', x: 598, y: 2544, width: 145, height: 32, detail: 1},
-  {id: 'ember-newt', file: 'scenes/acorn-library/art/ember-newt/ember-newt.webp', x: 588, y: 2383, width: 165, height: 177, detail: 1}
+  {id: 'ember-newt-shadow', file: 'scenes/acorn-library/art/ember-newt/shadow.webp', x: 601, y: 2542, width: 139, height: 36, detail: 1},
+  {id: 'ember-newt', file: 'scenes/acorn-library/art/ember-newt/ember-newt.webp', x: 591, y: 2388, width: 158, height: 172, detail: 1}
 ]});
 addLayers('acorn-library/mantel-robin', {width: 4608, height: 3072, layers: [
-  {id: 'mantel-robin-shadow', file: 'scenes/acorn-library/art/mantel-robin/shadow.webp', x: 826, y: 1919, width: 69, height: 22, detail: 1},
-  {id: 'mantel-robin', file: 'scenes/acorn-library/art/mantel-robin/mantel-robin.webp', x: 811, y: 1815, width: 98, height: 115, detail: 1}
+  {id: 'mantel-robin-shadow', file: 'scenes/acorn-library/art/mantel-robin/shadow.webp', x: 800, y: 1918, width: 120, height: 25, detail: 1},
+  {id: 'mantel-robin', file: 'scenes/acorn-library/art/mantel-robin/mantel-robin.webp', x: 792, y: 1766, width: 136, height: 164, detail: 1}
 ]});
 addLayers('acorn-library/book-mouse', {width: 4608, height: 3072, layers: [
-  {id: 'book-mouse-shadow', file: 'scenes/acorn-library/art/book-mouse/shadow.webp', x: 1489, y: 1586, width: 122, height: 28, detail: 1},
-  {id: 'book-mouse', file: 'scenes/acorn-library/art/book-mouse/book-mouse.webp', x: 1480, y: 1449, width: 139, height: 151, detail: 1}
+  {id: 'book-mouse-shadow', file: 'scenes/acorn-library/art/book-mouse/shadow.webp', x: 1456, y: 1583, width: 188, height: 35, detail: 1},
+  {id: 'book-mouse', file: 'scenes/acorn-library/art/book-mouse/book-mouse.webp', x: 1443, y: 1364, width: 214, height: 236, detail: 1}
 ]});
 addLayers('acorn-library/stack-hedgehog', {width: 4608, height: 3072, layers: [
-  {id: 'stack-hedgehog-shadow', file: 'scenes/acorn-library/art/stack-hedgehog/shadow.webp', x: 2126, y: 1774, width: 148, height: 33, detail: 1},
-  {id: 'stack-hedgehog', file: 'scenes/acorn-library/art/stack-hedgehog/stack-hedgehog.webp', x: 2116, y: 1627, width: 168, height: 163, detail: 1}
+  {id: 'stack-hedgehog-shadow', file: 'scenes/acorn-library/art/stack-hedgehog/shadow.webp', x: 2086, y: 1768, width: 228, height: 45, detail: 1},
+  {id: 'stack-hedgehog', file: 'scenes/acorn-library/art/stack-hedgehog/stack-hedgehog.webp', x: 2071, y: 1540, width: 259, height: 250, detail: 1}
 ]});
 addLayers('acorn-library/banister-otter', {width: 4608, height: 3072, layers: [
-  {id: 'banister-otter-shadow', file: 'scenes/acorn-library/art/banister-otter/shadow.webp', x: 2614, y: 2294, width: 151, height: 33, detail: 1},
-  {id: 'banister-otter', file: 'scenes/acorn-library/art/banister-otter/banister-otter.webp', x: 2604, y: 2129, width: 172, height: 181, detail: 1}
+  {id: 'banister-otter-shadow', file: 'scenes/acorn-library/art/banister-otter/shadow.webp', x: 2581, y: 2289, width: 218, height: 42, detail: 1},
+  {id: 'banister-otter', file: 'scenes/acorn-library/art/banister-otter/banister-otter.webp', x: 2566, y: 2046, width: 248, height: 264, detail: 1}
 ]});
 addLayers('acorn-library/step-snail', {width: 4608, height: 3072, layers: [
-  {id: 'step-snail-shadow', file: 'scenes/acorn-library/art/step-snail/shadow.webp', x: 2000, y: 1136, width: 101, height: 28, detail: 1},
-  {id: 'step-snail', file: 'scenes/acorn-library/art/step-snail/step-snail.webp', x: 1992, y: 1061, width: 115, height: 89, detail: 1}
+  {id: 'step-snail-shadow', file: 'scenes/acorn-library/art/step-snail/shadow.webp', x: 1963, y: 1135, width: 174, height: 30, detail: 1},
+  {id: 'step-snail', file: 'scenes/acorn-library/art/step-snail/step-snail.webp', x: 1951, y: 1002, width: 198, height: 148, detail: 1}
 ]});
 addLayers('acorn-library/step-duckling', {width: 4608, height: 3072, layers: [
-  {id: 'step-duckling-shadow', file: 'scenes/acorn-library/art/step-duckling/shadow.webp', x: 2438, y: 836, width: 84, height: 28, detail: 1},
-  {id: 'step-duckling', file: 'scenes/acorn-library/art/step-duckling/step-duckling.webp', x: 2432, y: 719, width: 95, height: 131, detail: 1}
+  {id: 'step-duckling-shadow', file: 'scenes/acorn-library/art/step-duckling/shadow.webp', x: 2424, y: 835, width: 112, height: 30, detail: 1},
+  {id: 'step-duckling', file: 'scenes/acorn-library/art/step-duckling/step-duckling.webp', x: 2417, y: 666, width: 127, height: 184, detail: 1}
 ]});
 addLayers('acorn-library/trunk-woodpecker', {width: 4608, height: 3072, layers: [
-  {id: 'trunk-woodpecker-shadow', file: 'scenes/acorn-library/art/trunk-woodpecker/shadow.webp', x: 2144, y: 1349, width: 73, height: 22, detail: 1},
-  {id: 'trunk-woodpecker', file: 'scenes/acorn-library/art/trunk-woodpecker/trunk-woodpecker.webp', x: 2128, y: 1212, width: 104, height: 148, detail: 1}
+  {id: 'trunk-woodpecker-shadow', file: 'scenes/acorn-library/art/trunk-woodpecker/shadow.webp', x: 2120, y: 1346, width: 121, height: 28, detail: 1},
+  {id: 'trunk-woodpecker', file: 'scenes/acorn-library/art/trunk-woodpecker/trunk-woodpecker.webp', x: 2112, y: 1156, width: 137, height: 204, detail: 1}
 ]});
 addLayers('acorn-library/scroll-raccoon', {width: 4608, height: 3072, layers: [
-  {id: 'scroll-raccoon-shadow', file: 'scenes/acorn-library/art/scroll-raccoon/shadow.webp', x: 2552, y: 1975, width: 136, height: 30, detail: 1},
-  {id: 'scroll-raccoon', file: 'scenes/acorn-library/art/scroll-raccoon/scroll-raccoon.webp', x: 2543, y: 1816, width: 154, height: 174, detail: 1}
+  {id: 'scroll-raccoon-shadow', file: 'scenes/acorn-library/art/scroll-raccoon/shadow.webp', x: 2514, y: 1970, width: 213, height: 40, detail: 1},
+  {id: 'scroll-raccoon', file: 'scenes/acorn-library/art/scroll-raccoon/scroll-raccoon.webp', x: 2499, y: 1714, width: 242, height: 276, detail: 1}
 ]});
 addLayers('acorn-library/landing-frog', {width: 4608, height: 3072, layers: [
-  {id: 'landing-frog-shadow', file: 'scenes/acorn-library/art/landing-frog/shadow.webp', x: 2152, y: 2836, width: 117, height: 28, detail: 1},
-  {id: 'landing-frog', file: 'scenes/acorn-library/art/landing-frog/landing-frog.webp', x: 2144, y: 2666, width: 133, height: 184, detail: 1}
+  {id: 'landing-frog-shadow', file: 'scenes/acorn-library/art/landing-frog/shadow.webp', x: 2146, y: 2833, width: 128, height: 35, detail: 1},
+  {id: 'landing-frog', file: 'scenes/acorn-library/art/landing-frog/landing-frog.webp', x: 2137, y: 2642, width: 146, height: 208, detail: 1}
 ]});
 addLayers('acorn-library/carpet-pug', {width: 4608, height: 3072, layers: [
-  {id: 'carpet-pug-shadow', file: 'scenes/acorn-library/art/carpet-pug/shadow.webp', x: 2552, y: 2953, width: 156, height: 34, detail: 1},
-  {id: 'carpet-pug', file: 'scenes/acorn-library/art/carpet-pug/carpet-pug.webp', x: 2542, y: 2737, width: 177, height: 233, detail: 1}
+  {id: 'carpet-pug-shadow', file: 'scenes/acorn-library/art/carpet-pug/shadow.webp', x: 2553, y: 2950, width: 155, height: 40, detail: 1},
+  {id: 'carpet-pug', file: 'scenes/acorn-library/art/carpet-pug/carpet-pug.webp', x: 2542, y: 2734, width: 176, height: 236, detail: 1}
 ]});
 addLayers('acorn-library/librarian-owl', {width: 4608, height: 3072, layers: [
-  {id: 'librarian-owl-shadow', file: 'scenes/acorn-library/art/librarian-owl/shadow.webp', x: 3768, y: 2334, width: 145, height: 32, detail: 1},
-  {id: 'librarian-owl', file: 'scenes/acorn-library/art/librarian-owl/librarian-owl.webp', x: 3758, y: 2113, width: 165, height: 237, detail: 1}
+  {id: 'librarian-owl-shadow', file: 'scenes/acorn-library/art/librarian-owl/shadow.webp', x: 3736, y: 2329, width: 208, height: 42, detail: 1},
+  {id: 'librarian-owl', file: 'scenes/acorn-library/art/librarian-owl/librarian-owl.webp', x: 3722, y: 2000, width: 236, height: 350, detail: 1}
 ]});
 addLayers('acorn-library/stamp-badger', {width: 4608, height: 3072, layers: [
-  {id: 'stamp-badger-shadow', file: 'scenes/acorn-library/art/stamp-badger/shadow.webp', x: 3963, y: 2886, width: 214, height: 47, detail: 1},
-  {id: 'stamp-badger', file: 'scenes/acorn-library/art/stamp-badger/stamp-badger.webp', x: 3948, y: 2638, width: 243, height: 272, detail: 1}
+  {id: 'stamp-badger-shadow', file: 'scenes/acorn-library/art/stamp-badger/shadow.webp', x: 3949, y: 2885, width: 242, height: 50, detail: 1},
+  {id: 'stamp-badger', file: 'scenes/acorn-library/art/stamp-badger/stamp-badger.webp', x: 3933, y: 2600, width: 275, height: 310, detail: 1}
 ]});
 addLayers('acorn-library/drawer-chipmunk', {width: 4608, height: 3072, layers: [
-  {id: 'drawer-chipmunk-shadow', file: 'scenes/acorn-library/art/drawer-chipmunk/shadow.webp', x: 4117, y: 2456, width: 126, height: 28, detail: 1},
-  {id: 'drawer-chipmunk', file: 'scenes/acorn-library/art/drawer-chipmunk/drawer-chipmunk.webp', x: 4108, y: 2312, width: 143, height: 158, detail: 1}
+  {id: 'drawer-chipmunk-shadow', file: 'scenes/acorn-library/art/drawer-chipmunk/shadow.webp', x: 4105, y: 2454, width: 151, height: 32, detail: 1},
+  {id: 'drawer-chipmunk', file: 'scenes/acorn-library/art/drawer-chipmunk/drawer-chipmunk.webp', x: 4094, y: 2278, width: 172, height: 192, detail: 1}
 ]});
 addLayers('acorn-library/return-beaver', {width: 4608, height: 3072, layers: [
-  {id: 'return-beaver-shadow', file: 'scenes/acorn-library/art/return-beaver/shadow.webp', x: 2952, y: 2640, width: 177, height: 39, detail: 1},
-  {id: 'return-beaver', file: 'scenes/acorn-library/art/return-beaver/return-beaver.webp', x: 2940, y: 2416, width: 201, height: 244, detail: 1}
+  {id: 'return-beaver-shadow', file: 'scenes/acorn-library/art/return-beaver/shadow.webp', x: 2877, y: 2639, width: 207, height: 42, detail: 1},
+  {id: 'return-beaver', file: 'scenes/acorn-library/art/return-beaver/return-beaver.webp', x: 2863, y: 2370, width: 235, height: 290, detail: 1}
 ]});
 addLayers('acorn-library/line-turtle', {width: 4608, height: 3072, layers: [
-  {id: 'line-turtle-shadow', file: 'scenes/acorn-library/art/line-turtle/shadow.webp', x: 3376, y: 2706, width: 128, height: 28, detail: 1},
-  {id: 'line-turtle', file: 'scenes/acorn-library/art/line-turtle/line-turtle.webp', x: 3367, y: 2522, width: 146, height: 198, detail: 1}
+  {id: 'line-turtle-shadow', file: 'scenes/acorn-library/art/line-turtle/shadow.webp', x: 3388, y: 2704, width: 104, height: 32, detail: 1},
+  {id: 'line-turtle', file: 'scenes/acorn-library/art/line-turtle/line-turtle.webp', x: 3381, y: 2556, width: 118, height: 164, detail: 1}
 ]});
 addLayers('acorn-library/ink-platypus', {width: 4608, height: 3072, layers: [
-  {id: 'ink-platypus-shadow', file: 'scenes/acorn-library/art/ink-platypus/shadow.webp', x: 3160, y: 2408, width: 200, height: 44, detail: 1},
-  {id: 'ink-platypus', file: 'scenes/acorn-library/art/ink-platypus/ink-platypus.webp', x: 3146, y: 2219, width: 227, height: 211, detail: 1}
+  {id: 'ink-platypus-shadow', file: 'scenes/acorn-library/art/ink-platypus/shadow.webp', x: 3145, y: 2407, width: 231, height: 46, detail: 1},
+  {id: 'ink-platypus', file: 'scenes/acorn-library/art/ink-platypus/ink-platypus.webp', x: 3129, y: 2186, width: 263, height: 244, detail: 1}
 ]});
 addLayers('acorn-library/whisper-mole', {width: 4608, height: 3072, layers: [
-  {id: 'whisper-mole-shadow', file: 'scenes/acorn-library/art/whisper-mole/shadow.webp', x: 2930, y: 2058, width: 99, height: 24, detail: 1},
-  {id: 'whisper-mole', file: 'scenes/acorn-library/art/whisper-mole/whisper-mole.webp', x: 2910, y: 1893, width: 141, height: 177, detail: 1}
+  {id: 'whisper-mole-shadow', file: 'scenes/acorn-library/art/whisper-mole/shadow.webp', x: 2903, y: 2052, width: 154, height: 36, detail: 1},
+  {id: 'whisper-mole', file: 'scenes/acorn-library/art/whisper-mole/whisper-mole.webp', x: 2893, y: 1846, width: 175, height: 224, detail: 1}
 ]});
 addLayers('acorn-library/basket-cat', {width: 4608, height: 3072, layers: [
-  {id: 'basket-cat-shadow', file: 'scenes/acorn-library/art/basket-cat/shadow.webp', x: 3122, y: 2918, width: 196, height: 43, detail: 1},
-  {id: 'basket-cat', file: 'scenes/acorn-library/art/basket-cat/basket-cat.webp', x: 3108, y: 2695, width: 223, height: 245, detail: 1}
+  {id: 'basket-cat-shadow', file: 'scenes/acorn-library/art/basket-cat/shadow.webp', x: 3129, y: 2918, width: 182, height: 45, detail: 1},
+  {id: 'basket-cat', file: 'scenes/acorn-library/art/basket-cat/basket-cat.webp', x: 3117, y: 2710, width: 207, height: 230, detail: 1}
 ]});
 addLayers('acorn-library/band-koala', {width: 4608, height: 3072, layers: [
-  {id: 'band-koala-shadow', file: 'scenes/acorn-library/art/band-koala/shadow.webp', x: 3574, y: 2931, width: 171, height: 38, detail: 1},
-  {id: 'band-koala', file: 'scenes/acorn-library/art/band-koala/band-koala.webp', x: 3563, y: 2704, width: 194, height: 246, detail: 1}
+  {id: 'band-koala-shadow', file: 'scenes/acorn-library/art/band-koala/shadow.webp', x: 3564, y: 2929, width: 193, height: 42, detail: 1},
+  {id: 'band-koala', file: 'scenes/acorn-library/art/band-koala/band-koala.webp', x: 3551, y: 2670, width: 219, height: 280, detail: 1}
 ]});
 addLayers('acorn-library/sleepy-bear-cub', {width: 4608, height: 3072, layers: [
-  {id: 'sleepy-bear-cub-shadow', file: 'scenes/acorn-library/art/sleepy-bear-cub/shadow.webp', x: 431, y: 1150, width: 178, height: 39, detail: 1},
-  {id: 'sleepy-bear-cub', file: 'scenes/acorn-library/art/sleepy-bear-cub/sleepy-bear-cub.webp', x: 419, y: 941, width: 202, height: 229, detail: 1}
+  {id: 'sleepy-bear-cub-shadow', file: 'scenes/acorn-library/art/sleepy-bear-cub/shadow.webp', x: 409, y: 1148, width: 223, height: 45, detail: 1},
+  {id: 'sleepy-bear-cub', file: 'scenes/acorn-library/art/sleepy-bear-cub/sleepy-bear-cub.webp', x: 394, y: 880, width: 253, height: 290, detail: 1}
 ]});
 addLayers('acorn-library/sunbeam-red-panda', {width: 4608, height: 3072, layers: [
-  {id: 'sunbeam-red-panda-shadow', file: 'scenes/acorn-library/art/sunbeam-red-panda/shadow.webp', x: 965, y: 1134, width: 150, height: 33, detail: 1},
-  {id: 'sunbeam-red-panda', file: 'scenes/acorn-library/art/sunbeam-red-panda/sunbeam-red-panda.webp', x: 955, y: 1014, width: 170, height: 136, detail: 1}
+  {id: 'sunbeam-red-panda-shadow', file: 'scenes/acorn-library/art/sunbeam-red-panda/shadow.webp', x: 892, y: 1125, width: 297, height: 50, detail: 1},
+  {id: 'sunbeam-red-panda', file: 'scenes/acorn-library/art/sunbeam-red-panda/sunbeam-red-panda.webp', x: 871, y: 886, width: 338, height: 264, detail: 1}
 ]});
 addLayers('acorn-library/sill-bluebird', {width: 4608, height: 3072, layers: [
-  {id: 'sill-bluebird-shadow', file: 'scenes/acorn-library/art/sill-bluebird/shadow.webp', x: 331, y: 579, width: 78, height: 22, detail: 1},
-  {id: 'sill-bluebird', file: 'scenes/acorn-library/art/sill-bluebird/sill-bluebird.webp', x: 314, y: 477, width: 112, height: 113, detail: 1}
+  {id: 'sill-bluebird-shadow', file: 'scenes/acorn-library/art/sill-bluebird/shadow.webp', x: 298, y: 577, width: 144, height: 26, detail: 1},
+  {id: 'sill-bluebird', file: 'scenes/acorn-library/art/sill-bluebird/sill-bluebird.webp', x: 288, y: 422, width: 164, height: 168, detail: 1}
 ]});
 addLayers('acorn-library/perch-chameleon', {width: 4608, height: 3072, layers: [
-  {id: 'perch-chameleon-shadow', file: 'scenes/acorn-library/art/perch-chameleon/shadow.webp', x: 1530, y: 320, width: 40, height: 20, detail: 1},
-  {id: 'perch-chameleon', file: 'scenes/acorn-library/art/perch-chameleon/perch-chameleon.webp', x: 1468, y: 184, width: 163, height: 146, detail: 1}
+  {id: 'perch-chameleon-shadow', file: 'scenes/acorn-library/art/perch-chameleon/shadow.webp', x: 1465, y: 314, width: 170, height: 32, detail: 1},
+  {id: 'perch-chameleon', file: 'scenes/acorn-library/art/perch-chameleon/perch-chameleon.webp', x: 1454, y: 158, width: 193, height: 172, detail: 1}
 ]});
 addLayers('acorn-library/nook-fawn', {width: 4608, height: 3072, layers: [
-  {id: 'nook-fawn-shadow', file: 'scenes/acorn-library/art/nook-fawn/shadow.webp', x: 1260, y: 1426, width: 119, height: 28, detail: 1},
-  {id: 'nook-fawn', file: 'scenes/acorn-library/art/nook-fawn/nook-fawn.webp', x: 1252, y: 1203, width: 135, height: 237, detail: 1}
+  {id: 'nook-fawn-shadow', file: 'scenes/acorn-library/art/nook-fawn/shadow.webp', x: 1326, y: 1421, width: 149, height: 38, detail: 1},
+  {id: 'nook-fawn', file: 'scenes/acorn-library/art/nook-fawn/nook-fawn.webp', x: 1316, y: 1130, width: 169, height: 310, detail: 1}
 ]});
 addLayers('acorn-library/cushion-hamster', {width: 4608, height: 3072, layers: [
-  {id: 'cushion-hamster-shadow', file: 'scenes/acorn-library/art/cushion-hamster/shadow.webp', x: 252, y: 1126, width: 75, height: 28, detail: 1},
-  {id: 'cushion-hamster', file: 'scenes/acorn-library/art/cushion-hamster/cushion-hamster.webp', x: 248, y: 1034, width: 85, height: 106, detail: 1}
+  {id: 'cushion-hamster-shadow', file: 'scenes/acorn-library/art/cushion-hamster/shadow.webp', x: 227, y: 1128, width: 127, height: 25, detail: 1},
+  {id: 'cushion-hamster', file: 'scenes/acorn-library/art/cushion-hamster/cushion-hamster.webp', x: 218, y: 956, width: 144, height: 184, detail: 1}
 ]});
 addLayers('acorn-library/sill-pigeon', {width: 4608, height: 3072, layers: [
-  {id: 'sill-pigeon-shadow', file: 'scenes/acorn-library/art/sill-pigeon/shadow.webp', x: 1214, y: 1236, width: 92, height: 28, detail: 1},
-  {id: 'sill-pigeon', file: 'scenes/acorn-library/art/sill-pigeon/sill-pigeon.webp', x: 1208, y: 1137, width: 104, height: 113, detail: 1}
+  {id: 'sill-pigeon-shadow', file: 'scenes/acorn-library/art/sill-pigeon/shadow.webp', x: 582, y: 866, width: 157, height: 28, detail: 1},
+  {id: 'sill-pigeon', file: 'scenes/acorn-library/art/sill-pigeon/sill-pigeon.webp', x: 571, y: 684, width: 178, height: 196, detail: 1}
 ]});
 addLayers('acorn-library/curtain-ferret', {width: 4608, height: 3072, layers: [
-  {id: 'curtain-ferret-shadow', file: 'scenes/acorn-library/art/curtain-ferret/shadow.webp', x: 1523, y: 1216, width: 114, height: 28, detail: 1},
-  {id: 'curtain-ferret', file: 'scenes/acorn-library/art/curtain-ferret/curtain-ferret.webp', x: 1515, y: 1062, width: 130, height: 168, detail: 1}
+  {id: 'curtain-ferret-shadow', file: 'scenes/acorn-library/art/curtain-ferret/shadow.webp', x: 1494, y: 1213, width: 172, height: 35, detail: 1},
+  {id: 'curtain-ferret', file: 'scenes/acorn-library/art/curtain-ferret/curtain-ferret.webp', x: 1482, y: 974, width: 196, height: 256, detail: 1}
 ]});
 addLayers('acorn-library/bench-capybara', {width: 4608, height: 3072, layers: [
-  {id: 'bench-capybara-shadow', file: 'scenes/acorn-library/art/bench-capybara/shadow.webp', x: 693, y: 1426, width: 134, height: 29, detail: 1},
-  {id: 'bench-capybara', file: 'scenes/acorn-library/art/bench-capybara/bench-capybara.webp', x: 684, y: 1254, width: 152, height: 186, detail: 1}
+  {id: 'bench-capybara-shadow', file: 'scenes/acorn-library/art/bench-capybara/shadow.webp', x: 664, y: 1419, width: 192, height: 42, detail: 1},
+  {id: 'bench-capybara', file: 'scenes/acorn-library/art/bench-capybara/bench-capybara.webp', x: 651, y: 1170, width: 218, height: 270, detail: 1}
 ]});
 addLayers('acorn-library/cart-squirrel', {width: 4608, height: 3072, layers: [
-  {id: 'cart-squirrel-shadow', file: 'scenes/acorn-library/art/cart-squirrel/shadow.webp', x: 3454, y: 1336, width: 213, height: 47, detail: 1},
-  {id: 'cart-squirrel', file: 'scenes/acorn-library/art/cart-squirrel/cart-squirrel.webp', x: 3439, y: 1176, width: 242, height: 184, detail: 1}
+  {id: 'cart-squirrel-shadow', file: 'scenes/acorn-library/art/cart-squirrel/shadow.webp', x: 3373, y: 1333, width: 334, height: 55, detail: 1},
+  {id: 'cart-squirrel', file: 'scenes/acorn-library/art/cart-squirrel/cart-squirrel.webp', x: 3350, y: 1076, width: 380, height: 284, detail: 1}
 ]});
 addLayers('acorn-library/rafter-bat', {width: 4608, height: 3072, layers: [
-  {id: 'rafter-bat-shadow', file: 'scenes/acorn-library/art/rafter-bat/shadow.webp', x: 3100, y: 430, width: 40, height: 20, detail: 1},
-  {id: 'rafter-bat', file: 'scenes/acorn-library/art/rafter-bat/rafter-bat.webp', x: 3068, y: 274, width: 103, height: 166, detail: 1}
+  {id: 'rafter-bat-shadow', file: 'scenes/acorn-library/art/rafter-bat/shadow.webp', x: 3064, y: 428, width: 112, height: 24, detail: 1},
+  {id: 'rafter-bat', file: 'scenes/acorn-library/art/rafter-bat/rafter-bat.webp', x: 3057, y: 224, width: 127, height: 216, detail: 1}
 ]});
 addLayers('acorn-library/ladder-lemur', {width: 4608, height: 3072, layers: [
-  {id: 'ladder-lemur-shadow', file: 'scenes/acorn-library/art/ladder-lemur/shadow.webp', x: 2654, y: 1206, width: 131, height: 29, detail: 1},
-  {id: 'ladder-lemur', file: 'scenes/acorn-library/art/ladder-lemur/ladder-lemur.webp', x: 2646, y: 1020, width: 149, height: 200, detail: 1}
+  {id: 'ladder-lemur-shadow', file: 'scenes/acorn-library/art/ladder-lemur/shadow.webp', x: 2614, y: 1200, width: 213, height: 40, detail: 1},
+  {id: 'ladder-lemur', file: 'scenes/acorn-library/art/ladder-lemur/ladder-lemur.webp', x: 2599, y: 890, width: 242, height: 330, detail: 1}
 ]});
 addLayers('acorn-library/shelf-sloth', {width: 4608, height: 3072, layers: [
-  {id: 'shelf-sloth-shadow', file: 'scenes/acorn-library/art/shelf-sloth/shadow.webp', x: 3756, y: 1122, width: 168, height: 37, detail: 1},
-  {id: 'shelf-sloth', file: 'scenes/acorn-library/art/shelf-sloth/shelf-sloth.webp', x: 3744, y: 928, width: 191, height: 212, detail: 1}
+  {id: 'shelf-sloth-shadow', file: 'scenes/acorn-library/art/shelf-sloth/shadow.webp', x: 3754, y: 1118, width: 213, height: 44, detail: 1},
+  {id: 'shelf-sloth', file: 'scenes/acorn-library/art/shelf-sloth/shelf-sloth.webp', x: 3739, y: 870, width: 242, height: 270, detail: 1}
 ]});
 addLayers('acorn-library/rafter-spider', {width: 4608, height: 3072, layers: [
-  {id: 'rafter-spider-shadow', file: 'scenes/acorn-library/art/rafter-spider/shadow.webp', x: 2870, y: 440, width: 40, height: 20, detail: 1},
-  {id: 'rafter-spider', file: 'scenes/acorn-library/art/rafter-spider/rafter-spider.webp', x: 2838, y: 325, width: 103, height: 125, detail: 1}
+  {id: 'rafter-spider-shadow', file: 'scenes/acorn-library/art/rafter-spider/shadow.webp', x: 2840, y: 438, width: 100, height: 24, detail: 1},
+  {id: 'rafter-spider', file: 'scenes/acorn-library/art/rafter-spider/rafter-spider.webp', x: 2833, y: 306, width: 114, height: 144, detail: 1}
 ]});
 addLayers('acorn-library/loft-giraffe', {width: 4608, height: 3072, layers: [
-  {id: 'loft-giraffe-shadow', file: 'scenes/acorn-library/art/loft-giraffe/shadow.webp', x: 4016, y: 1456, width: 128, height: 28, detail: 1},
-  {id: 'loft-giraffe', file: 'scenes/acorn-library/art/loft-giraffe/loft-giraffe.webp', x: 4007, y: 1213, width: 146, height: 257, detail: 1}
+  {id: 'loft-giraffe-shadow', file: 'scenes/acorn-library/art/loft-giraffe/shadow.webp', x: 3988, y: 1449, width: 185, height: 42, detail: 1},
+  {id: 'loft-giraffe', file: 'scenes/acorn-library/art/loft-giraffe/loft-giraffe.webp', x: 3975, y: 1090, width: 210, height: 380, detail: 1}
 ]});
 addLayers('acorn-library/dust-skunk', {width: 4608, height: 3072, layers: [
-  {id: 'dust-skunk-shadow', file: 'scenes/acorn-library/art/dust-skunk/shadow.webp', x: 3166, y: 1254, width: 147, height: 32, detail: 1},
-  {id: 'dust-skunk', file: 'scenes/acorn-library/art/dust-skunk/dust-skunk.webp', x: 3156, y: 1093, width: 167, height: 177, detail: 1}
+  {id: 'dust-skunk-shadow', file: 'scenes/acorn-library/art/dust-skunk/shadow.webp', x: 3075, y: 1249, width: 210, height: 42, detail: 1},
+  {id: 'dust-skunk', file: 'scenes/acorn-library/art/dust-skunk/dust-skunk.webp', x: 3061, y: 1014, width: 239, height: 256, detail: 1}
 ]});
 addLayers('acorn-library/balance-weasel', {width: 4608, height: 3072, layers: [
-  {id: 'balance-weasel-shadow', file: 'scenes/acorn-library/art/balance-weasel/shadow.webp', x: 2860, y: 1476, width: 121, height: 28, detail: 1},
-  {id: 'balance-weasel', file: 'scenes/acorn-library/art/balance-weasel/balance-weasel.webp', x: 2851, y: 1304, width: 138, height: 186, detail: 1}
+  {id: 'balance-weasel-shadow', file: 'scenes/acorn-library/art/balance-weasel/shadow.webp', x: 2837, y: 1472, width: 167, height: 36, detail: 1},
+  {id: 'balance-weasel', file: 'scenes/acorn-library/art/balance-weasel/balance-weasel.webp', x: 2825, y: 1230, width: 190, height: 260, detail: 1}
 ]});
 addLayers('acorn-library/lamp-moth', {width: 4608, height: 3072, layers: [
-  {id: 'lamp-moth-shadow', file: 'scenes/acorn-library/art/lamp-moth/shadow.webp', x: 3770, y: 620, width: 40, height: 20, detail: 1},
-  {id: 'lamp-moth', file: 'scenes/acorn-library/art/lamp-moth/lamp-moth.webp', x: 3710, y: 497, width: 160, height: 133, detail: 1}
+  {id: 'lamp-moth-shadow', file: 'scenes/acorn-library/art/lamp-moth/shadow.webp', x: 3698, y: 616, width: 184, height: 28, detail: 1},
+  {id: 'lamp-moth', file: 'scenes/acorn-library/art/lamp-moth/lamp-moth.webp', x: 3686, y: 458, width: 209, height: 172, detail: 1}
 ]});
+
 
 addLayers('acorn-library/small', {width: 144, height: 144, layers: [
   {id: 'plaid-cushion', file: 'scenes/acorn-library/art/small/plaid-cushion.webp', x: 0, y: 0, width: 112, height: 112, detail: 1},
