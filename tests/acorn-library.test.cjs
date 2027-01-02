@@ -28,7 +28,7 @@ const drawn = (g, part) => json(g,`(()=>{const hits=[],p=story.pieces.find(p=>p.
   const c=new Proxy({},{get:(o,k)=>k==='globalAlpha'?1:k==='drawImage'?(i,x,y,w,h)=>{const l=ls.find(l=>x===l.x&&y===l.y&&w===l.width&&h===l.height);if(l)hits.push(l.id)}:()=>({addColorStop(){}}),set:()=>true});
   world.draw(c,now,state,null);return hits})()`);
 const placeOf = (g, id) => json(g,`(f=>[f.x,f.y])(story.finds.find(f=>f.id==='${id}'))`);
-const tapBook = g => touch(g, 1160, 1270);
+const tapBook = g => touch(g, 960, 1445);
 const collect = (g, list) => {for (const id of list) {touch(g,...placeOf(g,id));wait(g,4)}};
 
 test('the acorn library passes every check, with the guests and finds of the plan', () => {
@@ -193,11 +193,11 @@ for (const reduced of [false, true]) test('the gold ring always stands around a 
 
 test('Dragon Egg 6 takes three taps, and is on no list', async () => {
   const g = await open();
-  touch(g, 475, 195); wait(g, .8);
+  touch(g, 465, 160); wait(g, .8);
   assert.deepEqual(drawn(g, 'egg'), ['egg-acorn-cap']);
-  touch(g, 475, 195); wait(g, .8);
+  touch(g, 465, 160); wait(g, .8);
   assert.deepEqual(drawn(g, 'egg'), ['egg-peek']);
-  touch(g, 475, 195); wait(g, .8);
+  touch(g, 465, 160); wait(g, .8);
   assert.deepEqual(drawn(g, 'egg'), ['egg-orange']);
   assert.deepEqual(json(g, 'journal.data.secrets'), ['library-egg']);
   assert.ok(!scene.tasks.some(task => /egg/.test(task.find)) && !names.some(id => /egg/.test(id)));
